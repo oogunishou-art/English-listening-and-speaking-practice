@@ -10,7 +10,9 @@
 | `lib/audio.py` | 無音を切る・音量をそろえる・MP3 にする・確かめる |
 | `lib/packlib.py` | 追加の音声ファイル `geadd-*.bin` づくり、index.html の DATA・AUDIO の読み書き |
 | `lib/ipa_ja.py` | 表示用の発音記号（英和辞典ふう）づくり |
+| `lib/hetero.py` | 品詞で読みが変わる語（use・record・close・read など）と、espeak の読みがおかしい語を直す。`tts.use_hetero()` で `en()`・`word()`・`for_text()` にまとめて効く |
 | `tools/pdf_fonts.py` | PDF 用の字形ファイル `pdf-fonts-*.bin` の点検と作り直し |
+| `tools/codefile.py` | index.html の「コードだけのファイル」を作る（split）・元に戻す（join）。コードは直接書きかえる |
 | `test/smoke.py` | 全タブを3つの画面サイズで開き、エラーと横のはみ出しを確かめる |
 | `test/srv.py` | テスト用サーバー（Range 対応） |
 | `test/crawl.py` | 総点検：全タブのボタンを2段まで自動で押し、エラー・はみ出し・ほかのタブが開けなくなる不具合を出す（20〜30分） |
@@ -18,9 +20,10 @@
 | `test/nav.py` | 総点検：戻るボタン（タブ・設定・検索・ドライブモード・座学モード） |
 | `test/drive_fit.py` | ドライブモードの見切れ：横・縦・回転・注意書きあり × 画面の大きさ × 長い文37件で、枠からはみ出さないか |
 | `test/pdf_all.py` | 総点検：PDF を種類×用紙×テストで作り、「?」になった文字と確認テストの抜けを出す（/tmp/ge-pdf） |
+| `test/snap.py` | コードを整理した前と後で、全タブ＋1段目のボタンの画面の HTML が同じかくらべる |
 | `test/make_store.py` | 2か月ほど使った人の記録（store_rich.json）を作る。crawl.py --store などに渡す |
 | `test/pwh.py` | 上のテストの共通部品（テスト用サイト・サーバー・ページを開く） |
-| `examples/integrate_code.py` | 見本：画面・動きだけを変えるときの組み込み方 |
+| `examples/integrate_code.py` | 見本：画面・動きだけを変えるときの組み込み方（codefile.py で書きかえたコードに、版とお知らせを入れる） |
 | `examples/integrate_audio.py` | 見本：フレーズを音声つきで足すときの組み込み方 |
 
 ```bash

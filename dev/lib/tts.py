@@ -40,6 +40,15 @@ def phonemize(texts, lang='en-us'):
                        input=inp.encode(), capture_output=True, env={'LD_LIBRARY_PATH': f'{T}/piper'}, check=True)
     return [''.join(json.loads(l)['phonemes']) for l in r.stdout.decode().splitlines() if l.strip()]
 
+_phonemize_raw = phonemize
+_HET = False
+def use_hetero(on=True):
+    """品詞で読み分ける（hetero.py）。on にすると en()・word()・ipa_ja.for_text() の音素がそろって直る"""
+    global phonemize, _HET
+    import hetero
+    _HET = on
+    phonemize = (lambda texts, lang='en-us': hetero.phonemize_fixed(texts, lang)) if on else _phonemize_raw
+
 def fix(ipa):
     for pat, rep in FIX: ipa = pat.sub(rep, ipa)
     return ipa
@@ -96,14 +105,18 @@ def _gap(a, sr, lo, hi, th_ratio=0.03):
         else: i += 1
     return best, fr
 
-def word(w, voice='ryan', spk=None, **kw):
+def word(w, voice='ryan', spk=None, pos=None, **kw):
     """1語だけの読み。「The next word is. refund.」と前置きと区切って読ませ、間の無音で切り出す
     （1語だけを読ませると不自然になりやすい）。2語以上の言い方（熟語など）は en() でそのまま読ませる"""
     pre = phonemize(['The next word is'], LANG[voice])[0]
-    ipa = fix(phonemize([straight(w)], LANG[voice])[0])
+    if _HET and pos:
+        import hetero
+        ipa = fix(hetero.phonemize_fixed([straight(w)], LANG[voice], hints=[pos])[0])
+    else: ipa = fix(phonemize([straight(w)], LANG[voice])[0])
     a, sr = synth(pre + '. ' + ipa.rstrip('.?!') + '.', voice=voice, spk=spk, **kw)
     best, fr = _gap(a, sr, 0.45, len(a) / sr - 0.2)
     if best is None or (best[1] - best[0]) * fr / sr < 0.05: return en(w, voice, spk)
+    # （pos：品詞のヒント。'VB' 動詞・'NN' 名詞・'JJ' 形容詞。use_hetero() のときだけ使う）
     return a[max(0, best[1] * fr - int(0.02 * sr)):], sr
 
 _VV = None
