@@ -5,7 +5,7 @@
   新しいフレーズ.json：[{"id":"greet-99","cat":"greet","lv":1,"en":"...","ja":"...","note":"...","grp":"scene"}, ...]
   → 作業フォルダ/out/index.html と out/geadd-<版>-N-<sha8>.bin
   テスト：python3 dev/test/smoke.py --index 作業フォルダ/out/index.html
-  公開：out の geadd-*.bin をリポジトリにコピー → index.html をコピー → commit・push（.bin を先に。push は1回でよい）
+  公開：out の geadd-*.bin をリポジトリにコピー → index.html と version.txt をコピー → commit・push（.bin を先に。push は1回でよい）
 
 音声のキー：e:<id> 英語・男性 ／ f:<id> 英語・女性 ／ j:<id> 日本語
 （単語 phrases4・熟語 phrases5 は例文も e:<id>x f:<id>x j:<id>x、会話は e:<id>-<行> f:… j:<id>-<行> t:<id> など。
@@ -51,4 +51,5 @@ wn = "  {v:'%s',d:'%d月%d日',t:'フレーズを%d個追加しました',s:'（
 for a, b in (("const WHATSNEW=[\n", "const WHATSNEW=[\n" + wn), (f"const APPV='{old}';", f"const APPV='{APPV}';")):
     assert s.count(a) == 1, a; s = s.replace(a, b)
 open(W + '/out/index.html', 'w', encoding='utf-8').write(s)
+open(W + '/out/version.txt', 'w').write(APPV + '\n')   # アプリが新しい版を確かめる小さいファイル。index.html といっしょにコピーする
 print('ok', len(new), 'フレーズ', [(p['file'], p['size']) for p in packs])

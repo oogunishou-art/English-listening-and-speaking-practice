@@ -34,6 +34,10 @@ async def open_page(b, port, vp=(390, 844), store=None, ready=True):
         for _ in range(240):
             if await pg.evaluate('typeof A!=="undefined"&&A.ready'): break
             await asyncio.sleep(0.5)
+        # 11/29b から、残りの音声は裏で読む。テストは前と同じく、全部そろってから始める（読みながら押すと、ヘッドレスのブラウザがメモリ不足で落ちることがある）
+        for _ in range(1200):
+            if await pg.evaluate('typeof A==="undefined"||!A.bg||A.have.size>=AUDIO.packs.length'): break
+            await asyncio.sleep(0.5)
     return ctx, pg, errs
 def real_errors(errs):
     """ヘッドレスのブラウザだけで出る雑音（外のフォント・音声の Blob の読み直し）を除く"""

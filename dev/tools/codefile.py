@@ -6,7 +6,8 @@ index.html は教材データ DATA と音声の目次 AUDIO の2行だけで 8MB
   python3 dev/tools/codefile.py split [index.html] [code.html]
       → code.html（DATA・AUDIO の行が /*@@DATA@@*/ /*@@AUDIO@@*/ になったもの。7,400行ほど）
   python3 dev/tools/codefile.py join code.html [データの入った index.html] out/index.html [--appv 新しい版 --wn お知らせ.txt]
-      → out/index.html（--appv を付けると APPV を上げ、--wn の1行を WHATSNEW の先頭に入れる。%V% は版に置きかわる）
+      → out/index.html と out/version.txt（--appv を付けると APPV を上げ、--wn の1行を WHATSNEW の先頭に入れる。%V% は版に置きかわる）
+      ※ version.txt は index.html といっしょに必ず commit する（アプリはまずこれで新しい版を確かめる）
 
 書きかえ方
 ・直したい関数そのものを書きかえる（関数を包む・あとから置きかえる・toString() を書きかえる、はしない）。
@@ -39,6 +40,9 @@ def join(code, src, out, appv=None, wn=None):
             assert F.count('const WHATSNEW=[\n') == 1; F = F.replace('const WHATSNEW=[\n', 'const WHATSNEW=[\n' + line)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(F); print('ok', out, len(F))
+    # version.txt：アプリが起動時に新しい版があるかを確かめる小さいファイル（index.html と同じ場所に置いて、いっしょに commit する）
+    v = re.search(r"const APPV='([^']*)';", F).group(1)
+    open(os.path.join(os.path.dirname(os.path.abspath(out)), 'version.txt'), 'w').write(v + '\n'); print('ok version.txt', v)
 
 if __name__ == '__main__':
     a = sys.argv[1:]
