@@ -237,9 +237,40 @@ def fix_one(text, ph, hint=None):
         if t and t.replace('ˌ', '') != core.replace('ˌ', ''): out[q] = t + (m.group(0) if m else '')
     return ' '.join(out)
 
+BE_GET = {'be', 'is', 'are', 'was', 'were', 'am', 'been', 'being', "i'm", "you're", "we're", "they're", "he's", "she's", "it's",
+          "that's", "isn't", "aren't", "wasn't", "weren't", 'get', 'gets', 'got', 'getting', 'gotten', 'become', 'became', 'becoming'}
+USED_OBJ = {'it', 'this', 'that', 'these', 'those', 'the', 'a', 'an', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'him', 'them',
+            'me', 'us', 'you', 'people', 'life', 'things', 'all', 'such', 'so', 'no'}
+def _used_to(text, ph):
+    """used to（以前は〜した・〜に慣れている）は jˈuːst、did(n't)/never use to の use は jˈuːs と読む（espeak は z で読む）。
+    受け身の be used to＋動詞（〜するのに使われる）は z のまま。11/29c に足した（イギリス英語の声にも使う）"""
+    low = [w.lower().replace('’', "'") for w in re.findall(r"[A-Za-z][A-Za-z'’]*", text)]
+    if 'to' not in low or not ({'used', 'use'} & set(low)): return ph
+    kinds = []
+    for i, w in enumerate(low):
+        if w not in ('used', 'use'): continue
+        nxt = low[i + 1] if i + 1 < len(low) else ''; nx2 = low[i + 2] if i + 2 < len(low) else ''
+        prv = low[i - 1] if i > 0 else ''
+        if nxt != 'to': kinds.append((w, None)); continue
+        if w == 'use':
+            kinds.append((w, 's' if {'did', "didn't", 'never', 'didnt'} & set(low[max(0, i - 3):i]) else None)); continue
+        if prv in BE_GET and nx2 and not (nx2.endswith('ing') or nx2 in USED_OBJ):
+            kinds.append((w, None))                 # It's used to open cans. （受け身）
+        else: kinds.append((w, 's'))
+    if not any(k for _, k in kinds): return ph
+    toks = ph.split(' '); j = 0
+    for i, t in enumerate(toks):
+        if j >= len(kinds): break
+        core = re.sub(r'[.?!,]+$', '', t); bare = core.replace('ˈ', '').replace('ˌ', '')
+        w, k = kinds[j]
+        if (w == 'used' and bare in ('juːzd', 'juːst')) or (w == 'use' and bare in ('juːz', 'juːs')):
+            if k: toks[i] = core.replace('uːzd', 'uːst').replace('uːz', 'uːs') + t[len(core):]
+            j += 1
+    return ' '.join(toks)
+
 def phonemize_fixed(texts, lang='en-us', hints=None, _orig=None):
-    """tts.phonemize と同じ使い方。品詞で読み分けた音素を返す（イギリス英語の声には使わない）"""
+    """tts.phonemize と同じ使い方。品詞で読み分けた音素を返す（イギリス英語の声は used to だけ直す）"""
     import tts
     base = (_orig or tts._phonemize_raw)(texts, lang)
-    if not lang.startswith('en-us'): return base
-    return [fix_one(t, p, (hints or [None] * len(texts))[i]) for i, (t, p) in enumerate(zip(texts, base))]
+    if not lang.startswith('en-us'): return [_used_to(t, p) for t, p in zip(texts, base)]
+    return [_used_to(t, fix_one(t, p, (hints or [None] * len(texts))[i])) for i, (t, p) in enumerate(zip(texts, base))]
