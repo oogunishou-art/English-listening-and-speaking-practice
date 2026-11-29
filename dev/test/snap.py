@@ -7,7 +7,7 @@
 同じ版を2回撮って変わったものを --diff の3つ目に渡すと、その画面を数えない。2つ同時に動かさない（メモリが足りない）。"""
 import asyncio,sys,json,os,re,difflib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from pwh import site_for, serve
+from pwh import site_for, serve, NETINIT
 from playwright.async_api import async_playwright
 if sys.argv[1]=='--diff':
     N=lambda d:{k:re.sub(r'>\s+<','><',re.sub(r'\s+',' ',v)).strip() for k,v in d.items()}
@@ -40,7 +40,7 @@ async def main():
     try:
         async with async_playwright() as p:
             b=await p.chromium.launch()
-            ctx=await b.new_context(service_workers='block',viewport={'width':390,'height':844})
+            ctx=await b.new_context(service_workers='block',viewport={'width':390,'height':844}); await ctx.add_init_script(NETINIT)
             await ctx.add_init_script(FREEZE)
             if STORE:
                 st=json.load(open(STORE))

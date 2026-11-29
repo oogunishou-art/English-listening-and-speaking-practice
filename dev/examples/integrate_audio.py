@@ -52,4 +52,5 @@ for a, b in (("const WHATSNEW=[\n", "const WHATSNEW=[\n" + wn), (f"const APPV='{
     assert s.count(a) == 1, a; s = s.replace(a, b)
 open(W + '/out/index.html', 'w', encoding='utf-8').write(s)
 open(W + '/out/version.txt', 'w').write(APPV + '\n')   # アプリが新しい版を確かめる小さいファイル。index.html といっしょにコピーする
+sys.path.insert(0, REPO + '/dev/tools'); from codefile import write_update; write_update(W + '/out/index.html')   # update.json（更新の通信量）もいっしょにコピーする
 print('ok', len(new), 'フレーズ', [(p['file'], p['size']) for p in packs])

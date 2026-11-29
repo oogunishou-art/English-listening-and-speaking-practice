@@ -6,15 +6,15 @@ index.html は教材データ DATA と音声の目次 AUDIO の2行だけで 8MB
   python3 dev/tools/codefile.py split [index.html] [code.html]
       → code.html（DATA・AUDIO の行が /*@@DATA@@*/ /*@@AUDIO@@*/ になったもの。7,400行ほど）
   python3 dev/tools/codefile.py join code.html [データの入った index.html] out/index.html [--appv 新しい版 --wn お知らせ.txt]
-      → out/index.html と out/version.txt（--appv を付けると APPV を上げ、--wn の1行を WHATSNEW の先頭に入れる。%V% は版に置きかわる）
-      ※ version.txt は index.html といっしょに必ず commit する（アプリはまずこれで新しい版を確かめる）
+      → out/index.html と out/version.txt・out/update.json（--appv を付けると APPV を上げ、--wn の1行を WHATSNEW の先頭に入れる。%V% は版に置きかわる）
+      ※ version.txt と update.json は index.html といっしょに必ず commit する（アプリはまず version.txt で新しい版を確かめ、update.json で更新の通信量を出す）
 
 書きかえ方
 ・直したい関数そのものを書きかえる（関数を包む・あとから置きかえる・toString() を書きかえる、はしない）。
 ・CSS は <head> の <style> に書く（JavaScript から <style> を足さない）。
 ・新しい画面・機能は、似たものの近く（同じ節）に置く。節の見出しは /* ===================== ○○ ===================== */。
 ・整理する前と後で画面が同じか確かめるには dev/test/snap.py（全タブ＋1段目のボタンの画面の HTML をくらべる）。"""
-import re, sys, os
+import re, sys, os, json
 M_D, M_A = '/*@@DATA@@*/', '/*@@AUDIO@@*/'
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 
@@ -43,6 +43,15 @@ def join(code, src, out, appv=None, wn=None):
     # version.txt：アプリが起動時に新しい版があるかを確かめる小さいファイル（index.html と同じ場所に置いて、いっしょに commit する）
     v = re.search(r"const APPV='([^']*)';", F).group(1)
     open(os.path.join(os.path.dirname(os.path.abspath(out)), 'version.txt'), 'w').write(v + '\n'); print('ok version.txt', v)
+    write_update(out)
+
+def write_update(out):
+    """update.json：新しい版があるとき、アプリが「更新すると何MBの通信か」を出すのに使う（11/30a から。version.txt といっしょに commit する）。
+    {appv, page（index.html のバイト数）, packs:[{file, size}]（音声ファイルの一覧）}"""
+    F = open(out, encoding='utf-8').read(); v = re.search(r"const APPV='([^']*)';", F).group(1)
+    A = json.JSONDecoder().raw_decode(F[F.index('const AUDIO=') + len('const AUDIO='):])[0]
+    u = {'appv': v, 'page': os.path.getsize(out), 'packs': [{'file': p['file'], 'size': p['size']} for p in A['packs']]}
+    open(os.path.join(os.path.dirname(os.path.abspath(out)), 'update.json'), 'w').write(json.dumps(u, separators=(',', ':')) + '\n'); print('ok update.json', len(u['packs']), 'packs')
 
 if __name__ == '__main__':
     a = sys.argv[1:]

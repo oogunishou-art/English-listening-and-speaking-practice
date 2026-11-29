@@ -1,7 +1,8 @@
 """点検テストの共通部品：テスト用サイトを作ってサーバーを立て、ページを開く（smoke.py 以外の点検テストで使う）。
   site_for(index)  … index.html だけ差しかえたテスト用フォルダ（None ならリポジトリそのまま）
   serve(site,port) … dev/test/srv.py（Range 対応）でサーバーを立てる
-  open_page(browser,port,vp,store) … ページを開いて音声の準備（A.ready）まで待つ。store を渡すと記録を入れた状態で開く
+  open_page(browser,port,vp,store,ready,net) … ページを開いて音声の準備（A.ready）まで待つ。store を渡すと記録を入れた状態で開く。
+    net='all'（初期）なら、通信をたずねずに全部保存する印を入れ、保存が終わるまで待つ
     （記録は sessionStorage の印で1回だけ localStorage に入れる。ふつうに入れるとアプリの読み込み時に保存し直されて消える）"""
 import asyncio, json, os, subprocess, sys, time, tempfile, shutil
 from playwright.async_api import async_playwright
@@ -20,8 +21,11 @@ def site_for(index=None):
     return site
 def serve(site, port):
     p = subprocess.Popen([sys.executable, os.path.join(REPO, 'dev/test/srv.py'), site, str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1); return p
-async def open_page(b, port, vp=(390, 844), store=None, ready=True):
+# 11/30a から、アプリは通信の前にポップアップでたずねる。テストでは、たずねずに全部保存する印を入れる（net=None で入れない＝ふつうの動き）
+NETINIT = "try{sessionStorage.setItem('ge-test-net','all')}catch(e){}"
+async def open_page(b, port, vp=(390, 844), store=None, ready=True, net='all'):
     ctx = await b.new_context(service_workers='block', viewport={'width': vp[0], 'height': vp[1]}, accept_downloads=True)
+    if net: await ctx.add_init_script(NETINIT)
     if store is not None:
         await ctx.add_init_script("""(s=>{try{if(!sessionStorage.getItem('__seeded')){localStorage.setItem('genEnglish.v1',s);sessionStorage.setItem('__seeded','1');}}catch(e){}})(%s)""" % json.dumps(json.dumps(store)))
     pg = await ctx.new_page(); errs = []
@@ -34,9 +38,10 @@ async def open_page(b, port, vp=(390, 844), store=None, ready=True):
         for _ in range(240):
             if await pg.evaluate('typeof A!=="undefined"&&A.ready'): break
             await asyncio.sleep(0.5)
-        # 11/29b から、残りの音声は裏で読む。テストは前と同じく、全部そろってから始める（読みながら押すと、ヘッドレスのブラウザがメモリ不足で落ちることがある）
-        for _ in range(1200):
-            if await pg.evaluate('typeof A==="undefined"||!A.bg||A.have.size>=AUDIO.packs.length'): break
+        # 音声は裏で保存する（テストの印があるとき）。前と同じく、全部そろってから始める（読みながら押すと、ヘッドレスのブラウザがメモリ不足で落ちることがある）
+        if net:
+          for _ in range(1200):
+            if await pg.evaluate('typeof A==="undefined"||(A.ready&&!A.saving&&A.have.size>=AUDIO.packs.length)'): break
             await asyncio.sleep(0.5)
     return ctx, pg, errs
 def real_errors(errs):

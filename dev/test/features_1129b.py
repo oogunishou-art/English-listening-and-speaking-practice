@@ -4,7 +4,7 @@
 いろいろな人の声、進み具合の声の準備、日本語から引く・組み合わせのデータ、を確かめてエラーを出す"""
 import asyncio, sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pwh import site_for, serve
+from pwh import site_for, serve, NETINIT
 from playwright.async_api import async_playwright
 INDEX = sys.argv[1] if len(sys.argv) > 1 else None
 STORE = sys.argv[2] if len(sys.argv) > 2 else None
@@ -14,7 +14,7 @@ async def main():
         (ok if c else ng).append(m); print(('OK ' if c else 'NG ') + m)
     try:
         async with async_playwright() as p:
-            b = await p.chromium.launch(); ctx = await b.new_context(service_workers='block', viewport={'width': 390, 'height': 844})
+            b = await p.chromium.launch(); ctx = await b.new_context(service_workers='block', viewport={'width': 390, 'height': 844}); await ctx.add_init_script(NETINIT)
             if STORE:
                 st = json.load(open(STORE))
                 await ctx.add_init_script("""(s=>{try{if(!sessionStorage.getItem('__seeded')){localStorage.setItem('genEnglish.v1',s);sessionStorage.setItem('__seeded','1');}}catch(e){}})(%s)""" % json.dumps(json.dumps(st)))
@@ -28,13 +28,13 @@ async def main():
             chk(await ev('A.ready'), '音声の準備ができる（はじめの分だけ）')
             await ev("go('home')")
             h = await ev("document.getElementById('view').innerHTML")
-            chk(('bkcard' in h) == bool(await ev('bkDue()')), 'ホーム：控えのカードの出る・出ない')
+            chk(('data-act="bkhome"' in h) == bool(await ev('bkDue()')), 'ホーム：控えのカードの出る・出ない')
             chk(('qccard' in h) == bool(await ev('qcDue()')), 'ホーム：抜き打ち確認のカードの出る・出ない')
             # 設定
             await ev("document.getElementById('openSettings').click()")
             t = await ev("document.getElementById('dlStat').textContent")
             chk('MB' in t, '設定：音声の読み込みの状態 ' + t[:40])
-            chk(await ev("document.getElementById('setDl').value") in ('auto', 'wifi', 'need'), '設定：音声の読み込みの選択')
+            chk(await ev("document.getElementById('setNetAsk').value") in ('ask', 'auto'), '設定：保存していない音声を流すときの選択（11/30a から）')
             chk(len(await ev("document.getElementById('bkLast').textContent")) > 0, '設定：前回の控え')
             await ev("document.getElementById('settings').close()")
             # 単語の出てくる文
