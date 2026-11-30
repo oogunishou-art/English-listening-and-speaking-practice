@@ -32,6 +32,9 @@ echo '5/7 音声認識（英語の音声が原稿どおりに聞こえるかの�
 # 11/30c から：2つ目・3つ目の音声認識（dev/lib/check2.py。短い語の確かめに。約0.9GB）
 [ -d sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 a.tbz; tar xjf a.tbz; rm a.tbz; } || echo '※ Parakeet が取れませんでした（check2.py だけで使う）'
 [ -d sherpa-onnx-whisper-small.en ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 a.tbz; tar xjf a.tbz; rm a.tbz; } || echo '※ Whisper が取れませんでした（check2.py だけで使う）'
+# 12/01a から：日本語の音声認識（dev/lib/check_ja.py。日本語の音声の点検に。約0.7GB）と、読みをくらべる辞書（fugashi＋unidic-lite）
+[ -d sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01 ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01.tar.bz2 a.tbz; tar xjf a.tbz; rm a.tbz; } || echo '※ ReazonSpeech が取れませんでした（check_ja.py だけで使う）'
+pip install -q --break-system-packages fugashi unidic-lite 2>&1 | grep -v '^WARNING: Running pip' || true
 
 echo '6/7 ffmpeg（MP3 にする）'
 command -v ffmpeg >/dev/null || { apt-get install -y -qq ffmpeg >/dev/null 2>&1 || echo '※ ffmpeg が入れられませんでした'; }
