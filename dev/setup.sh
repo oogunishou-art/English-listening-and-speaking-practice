@@ -29,6 +29,9 @@ mkdir -p vvm; [ -s vvm/1.vvm ] || get https://github.com/VOICEVOX/voicevox_vvm/r
 
 echo '5/7 音声認識（英語の音声が原稿どおりに聞こえるかの点検）'
 [ -d sherpa-onnx-nemo-ctc-en-conformer-small ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-ctc-en-conformer-small.tar.bz2 a.tbz; tar xjf a.tbz; rm a.tbz; }
+# 11/30c から：2つ目・3つ目の音声認識（dev/lib/check2.py。短い語の確かめに。約0.9GB）
+[ -d sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 a.tbz; tar xjf a.tbz; rm a.tbz; } || echo '※ Parakeet が取れませんでした（check2.py だけで使う）'
+[ -d sherpa-onnx-whisper-small.en ] || { get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 a.tbz; tar xjf a.tbz; rm a.tbz; } || echo '※ Whisper が取れませんでした（check2.py だけで使う）'
 
 echo '6/7 ffmpeg（MP3 にする）'
 command -v ffmpeg >/dev/null || { apt-get install -y -qq ffmpeg >/dev/null 2>&1 || echo '※ ffmpeg が入れられませんでした'; }
