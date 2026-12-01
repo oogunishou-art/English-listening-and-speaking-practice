@@ -15,6 +15,7 @@ def tokens(ph):
     while i < len(ph):
         c = ph[i]
         if c in 'ˈˌ ,': out.append(('S', c)); i += 1; continue
+        if c == '\u0303': out.append(('C', 'n')); i += 1; continue   # 鼻母音（croissant の ɑ̃ など）は n で表す（12/01c）
         for t in VOW:
             if ph.startswith(t, i): out.append(('V', t)); i += len(t); break
         else:

@@ -13,7 +13,7 @@ async def main():
             async def state(lbl): print(f'{lbl:34s}', await ev("JSON.stringify({tab,dlg:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),dv:DV.on,st:STY.on})"))
             async def back(): await ev('history.back()'); await asyncio.sleep(0.5)
             async def click(sel): await pg.click(sel); await asyncio.sleep(0.4)
-            await click('#nav button[data-tab=listen]'); await click('#nav button[data-tab=word]'); await state('聞き流し→単語')
+            await click('#nav button[data-tab=listen]'); await click('#nav button[data-tab=ws]'); await state('聞き流し→セット練習')
             await back(); await state('戻る → listen'); await back(); await state('戻る → 最初のタブ（記録なしは intro）')
             await click('#nav button[data-tab=talk]'); await click('#openSettings'); await state('会話で設定を開く')
             await back(); await state('戻る → 設定が閉じて talk')

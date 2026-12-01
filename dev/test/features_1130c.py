@@ -22,7 +22,7 @@ async def main():
             ev = pg.evaluate
             # 1 ホーム
             await ev("go('home');render()"); await asyncio.sleep(0.3)
-            chk(await ev("!!document.querySelector('#todoCard [data-act=wsgo]')"), '1 今日やることの中にセット練習のボタン')
+            chk(await ev("!!document.querySelector('#wsHero [data-act=wsgo]')&&!document.querySelector('#todoCard [data-act=wsgo]')"), '1 セット練習のボタンはホームのいちばん上のカード（12/01c から。今日やることには出さない）')
             chk(await ev("document.querySelectorAll('#view .tdy').length===1&&!document.querySelector('#wsHome')&&!document.querySelector('#view .gmini')&&!document.querySelector('#view .kn')"), '1 カードが1枚にまとまっている（セット練習・積み上げ・覚えたもののカードがない）')
             chk(await ev("document.querySelectorAll('#view .hstrip button').length===3"), '1 積み上げは1行（3つ）')
             chk(await ev("!!document.querySelector('#todoCard [data-act=qcopen]')===!!qcDue()&&!!document.querySelector('#todoCard [data-act=bkhome]')===!!bkDue()"), '1 抜き打ち確認・控えは必要なときだけ')
@@ -32,10 +32,10 @@ async def main():
             h = await ev("document.getElementById('view').scrollHeight")
             chk(h < 3200, f'1 ホームが短くなった（{h}px）')
             # 2 セットの長さ（たたんだ中）を変えても、開いたまま
-            await ev("document.querySelector('#todoCard details.tdopt').open=true"); await asyncio.sleep(0.2)
-            await pg.click('#todoCard [data-act=wsmins][data-arg="5"]'); await asyncio.sleep(0.3)
-            chk(await ev("store.wset.mins===5&&document.querySelector('#todoCard details.tdopt').open"), '2 長さを変えても開いたまま')
-            chk('約5分' in await ev("document.querySelector('#todoCard').innerText"), '2 ボタンの分数も変わる')
+            await ev("document.querySelector('#wsHero details.tdopt').open=true"); await asyncio.sleep(0.2)
+            await pg.click('#wsHero [data-act=wsmins][data-arg="5"]'); await asyncio.sleep(0.3)
+            chk(await ev("store.wset.mins===5&&document.querySelector('#wsHero details.tdopt').open"), '2 長さを変えても開いたまま')
+            chk('約5分' in await ev("document.querySelector('#wsHero').innerText"), '2 ボタンの分数も変わる')
             # 3 お知らせは1行
             await ev("store.wn.seen='';WN.open=false;WN.all=false;render()"); await asyncio.sleep(0.2)
             chk(await ev("!!document.querySelector('[data-act=wnopen]')&&!document.querySelector('#view section.wn')"), '3 新しいお知らせは1行')
@@ -44,8 +44,8 @@ async def main():
             await pg.click('[data-act=wnseen]'); await asyncio.sleep(0.2)
             chk(await ev("!document.querySelector('[data-act=wnopen]')&&!document.querySelector('#view section.wn')"), '3 確認したら閉じる')
             # 4 覚えた日・はじめて聞いた日・月ごとの再生・筋力
-            r = await ev("""(()=>{const id=DS.word.phrases.find(p=>!store.srs[p.id]).id;srsUpdate(id,'ok');srsUpdate(id,'ok');monPc(id);monPc(id);rankCheck();
-              const ym=dayKey().slice(0,7);return [store.srs[id].k===dayKey(),store.srs[id].f===dayKey(),store.mon.pc[ym][id]===2,!!store.mon.kg[dayKey()],id];})()""")
+            r = await ev("""(()=>{const id=DS.word.phrases.find(p=>!store.srs[p.id]).id;srsUpdate(id,'ok');const f1=store.srs[id].f===dayKey();store.srs[id].f=shiftDay(dayKey(),-1);srsUpdate(id,'ok');monPc(id);monPc(id);rankCheck();
+              const ym=dayKey().slice(0,7);return [store.srs[id].k===dayKey(),f1,store.mon.pc[ym][id]===2,!!store.mon.kg[dayKey()],id];})()""")
             chk(r[0] and r[1], '4 覚えた日・はじめて聞いた日を記録')
             chk(r[2], '4 月ごとの再生回数'); chk(r[3], '4 毎日の筋力')
             mig = await ev("(()=>{const x=Object.values(store.srs).find(v=>v.b===4&&v.d&&v.k&&v.k!==dayKey());return x?x.k===shiftDay(x.d,-21):null})()")
@@ -65,7 +65,8 @@ async def main():
             chk(await ev("!store.mon.goal[dayKey().slice(0,7)]"), '5 目安を外す')
             await pg.click('#view [data-act=monm][data-arg="-1"]'); await asyncio.sleep(0.3)
             t2 = await ev("document.querySelector('#view .calhead b').innerText")
-            chk('10月' in t2 and 'ここまでに' not in await ev("document.getElementById('view').innerText"), '5 前の月に切りかえ（' + t2.split('\n')[0] + '）')
+            pm = await ev("(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return (d.getMonth()+1)+'月';})()")
+            chk(pm in t2 and 'ここまでに' not in await ev("document.getElementById('view').innerText"), '5 前の月に切りかえ（' + t2.split('\n')[0] + '）')
             chk(await ev("document.querySelector('#view [data-act=monm][data-arg=\"1\"]').disabled===false"), '5 次の月へ戻れる')
             # 6 狭い画面
             await pg.set_viewport_size({'width': 360, 'height': 740}); await asyncio.sleep(0.3)
