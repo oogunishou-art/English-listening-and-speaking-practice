@@ -28,7 +28,7 @@ if o.index:   # リポジトリのファイルをハードリンクで並べ、i
     import shutil; shutil.copy(o.index, os.path.join(site, 'index.html'))
     d = os.path.dirname(os.path.abspath(o.index))   # 新しい index.html の横にある新しい音声・字形のファイルも並べる
     for f in os.listdir(d):
-        if (f.startswith('geadd-') or f.startswith('pdf-fonts-')) and f.endswith('.bin') and not os.path.exists(os.path.join(site, f)):
+        if (((f.startswith('geadd-') or f.startswith('pdf-fonts-')) and f.endswith('.bin')) or (f.startswith('ge-') and f.endswith('.js'))) and not os.path.exists(os.path.join(site, f)):
             os.symlink(os.path.join(d, f), os.path.join(site, f))
 srv = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), 'srv.py'), site, str(o.port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)

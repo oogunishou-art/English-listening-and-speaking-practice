@@ -11,7 +11,8 @@ build には fonttools と、/usr/share/fonts の Noto Sans CJK・DejaVu Sans �
 import hashlib, json, os, re, sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 cmd = sys.argv[1]; IDX = sys.argv[2] if len(sys.argv) > 2 else REPO + '/index.html'
-s = open(IDX, encoding='utf-8').read()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from codefile import read_full
+s = read_full(IDX)   # 12/02a から、公開する形の index.html でもよい（教材データは ge-data-*.js）
 m = re.search(r"const PDFFONT=\{file:'([^']+)',size:(\d+)\}", s); cur = m.group(1)
 
 def used_chars(s):
@@ -83,5 +84,6 @@ if cmd == 'build':
     js = json.dumps(hdr, separators=(',', ':')).encode()
     data = b'GEPF' + len(js).to_bytes(4, 'little') + js + b''.join(blobs[k] for k in ('jp', 'jpb', 'ipa', 'ipab'))
     fn = f'pdf-fonts-{hashlib.sha256(data).hexdigest()[:8]}.bin'; open(os.path.join(REPO, fn), 'wb').write(data)
+    assert '\nconst DATA=' in open(IDX, encoding='utf-8').read(), 'build は、ひとつのファイルの形の index.html で（codefile.py full で作る。公開は codefile.py pub）'
     s = s.replace(m.group(0), f"const PDFFONT={{file:'{fn}',size:{len(data)}}}"); open(IDX, 'w', encoding='utf-8').write(s)
     print('作りました', fn, len(data), 'バイト（前の', cur, 'は消さずに残す）。', IDX, 'の PDFFONT を書きかえました')

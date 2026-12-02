@@ -1,7 +1,8 @@
 """点検用の「2か月ほど使った人」の記録を作る（store_rich.json）。使い方: python3 dev/test/make_store.py [出力先]"""
 import json, random, datetime, os, sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-s = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
+sys.path.insert(0, os.path.join(REPO, 'dev', 'tools')); from codefile import read_full
+s = read_full(os.path.join(REPO, 'index.html'))   # 12/02a から、教材データは ge-data-*.js（どちらの形でも読める）
 i = s.index('const DATA=') + 11; D, _ = json.JSONDecoder().raw_decode(s, i)
 ph = [p['id'] for p in D['phrases']]; w = [p['id'] for p in D['phrases4']]; idm = [p['id'] for p in D['phrases5']]; dl = [d['id'] for d in D['dialogs']]
 random.seed(1); today = datetime.date.today(); iso = lambda d: d.isoformat()

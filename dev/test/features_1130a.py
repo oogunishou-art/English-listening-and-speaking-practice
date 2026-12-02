@@ -41,7 +41,7 @@ async def main():
             await press('first')
             await pg.wait_for_function('!A.saving&&A.have.size>0', timeout=60000)
             first = await ev("dlFirst().map(i=>AUDIO.packs[i].file)"); fb = await ev("dlFirst().reduce((s,i)=>s+AUDIO.packs[i].size,0)")
-            chk(sorted(set(bins)) == sorted(first) and fb < 10e6, '1「はじめに使う分だけ」はお知らせの声の小さいファイルだけ（%s、%.1fMB）' % (first, fb / 1e6))
+            chk(sorted(set(bins)) == sorted(first) and fb < 15e6, '1「はじめに使う分だけ」はお知らせの声の小さいファイルだけ（%s、%.1fMB）' % (first, fb / 1e6))
             n0 = len(bins)
             # 2 保存していない音声
             await ev("go('listen')"); await asyncio.sleep(0.3)

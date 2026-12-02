@@ -1,5 +1,6 @@
 """点検テストの共通部品：テスト用サイトを作ってサーバーを立て、ページを開く（smoke.py 以外の点検テストで使う）。
-  site_for(index)  … index.html だけ差しかえたテスト用フォルダ（None ならリポジトリそのまま）
+  site_for(index)  … index.html だけ差しかえたテスト用フォルダ（None ならリポジトリそのまま）。
+                     index はひとつのファイルの形でも、公開する形（横に ge-data・ge-audio の .js）でもよい
   serve(site,port) … dev/test/srv.py（Range 対応）でサーバーを立てる
   open_page(browser,port,vp,store,ready,net) … ページを開いて音声の準備（A.ready）まで待つ。store を渡すと記録を入れた状態で開く。
     net='all'（初期）なら、通信をたずねずに全部保存する印を入れ、保存が終わるまで待つ
@@ -16,7 +17,7 @@ def site_for(index=None):
     shutil.copy(index, os.path.join(site, 'index.html'))
     d = os.path.dirname(os.path.abspath(index))
     for f in os.listdir(d):
-        if (f.startswith('geadd-') or f.startswith('pdf-fonts-')) and f.endswith('.bin') and not os.path.exists(os.path.join(site, f)):
+        if (((f.startswith('geadd-') or f.startswith('pdf-fonts-')) and f.endswith('.bin')) or (f.startswith('ge-') and f.endswith('.js'))) and not os.path.exists(os.path.join(site, f)):
             os.symlink(os.path.join(d, f), os.path.join(site, f))
     return site
 def serve(site, port):

@@ -3,9 +3,10 @@
 
 使い方: python3 dev/examples/integrate_audio.py 新しいフレーズ.json 新しい版（例 2026-11-27a） [作業フォルダ]
   新しいフレーズ.json：[{"id":"greet-99","cat":"greet","lv":1,"en":"...","ja":"...","note":"...","grp":"scene"}, ...]
-  → 作業フォルダ/out/index.html と out/geadd-<版>-N-<sha8>.bin
-  テスト：python3 dev/test/smoke.py --index 作業フォルダ/out/index.html
-  公開：out の geadd-*.bin をリポジトリにコピー → index.html と version.txt をコピー → commit・push（.bin を先に。push は1回でよい）
+  → 作業フォルダ/out/full.html（ひとつのファイルの形）・out/pub（公開する形）と out/pub/geadd-<版>-N-<sha8>.bin
+  テスト：python3 dev/test/smoke.py --index 作業フォルダ/out/pub/index.html
+  公開：out/pub のファイル（geadd-*.bin・index.html・ge-*.js・version.txt・update.json）をリポジトリにコピー →
+        python3 dev/tools/codefile.py prune 作業フォルダ/out/pub → commit・push
 
 音声のキー：e:<id> 英語・男性 ／ f:<id> 英語・女性 ／ j:<id> 日本語
 （単語 phrases4・熟語 phrases5 は例文も e:<id>x f:<id>x j:<id>x、会話は e:<id>-<行> f:… j:<id>-<行> t:<id> など。
@@ -19,7 +20,8 @@ from ipa_ja import for_text
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 src, APPV = sys.argv[1], sys.argv[2]; W = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else 'work'); TAG = APPV.replace('-', '')
 os.makedirs(W + '/wav', exist_ok=True)
-s = open(REPO + '/index.html', encoding='utf-8').read()
+sys.path.insert(0, REPO + '/dev/tools'); from codefile import read_full, pub
+s = read_full(REPO + '/index.html')   # 12/02a から、リポジトリは公開する形（教材データは ge-data-*.js）。ひとつのファイルの形にして使う
 old = re.search(r"const APPV='([^']*)';", s).group(1); assert APPV > old, ('版は前より新しく', old)
 new = json.load(open(src, encoding='utf-8'))
 D, d0, d1 = span(s, 'DATA'); have = {p['id'] for p in D['phrases']}; cats = {c['id'] for c in D['cats']}
@@ -44,13 +46,12 @@ for p in new:
     a, sr = ja(p['ja']); f = f"{W}/wav/j_{p['id']}.wav"; save_wav(f, a, sr); jobs.append((f"j:{p['id']}", f, f"{TAG}_j_{p['id']}"))
 
 A, a0, a1 = span(s, 'AUDIO')
-ms = encode_all(jobs, W + '/mp3'); packs = build_packs(A, jobs, ms, W + '/mp3', W + '/out', TAG)
+ms = encode_all(jobs, W + '/mp3'); packs = build_packs(A, jobs, ms, W + '/mp3', W + '/out/pub', TAG)
 s = put(s, 'AUDIO', A, a0, a1, ascii=True)
 mon, day = int(APPV[5:7]), int(APPV[8:10])
 wn = "  {v:'%s',d:'%d月%d日',t:'フレーズを%d個追加しました',s:'（説明）',w:'聞き流し',go:'tab:listen'},\n" % (APPV, mon, day, len(new))
 for a, b in (("const WHATSNEW=[\n", "const WHATSNEW=[\n" + wn), (f"const APPV='{old}';", f"const APPV='{APPV}';")):
     assert s.count(a) == 1, a; s = s.replace(a, b)
-open(W + '/out/index.html', 'w', encoding='utf-8').write(s)
-open(W + '/out/version.txt', 'w').write(APPV + '\n')   # アプリが新しい版を確かめる小さいファイル。index.html といっしょにコピーする
-sys.path.insert(0, REPO + '/dev/tools'); from codefile import write_update; write_update(W + '/out/index.html')   # update.json（更新の通信量）もいっしょにコピーする
+open(W + '/out/full.html', 'w', encoding='utf-8').write(s)
+pub(W + '/out/full.html', W + '/out/pub')   # index.html・ge-data・ge-audio・version.txt・update.json
 print('ok', len(new), 'フレーズ', [(p['file'], p['size']) for p in packs])

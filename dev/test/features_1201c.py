@@ -16,7 +16,7 @@ from pwh import site_for, serve, open_page, real_errors
 from playwright.async_api import async_playwright
 INDEX = sys.argv[1] if len(sys.argv) > 1 else None
 SETS = """((mins,no)=>{const w=store.wset;w.mins=mins;w.n=no-1;wsBuild(1);const it=w.items,sec=[],c={};let th=null,fin=[];
-  for(const x of it){if(x.k==='a'){sec.push(x.sec);if(x.sec==='th')th=x.did;if(/^(talk|frs|fear|ffit|fth)$/.test(x.sec))fin.push(x.sec);continue;}c[x.sec]=(c[x.sec]||0)+1;}
+  for(const x of it){if(x.k==='a'){sec.push(x.sec);if(x.sec==='th')th=x.did;if(/^(talk|frs|fear|ffit|ffitp|fth)$/.test(x.sec))fin.push(x.sec);continue;}c[x.sec]=(c[x.sec]||0)+1;}
   const ck=it.filter(x=>x.k==='x'&&x.sec==='ck'),nw=it.filter(x=>x.k==='x'&&x.sec==='nw');let tot=0;for(const x of it)tot+=wsEst(x);
   return {sec,c,th,fin,tot:Math.round(tot),ckOK:ck.length===nw.length&&ck.every((x,i)=>x.id===nw[i].id&&x.o&&x.o.pattern==='jpe'&&x.o.noex),ids:nw.map(x=>x.id)};})"""
 async def main():
@@ -30,11 +30,11 @@ async def main():
             ev = pg.evaluate
             # 1 セットの中身（はじめての人・10分）
             r = await ev(f"({SETS})(10,1)")
-            order = [x for x in r['sec'] if x in ('go', 'rv', 'nw', 'ck', 'talk', 'frs', 'fear', 'ffit', 'fth', 'ok')]
+            order = [x for x in r['sec'] if x in ('go', 'rv', 'nw', 'ck', 'talk', 'frs', 'fear', 'ffit', 'ffitp', 'fth', 'ok')]
             chk(order[0] == 'go' and order[1] == 'nw' and order[2] == 'ck' and order[-1] == 'ok' and len(r['fin']) >= 1, f'1セット＝新しく覚える→確認→仕上げ {order}')
             chk(r['ckOK'] and r['c'].get('nw', 0) >= 8, f"確認は新しいものと同じもの・同じ数・日→間→英（新しく {r['c'].get('nw')}）")
             chk(500 <= r['tot'] <= 680, f"10分のセットは約10分（{r['tot']}秒）")
-            fins = await ev("""(()=>{const a=[];store.wset.fin={talk:true,rsp:true,ear:true,fit:true};store.wset.fi=0;for(let i=0;i<4;i++){store.wset.n=i*3;wsBuild(1);a.push(store.wset.items.find(x=>x.k==='a'&&/^(talk|frs|fear|ffit)$/.test(x.sec)).sec);}return a;})()""")
+            fins = await ev("""(()=>{const a=[];store.wset.fin={talk:true,rsp:true,ear:true,fit:true};store.wset.fi=0;for(let i=0;i<4;i++){store.wset.n=i*3;wsBuild(1);a.push(store.wset.items.find(x=>x.k==='a'&&/^(talk|frs|fear|ffit|ffitp)$/.test(x.sec)).sec);}return a;})()""")
             chk(len(set(fins)) >= 3, f'仕上げは種類が順に変わる {fins}')
             r1 = await ev("""(()=>{store.wset.fin={talk:false,rsp:false,ear:false,fit:false};store.wset.n=0;wsBuild(1);const a=store.wset.items.some(x=>x.sec==='fin');store.wset.fin={talk:true,rsp:true,ear:true,fit:true};return a;})()""")
             chk(not r1, '仕上げを全部外すと、仕上げなし')
@@ -78,8 +78,8 @@ async def main():
               return {h:h&&{rv:h.rv.length,nw:h.nw.length,ok:h.ok.length,ng:h.ng.length},cues,rvN:rv.length,nwN:nw.length,ckN,names:names.filter(n=>/^ws(r|goal)/.test(n)).length,log:w.log[dayKey()],html:wsHistHTML()};})()""")
             h = r['h'] or {}
             chk(h.get('rv') == r['rvN'] and h.get('nw') == r['nwN'] and h.get('ok') == 2 and h.get('ng') == r['rvN'] + r['ckN'] - 2, f"セットの記録（おさらい {h.get('rv')}・新しく {h.get('nw')}・思い出せた {h.get('ok')}・思い出せなかった {h.get('ng')}）")
-            want = [f"j:c-wsrn{r['nwN']}", f"j:c-wsrr{r['rvN']}", 'j:c-wsrk2', 'j:c-wsgoal']
-            chk(all(x in r['cues'] for x in want), f"ふり返りの声・目標の声 {r['cues']}")
+            want = [f"c-wsrn{r['nwN']}", f"c-wsrr{r['rvN']}", 'c-wsrk2', 'c-wsgoal']   # 12/02a から、知らせる声の言語（e: か j:）
+            chk(all(('e:' + x) in r['cues'] or ('j:' + x) in r['cues'] for x in want), f"ふり返りの声・目標の声 {r['cues']}")
             chk(r['names'] >= 4, f"ふり返りの声を、つないだ音声に入れておく（{r['names']}）")
             chk('wsrep' in r['html'] and 'wsrepng' in r['html'] and r['log'] == 1, 'セットの記録に「もう一度」「思い出せなかった」')
             r = await ev("""(()=>{const w=store.wset;const ng=w.hist[0].ng;wsReplay(0,true);const a=w.items.filter(x=>x.k==='x').map(x=>x.id);const s0=w.items[1].sec;pausePL();

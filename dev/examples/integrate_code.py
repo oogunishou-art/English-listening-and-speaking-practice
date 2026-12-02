@@ -10,9 +10,13 @@
 使い方: python3 dev/examples/integrate_code.py code.html 新しい版 お知らせ.txt → out/index.html
   お知らせ.txt：  {v:'%V%',d:'11月29日',t:'（見出し）',s:'（説明）',w:'（場所）',go:'tab:home'},
   （%V% は版に置きかわる。go は開く場所：'tab:タブid' など）
-確かめ方: python3 dev/test/smoke.py --index out/index.html。大きく整理したときは dev/test/snap.py で前と後の画面をくらべる。"""
+12/02a から：join はひとつのファイルの形（out/full.html）を作り、pub で公開する形（out/pub：index.html・ge-data-*.js・ge-audio-*.js・
+version.txt・update.json）にする。コードだけ直した版は、ge-*.js の名前が前と同じになる（更新の通信はページの分だけ）。
+確かめ方: python3 dev/test/smoke.py --index out/pub/index.html。大きく整理したときは dev/test/snap.py で前と後の画面をくらべる。
+公開：out/pub の5つをリポジトリにコピー → python3 dev/tools/codefile.py prune out/pub（使わなくなった ge-*.js を消す）→ commit・push。"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
-from codefile import join, REPO
+from codefile import join, pub, REPO
 code, APPV, wn = sys.argv[1], sys.argv[2], sys.argv[3]
-join(code, REPO + '/index.html', 'out/index.html', appv=APPV, wn=wn)
+join(code, REPO + '/index.html', 'out/full.html', appv=APPV, wn=wn)
+pub('out/full.html', 'out/pub')

@@ -21,9 +21,9 @@ async def main():
             # 4 データ
             r = await ev("""(()=>{const W=DS.word.phrases.filter(p=>p.col&&p.col.length);const n={};W.forEach(p=>n[p.col.length]=(n[p.col.length]||0)+1);
               const keys=W.flatMap(p=>p.col.flatMap((c,i)=>['e','j'].map(x=>x+':'+p.id+'c'+i))),miss=keys.filter(k=>!AUDIO.index[k]);
-              const f=W.flatMap(p=>p.col.map((c,i)=>'f:'+p.id+'c'+i)).filter(k=>AUDIO.index[k]).length;
+              const Wf=W.filter(p=>AUDIO.index['f:'+p.id+'c0']),f=Wf.flatMap(p=>p.col.map((c,i)=>'f:'+p.id+'c'+i)).filter(k=>AUDIO.index[k]).length,nf=Wf.length*5;   // 12/02a に足した約1,000語は、女性の声なし（男性の声で流れる）がほとんど
               const all=W.flatMap(p=>p.col.map(c=>c[0].toLowerCase()));const cnt={};all.forEach(t=>cnt[t]=(cnt[t]||0)+1);const dup=W.flatMap(p=>p.col.slice(2).map(c=>c[0].toLowerCase())).filter(t=>cnt[t]>1).length;
-              return [W.length,n,miss.length,f,keys.length/2,dup];})()""")
+              return [W.length,n,miss.length,f,nf,dup];})()""")
             chk(r[0] >= 999 and r[1].get('5', 0) >= 990, f'組み合わせが5つずつある単語 {r[0]}語 {r[1]}')
             chk(r[2] == 0, f'英語（男性）・日本語の音声がそろう（足りない {r[2]}）')
             chk(r[3] >= r[4] * 0.97, f'女性の声 {r[3]}/{r[4]}')

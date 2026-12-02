@@ -35,9 +35,11 @@ def encode_all(jobs, mp3dir):
         json.dump({'ms': v, 'src': wav, 'mt': os.path.getmtime(wav)}, open(mj, 'w')); ms[name] = v
     return ms
 
-def build_packs(A, jobs, ms, mp3dir, outdir, tag):
+def build_packs(A, jobs, ms, mp3dir, outdir, tag, sep=None):
     """jobs の順に MP3 を詰めて geadd-{tag}-N-sha8.bin を作り、A['index'] と A['packs'] を更新する。
-    tag はその版の名前（例 '20261127a'）。outdir の中身は作り直す"""
+    tag はその版の名前（例 '20261127a'）。outdir の中身は作り直す。
+    sep：はじめの sep 個（案内・知らせる声 c- など）を、ほかと分けた小さいファイルにする（12/02a から。
+    アプリは c- の声の入ったファイルを「はじめに使う分」として先に保存するので、教材とまぜない）"""
     os.makedirs(outdir, exist_ok=True)
     for f in os.listdir(outdir):
         if f.startswith('geadd-') and f.endswith('.bin'): os.remove(outdir + '/' + f)
@@ -49,7 +51,8 @@ def build_packs(A, jobs, ms, mp3dir, outdir, tag):
         open(f'{outdir}/{fn}', 'wb').write(cur); packs.append({'file': fn, 'size': len(cur), 'sha': h})
         for kk, v in st['pend'].items(): A['index'][kk] = [base + len(packs) - 1] + v
         st['cur'] = bytearray(MAGIC); st['pend'] = {}; st['placed'] = {}
-    for k, wav, name in jobs:
+    for i, (k, wav, name) in enumerate(jobs):
+        if sep and i == sep: flush()
         b = open(f'{mp3dir}/{name}.mp3', 'rb').read()
         if name in st['placed']: st['pend'][k] = [st['placed'][name], len(b), ms[name]]; continue
         if len(st['cur']) + len(b) > PACK_MAX: flush()
