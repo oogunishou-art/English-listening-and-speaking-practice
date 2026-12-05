@@ -11,6 +11,8 @@
 | `lib/packlib.py` | 追加の音声ファイル `geadd-*.bin` づくり、index.html（ひとつのファイルの形）の DATA・AUDIO の読み書き |
 | `lib/ipa_ja.py` | 表示用の発音記号（英和辞典ふう）づくり |
 | `lib/hetero.py` | 品詞で読みが変わる語（use・record・close・read など）と、espeak の読みがおかしい語を直す。`tts.use_hetero()` で `en()`・`word()`・`for_text()` にまとめて効く |
+| `lib/check_ja.py` | 日本語の音声の点検：VOICEVOX と UniDic の読みのくらべ（`reading_diff`）・日本語の音声認識（`score`）・同じ文で作り直した音声とのくらべ（`same`） |
+| `lib/ja_rules.py` | 日本語の読みまちがいの決まり（12/05a の総点検。`fix(文)` → 読ませる文。漢字をカタカナに置きかえる） |
 | `tools/pdf_fonts.py` | PDF 用の字形ファイル `pdf-fonts-*.bin` の点検と作り直し |
 | `tools/codefile.py` | index.html の「コードだけのファイル」を作る（split）・元に戻す（join）。コードは直接書きかえる。12/02a から公開する形は3つのファイル（`index.html`＝コード・`ge-data-<sha8>.js`＝教材データ・`ge-audio-<sha8>.js`＝音声の目次）。dev の道具とテストは「ひとつのファイルの形」を使い、`full` で作る・`pub` で公開する形にする |
 | `test/smoke.py` | 全タブを3つの画面サイズで開き、エラーと横のはみ出しを確かめる |
@@ -24,6 +26,7 @@
 | `test/make_store.py` | 2か月ほど使った人の記録（store_rich.json）を作る。crawl.py --store などに渡す |
 | `test/pwh.py` | 上のテストの共通部品（テスト用サイト・サーバー・ページを開く） |
 | `test/features_1202a.py` | 12/02a の点検。`--update 公開する形のフォルダ` で、前の版（12/01c）からの更新・コードだけの更新・教材データが変わる更新を、sw.js を動かして確かめる |
+| `test/features_1205a.py` | 12/05a の点検（文の強弱・まねして言う・いろいろな声・カタカナ語・新しい聞き分けの組・読みを直した音声） |
 | `examples/integrate_code.py` | 見本：画面・動きだけを変えるときの組み込み方（codefile.py で書きかえたコードに、版とお知らせを入れる） |
 | `examples/integrate_audio.py` | 見本：フレーズを音声つきで足すときの組み込み方 |
 

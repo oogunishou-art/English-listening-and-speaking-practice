@@ -8,7 +8,7 @@
 <html lang="ja">
 <head>
 <!-- 前の版（2026-12-01c まで）のアプリが更新のときに読む「音声ファイルの一覧」（前の版は、ページの中でいちばん先にある AUDIO の行を読む）。消さない
-const AUDIO={"build":"71597fb2","packs":[{"file":"ge1-1-71597fb2.bin","size":10474000,"sha":"042fd2841a2bc3e60f454d70fa42ee03bf6080988cce3038c563b5f99c401503"},{"file":"ge1-2-71597fb2.bin","size":10483264,"sha":"f5c6fd094720a83919780138dcadc79f7b6cde0c366b156e4bf67daa11e30bad"},{"file":"ge1-3-71597fb2.bin","size":340720,"sha":"ad198fb401b90c2b077fedbd2da624bcea81735f050f560f75a766854cbcfd7d"},{"file":"geadd-20261110-1-7355cd3b.bin","size":10480480,"sha":"7355cd3b75b6dcc3a26e99454a94f501abfdf130a2a8766e1ada253abd4b8aa3"},{"file":"geadd-20261110-2-76aeb9e1.bin","size":10479952,"sha":"76aeb9e14bec1d0618d08617276fdc3cd65a8070bd626f004ac013e3c015e65e"},{"file":"geadd-20261110-3-711a0841.bin","size":559696,"sha":"711a08412a7b973e97d1d4c3ff1350f7d4e2def76719e1892ba51c9c69815fa2"},{"file":"geadd-20261113w-1-c7731c7b.bin","size":10484896,"sha":"c7731c7b6ece94cf880e91edf3090a5500edb8544aae493c46a2c8cc441d6120"},{"file":"geadd-20261113w-2-ad5e8c50.bin","size":10479088,"sha":"ad5e8c5053a5bdc3a584c06d414a29ec8be31c09d95ac90f31dbe100ac81204d"},{"file":"geadd-20261113w-3-37c47bbf.bin","size":10482784,"sha":"37c47bbf69c066d0ad245af347c75a3c43c40486c5b41920ce78463f73310f87"},{"file":"geadd-20261113w-4-8d118c8d.bin","size":5116720,"sha":"8d118c8d84fc667eb7a45f99c582fbd5cbb889d68c8341ffe2cec3f26977b14c"},{"file":"geadd-20261114i-1-1f8cf925.bin","size":10475248,"sha":"1f8cf925b11287aa0950610f42cf234157b114ad266a0198d7a3a1cd2e801756"},{"file":"geadd-20261114i-2-cdadc137.bin","size":9980464,"sha":"cdadc1372d403a0d824ebb74d30720e354005b4096a724648973a8431db39db4"},{"file":"geadd-20261114d-1-3be281fa.bin","size":10478416,"sha":"3be281fa417cd8e3d2553ec80747d34d743ca8c74d21068b1d2dc87080d85584"},{"file":"geadd-20261114d-2-82c66233.bin","size":6785824,"sha":"82c6623343b8f9a395b83318dfc4335df9756655f756888bf74a12c16224d887"},{"file":"geadd-20261116x-1-c59762ca.bin","size":10482592,"sha":"c59762ca8d24c8fa1d73e979af2b45725631a9b54addb3686ce64c11cae63824"},{"file":"geadd-20261116x-2-28ee2ec1.bin","size":10484800,"sha":"28ee2ec1f92ba72e5e14b5f7df16332c9e38bc29df2a4bd40ea9cd451cd766b7"},{"file":"geadd-20261116x-3-4d34abb7.bin","size":10484464,"sha":"4d34abb7e7e5041f90c1d86e00cc986351469ebbb1bbbfd249ec2906f19d8c9e"},{"file":"geadd-20261116x-4-f2985a5e.bin","size":855568,"sha":"f2985a5ebc634cecffca96da16a6dd4826e2f9038f103c236d8a352aec205d4e"},{"file":"geadd-20261116h-1-c460554d.bin","size":41920,"sha":"c460554d23192a89878dc67c11d91ca16ceaebfcaab6a35a34838c2b0fe76d9c"},{"file":"geadd-20261116p-1-0e3a9ebe.bin","size":6011776,"sha":"0e3a9ebefb94ae1c2ff1e431216cc6a2217275c6fa79f1c1163fbf72caf68514"},{"file":"geadd-20261116f-1-b692bcbb.bin","size":10479376,"sha":"b692bcbb9245f4eec342779cc8b69e0ff09c94def473aaa3c54355d85cb1f590"},{"file":"geadd-20261116f-2-4e88dd83.bin","size":10482544,"sha":"4e88dd8355c2a900581401bb0d1f267eb1269d5a7d6f0c411809f688ea3a0884"},{"file":"geadd-20261116f-3-c27abd13.bin","size":3294304,"sha":"c27abd1365b81a87ef8d29342ad16b87e27c15b0724441b2ad3f8522847e5f62"},{"file":"geadd-20261118a-1-b8e0b046.bin","size":10474864,"sha":"b8e0b0462c283a0ecc3b5d2119a862738066c2894a822a07da204a42dc1627bb"},{"file":"geadd-20261118a-2-590db6d4.bin","size":10484944,"sha":"590db6d46e773c092e74682dcdd191ac933b34b62b66a6873e34399a6074fed3"},{"file":"geadd-20261118a-3-1f8f171b.bin","size":10484512,"sha":"1f8f171b46db8ab32436d4842c7f28919af1ff3488e41d8060059686e383e9c2"},{"file":"geadd-20261118a-4-cd380f88.bin","size":10484080,"sha":"cd380f88c242a3da8b78714885305112d10003a7cb8930826c31d435f9091c02"},{"file":"geadd-20261118a-5-a1948d56.bin","size":6444640,"sha":"a1948d5671944a39218b6281c11ea8d1ba50fdf057110ee991fe700f173cb326"},{"file":"geadd-20261118b-1-8302f290.bin","size":10482544,"sha":"8302f2904552a5960f776151ac8a632de955bfd008e812deb62f655b52944985"},{"file":"geadd-20261118b-2-d147f118.bin","size":10481488,"sha":"d147f118f398793bb4b38709bfb3a8bc561086558cbb9e0d3375a625b2ea4b82"},{"file":"geadd-20261118b-3-dcd32e6e.bin","size":10478128,"sha":"dcd32e6e65e5129284ae7fd75e8e9f6cb59edfbc8e74f0e68a78fb2a2a20d87c"},{"file":"geadd-20261118b-4-9cc59089.bin","size":10480288,"sha":"9cc590891df3469bf6e5c0d7dde6cc658faf38845e174a39090e2491c0e20b61"},{"file":"geadd-20261118b-5-88e75b7b.bin","size":10485328,"sha":"88e75b7b3032bc5ec3adb72f76ae9d388a4278614a03529a57fefb788c5d6021"},{"file":"geadd-20261118b-6-8171862c.bin","size":10477792,"sha":"8171862ce6f002f512d682c4357bf0fbda49417fbea3435f52ea591c80f3b7f9"},{"file":"geadd-20261118b-7-00a9bc02.bin","size":10479664,"sha":"00a9bc02a317ab89f8a34e0845281732158f6235049154dbbd2e6c09e4834db9"},{"file":"geadd-20261118b-8-5a00bf59.bin","size":10484080,"sha":"5a00bf590ed14e1ad45412039afe38ebb64eacdd0742a95e35184cd1b632ab71"},{"file":"geadd-20261118b-9-984e69d9.bin","size":10485424,"sha":"984e69d92fa160fde55fc40c0cb19ecd737532a2bc705645d93a2143266b8f49"},{"file":"geadd-20261118b-10-240dc124.bin","size":207376,"sha":"240dc1244180c0d347b0666034aab78c7590817d2d5923924e8ebd89d79b02f9"},{"file":"geadd-20261118c-1-b6f24a1b.bin","size":10482304,"sha":"b6f24a1b770e9707f98d3e5fc334da5f9c0c3f183f6f5f29a0db564a2b92abee"},{"file":"geadd-20261118c-2-e2178c42.bin","size":10483408,"sha":"e2178c42a29cd7240554094c332c0a86fe865601799be3446dfb38f2246280f9"},{"file":"geadd-20261118c-3-9f7262f0.bin","size":10482832,"sha":"9f7262f0a6f7f1ab8e0aff6f42a15f0881495f7e6483c9e62f0383be240488f2"},{"file":"geadd-20261118c-4-2a2c63e2.bin","size":10484704,"sha":"2a2c63e2a3035767ff2b6216bd0d298945810c5772b23493c0ee330df10559f0"},{"file":"geadd-20261118c-5-eaeba45f.bin","size":10484560,"sha":"eaeba45f5444c44a1db65abdef521618af3522e69d4e786afac994f6476056d2"},{"file":"geadd-20261118c-6-e62d4387.bin","size":10477168,"sha":"e62d4387cc59b7ddfa863f4df4a320bb48d9eb7f7252da158225592e5febfe8b"},{"file":"geadd-20261118c-7-bce967e4.bin","size":6658432,"sha":"bce967e4b26b3f5ebf25dbd654a889cb10c171aecfd8db45bba8afd6815d0a7b"},{"file":"geadd-20261119a-1-ff043b99.bin","size":10481152,"sha":"ff043b991b54cf70b207a0c3c16aecf092951c1d0df15946c19c65b68734d52d"},{"file":"geadd-20261119a-2-f6dc2ade.bin","size":10476496,"sha":"f6dc2ade06a4a2917fb4dfca176cf0330320dcd391e0d5d73f14243571b4b181"},{"file":"geadd-20261119a-3-1237ce36.bin","size":10478704,"sha":"1237ce36f36d9ae0f2de0cff6908bfdf4a5886a21d5b396c7d783155a99e267e"},{"file":"geadd-20261119a-4-d3a49dc9.bin","size":10480672,"sha":"d3a49dc94d05fbce3a8a9fc8f9c8db06c7826420d6589d9ea7953edcce9f01bf"},{"file":"geadd-20261119a-5-a55c5e16.bin","size":10478368,"sha":"a55c5e16fcb12b7f0ee01c0fff4a2c9f8204c61003663ba717ce13f190a59c8b"},{"file":"geadd-20261119a-6-a83e95af.bin","size":10474384,"sha":"a83e95afae049148407d605ae829d68f7bc5c52e706c0655d7222c204d5634cc"},{"file":"geadd-20261119a-7-85052597.bin","size":10484608,"sha":"85052597ac25e730dfecd2540f9dd2218689e55b732a507df7754094827c56b2"},{"file":"geadd-20261119a-8-73574af3.bin","size":10483120,"sha":"73574af31a75da814e3eab31d3b06f20aa0b48e796d15ef8a673ecbc417eae07"},{"file":"geadd-20261119a-9-39f35904.bin","size":10482064,"sha":"39f35904c1f63e95e9b2669e3bd970268a2099a18eb8295c3b1311a8f6a1cb71"},{"file":"geadd-20261119a-10-53b6133b.bin","size":10471840,"sha":"53b6133b8d04b06abffe57779d38102f57abcec195436ade5866b0859b6432ca"},{"file":"geadd-20261119a-11-934669f6.bin","size":10478944,"sha":"934669f61dde8222efda6f40571bda1dd39525c19d5067352a01f801003d8a6f"},{"file":"geadd-20261119a-12-574c7745.bin","size":10476544,"sha":"574c7745a317a36b3f6c83851a8f2644a90728c790174d9fed14bd0194e1a86b"},{"file":"geadd-20261119a-13-3ddcc746.bin","size":10478416,"sha":"3ddcc7464a498e514c3ee30c68f711f496cd4edf3b338c0dfdc85e0e604d2832"},{"file":"geadd-20261119a-14-0805fcb9.bin","size":2413504,"sha":"0805fcb963b360861ad155febc61ded9ef4c141ba96255afa2f77e8316d86109"},{"file":"geadd-20261119b-1-a7d5cdd7.bin","size":31024,"sha":"a7d5cdd79e401a04c56046e7c7be1508bf6eb15e2a59cad1d4d497bc0f5e9560"},{"file":"geadd-20261119c-1-54e69670.bin","size":10478224,"sha":"54e696708f21785b8268f7d7be4431ffb5e6cdbd6ada436c13622ee56b433ac2"},{"file":"geadd-20261119c-2-30637750.bin","size":10481488,"sha":"30637750dfbab1502f6fde47b37b425814c9ff8c4eabd48243c4a637b01dedb7"},{"file":"geadd-20261119c-3-60ce8dbf.bin","size":10467952,"sha":"60ce8dbf89a4c2de524e1c93d78620e6ddbee406373cc625555ee930db7bbb4c"},{"file":"geadd-20261119c-4-e24a5d15.bin","size":10483072,"sha":"e24a5d1522316b0af06a8cf87656d33baa596200935cab7439f6153a4aec5b91"},{"file":"geadd-20261119c-5-2c8ac40c.bin","size":10466128,"sha":"2c8ac40c33f970bb04a084422c5983614c5514e897fca229bbb645fd8c6871c4"},{"file":"geadd-20261119c-6-b886e611.bin","size":10476208,"sha":"b886e6118728bbe47c52a4ab566cc79a1b2d8e01581527613492162aa99ac713"},{"file":"geadd-20261119c-7-220be1a0.bin","size":10480336,"sha":"220be1a0371a2a296d7f864af293a031d60e716985c672efd26212ddf114a3c2"},{"file":"geadd-20261119c-8-a13e7b68.bin","size":10481824,"sha":"a13e7b686e53783dca675759b762c6e8ee5bfdd6f3a32f6f1f2cb35484f32cd0"},{"file":"geadd-20261119c-9-140bf902.bin","size":10438912,"sha":"140bf9026d8b97c1ce74a8eef0cc597e1a859c65d8f75a374ebe103978044468"},{"file":"geadd-20261119c-10-64826972.bin","size":2489968,"sha":"648269722517e87bdf9487343946a8763c32312101aab2657f8ac066d5bcb867"},{"file":"geadd-20261119d-1-998d5510.bin","size":10483648,"sha":"998d5510e0debf575e78f4489a1bed50d3625d79dad5ecd88f12862096923e44"},{"file":"geadd-20261119d-2-2cb1c2ee.bin","size":3533584,"sha":"2cb1c2eecb6381b9ebb3947b332891742f1ef20a3df51da57ce6e711374942fc"},{"file":"geadd-20261120a-1-af197fdf.bin","size":10481728,"sha":"af197fdfd0ee8a5dd5bea76339b22f3cfa1f994eb5f0c80c198a12763a63750c"},{"file":"geadd-20261120a-2-be6eccfe.bin","size":10482496,"sha":"be6eccfedff63b1bc2d8d4bfaf88f1f224013b6ea9feedb28eb0b1cd8a99339e"},{"file":"geadd-20261120a-3-3b9e5027.bin","size":10484704,"sha":"3b9e5027e1eeee785fd5e587ce152bf97114cc4df8b893a2153af7a56655e34a"},{"file":"geadd-20261120a-4-a71b1c7e.bin","size":10482928,"sha":"a71b1c7eb42600f27eed31ce091314bcf915f25a87a123a0a46674a9ca6e788b"},{"file":"geadd-20261120a-5-59f1413e.bin","size":10471456,"sha":"59f1413e977a082094c53c251ec58756697739f045f0ead70519df743c9a6206"},{"file":"geadd-20261120a-6-e97ad94d.bin","size":5550160,"sha":"e97ad94dbd5af11f31e78e430bd32ca4eda5d2e683be0d6df9b1c4966e79febb"},{"file":"geadd-20261121a-1-5fae16af.bin","size":10297360,"sha":"5fae16afc957f1537154d600107979818d5835371d9dd46367a63d3d4463c8d1"},{"file":"geadd-20261122d-1-b34bfc22.bin","size":2536192,"sha":"b34bfc22921573421c542833dd749061bf4f70599b4df4a7e9ef4b35f5649d55"},{"file":"geadd-20261122e-1-b4815f08.bin","size":10474240,"sha":"b4815f087415a9c6f1c06690e23e8d5325ea65e15a59f8534b16fde4f4e50c44"},{"file":"geadd-20261122e-2-f1f86710.bin","size":10482352,"sha":"f1f867100cfa255a0734588183294b6c94c1ab172aa71682024cadd911c6a4a9"},{"file":"geadd-20261122e-3-8afe0b56.bin","size":10478512,"sha":"8afe0b566c67accf20a3023baaf2b8ec8a96897900a9b486e244de096c372ec6"},{"file":"geadd-20261122e-4-36633fc4.bin","size":10483264,"sha":"36633fc454c4e0b03f7b2682878d306efb2630e2c934cf6b8332acef67d77159"},{"file":"geadd-20261122e-5-39a4567a.bin","size":10480624,"sha":"39a4567a94c8d596cdf169f6d7a8eb7b4d1fab514d9a9f72dc6d19053fab5a3f"},{"file":"geadd-20261122e-6-0e9164e6.bin","size":10478512,"sha":"0e9164e641a43448ff5987d8a4d571eaa17cef1300849b992d767d7b5a995d04"},{"file":"geadd-20261122e-7-05e7daa2.bin","size":10483216,"sha":"05e7daa2e1fd747143de1a0c6ed96e8260a9353cd80e46b77f7bf7113c02a86f"},{"file":"geadd-20261122e-8-b3c809c7.bin","size":9475936,"sha":"b3c809c75a62bcbecd13e5186f9d10a1116fc628f0a2b2dfd18f86934f59ee6d"},{"file":"geadd-20261122f-1-53f340c1.bin","size":120976,"sha":"53f340c1e2a155e7689f8e145cc878ff3141799f772dcc49c81140320a4d9ef2"},{"file":"geadd-20261122g-1-0cd0e8ba.bin","size":9150208,"sha":"0cd0e8ba64ecc89a01fb3fdedccb2e2784f99f19b8d3e26b483549e85299bb60"},{"file":"geadd-20261122j-1-9f25d22b.bin","size":7797520,"sha":"9f25d22b8ecad21f3901db3d400b64a20febe3825f08322e2555f30f992f9069"},{"file":"geadd-20261122k-1-c82f99ea.bin","size":905056,"sha":"c82f99eabacc6c4fa5cca199e543df8475f776afa4fd45f72aea9eca5ffd5795"},{"file":"geadd-20261122l-1-145d299e.bin","size":10471552,"sha":"145d299ee274f0e4d3c301c9cd622469e3f1e98950a7831232b2c77d9f9705ff"},{"file":"geadd-20261122l-2-151e390f.bin","size":4015552,"sha":"151e390f303e371e7b2532cf8db8059a0595f60890aaa6bdde08edfe0614b14d"},{"file":"geadd-20261122m-1-a8efcaed.bin","size":2213344,"sha":"a8efcaed42a9c55974c2e8b2ab747175d4482dad332a0b030aab5211aecb647a"},{"file":"geadd-20261122n-1-e78ba89e.bin","size":8271136,"sha":"e78ba89edf14a48d8038f2dc8cfcb98e7c324e878c89b8406cb352e8f4dee85b"},{"file":"geadd-20261122o-1-526014ff.bin","size":1208032,"sha":"526014ffb4fc916255c1130b573a8968b87adf91a66108e0674f74785553d4f2"},{"file":"geadd-20261122p-1-e423206c.bin","size":34432,"sha":"e423206c5b07e9cca5b30bba6f04a3163d1fe6424d20060323ffed257ba3b867"},{"file":"geadd-20261123b-1-840c33b2.bin","size":91024,"sha":"840c33b242e44c46b5ab248f204debaaef7190e3fdf5e7e6f75e6d56b7e205b5"},{"file":"geadd-20261124a-1-1d601fe9.bin","size":212368,"sha":"1d601fe92b9816666bb9cacae31d8ae6dd46744eee7141e651ec4260e6c7795c"},{"file":"geadd-20261125a-1-d74ca92c.bin","size":1554928,"sha":"d74ca92c55732690f2f21109138064f272f61693ad682bda07641f0c552abb05"},{"file":"geadd-20261129a-1-3678b7ca.bin","size":6524704,"sha":"3678b7ca7c0340174d7ffcdf008e3019df60dae5895b55981a27ef6a5f1ce572"},{"file":"geadd-20261129b-1-91168831.bin","size":10465696,"sha":"91168831574839faa09e8475a2d7b84d3a05755aa6dac4a681a60d8bf57aa8b0"},{"file":"geadd-20261129b-2-a943d041.bin","size":10482736,"sha":"a943d041bb7080c9d92bd8883a861630f93fe308140a7a760965123b00d2af79"},{"file":"geadd-20261129b-3-6a8baf5a.bin","size":10482112,"sha":"6a8baf5a3c32a2f20511e8787c5523feefe19ad9f9ce0d8dbb12df36a679774f"},{"file":"geadd-20261129b-4-cb7f62f0.bin","size":10478512,"sha":"cb7f62f0fb5240cf8eee58ac67f35a945a591630b4109a3f106399f3e85dbe54"},{"file":"geadd-20261129b-5-c74657f9.bin","size":10485328,"sha":"c74657f9f640d98c93c81745e82d473d55f138243049bff0f2285c6bc5371a41"},{"file":"geadd-20261129b-6-65c780e8.bin","size":10481536,"sha":"65c780e89d972f7185359afb47867e32bd5755989803cc5fd4246b0e9182f899"},{"file":"geadd-20261129b-7-8d998116.bin","size":10471888,"sha":"8d99811695cf4890480cf0485cf652bf30bff509614a06919278afe708bd8ee7"},{"file":"geadd-20261129b-8-e514e724.bin","size":8883184,"sha":"e514e7241d2e7e23efc2353ca7cc932a1df4388c3d3a8e016e4bd534a3283794"},{"file":"geadd-20261129c-1-7a798f54.bin","size":10484560,"sha":"7a798f54e4d3ac486b9cd5ac628938d4a32793b05eba9d002327e0f54d89ea88"},{"file":"geadd-20261129c-2-53324621.bin","size":10484416,"sha":"53324621ac60f99e12a20b7265f050f61bc5a47cb4f94666559d955feb2650b1"},{"file":"geadd-20261129c-3-808aae81.bin","size":10481200,"sha":"808aae81cd39834bea2f4d7f22d68c7f94d5e78894489da0e42809f6fd85f316"},{"file":"geadd-20261129c-4-b96839d3.bin","size":10476736,"sha":"b96839d3d17010e3e39db4327f426f36d1063ef119600160f084a09056e31e6c"},{"file":"geadd-20261129c-5-c88cf601.bin","size":10471360,"sha":"c88cf60198ff6e0ad9a1640414c5f674cc2f2e8fa9178a6d473dd16ea1535d77"},{"file":"geadd-20261129c-6-730d3b10.bin","size":2765248,"sha":"730d3b1090c7735b4ccfa54d20c51665e9de7b8f5822ed14dae76e6566f9432c"},{"file":"geadd-20261130a-1-019868e1.bin","size":5549584,"sha":"019868e1b873f6ba5cd8fe92e00acd7265bb44c2cbce0aeb4bd1076bd47862c2"},{"file":"geadd-20261130b-1-ad679f8c.bin","size":26272,"sha":"ad679f8c0025fe01c1a27fcd4b4da1397712b512aa8c5fd0bee9d8afbea35961"},{"file":"geadd-20261130c-1-e3ec794d.bin","size":295120,"sha":"e3ec794dbc320d7716cca2a321d8f2eee5b57593145d85ad3fd5a46ec01be2f0"},{"file":"geadd-20261130d-1-1e584079.bin","size":39184,"sha":"1e58407936df50ce8f9722ffacdc4f17a64d1c47aceb49db67669c52010f007d"},{"file":"geadd-20261130e-1-3b5caa06.bin","size":9808,"sha":"3b5caa066089dddc86a3a1aa791f163b820abdac706209326ab9031b59b8c0ac"},{"file":"geadd-20261130f-1-cc2d3011.bin","size":10485280,"sha":"cc2d3011796b5e98232597c116d320aca5ad39db32ef19d4f08a743585401ad3"},{"file":"geadd-20261130f-2-47f0eb12.bin","size":9921280,"sha":"47f0eb127c0e8b286756a2db6d1e9fb925ac0e8a4a34d7273d50a2121d33a641"},{"file":"geadd-20261130g-1-0e421075.bin","size":45424,"sha":"0e421075f34ede6595ca3ddf21a60e397bbc97a05ebacc7b2a19d2fcb6bc42ee"},{"file":"geadd-20261130h-1-2157f381.bin","size":10483456,"sha":"2157f381e359edf89d4f866a5ceed992eb26b9a3d90c58254a8adf5ec9dc5bdb"},{"file":"geadd-20261130h-2-7930efe5.bin","size":10483312,"sha":"7930efe555a6c1e5d149c9f0ca772b7027deb68fa3eb2db8bdd34c316691149e"},{"file":"geadd-20261130h-3-74912d72.bin","size":10480048,"sha":"74912d72b86178ee14988e459ef908f6e63863708a268bc66cc2d7ec92f123ee"},{"file":"geadd-20261130h-4-8347812c.bin","size":10483552,"sha":"8347812c4f2728c23c61c3135fb5d08160097e28244ca9b1fa375652db132b1a"},{"file":"geadd-20261130h-5-06dcaf4d.bin","size":8611696,"sha":"06dcaf4dcf15298534e5d74b5f0a63b53390ad8e132b5d7abe5e7ebac6368d45"},{"file":"geadd-20261201a-1-89439ff2.bin","size":1104400,"sha":"89439ff267a258cff95c3a744edd9af6e79d8359de4576b96c02512804a1cc29"},{"file":"geadd-20261201c-1-102ae54d.bin","size":3036064,"sha":"102ae54d65980a5314193f673525606feaff8088dbe462fe82a8871118220319"},{"file":"geadd-20261202a-1-4370aae6.bin","size":3934432,"sha":"4370aae66149d0643180296a13db61811dee3e3e9f67f88ae9064ef14ecc23ab"},{"file":"geadd-20261202a-2-f1c7f089.bin","size":10482688,"sha":"f1c7f089fcf9e76a515bcc4bb750dee4f5280a31ad5efcaba7639e0f66fe80a4"},{"file":"geadd-20261202a-3-42c637ac.bin","size":10484272,"sha":"42c637ac0a0d65a9e5aa3dd67eb290aaebcf1c1104d2ad22b0858bc0b59f7e3e"},{"file":"geadd-20261202a-4-ba282412.bin","size":10483456,"sha":"ba282412987714dc72ac59f0a4799aa71e6b6037f5a4b674e4eecc6fcda054ac"},{"file":"geadd-20261202a-5-499c9ec0.bin","size":10481392,"sha":"499c9ec0356031ec7b52d6e399217c0a76167e51ea11b9ea6727832c640e717a"},{"file":"geadd-20261202a-6-94c7f413.bin","size":10484992,"sha":"94c7f413b7fb57c063903314e1347e6a609ff029e3486e657bd252bff8c1efc8"},{"file":"geadd-20261202a-7-a9ff1fa6.bin","size":10482880,"sha":"a9ff1fa67c2f964cb5011e65c6c13f2d5f7cadcdbd4238992bb03bfdad851650"},{"file":"geadd-20261202a-8-23c93574.bin","size":10478416,"sha":"23c935740e03590a7aada3d9943710719a743c8e41fe6df858b448f61e110a7e"},{"file":"geadd-20261202a-9-563c49ee.bin","size":5125408,"sha":"563c49ee7f9fd4af70257279a815de022e868e9a6e872ca939c8714fb858016f"}]};
+const AUDIO={"build":"71597fb2","packs":[{"file":"ge1-1-71597fb2.bin","size":10474000,"sha":"042fd2841a2bc3e60f454d70fa42ee03bf6080988cce3038c563b5f99c401503"},{"file":"ge1-2-71597fb2.bin","size":10483264,"sha":"f5c6fd094720a83919780138dcadc79f7b6cde0c366b156e4bf67daa11e30bad"},{"file":"ge1-3-71597fb2.bin","size":340720,"sha":"ad198fb401b90c2b077fedbd2da624bcea81735f050f560f75a766854cbcfd7d"},{"file":"geadd-20261110-1-7355cd3b.bin","size":10480480,"sha":"7355cd3b75b6dcc3a26e99454a94f501abfdf130a2a8766e1ada253abd4b8aa3"},{"file":"geadd-20261110-2-76aeb9e1.bin","size":10479952,"sha":"76aeb9e14bec1d0618d08617276fdc3cd65a8070bd626f004ac013e3c015e65e"},{"file":"geadd-20261110-3-711a0841.bin","size":559696,"sha":"711a08412a7b973e97d1d4c3ff1350f7d4e2def76719e1892ba51c9c69815fa2"},{"file":"geadd-20261113w-1-c7731c7b.bin","size":10484896,"sha":"c7731c7b6ece94cf880e91edf3090a5500edb8544aae493c46a2c8cc441d6120"},{"file":"geadd-20261113w-2-ad5e8c50.bin","size":10479088,"sha":"ad5e8c5053a5bdc3a584c06d414a29ec8be31c09d95ac90f31dbe100ac81204d"},{"file":"geadd-20261113w-3-37c47bbf.bin","size":10482784,"sha":"37c47bbf69c066d0ad245af347c75a3c43c40486c5b41920ce78463f73310f87"},{"file":"geadd-20261113w-4-8d118c8d.bin","size":5116720,"sha":"8d118c8d84fc667eb7a45f99c582fbd5cbb889d68c8341ffe2cec3f26977b14c"},{"file":"geadd-20261114i-1-1f8cf925.bin","size":10475248,"sha":"1f8cf925b11287aa0950610f42cf234157b114ad266a0198d7a3a1cd2e801756"},{"file":"geadd-20261114i-2-cdadc137.bin","size":9980464,"sha":"cdadc1372d403a0d824ebb74d30720e354005b4096a724648973a8431db39db4"},{"file":"geadd-20261114d-1-3be281fa.bin","size":10478416,"sha":"3be281fa417cd8e3d2553ec80747d34d743ca8c74d21068b1d2dc87080d85584"},{"file":"geadd-20261114d-2-82c66233.bin","size":6785824,"sha":"82c6623343b8f9a395b83318dfc4335df9756655f756888bf74a12c16224d887"},{"file":"geadd-20261116x-1-c59762ca.bin","size":10482592,"sha":"c59762ca8d24c8fa1d73e979af2b45725631a9b54addb3686ce64c11cae63824"},{"file":"geadd-20261116x-2-28ee2ec1.bin","size":10484800,"sha":"28ee2ec1f92ba72e5e14b5f7df16332c9e38bc29df2a4bd40ea9cd451cd766b7"},{"file":"geadd-20261116x-3-4d34abb7.bin","size":10484464,"sha":"4d34abb7e7e5041f90c1d86e00cc986351469ebbb1bbbfd249ec2906f19d8c9e"},{"file":"geadd-20261116x-4-f2985a5e.bin","size":855568,"sha":"f2985a5ebc634cecffca96da16a6dd4826e2f9038f103c236d8a352aec205d4e"},{"file":"geadd-20261116h-1-c460554d.bin","size":41920,"sha":"c460554d23192a89878dc67c11d91ca16ceaebfcaab6a35a34838c2b0fe76d9c"},{"file":"geadd-20261116p-1-0e3a9ebe.bin","size":6011776,"sha":"0e3a9ebefb94ae1c2ff1e431216cc6a2217275c6fa79f1c1163fbf72caf68514"},{"file":"geadd-20261116f-1-b692bcbb.bin","size":10479376,"sha":"b692bcbb9245f4eec342779cc8b69e0ff09c94def473aaa3c54355d85cb1f590"},{"file":"geadd-20261116f-2-4e88dd83.bin","size":10482544,"sha":"4e88dd8355c2a900581401bb0d1f267eb1269d5a7d6f0c411809f688ea3a0884"},{"file":"geadd-20261116f-3-c27abd13.bin","size":3294304,"sha":"c27abd1365b81a87ef8d29342ad16b87e27c15b0724441b2ad3f8522847e5f62"},{"file":"geadd-20261118a-1-b8e0b046.bin","size":10474864,"sha":"b8e0b0462c283a0ecc3b5d2119a862738066c2894a822a07da204a42dc1627bb"},{"file":"geadd-20261118a-2-590db6d4.bin","size":10484944,"sha":"590db6d46e773c092e74682dcdd191ac933b34b62b66a6873e34399a6074fed3"},{"file":"geadd-20261118a-3-1f8f171b.bin","size":10484512,"sha":"1f8f171b46db8ab32436d4842c7f28919af1ff3488e41d8060059686e383e9c2"},{"file":"geadd-20261118a-4-cd380f88.bin","size":10484080,"sha":"cd380f88c242a3da8b78714885305112d10003a7cb8930826c31d435f9091c02"},{"file":"geadd-20261118a-5-a1948d56.bin","size":6444640,"sha":"a1948d5671944a39218b6281c11ea8d1ba50fdf057110ee991fe700f173cb326"},{"file":"geadd-20261118b-1-8302f290.bin","size":10482544,"sha":"8302f2904552a5960f776151ac8a632de955bfd008e812deb62f655b52944985"},{"file":"geadd-20261118b-2-d147f118.bin","size":10481488,"sha":"d147f118f398793bb4b38709bfb3a8bc561086558cbb9e0d3375a625b2ea4b82"},{"file":"geadd-20261118b-3-dcd32e6e.bin","size":10478128,"sha":"dcd32e6e65e5129284ae7fd75e8e9f6cb59edfbc8e74f0e68a78fb2a2a20d87c"},{"file":"geadd-20261118b-4-9cc59089.bin","size":10480288,"sha":"9cc590891df3469bf6e5c0d7dde6cc658faf38845e174a39090e2491c0e20b61"},{"file":"geadd-20261118b-5-88e75b7b.bin","size":10485328,"sha":"88e75b7b3032bc5ec3adb72f76ae9d388a4278614a03529a57fefb788c5d6021"},{"file":"geadd-20261118b-6-8171862c.bin","size":10477792,"sha":"8171862ce6f002f512d682c4357bf0fbda49417fbea3435f52ea591c80f3b7f9"},{"file":"geadd-20261118b-7-00a9bc02.bin","size":10479664,"sha":"00a9bc02a317ab89f8a34e0845281732158f6235049154dbbd2e6c09e4834db9"},{"file":"geadd-20261118b-8-5a00bf59.bin","size":10484080,"sha":"5a00bf590ed14e1ad45412039afe38ebb64eacdd0742a95e35184cd1b632ab71"},{"file":"geadd-20261118b-9-984e69d9.bin","size":10485424,"sha":"984e69d92fa160fde55fc40c0cb19ecd737532a2bc705645d93a2143266b8f49"},{"file":"geadd-20261118b-10-240dc124.bin","size":207376,"sha":"240dc1244180c0d347b0666034aab78c7590817d2d5923924e8ebd89d79b02f9"},{"file":"geadd-20261118c-1-b6f24a1b.bin","size":10482304,"sha":"b6f24a1b770e9707f98d3e5fc334da5f9c0c3f183f6f5f29a0db564a2b92abee"},{"file":"geadd-20261118c-2-e2178c42.bin","size":10483408,"sha":"e2178c42a29cd7240554094c332c0a86fe865601799be3446dfb38f2246280f9"},{"file":"geadd-20261118c-3-9f7262f0.bin","size":10482832,"sha":"9f7262f0a6f7f1ab8e0aff6f42a15f0881495f7e6483c9e62f0383be240488f2"},{"file":"geadd-20261118c-4-2a2c63e2.bin","size":10484704,"sha":"2a2c63e2a3035767ff2b6216bd0d298945810c5772b23493c0ee330df10559f0"},{"file":"geadd-20261118c-5-eaeba45f.bin","size":10484560,"sha":"eaeba45f5444c44a1db65abdef521618af3522e69d4e786afac994f6476056d2"},{"file":"geadd-20261118c-6-e62d4387.bin","size":10477168,"sha":"e62d4387cc59b7ddfa863f4df4a320bb48d9eb7f7252da158225592e5febfe8b"},{"file":"geadd-20261118c-7-bce967e4.bin","size":6658432,"sha":"bce967e4b26b3f5ebf25dbd654a889cb10c171aecfd8db45bba8afd6815d0a7b"},{"file":"geadd-20261119a-1-ff043b99.bin","size":10481152,"sha":"ff043b991b54cf70b207a0c3c16aecf092951c1d0df15946c19c65b68734d52d"},{"file":"geadd-20261119a-2-f6dc2ade.bin","size":10476496,"sha":"f6dc2ade06a4a2917fb4dfca176cf0330320dcd391e0d5d73f14243571b4b181"},{"file":"geadd-20261119a-3-1237ce36.bin","size":10478704,"sha":"1237ce36f36d9ae0f2de0cff6908bfdf4a5886a21d5b396c7d783155a99e267e"},{"file":"geadd-20261119a-4-d3a49dc9.bin","size":10480672,"sha":"d3a49dc94d05fbce3a8a9fc8f9c8db06c7826420d6589d9ea7953edcce9f01bf"},{"file":"geadd-20261119a-5-a55c5e16.bin","size":10478368,"sha":"a55c5e16fcb12b7f0ee01c0fff4a2c9f8204c61003663ba717ce13f190a59c8b"},{"file":"geadd-20261119a-6-a83e95af.bin","size":10474384,"sha":"a83e95afae049148407d605ae829d68f7bc5c52e706c0655d7222c204d5634cc"},{"file":"geadd-20261119a-7-85052597.bin","size":10484608,"sha":"85052597ac25e730dfecd2540f9dd2218689e55b732a507df7754094827c56b2"},{"file":"geadd-20261119a-8-73574af3.bin","size":10483120,"sha":"73574af31a75da814e3eab31d3b06f20aa0b48e796d15ef8a673ecbc417eae07"},{"file":"geadd-20261119a-9-39f35904.bin","size":10482064,"sha":"39f35904c1f63e95e9b2669e3bd970268a2099a18eb8295c3b1311a8f6a1cb71"},{"file":"geadd-20261119a-10-53b6133b.bin","size":10471840,"sha":"53b6133b8d04b06abffe57779d38102f57abcec195436ade5866b0859b6432ca"},{"file":"geadd-20261119a-11-934669f6.bin","size":10478944,"sha":"934669f61dde8222efda6f40571bda1dd39525c19d5067352a01f801003d8a6f"},{"file":"geadd-20261119a-12-574c7745.bin","size":10476544,"sha":"574c7745a317a36b3f6c83851a8f2644a90728c790174d9fed14bd0194e1a86b"},{"file":"geadd-20261119a-13-3ddcc746.bin","size":10478416,"sha":"3ddcc7464a498e514c3ee30c68f711f496cd4edf3b338c0dfdc85e0e604d2832"},{"file":"geadd-20261119a-14-0805fcb9.bin","size":2413504,"sha":"0805fcb963b360861ad155febc61ded9ef4c141ba96255afa2f77e8316d86109"},{"file":"geadd-20261119b-1-a7d5cdd7.bin","size":31024,"sha":"a7d5cdd79e401a04c56046e7c7be1508bf6eb15e2a59cad1d4d497bc0f5e9560"},{"file":"geadd-20261119c-1-54e69670.bin","size":10478224,"sha":"54e696708f21785b8268f7d7be4431ffb5e6cdbd6ada436c13622ee56b433ac2"},{"file":"geadd-20261119c-2-30637750.bin","size":10481488,"sha":"30637750dfbab1502f6fde47b37b425814c9ff8c4eabd48243c4a637b01dedb7"},{"file":"geadd-20261119c-3-60ce8dbf.bin","size":10467952,"sha":"60ce8dbf89a4c2de524e1c93d78620e6ddbee406373cc625555ee930db7bbb4c"},{"file":"geadd-20261119c-4-e24a5d15.bin","size":10483072,"sha":"e24a5d1522316b0af06a8cf87656d33baa596200935cab7439f6153a4aec5b91"},{"file":"geadd-20261119c-5-2c8ac40c.bin","size":10466128,"sha":"2c8ac40c33f970bb04a084422c5983614c5514e897fca229bbb645fd8c6871c4"},{"file":"geadd-20261119c-6-b886e611.bin","size":10476208,"sha":"b886e6118728bbe47c52a4ab566cc79a1b2d8e01581527613492162aa99ac713"},{"file":"geadd-20261119c-7-220be1a0.bin","size":10480336,"sha":"220be1a0371a2a296d7f864af293a031d60e716985c672efd26212ddf114a3c2"},{"file":"geadd-20261119c-8-a13e7b68.bin","size":10481824,"sha":"a13e7b686e53783dca675759b762c6e8ee5bfdd6f3a32f6f1f2cb35484f32cd0"},{"file":"geadd-20261119c-9-140bf902.bin","size":10438912,"sha":"140bf9026d8b97c1ce74a8eef0cc597e1a859c65d8f75a374ebe103978044468"},{"file":"geadd-20261119c-10-64826972.bin","size":2489968,"sha":"648269722517e87bdf9487343946a8763c32312101aab2657f8ac066d5bcb867"},{"file":"geadd-20261119d-1-998d5510.bin","size":10483648,"sha":"998d5510e0debf575e78f4489a1bed50d3625d79dad5ecd88f12862096923e44"},{"file":"geadd-20261119d-2-2cb1c2ee.bin","size":3533584,"sha":"2cb1c2eecb6381b9ebb3947b332891742f1ef20a3df51da57ce6e711374942fc"},{"file":"geadd-20261120a-1-af197fdf.bin","size":10481728,"sha":"af197fdfd0ee8a5dd5bea76339b22f3cfa1f994eb5f0c80c198a12763a63750c"},{"file":"geadd-20261120a-2-be6eccfe.bin","size":10482496,"sha":"be6eccfedff63b1bc2d8d4bfaf88f1f224013b6ea9feedb28eb0b1cd8a99339e"},{"file":"geadd-20261120a-3-3b9e5027.bin","size":10484704,"sha":"3b9e5027e1eeee785fd5e587ce152bf97114cc4df8b893a2153af7a56655e34a"},{"file":"geadd-20261120a-4-a71b1c7e.bin","size":10482928,"sha":"a71b1c7eb42600f27eed31ce091314bcf915f25a87a123a0a46674a9ca6e788b"},{"file":"geadd-20261120a-5-59f1413e.bin","size":10471456,"sha":"59f1413e977a082094c53c251ec58756697739f045f0ead70519df743c9a6206"},{"file":"geadd-20261120a-6-e97ad94d.bin","size":5550160,"sha":"e97ad94dbd5af11f31e78e430bd32ca4eda5d2e683be0d6df9b1c4966e79febb"},{"file":"geadd-20261121a-1-5fae16af.bin","size":10297360,"sha":"5fae16afc957f1537154d600107979818d5835371d9dd46367a63d3d4463c8d1"},{"file":"geadd-20261122d-1-b34bfc22.bin","size":2536192,"sha":"b34bfc22921573421c542833dd749061bf4f70599b4df4a7e9ef4b35f5649d55"},{"file":"geadd-20261122e-1-b4815f08.bin","size":10474240,"sha":"b4815f087415a9c6f1c06690e23e8d5325ea65e15a59f8534b16fde4f4e50c44"},{"file":"geadd-20261122e-2-f1f86710.bin","size":10482352,"sha":"f1f867100cfa255a0734588183294b6c94c1ab172aa71682024cadd911c6a4a9"},{"file":"geadd-20261122e-3-8afe0b56.bin","size":10478512,"sha":"8afe0b566c67accf20a3023baaf2b8ec8a96897900a9b486e244de096c372ec6"},{"file":"geadd-20261122e-4-36633fc4.bin","size":10483264,"sha":"36633fc454c4e0b03f7b2682878d306efb2630e2c934cf6b8332acef67d77159"},{"file":"geadd-20261122e-5-39a4567a.bin","size":10480624,"sha":"39a4567a94c8d596cdf169f6d7a8eb7b4d1fab514d9a9f72dc6d19053fab5a3f"},{"file":"geadd-20261122e-6-0e9164e6.bin","size":10478512,"sha":"0e9164e641a43448ff5987d8a4d571eaa17cef1300849b992d767d7b5a995d04"},{"file":"geadd-20261122e-7-05e7daa2.bin","size":10483216,"sha":"05e7daa2e1fd747143de1a0c6ed96e8260a9353cd80e46b77f7bf7113c02a86f"},{"file":"geadd-20261122e-8-b3c809c7.bin","size":9475936,"sha":"b3c809c75a62bcbecd13e5186f9d10a1116fc628f0a2b2dfd18f86934f59ee6d"},{"file":"geadd-20261122f-1-53f340c1.bin","size":120976,"sha":"53f340c1e2a155e7689f8e145cc878ff3141799f772dcc49c81140320a4d9ef2"},{"file":"geadd-20261122g-1-0cd0e8ba.bin","size":9150208,"sha":"0cd0e8ba64ecc89a01fb3fdedccb2e2784f99f19b8d3e26b483549e85299bb60"},{"file":"geadd-20261122j-1-9f25d22b.bin","size":7797520,"sha":"9f25d22b8ecad21f3901db3d400b64a20febe3825f08322e2555f30f992f9069"},{"file":"geadd-20261122k-1-c82f99ea.bin","size":905056,"sha":"c82f99eabacc6c4fa5cca199e543df8475f776afa4fd45f72aea9eca5ffd5795"},{"file":"geadd-20261122l-1-145d299e.bin","size":10471552,"sha":"145d299ee274f0e4d3c301c9cd622469e3f1e98950a7831232b2c77d9f9705ff"},{"file":"geadd-20261122l-2-151e390f.bin","size":4015552,"sha":"151e390f303e371e7b2532cf8db8059a0595f60890aaa6bdde08edfe0614b14d"},{"file":"geadd-20261122m-1-a8efcaed.bin","size":2213344,"sha":"a8efcaed42a9c55974c2e8b2ab747175d4482dad332a0b030aab5211aecb647a"},{"file":"geadd-20261122n-1-e78ba89e.bin","size":8271136,"sha":"e78ba89edf14a48d8038f2dc8cfcb98e7c324e878c89b8406cb352e8f4dee85b"},{"file":"geadd-20261122o-1-526014ff.bin","size":1208032,"sha":"526014ffb4fc916255c1130b573a8968b87adf91a66108e0674f74785553d4f2"},{"file":"geadd-20261122p-1-e423206c.bin","size":34432,"sha":"e423206c5b07e9cca5b30bba6f04a3163d1fe6424d20060323ffed257ba3b867"},{"file":"geadd-20261123b-1-840c33b2.bin","size":91024,"sha":"840c33b242e44c46b5ab248f204debaaef7190e3fdf5e7e6f75e6d56b7e205b5"},{"file":"geadd-20261124a-1-1d601fe9.bin","size":212368,"sha":"1d601fe92b9816666bb9cacae31d8ae6dd46744eee7141e651ec4260e6c7795c"},{"file":"geadd-20261125a-1-d74ca92c.bin","size":1554928,"sha":"d74ca92c55732690f2f21109138064f272f61693ad682bda07641f0c552abb05"},{"file":"geadd-20261129a-1-3678b7ca.bin","size":6524704,"sha":"3678b7ca7c0340174d7ffcdf008e3019df60dae5895b55981a27ef6a5f1ce572"},{"file":"geadd-20261129b-1-91168831.bin","size":10465696,"sha":"91168831574839faa09e8475a2d7b84d3a05755aa6dac4a681a60d8bf57aa8b0"},{"file":"geadd-20261129b-2-a943d041.bin","size":10482736,"sha":"a943d041bb7080c9d92bd8883a861630f93fe308140a7a760965123b00d2af79"},{"file":"geadd-20261129b-3-6a8baf5a.bin","size":10482112,"sha":"6a8baf5a3c32a2f20511e8787c5523feefe19ad9f9ce0d8dbb12df36a679774f"},{"file":"geadd-20261129b-4-cb7f62f0.bin","size":10478512,"sha":"cb7f62f0fb5240cf8eee58ac67f35a945a591630b4109a3f106399f3e85dbe54"},{"file":"geadd-20261129b-5-c74657f9.bin","size":10485328,"sha":"c74657f9f640d98c93c81745e82d473d55f138243049bff0f2285c6bc5371a41"},{"file":"geadd-20261129b-6-65c780e8.bin","size":10481536,"sha":"65c780e89d972f7185359afb47867e32bd5755989803cc5fd4246b0e9182f899"},{"file":"geadd-20261129b-7-8d998116.bin","size":10471888,"sha":"8d99811695cf4890480cf0485cf652bf30bff509614a06919278afe708bd8ee7"},{"file":"geadd-20261129b-8-e514e724.bin","size":8883184,"sha":"e514e7241d2e7e23efc2353ca7cc932a1df4388c3d3a8e016e4bd534a3283794"},{"file":"geadd-20261129c-1-7a798f54.bin","size":10484560,"sha":"7a798f54e4d3ac486b9cd5ac628938d4a32793b05eba9d002327e0f54d89ea88"},{"file":"geadd-20261129c-2-53324621.bin","size":10484416,"sha":"53324621ac60f99e12a20b7265f050f61bc5a47cb4f94666559d955feb2650b1"},{"file":"geadd-20261129c-3-808aae81.bin","size":10481200,"sha":"808aae81cd39834bea2f4d7f22d68c7f94d5e78894489da0e42809f6fd85f316"},{"file":"geadd-20261129c-4-b96839d3.bin","size":10476736,"sha":"b96839d3d17010e3e39db4327f426f36d1063ef119600160f084a09056e31e6c"},{"file":"geadd-20261129c-5-c88cf601.bin","size":10471360,"sha":"c88cf60198ff6e0ad9a1640414c5f674cc2f2e8fa9178a6d473dd16ea1535d77"},{"file":"geadd-20261129c-6-730d3b10.bin","size":2765248,"sha":"730d3b1090c7735b4ccfa54d20c51665e9de7b8f5822ed14dae76e6566f9432c"},{"file":"geadd-20261130a-1-019868e1.bin","size":5549584,"sha":"019868e1b873f6ba5cd8fe92e00acd7265bb44c2cbce0aeb4bd1076bd47862c2"},{"file":"geadd-20261130b-1-ad679f8c.bin","size":26272,"sha":"ad679f8c0025fe01c1a27fcd4b4da1397712b512aa8c5fd0bee9d8afbea35961"},{"file":"geadd-20261130c-1-e3ec794d.bin","size":295120,"sha":"e3ec794dbc320d7716cca2a321d8f2eee5b57593145d85ad3fd5a46ec01be2f0"},{"file":"geadd-20261130d-1-1e584079.bin","size":39184,"sha":"1e58407936df50ce8f9722ffacdc4f17a64d1c47aceb49db67669c52010f007d"},{"file":"geadd-20261130e-1-3b5caa06.bin","size":9808,"sha":"3b5caa066089dddc86a3a1aa791f163b820abdac706209326ab9031b59b8c0ac"},{"file":"geadd-20261130f-1-cc2d3011.bin","size":10485280,"sha":"cc2d3011796b5e98232597c116d320aca5ad39db32ef19d4f08a743585401ad3"},{"file":"geadd-20261130f-2-47f0eb12.bin","size":9921280,"sha":"47f0eb127c0e8b286756a2db6d1e9fb925ac0e8a4a34d7273d50a2121d33a641"},{"file":"geadd-20261130g-1-0e421075.bin","size":45424,"sha":"0e421075f34ede6595ca3ddf21a60e397bbc97a05ebacc7b2a19d2fcb6bc42ee"},{"file":"geadd-20261130h-1-2157f381.bin","size":10483456,"sha":"2157f381e359edf89d4f866a5ceed992eb26b9a3d90c58254a8adf5ec9dc5bdb"},{"file":"geadd-20261130h-2-7930efe5.bin","size":10483312,"sha":"7930efe555a6c1e5d149c9f0ca772b7027deb68fa3eb2db8bdd34c316691149e"},{"file":"geadd-20261130h-3-74912d72.bin","size":10480048,"sha":"74912d72b86178ee14988e459ef908f6e63863708a268bc66cc2d7ec92f123ee"},{"file":"geadd-20261130h-4-8347812c.bin","size":10483552,"sha":"8347812c4f2728c23c61c3135fb5d08160097e28244ca9b1fa375652db132b1a"},{"file":"geadd-20261130h-5-06dcaf4d.bin","size":8611696,"sha":"06dcaf4dcf15298534e5d74b5f0a63b53390ad8e132b5d7abe5e7ebac6368d45"},{"file":"geadd-20261201a-1-89439ff2.bin","size":1104400,"sha":"89439ff267a258cff95c3a744edd9af6e79d8359de4576b96c02512804a1cc29"},{"file":"geadd-20261201c-1-102ae54d.bin","size":3036064,"sha":"102ae54d65980a5314193f673525606feaff8088dbe462fe82a8871118220319"},{"file":"geadd-20261202a-1-4370aae6.bin","size":3934432,"sha":"4370aae66149d0643180296a13db61811dee3e3e9f67f88ae9064ef14ecc23ab"},{"file":"geadd-20261202a-2-f1c7f089.bin","size":10482688,"sha":"f1c7f089fcf9e76a515bcc4bb750dee4f5280a31ad5efcaba7639e0f66fe80a4"},{"file":"geadd-20261202a-3-42c637ac.bin","size":10484272,"sha":"42c637ac0a0d65a9e5aa3dd67eb290aaebcf1c1104d2ad22b0858bc0b59f7e3e"},{"file":"geadd-20261202a-4-ba282412.bin","size":10483456,"sha":"ba282412987714dc72ac59f0a4799aa71e6b6037f5a4b674e4eecc6fcda054ac"},{"file":"geadd-20261202a-5-499c9ec0.bin","size":10481392,"sha":"499c9ec0356031ec7b52d6e399217c0a76167e51ea11b9ea6727832c640e717a"},{"file":"geadd-20261202a-6-94c7f413.bin","size":10484992,"sha":"94c7f413b7fb57c063903314e1347e6a609ff029e3486e657bd252bff8c1efc8"},{"file":"geadd-20261202a-7-a9ff1fa6.bin","size":10482880,"sha":"a9ff1fa67c2f964cb5011e65c6c13f2d5f7cadcdbd4238992bb03bfdad851650"},{"file":"geadd-20261202a-8-23c93574.bin","size":10478416,"sha":"23c935740e03590a7aada3d9943710719a743c8e41fe6df858b448f61e110a7e"},{"file":"geadd-20261202a-9-563c49ee.bin","size":5125408,"sha":"563c49ee7f9fd4af70257279a815de022e868e9a6e872ca939c8714fb858016f"},{"file":"geadd-20261205a-1-2e837d20.bin","size":138064,"sha":"2e837d20bc034b793fa77cf457904563fae97fe5ade60ccc496ecb6215c10bc8"},{"file":"geadd-20261205a-2-6188296a.bin","size":10464736,"sha":"6188296ac0fd83c059db1c271ba711329dc9495b1b3e5be24224ada46d4dfc2d"},{"file":"geadd-20261205a-3-72269853.bin","size":10484320,"sha":"722698531e5bc3807ba642c48a3dca1a516540308ea599bdc440a6f1c219302c"},{"file":"geadd-20261205a-4-6cbe44f1.bin","size":10483312,"sha":"6cbe44f16bbb02ffa8a0bd34fd18d0a0b6a045717be68d424f8c7748f50ebd81"},{"file":"geadd-20261205a-5-4952a8c6.bin","size":9956992,"sha":"4952a8c6c459796170dc8a27cb847a48bb55a859fb57da3cbee9952c5d4a27dc"}]};
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -137,6 +137,12 @@ p{margin:0}
 .phase{margin-left:auto;font:700 12px/1.3 var(--font-ja);color:var(--led);text-align:right}
 .board-cat{font:700 12px/1.4 var(--font-ja);color:#9aa0a8;margin-top:12px}
 .board-en{font:600 24px/1.3 var(--font-en);margin:6px 0 8px;min-height:2.6em;overflow-wrap:anywhere}
+.board-en .sw,.qc-en .sw{font-weight:750} .board-en .wk,.qc-en .wk{font-weight:400;font-size:.8em;opacity:.72}
+.dv-en .sw{font-weight:800} .dv-en .wk{font-weight:500;font-size:.8em;opacity:.75}
+.int::after{display:inline-block;margin-left:.18em;font-weight:700;color:var(--led);font-size:.9em} .int.up::after{content:'↗'} .int.dn::after{content:'↘'}
+.subnav .seg[aria-label="耳トレ"]{display:grid;grid-template-columns:repeat(3,1fr)} .subnav .seg[aria-label="耳トレ"] button{white-space:normal}
+.hvbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px} .hvb{font:700 20px/1.2 var(--font-ja);padding:16px 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.hvb small{display:block;font:600 15px/1.3 var(--font-en);opacity:.75;margin-top:4px} .hvtab{width:100%;border-collapse:collapse;font-size:14px} .hvtab th{text-align:left;font-weight:600;padding:5px 4px;border-bottom:1px solid var(--line)} .hvtab td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
 .board-ja{font:400 15px/1.6 var(--font-ja);color:#c3c7cc;min-height:1.6em}
 .board-who{font:700 12px/1.4 var(--font-ja);color:var(--led);margin-top:10px}
 .ctrl{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:18px}
@@ -1241,13 +1247,13 @@ button.fitw{cursor:pointer}
 <dialog id="slpDlg" class="sheetdlg" aria-label="おやすみタイマー"><div class="sheet" id="slpBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="ge-data-17a0e0c1.js"></script>
-<script src="ge-audio-a211101b.js"></script>
+<script src="ge-data-cb3fedce.js"></script>
+<script src="ge-audio-09a66e6d.js"></script>
 <script>
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-02a';
+const APPV='2026-12-05a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -1551,6 +1557,7 @@ function btnBackOne(){
 }
 function btnLearn(dir){
   const pr=PL.prog;
+  if(pr===HVP&&hvThink()){hvAnswer(dir<0?1:2);return;}
   if(dir>0&&wsAfterEnd()){wsNextSet();return;}
   if(!store.settings.btnLearn||!pr||pr.name==='one'){if(dir>0)jumpPL(1);else prevSmart();return;}
   const S_=PL.S;if(!S_||PL.ri<0||PL.cont)return;
@@ -1656,7 +1663,49 @@ function poolFor(ds,scope){
 }
 let toastT;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2400);}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const setHTML=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+/* 12/05a：文の強弱。内容語（名詞・動詞・形容詞・副詞など）は太く、弱く読む語（a・the・to・is・can・代名詞など）は小さく。
+   疑問文の文末に ↗（Yes/No で答える疑問文）・↘（What などの疑問文・A か B かの疑問文）。設定の「文の強弱」でなしにできる。
+   ボード（〜En）は setHTML で、ドライブモードは dvUpdate で、英文をこの形にする */
+function stressOn(){return store.settings.stress!=='off';}
+let ENW=null;
+function enWords(){
+  if(!ENW)ENW={weak:new Set('a an the to of for at in on from by with and but or as than so am is are was were be been being can could will would shall should may might must i me my you your he him his she her it its we us our they them their some any just'.split(' ')),
+    aux:new Set(['do','does','did','have','has','had']),subj:new Set('i you he she it we they there'.split(' ')),obj:new Set('me you him her it us them'.split(' ')),
+    pp:new Set(['been','got','gotten','done','made','had','seen','gone','known','taken','given','heard','told','said','left','lost','found','met','bought','eaten','not','never','just','already','ever','to'])};
+  return ENW;
+}
+const unesc=s=>String(s).replace(/&(amp|lt|gt|quot|#39);/g,(m,c)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[c]));
+function intoneOf(t){
+  const s=String(t).trim();if(!/\?["”’)]*$/.test(s))return '';
+  const last=s.split(/[.!]\s+/).pop().replace(/^[^A-Za-z]+/,''),lw=last.toLowerCase().replace(/’/g,"'"),w0=lw.split(/[\s,]+/)[0];
+  if(/^(what|what's|where|where's|when|why|who|who's|whose|which|how|how's)$/.test(w0))return 'dn';
+  if(/\bor\b/.test(lw)&&!/\bor not\b/.test(lw)&&!/^(or)\b/.test(lw))return 'dn';
+  return 'up';
+}
+function enHTML(t){
+  t=String(t==null?'':t);
+  if(!stressOn()||!/[A-Za-z]/.test(t)||/[\u3040-\u30ff\u4e00-\u9fff]/.test(t))return esc(t);
+  const E=enWords(),parts=t.split(/(\s+)/),wi=[];parts.forEach((p,i)=>{if(p&&!/^\s+$/.test(p))wi.push(i);});
+  const core=p=>p.toLowerCase().replace(/[’‘]/g,"'").replace(/^[^a-z']+|[^a-z']+$/g,'').replace(/^'+|'+$/g,'');
+  const out=parts.map(p=>p);
+  wi.forEach((pi,n)=>{
+    const raw=parts[pi],c=core(raw);if(!c){out[pi]=esc(raw);return;}
+    const nx=n+1<wi.length?core(parts[wi[n+1]]):'',end=n===wi.length-1||/[.?!,;:]["”’)]*$/.test(raw);
+    let weak=E.weak.has(c);
+    // do・have：あとに主語や過去分詞が来るとき（Do you…? / I have been…）は弱い。I have a car. の have は強い
+    if(E.aux.has(c))weak=E.subj.has(nx)||E.pp.has(nx)||(/(ed|en)$/.test(nx)&&nx.length>3)||(/^d(o|oes|id)$/.test(c)&&/\?["”’)]*$/.test(t.trim())&&!end);
+    if(c==='there')weak=['is','are','was','were','will','has','have',"isn't","aren't"].includes(nx);
+    if(/^(i|you|he|she|it|we|they|there|that)'(m|re|s|ll|ve|d)$/.test(c))weak=!/^(that|there)/.test(c);
+    if(/n't$/.test(c)||c==='not'||c==='no')weak=false;
+    if(end&&!E.obj.has(c)&&!/'(m|re|ll|ve|d)$/.test(c))weak=false;   // 文・区切りの最後の語は強い（me・you などは弱いまま）
+    out[pi]=`<span class="${weak?'wk':'sw'}">${esc(raw)}</span>`;
+  });
+  const q=intoneOf(t);
+  return out.join('')+(q?`<span class="int ${q}" aria-hidden="true"></span>`:'');
+}
+const setHTML=(id,h)=>{const e=document.getElementById(id);if(!e)return;
+  if(typeof h==='string'&&h&&/En$/.test(id)&&!/[<\u3040-\u30ff\u4e00-\u9fff]/.test(h)&&/[A-Za-z]/.test(h))h=enHTML(unesc(h));
+  e.innerHTML=h;};
 const ICON={
   play:(s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z" fill="currentColor"/></svg>`,
   pause:(s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1" fill="currentColor"/></svg>`,
@@ -2465,7 +2514,7 @@ function sxRates(recs){
 }
 /* 1本の音声を作る */
 async function sxMake(pr,plan,alive){
-  const one=pr.name==='one',need=new Map(),CUEN=['ok','again','goal','badge','pr','rank','week',...progCueNames(pr)];
+  const one=pr.name==='one',need=new Map(),CUEN=['ok','again','goal','badge','pr','rank','week',...progCueNames(pr),...(pr.name==='HVP'?['hvok','hvng']:[])];
   for(const r of plan.recs)for(const st of r.steps)if(!st.key.startsWith('s:')&&AUDIO.index[st.key])need.set(st.key,null);
   if(!one)CUEN.forEach(n=>{const k=cueKey(n);if(AUDIO.index[k])need.set(k,null);});
   const byP=new Map();
@@ -2789,6 +2838,11 @@ function syncUI(){
 /* ===================== プログラム（聞き流し・会話） ===================== */
 const PROGS={};
 const S=ms=>({key:'s:'+ms});
+/* 12/05a：まねして言う間。英語の長さ × 短め1.0・ふつう1.3・長め1.7 ＋0.6秒（8秒まで） */
+function mimMs(key,g){const ix=AUDIO.index[key],es=Number(store.settings.enSpeed)||1,gm={short:1.0,mid:1.3,long:1.7}[g||store.wset.mimg]||1.3;return Math.min(8000,Math.round(((ix?ix[3]:1500)/es*gm+600)/100)*100);}
+const mimGap=(key,ph,x)=>Object.assign({key:'s:'+mimMs(key),phase:ph||'まねして言ってみよう',mim:1},x||{});
+/* 6語以上のフレーズの、後ろの部分（e:<id>~1・~2）の英文 */
+const BKS=DATA.bk||{};
 function phraseSteps(p,album,opt){
   const o=Object.assign({},store.lt,opt||{}),mul=speedMul(p.id),r0=store.srs[p.id],rv=!!(r0&&(r0.n||0)>=1),ctxOn=store.lt.ctx!=='off'&&rv&&!!p.ex;
   // 3. 復習のときは、声を変える（男性・女性・いろいろな人の順に）
@@ -2797,9 +2851,17 @@ function phraseSteps(p,album,opt){
   const vk=vks[0];let vi=0;
   if(store.settings.enOnly&&o.pattern==='jeje')o.pattern='je';
   if(store.settings.enOnly&&o.pattern==='epj')o.pattern='e';
-  const gap=o.gap?{key:'s:'+o.gap*1000,phase:'まねして言ってみよう'}:S(500);
+  // 12/05a：「英語の後の間」の「文に合わせる」・セット練習の「まねして言う」は、英語の長さに合わせた間
+  const auto=o.mim||o.gap==='auto',gap=o.gap&&!auto?{key:'s:'+o.gap*1000,phase:'まねして言ってみよう'}:S(500);
+  const gapOf=k=>auto?mimGap(k):gap;let bkDone=false;
   const en=r=>({key:vks[(vi++)%vks.length],lang:'en',mul,phase:o.rep>1?`英語 ${r+1}/${o.rep}`:'英語'});
-  const enBlock=()=>{const a=[];for(let r=0;r<o.rep;r++)a.push(en(r),gap);return a;};
+  const enBlock=()=>{const a=[];for(let r=0;r<o.rep;r++){const e=en(r);a.push(e,gapOf(e.key));}
+    // 12/05a：まねして言う。6語以上のフレーズは、後ろから少しずつ（the station → from the station → 文全体）
+    if(o.mim&&!bkDone&&BKS[p.id]){bkDone=true;const fr=BKS[p.id].map((t,i)=>({t,k:'e:'+p.id+'~'+(i+1)})).filter(x=>AUDIO.index[x.k]);
+      if(fr.length){const N=fr.length+1;a.push(S(300),{key:'j:c-wsbk',lang:'ja',phase:'後ろから少しずつ'},S(300));
+        fr.forEach((x,i)=>a.push({key:x.k,lang:'en',mul,phase:'後ろから '+(i+1)+'/'+N,bk:x.t},mimGap(x.k,'まねして言う '+(i+1)+'/'+N,{bk:x.t})));
+        const e=en(0);e.phase='文全体 '+N+'/'+N;a.push(e,mimGap(e.key,'まねして言う '+N+'/'+N));}}
+    return a;};
   const ja=()=>({key:'j:'+p.id,lang:'ja',phase:'日本語'});
   const es=Number(store.settings.enSpeed)||1;
   let s;
@@ -2827,7 +2889,7 @@ function phraseSteps(p,album,opt){
       const nat=o.nat==='nat'||o.nat==='natslow',xt={en:X.en,ja:X.ja,src:X.own?'':X.src,id:p.id},nm=X.own?'例文':'別の文',dv=X.own?{}:{dv:{who:'別の文｜'+p.en+(X.src?'（'+X.src+'）':''),en:X.en,ja:X.ja}};
       const xn=o.xshort?1:(o.exrep==null||o.exrep==='same')?o.rep:Number(o.exrep)||1;
       const xe=r=>Object.assign({key:X.ke,lang:'en',ex:1,xt,phase:(nat?'ふつうの速さ・':'')+nm+(xn>1?` ${r+1}/${xn}`:'')},nat?{nat:1}:{mul},dv);
-      const xgap=o.gap&&!o.xshort?{key:'s:'+o.gap*1000,phase:'まねして言ってみよう',ex:1,xt}:{key:'s:500',ex:1,xt};
+      const xgap=o.gap&&!o.xshort?(o.gap==='auto'?mimGap(X.ke,'まねして言ってみよう',{ex:1,xt}):{key:'s:'+o.gap*1000,phase:'まねして言ってみよう',ex:1,xt}):{key:'s:500',ex:1,xt};
       const xj=()=>Object.assign({key:X.kj,lang:'ja',ex:1,xt,phase:nm+'の訳'},dv);
       const xBlock=()=>{const a=[];for(let r=0;r<xn;r++)a.push(xe(r),xgap);return a;};
       s.push(S(400));
@@ -3326,7 +3388,7 @@ function allHTML(){
   ${exRepRow(true)}
   ${voiceRow()}${dlgVoiceRow()}
   ${speedRows()}
-  ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒']],o.gap)}
+  ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒'],['auto','文に合わせる']],o.gap)}
   <p class="hint">読み上げの順番・回数・間は、聞き流し・単語・熟語の画面と共通です。会話は会話タブと同じ流れ方になります。全部流し終わると、また順番を混ぜ直して続けます。</p>`;
 }
 function renderListen(v){
@@ -3571,7 +3633,7 @@ function renderMy(v){
   ${segHTML('読み上げの順番','ltset','pattern',PATTERNS,o.pattern)}${thinkRow()}
   ${setRow('英語の回数','ltset','rep',[[1,'1回'],[2,'2回'],[3,'3回']],o.rep)}
   ${exRepRow(true)}
-  ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒']],o.gap)}
+  ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒'],['auto','文に合わせる']],o.gap)}
   <p class="label">会話の聞き方</p>
   ${segHTML('聞き方','tkset','mode',[['flow','英語→訳つき→英語'],['line','1行ずつ英→日'],['role','ロールプレイ'],['shadow','シャドーイング'],['en','英語だけ']],store.tk.mode)}
   ${lvRow(typeof P!=='undefined'?P:null)}${setRow('確認クイズ','tkset','quiz',[['on','会話のあとに出す'],['off','出さない']],cqOn()?'on':'off')}${thinkRow()}
@@ -3846,7 +3908,7 @@ store.course.secs=Object.assign({review:true,new:true,word:true,jpe:true,talk:tr
 store.badAudio=store.badAudio&&typeof store.badAudio==='object'?store.badAudio:{};
 store.okLog=Array.isArray(store.okLog)?store.okLog:[];
 store.settings.ks=store.settings.ks&&typeof store.settings.ks==='object'?store.settings.ks:{};
-const KINDNAME={p:'フレーズ',d:'会話',pl:'使い分け',g:'文法',rd:'音の変化',mp:'聞き分け',lg:'長めのリスニング',nt:'自然な会話',pr:'発音のルール',st:'積み上げ',pa:'言いかえ',rs:'応答',nm:'数字'};
+const KINDNAME={p:'フレーズ',d:'会話',pl:'使い分け',g:'文法',rd:'音の変化',mp:'聞き分け',hv:'いろいろな声',kt:'カタカナ語',lg:'長めのリスニング',nt:'自然な会話',pr:'発音のルール',st:'積み上げ',pa:'言いかえ',rs:'応答',nm:'数字'};
 const rcatName=id=>(RCATS.find(c=>c.id===id)||{}).name||'';
 const mcatName=id=>(MCATS.find(c=>c.id===id)||{}).name||'';
 const lcatName=id=>(LCATS.find(c=>c.id===id)||{}).name||'';
@@ -3867,12 +3929,14 @@ function mixUnit(id){
   if(PAID[id])return {kind:'pa',u:PAID[id],id};
   // 12/01c：応答（r1 など）・数字（nm-001 など）。下で定義する表なので、起動の途中で呼ばれたときのために try で包む
   try{if(RPID[id])return {kind:'rs',u:RPID[id],id};if(NUMID[id])return {kind:'nm',u:NUMID[id],id};}catch(e){}
+  // 12/05a：いろいろな声（hv-001 など）・カタカナ語（kt-001 など）
+  try{if(/^hv-/.test(id)){const u=HVU.find(x=>x.id===id);if(u)return {kind:'hv',u,id};}if(/^kt-/.test(id)){const u=KTS.find(x=>x.id===id);if(u)return {kind:'kt',u,id};}}catch(e){}
   return null;
 }
 function mixSteps(u,P,album,o){
   if(u.kind==='p')return phraseSteps(u.p,album,o);
   if(u.kind==='d')return talkSteps(u.d,P,o&&o.tmode);
-  const f={pl:polySteps,g:gramSteps,rd:redSteps,mp:mpSteps,lg:longSteps,nt:natSteps,pr:prSteps,st:stSteps,pa:paSteps,rs:rpSteps,nm:numSteps}[u.kind];
+  const f={pl:polySteps,g:gramSteps,rd:redSteps,mp:mpSteps,lg:longSteps,nt:natSteps,pr:prSteps,st:stSteps,pa:paSteps,rs:rpSteps,nm:numSteps,hv:hvSteps,kt:ktSteps}[u.kind];
   return f?f(u.u,P):[];
 }
 /* 項目の見出し（一覧・検索・ドライブモード用） */
@@ -3892,6 +3956,8 @@ function unitInfo(m){
     case 'pa':return {who:'言いかえ',en:u.en,ja:u.ja+' → '+u.alts.map(a=>a.en).join(' ／ ')};
     case 'rs':return {who:'応答｜'+(ROLE[u.sp]||'相手'),en:u.q+' → '+u.a,ja:u.ja+' → '+u.aj};
     case 'nm':return {who:'数字｜'+ncatName(u.cat),en:u.en,ja:u.ans+'　'+u.ja};
+    case 'hv':return {who:'いろいろな声｜'+mcatName(u.cat),en:u.a.w+' ／ '+u.b.w,ja:u.a.ja+' ／ '+u.b.ja,ipaP:{ipa:u.a.ipa+' ／ '+u.b.ipa}};
+    case 'kt':return {who:'カタカナ語｜'+ktTypName(u),en:u.en,ja:u.kana+'　'+u.ja,ipaP:BYID[u.w]||{ipa:u.ipa}};
   }
   return {who:'',en:'',ja:''};
 }
@@ -3902,7 +3968,7 @@ function sayKey(id){
   switch(m.kind){case 'p':return voiceKeyFor(id);case 'pl':return 'e:'+(m.u.src==='syn'?m.u.senses[0].hk:m.u.hk);case 'rd':return 'e:'+id+'n';case 'mp':return 'e:'+m.u.a.hk;
     case 'lg':return 'e:'+m.u.ss[0].k;case 'nt':return 'e:'+m.u.lines[0].k;case 'd':return dlgKey(id,0);case 'g':return m.u.ex&&m.u.ex[0]?'e:'+m.u.ex[0].k:m.u.mc?'e:'+m.u.mc[0].k:'';
     case 'pr':{const u=m.u;return 'e:'+(u.type==='pair'?u.a.hk:u.type==='tone'?u.a.k:u.type==='group'?u.ws[0].hk:u.id);}
-    case 'st':return 'e:'+id+'-'+(m.u.ss.length-1);case 'pa':return 'e:'+id;case 'rs':return 'e:'+id+'q';case 'nm':return 'e:'+id;}
+    case 'st':return 'e:'+id+'-'+(m.u.ss.length-1);case 'pa':return 'e:'+id;case 'rs':return 'e:'+id+'q';case 'nm':return 'e:'+id;case 'hv':return 'e:'+m.u.a.hk;case 'kt':return 'e:'+m.u.w;}
   return '';
 }
 /* 範囲：すべて・★お気に入り・まだ聞いていない・要復習・分類 */
@@ -4123,8 +4189,8 @@ function kindOf(P,u){
   if(!u)return null;
   if(P.kind==='phrase')return P.ds.id;
   if(P.kind==='talk')return 'talk';
-  const m={poly:'poly',gram:'gram',red:'ear',mp:'ear',pr:'ear',long:'long',nat:'nat',st:'tr',pa:'tr'}[P.kind];if(m)return m;
-  if(P.kind==='mix')return u.kind==='p'?dsOf(u.p.id).id:{d:'talk',pl:'poly',g:'gram',rd:'ear',mp:'ear',pr:'ear',lg:'long',nt:'nat',st:'tr',pa:'tr'}[u.kind]||null;
+  const m={poly:'poly',gram:'gram',red:'ear',mp:'ear',pr:'ear',hv:'ear',kt:'ear',long:'long',nat:'nat',st:'tr',pa:'tr'}[P.kind];if(m)return m;
+  if(P.kind==='mix')return u.kind==='p'?dsOf(u.p.id).id:{d:'talk',pl:'poly',g:'gram',rd:'ear',mp:'ear',pr:'ear',hv:'ear',kt:'ear',lg:'long',nt:'nat',st:'tr',pa:'tr'}[u.kind]||null;
   return null;
 }
 function finalizeSteps(steps,P,u){
@@ -4463,9 +4529,9 @@ function phraseSettingsHTML(P){
   ${setRow('「覚えた」にする条件','ltset','act',[['on','思い出せたとき'],['off','聞き流しでも']],o.act==='off'?'off':'on')}
   <p class="label">読み上げ</p>
   ${setRow('英語の回数','ltset','rep',[[1,'1回'],[2,'2回'],[3,'3回']],o.rep)}
-  ${exRepRow(P.ds.phrases.some(p=>p.ex))}${P.ds.phrases.some(p=>p.col)?colRowHTML():''}${P.ds.phrases.some(p=>p.ipa)?setRow('発音記号','ipaset','ipa',[['on','すべて'],['word','文はなし'],['off','なし']],ipaMode())+'<p class="hint">発音記号（アメリカ英語）を表示します。´ のついた母音（色のついたところ）を強く読みます（アクセント）。` は2番目に強く読むところです。単語には、何音節目を強く読むかも出ます。「すべて」は、例文・会話・自然な会話・長めのリスニング・応答の文にも出します（「文はなし」は単語・熟語・フレーズ・組み合わせだけ）。ドライブモードでも表示されます。</p>':''}${['base','word','idiom'].includes(P.ds.id)?voiceRow()+(P.ds.id!=='base'?'<p class="hint">単語・熟語は、単語の部分も例文も同じ声で流れます。「イギリス」の声はないので、選んだときは女性（アメリカ）の声になります。</p>':''):''}
+  ${exRepRow(P.ds.phrases.some(p=>p.ex))}${P.ds.phrases.some(p=>p.col)?colRowHTML():''}${P.ds.phrases.some(p=>p.ipa)?setRow('発音記号','ipaset','ipa',[['on','すべて'],['word','文はなし'],['off','なし']],ipaMode())+setRow('文の強弱','strset','stress',[['on','表示する'],['off','表示しない']],stressOn()?'on':'off')+'<p class="hint">「文の強弱」：画面の英文で、強く読む語（内容語）を太く、弱く短く読む語（a・the・to・is・can・代名詞など）を小さく表示します。疑問文の最後には、上げる ↗（Yes/No で答える疑問文）・下げる ↘（What などで始まる疑問文・A か B かを聞く疑問文）が出ます。</p><p class="hint">発音記号（アメリカ英語）を表示します。´ のついた母音（色のついたところ）を強く読みます（アクセント）。` は2番目に強く読むところです。単語には、何音節目を強く読むかも出ます。「すべて」は、例文・会話・自然な会話・長めのリスニング・応答の文にも出します（「文はなし」は単語・熟語・フレーズ・組み合わせだけ）。ドライブモードでも表示されます。</p>':''}${['base','word','idiom'].includes(P.ds.id)?voiceRow()+(P.ds.id!=='base'?'<p class="hint">単語・熟語は、単語の部分も例文も同じ声で流れます。「イギリス」の声はないので、選んだときは女性（アメリカ）の声になります。</p>':''):''}
   ${speedRows(P.ds.id)}
-  ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒']],o.gap)}
+  ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒'],['auto','文に合わせる']],o.gap)}
   <p class="label">範囲と順番</p>${lvRow(typeof P!=='undefined'?P:null)}${scopeChips(P.ds,P.name,P.st().scope)}
   ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
   <p class="hint">「日→英→日→英」は日本語で意味を聞いてから英語を聞き、もう一度くり返します。「日→英」は1回だけです。「日→間→英」は瞬間英作文の練習用で、日本語のあとに少し間があくので、その間に自分で英語を言ってみてから、お手本の英語を聞きます。英語は「英語の回数」だけ続けて流れます。読み上げの順番・回数・間は次のフレーズから反映されます。</p>
@@ -4810,13 +4876,14 @@ const ACT={
   pnext(arg,t){const P=progOf(t);if(wsAfterEnd(P)){wsNextSet();return;}if(PL.prog===P)jumpPL(1);else if(P.units.length){P.unitIdx=(P.unitIdx+1)%P.units.length;P.onUnit(P);}},
   ltset(arg,t){
     const key=t.dataset.key;
-    store.lt[key]=(key==='rep'||key==='gap')?Number(arg):(key==='exrep'&&arg!=='same')?Number(arg):arg;save();
+    store.lt[key]=key==='gap'&&arg==='auto'?'auto':(key==='rep'||key==='gap')?Number(arg):(key==='exrep'&&arg!=='same')?Number(arg):arg;save();
     if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}
     if(key==='pattern')render();else markSeg(t);
   },
   plset(arg,t){const k=t.dataset.key;store.pl[k]=k==='think'?Number(arg):arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
   grset(arg,t){const k=t.dataset.key;store.gr[k]=arg;save();if(k==='dr'){const was=PL.prog===GR&&PL.playing;GR.rebuild(true);if(was)prefetch();else if(PL.prog===GR)GR.stale=true;render();return;}if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
   ipaset(arg){store.settings.ipa=arg==='off'||arg==='word'?arg:'on';save();DV.sig='';render();},
+  strset(arg){store.settings.stress=arg==='off'?'off':'on';save();DV.sig='';render();toast(arg==='off'?'文の強弱を表示しません':'文の強弱を表示します');},
   lvtog(arg){
     const n=Number(arg);let s=lvSel().slice();s=s.includes(n)?s.filter(x=>x!==n):[...s,n].sort();
     if(!s.length){toast('難易度は1つ以上選んでください');return;}
@@ -5046,7 +5113,7 @@ function driveProg(){
   if(tab==='gram')return GR;
   if(tab==='practice')return trProg();
   if(tab==='listen'&&store.ls.sub==='all')return ALL;
-  if(tab==='listen'&&store.ls.sub==='ear')return store.ear.sub==='mp'?MPP:store.ear.sub==='pr'?PRP:store.ear.sub==='num'?NUMP:RD;
+  if(tab==='listen'&&store.ls.sub==='ear')return earProg();
   return LT;
 }
 function textOfKey(key){
@@ -5094,7 +5161,7 @@ function dvUpdate(){
   if(sig!==DV.sig){
     DV.sig=sig;
     $('#dvWho').textContent=info.who||'';
-    $('#dvEn').textContent=info.en||'';$('#dvJa').textContent=info.ja||'';$('#dvIpa').innerHTML=ih;
+    $('#dvEn').innerHTML=enHTML(info.en||'');$('#dvJa').textContent=info.ja||'';$('#dvIpa').innerHTML=ih;
     const w=Math.min(window.innerWidth,700);
     fitText($('#dvEn'),Math.round(Math.min(64,w*0.115)),20);
     fitText($('#dvJa'),Math.round(Math.min(46,w*0.08)),16);
@@ -5189,8 +5256,8 @@ function dvJump(d){
   if(PL.prog===P){if(d<0)prevSmart();else jumpPL(d);}else{P.unitIdx=(P.unitIdx+d+P.units.length)%P.units.length;if(P.onUnit)P.onUnit(P);}
   DV.sig='';setTimeout(dvUpdate,50);
 }
-$('#dvPrev').addEventListener('click',()=>dvJump(-1));
-$('#dvNext').addEventListener('click',()=>dvJump(1));
+$('#dvPrev').addEventListener('click',()=>{if(PL.prog===HVP&&hvThink()){hvAnswer(1);return;}dvJump(-1);});
+$('#dvNext').addEventListener('click',()=>{if(PL.prog===HVP&&hvThink()){hvAnswer(2);return;}dvJump(1);});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&DV.on)dvWake();});
 window.addEventListener('resize',()=>{if(DV.on){DV.sig='';dvUpdate();}});
 
@@ -5228,6 +5295,8 @@ const LGST={lg:'lg',nt:'nt'};
 Object.assign(ACT,{
   tksub(arg){store.tk.sub=arg;save();render();window.scrollTo(0,0);},
   earsub(arg){store.ear.sub=arg;save();render();window.scrollTo(0,0);},
+  hvset(arg,t){const k=t.dataset.key;store.hv[k]=k==='say'?arg:Number(arg);save();markSeg(t);if(PL.prog===HVP){if(PL.playing)prefetch();else HVP.stale=true;}},
+  hvans(arg){if(PL.prog!==HVP||!PL.playing){toast('「いろいろな声」を再生しているときに使います');return;}hvAnswer(Number(arg)===1?1:2);},
   rdset(arg,t){const k=t.dataset.key;store.rd[k]=k==='think'?Number(arg):arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
   mpset(arg,t){store.mp[t.dataset.key]=Number(arg);save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
   lgx(arg,t){const o=store[LGST[t.dataset.st]];if(!o)return;o[t.dataset.key]=arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
@@ -5444,13 +5513,20 @@ function rpSettingsHTML(P){
     <p class="hint">相手の言葉（いろいろな人の声）を聞いて、考える時間のあいだに返事を声に出してみてください。そのあと返事の例が流れます。運転中は、口の中で言うだけでも大丈夫です。</p>`;
 }
 /* ---------- 耳トレ（音の変化・聞き分け・発音のルール） ---------- */
+function earProg(){const s=store.ear.sub;return s==='mp'?MPP:s==='pr'?PRP:s==='num'?NUMP:s==='hv'?HVP:s==='kt'?KTP:RD;}
 function renderEar(v,head){
-  const sub=['mp','pr','num'].includes(store.ear.sub)?store.ear.sub:'red',P=sub==='mp'?MPP:sub==='pr'?PRP:sub==='num'?NUMP:RD;
+  const sub=['mp','pr','num','hv','kt'].includes(store.ear.sub)?store.ear.sub:'red',P=earProg();
+  if(sub==='hv'||sub==='kt'){if(!P.units.length)P.rebuild(false);
+    v.innerHTML=head+`<div class="subnav">${earSubNav(sub)}</div>`+(sub==='hv'
+      ?`<p class="lead">L と R、B と V のような聞き分けにくい2語を、いろいろな人の声で聞き分けます（${HVU.length}組）。1つ目・2つ目の語を聞いたあと、別の人の声で流れる語がどちらかを考えて、イヤホンの「前へ」で1つ目、「次へ」で2つ目を選びます（画面のボタンでも選べます）。何人もの声で聞くと、聞き分ける耳が育ちやすいといわれています。最後に、2語を言い分ける練習もします。</p>`
+      :`<p class="lead">カタカナ語として知っている英語${KTS.length}語を、カタカナの言い方と英語の言い方で聞きくらべます。強く読むところ・カタカナで入りがちな母音・カタカナにない音（th・v・l と r など）のちがいを、短い説明で確かめて、まねして言います。</p>`)
+      +listBoardHTML(P)+(sub==='hv'?`<div class="hvbtns"><button type="button" class="hvb" data-act="hvans" data-arg="1">1つ目<small>前へ</small></button><button type="button" class="hvb" data-act="hvans" data-arg="2">2つ目<small>次へ</small></button></div>`+hvSettingsHTML(P):ktSettingsHTML(P))+pickListSection(P);
+    updDvBoard(P);return;}
   if(!P.units.length)P.rebuild(false);
   const lead=sub==='red'?`<p class="lead">英語は、ふだんの会話では want to が wanna、Check it out が「チェキラウ」のように、縮んだりつながったりします。音の変化${RED.length}項目を、説明 → ゆっくり → ナチュラル（男性・女性）→ 意味 → まねして言う → 聞き取りクイズ の順に流します。twenty が「トゥエニー」に聞こえるような、数字の t の音も入っています。</p>`
     :sub==='mp'?`<p class="lead">L と R、B と V、TH と S のように、日本語の耳では聞き分けにくい音のちがいを${MPS.length}組で練習します。2語 → 女性の声 → 例文 → 「どっち？」クイズ の順に流れます。13 と 30 のような数字、can と can't、文の中での聞き分けもあります。</p>`
     :`<p class="lead">英語の発音の「きまり」を、耳で覚えるモードです。名詞と動詞でアクセントが変わる語（record など）、-ed と -s の3つの読み方、強く読む語と弱く読む語のリズム、強く読む語で変わる意味、文末の上げ下げで変わる意味、付加疑問（〜ですよね）の上げ下げの、全${PRU.length}項目です。</p>`;
-  v.innerHTML=head+`<div class="subnav">${segHTML('耳トレ','earsub','sub',[['red','音の変化 '+RED.length],['mp','聞き分け '+MPS.length],['pr','発音のルール '+PRU.length],['num','数字 '+NUMS.length]],sub)}</div>`
+  v.innerHTML=head+`<div class="subnav">${earSubNav(sub)}</div>`
     +(sub==='num'?`<p class="lead">値段・時刻・日付・年・電話番号・大きな数を、英語で聞き取る練習です（${NUMS.length}問）。13 と 30 のような聞きまちがえやすい数もあります。英語 → 考える時間 → もう一度 → 答え の順に流れます。</p>`:lead)+listBoardHTML(P)+(sub==='pr'?prSettingsHTML(P):sub==='num'?numSettingsHTML(P):earSettingsHTML(P))+pickListSection(P);
   updDvBoard(P);
 }
@@ -5558,7 +5634,7 @@ function renderMore(v){
 }
 function homeTabOf(P){
   if(P===WS)return 'ws';
-  if([RD,MPP,PRP,NUMP,LT,COURSE,ALL].includes(P))return 'listen';
+  if([RD,MPP,PRP,NUMP,HVP,KTP,LT,COURSE,ALL].includes(P))return 'listen';
   if([TK,NTX,LG].includes(P))return 'talk';
   if([LT4,LT5,LT6].includes(P))return 'word';
   if([STP,PAP,RSP].includes(P))return 'practice';
@@ -5608,7 +5684,7 @@ Object.assign(ACT,{
   hgo(arg){
     let P=null;
     if(arg==='course'){wsTimeGo(store.course.mins||20,'通勤コース');return;}
-    else if(arg==='ear'){store.ls.sub='ear';P=store.ear.sub==='mp'?MPP:store.ear.sub==='pr'?PRP:store.ear.sub==='num'?NUMP:RD;tab='listen';}
+    else if(arg==='ear'){store.ls.sub='ear';P=earProg();tab='listen';}
     else if(arg==='tr'){P=trProg();tab='practice';}
     else{store.ls.sub='phrase';P=LT;tab='listen';}
     save();if(P!==COURSE&&!P.units.length)P.rebuild(false);
@@ -5934,6 +6010,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+  {v:'2026-12-05a',d:'12月5日',t:'発音の練習：まねして言う・いろいろな声・カタカナ語・文の強弱',s:'セット練習の「新しく覚える」で、英語のあとに文の長さに合わせた「まねして言う」間をあけるようにしました。6語以上の長いフレーズは、後ろから少しずつ（the station → from the station → 文全体）言えるようにします。耳トレに「いろいろな声」（聞き分けにくい2語を何人もの声で聞き、どちらかをイヤホンの前へ・次へで答える。音のちがいごとの正答率つき）と「カタカナ語」（カタカナの言い方と英語の言い方の聞きくらべ）を足しました。画面の英文は、強く読む語を太く、弱く読む語を小さく表示し、疑問文の最後に上げ下げ（↗↘）を出します（設定の「文の強弱」）。聞き分けに「語末の音」「よけいな母音」など42組を足しました。日本語の音声で、漢字の読みまちがい（「空」を「そら」と読むなど）を直しました。',w:'耳トレ',go:'tab:listen'},
   {v:'2026-12-02a',d:'12月2日',t:'組み合わせ・句動詞・雑談を増やし、通勤コースとおまかせをセット練習に',s:'よく使う組み合わせを約1,000語ぶん（約5,000組）、日常の句動詞を約200、雑談と相づちを約200文（仕事・家族・体調・スポーツ・映画と音楽・季節の雑談と、ほめる・気づかう相づちの8分類を新しく）足しました。通勤コースと今日のおまかせは、時間に入るだけセット練習を続けて流すようになりました（通勤時間はセット練習の画面で）。聞き流しは、好きなものを自由に聞く場所です。セットの終わりの声は「知らせる声」の設定（ふだんは英語）で流れ、「覚えた」になった数も知らせます。セット練習の画面に、週ごとの思い出せた率と覚えた数のグラフ。ちょうどいい会話の前に、知らないかもしれない語を2〜5つ先に流します。更新のとき、コードだけを直した版は通信が約1MBで済むようになりました。',w:'セット練習',go:'tab:ws'},
   {v:'2026-12-01c',d:'12月1日',t:'セット練習を学習の中心に作り直しました',s:'1セットが「おさらい → 新しく覚える → 確認（いま覚えたものを日本語→英語で）→ 仕上げ（会話・応答・耳トレ・ちょうどいい を日替わり）」になりました。おさらいがたまっているときは新しいものを減らし、おさらいを先に進めます（新しいものの量は設定で 少なめ・ふつう・多め）。3セットごとに、最後に聞く会話の言葉を先に覚える「テーマのあるセット」。セットの終わりに、新しく覚えた数・おさらいの数・思い出せた数を声で知らせ、セット練習の画面に「セットの記録」（もう一度・思い出せなかったものだけ流す）。ホームのいちばん上と下のメニューの先頭をセット練習にし、1日の目標をセット数で決められます。新しい単語はアプリの会話によく出る順になり、「会話の語の◯%」が積み上がります。思い出す速さで次のおさらいの日が変わります。例文・会話・自然な会話・長めのリスニング・応答の文にも発音記号を付けました（設定の「発音記号」で切りかえ）。',w:'ホーム・セット練習',go:'tab:ws'},
   {v:'2026-12-01b',d:'12月1日',t:'よく使う組み合わせにも発音記号',s:'単語のあとに流れる「よく使う組み合わせ」（約5,000組）すべてに発音記号を付けました。セット練習・聞き流しのボードとドライブモードで、組み合わせの英語の下に出ます（設定の「発音記号」を「表示しない」にすると出ません）。',go:'tab:ws'},
@@ -6044,7 +6121,7 @@ function rsIdx(P,units){
 function rsTabOf(P){if(P===PROGS.LVP)return 'lvlist';if(P===LT3||P===TK3)return 'yt';if(P===LT2||P===TK2)return 'jba';return homeTabOf(P);}
 function rsSubOf(P){
   const m=new Map([[LT,{ls:'phrase'}],[LT4,{wd:'word'}],[LT5,{wd:'idiom'}],[LT6,{wd:'poly'}],[TK,{tk:'talk'}],[NTX,{tk:'nat'}],[LG,{tk:'long'}],
-    [RD,{ls:'ear',ear:'red'}],[MPP,{ls:'ear',ear:'mp'}],[PRP,{ls:'ear',ear:'pr'}],[STP,{tr:'st'}],[PAP,{tr:'pa'}],[RSP,{tr:'rp'}],[LT3,{yt:'phrase'}],[TK3,{yt:'talk'}],[MY,{my:'list'}]]);
+    [RD,{ls:'ear',ear:'red'}],[MPP,{ls:'ear',ear:'mp'}],[HVP,{ls:'ear',ear:'hv'}],[KTP,{ls:'ear',ear:'kt'}],[PRP,{ls:'ear',ear:'pr'}],[STP,{tr:'st'}],[PAP,{tr:'pa'}],[RSP,{tr:'rp'}],[LT3,{yt:'phrase'}],[TK3,{yt:'talk'}],[MY,{my:'list'}]]);
   return m.get(P)||{};
 }
 /* 再生した位置を覚える（実際に流しているときだけ） */
@@ -6774,6 +6851,7 @@ setTimeout(()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.st
    9. 1日の目標セット数（store.wset.goal）。ホームのいちばん上のカード（wsHeroHTML）。
    セットの半分以上を聞くと「1セット」と数え、筋トレのように今日のセット数・累計が積み上がる。 */
 store.wset=Object.assign({n:0,prev:[],log:{},mins:3,talk:'3',items:[],idx:0,done:true,cnt:1,p0:{},amt:'mid',theme:'3',goal:2,fi:0,hist:[],cs:null},store.wset||{});
+if(store.wset.mim==null)store.wset.mim='on';if(!store.wset.mimg)store.wset.mimg='mid';
 if(!store.wset.fin||typeof store.wset.fin!=='object')store.wset.fin={talk:store.wset.talk!=='0',rsp:true,ear:true,fit:true};
 /* 1セットの長さ（前に 15分・20分 を選んでいた人は 18分 に） */
 const WSMINS=[3,5,10,18,30];
@@ -6795,10 +6873,12 @@ function wsUnit(it){
   const m=mixUnit(it.id);return m?Object.assign(m,{sec:it.sec,o:it.o||null}):null;
 }
 WS.build=u=>{
-  if(u.kind!=='a')return mixSteps(u,WS,'セット練習',Object.assign({tmode:'flow'},u.o||{}));
+  if(u.kind!=='a')return mixSteps(u,WS,'セット練習',Object.assign({tmode:'flow'},u.sec==='nw'&&store.wset.mim!=='off'?{mim:1}:{},u.o||{}));
   const s=[{key:u.key,lang:'ja',phase:WSEC[u.sec][1],meta:{title:'セット練習',artist:u.sec==='end'?'「次へ」で次のセット':WSEC[u.sec][1],album:'セット練習'}}];
   // テーマ：案内のあとに会話の場面名（t:）
   if(u.sec==='th'&&u.did&&AUDIO.index['t:'+u.did])s.push(S(250),{key:'t:'+u.did,lang:'ja',phase:'テーマ'});
+  // 12/05a：新しく覚えるの前に「声に出して、まねして言ってみましょう」
+  if(u.sec==='nw'&&store.wset.mim!=='off'&&AUDIO.index['j:c-wsrep'])s.push(S(250),{key:'j:c-wsrep',lang:'ja',phase:'まねして言う'});
   s.push(S(u.sec==='ok'?700:400));return s;
 };
 WS.rebuild=keep=>{if(keep===true&&WS.units.length)return;const w=store.wset;WS.units=(w.items||[]).map(wsUnit).filter(Boolean);WS.unitIdx=Math.min(w.idx||0,Math.max(0,WS.units.length-1));};
@@ -7199,6 +7279,10 @@ function renderWs(v){
   ${setRow('テーマのあるセット','wsset','theme',[['3','3セットごと'],['0','入れない']],w.theme==='0'?'0':'3')}
   ${colRowHTML()}
   ${setRow('発音記号','ipaset','ipa',[['on','すべて'],['word','文はなし'],['off','なし']],ipaMode())}
+  ${setRow('文の強弱','strset','stress',[['on','表示する'],['off','表示しない']],stressOn()?'on':'off')}
+   ${setRow('まねして言う','wsset','mim',[['on','あり'],['off','なし']],store.wset.mim==='off'?'off':'on')}
+   ${setRow('まねする間','wsset','mimg',[['short','短め'],['mid','ふつう'],['long','長め']],store.wset.mimg||'mid')}
+   <p class="hint">「まねして言う」：新しく覚えるとき、英語のあとに、その文の長さに合わせた間をあけます。声に出してまねしてみましょう。6語以上の長いフレーズは、後ろから少しずつ（the station → from the station → 文全体）言えるようにします。運転中は、声に出すだけで大丈夫です。</p>
   <p class="hint">新しく覚えるものは、まだ聞いていないものを、教材ごとの「いまの段階」から選びます（単語は、アプリの会話によく出る順）。読み上げの回数・速さ・声は、聞き流しの設定と同じです。おさらいは「英→間→日」（まだ覚えはじめのもの）か「日→間→英」、確認は「日→間→英」で流れます。間のうちに意味や英語を思い出して、思い出せたら「次へ」を押してください。すぐ思い出せたものは次のおさらいが先に、時間がかかったものは早めになります。設定を変えたら、次に組むセットから変わります。</p>`;
   updWsBoard();wsMark();
 }
@@ -7217,10 +7301,11 @@ function updWsBoard(){
     const p=u.p,ds=dsOf(p.id),cur=PL.prog===P,ex=cur&&P.inEx&&p.xe,jp=cur&&((u.o&&u.o.pattern)||store.lt.pattern)==='jpe';
     const hide=jp&&(ex?(/の訳$/.test(P.phase)||P.phase==='英語で言ってみよう'):(P.phase==='日本語'||P.phase==='英語で言ってみよう'));
     setHTML(x+'Cat',esc(sn+'｜'+(SRCNAME[ds.id]||'')+'｜'+catName(ds,p.cat)));setHTML(x+'Who','');
-    setHTML(x+'En',hide?'<span style="opacity:.45">（'+(ex?'例文を':'')+'英語で言ってみよう）</span>':esc(ex?xtOf(p).en:p.en));
-    setHTML(x+'Ja',esc(ex?xtOf(p).ja:p.ja));setHTML(x+'Note',ex?esc(p.en)+(p.ipa&&ipaOn()?' '+ipaHTML(p,false):'')+esc(' ／ '+p.ja):(p.note&&!hide?esc(p.note):''));
+    const bk=cur&&P.cur&&P.cur.bk&&!ex?P.cur.bk:'';
+    setHTML(x+'En',hide?'<span style="opacity:.45">（'+(ex?'例文を':'')+'英語で言ってみよう）</span>':esc(bk||(ex?xtOf(p).en:p.en)));
+    setHTML(x+'Ja',esc(ex?xtOf(p).ja:p.ja));setHTML(x+'Note',bk?esc('後ろから少しずつ｜'+p.en):ex?esc(p.en)+(p.ipa&&ipaOn()?' '+ipaHTML(p,false):'')+esc(' ／ '+p.ja):(p.note&&!hide?esc(p.note):''));
     if(ex&&!hide)setHTML(x+'Ipa',sIpaH(xtOf(p).en));
-    if(!ex&&!hide)setHTML(x+'Ipa',ipaHTML(p,true));return;
+    if(!ex&&!hide)setHTML(x+'Ipa',bk?'':ipaHTML(p,true));return;
   }
   const d=u.d,l=P.line>=0?d.lines[P.line]:null,qt=qaText(d,P);
   setHTML(x+'Cat',esc(sn+'｜'+(tcatName(d.cat)?tcatName(d.cat)+'｜':'')+d.title));
@@ -8473,6 +8558,111 @@ function numSettingsHTML(P){
   return `<div class="settings"><p class="label">数字の設定</p>
     ${setRow('考える時間','numset','think',[[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(store.num.think)||3)}
     <p class="hint">男性の声 → 考える時間 → 女性の声 → 答え（日本語）→ もう一度、の順に流れます。13 と 30、15 と 50 のような聞きまちがえやすい数、値段・時刻・日付・電話番号の言い方に耳を慣らします。</p></div>`;
+}
+
+/* ===================== 12/05a：耳トレ：いろいろな声で聞き分け・カタカナ語との聞きくらべ ===================== */
+function earSubNav(sub){return segHTML('耳トレ','earsub','sub',[['red','音の変化 '+RED.length],['mp','聞き分け '+MPS.length],['hv','<span class="nb">いろいろな声</span> '+HVU.length],['kt','<span class="nb">カタカナ語</span> '+KTS.length],['pr','<span class="nb">発音のルール</span> '+PRU.length],['num','数字 '+NUMS.length]],sub);}
+/* いろいろな声で聞き分け（HVPT）：1つ目（男性）→ 2つ目（男性）→ 別の人の声で、どちらか1語 → 考える間（イヤホンの前へ＝1つ目・次へ＝2つ目）→ 答え。
+   声は、女性（f:）と4人（e:hv1〜4-語）から選ぶ。音のちがいごとの正答率を store.hv.sc に。順番「苦手を多めに」は、正答率の低い組を前に多めに */
+const HVC=['mc-lr','mc-bv','mc-th','mc-fh','mc-ssh','mc-i','mc-ae','mc-ee','mc-er','mc-o','mc-ng','mc-y','mc-fin','mc-ep'];
+const HVU=MPS.filter(u=>HVC.includes(u.cat)&&!u.sent).map(u=>Object.assign({},u,{id:'hv-'+u.id.slice(3),mp:u.id}));
+const HVCATS=MCATS.filter(c=>HVU.some(u=>u.cat===c.id));
+store.hv=Object.assign({scope:'all',order:'weak',pos:0,n:4,think:3,say:'on'},store.hv||{});
+if(!store.hv.sc||typeof store.hv.sc!=='object')store.hv.sc={};
+const hvVoices=w=>['f:mw-'+w,'e:hv1-'+w,'e:hv2-'+w,'e:hv3-'+w,'e:hv4-'+w].filter(k=>AUDIO.index[k]);
+function hvAcc(cat){const r=store.hv.sc[cat];return r&&r.n?r.ok/r.n:null;}
+function hvSteps(u,P){
+  const o=store.hv,a=u.a,b=u.b,cat=mcatName(u.cat),N=Math.max(1,Math.min(8,Number(o.n)||4)),think=(Number(o.think)||3)*1000,s=[];
+  const W='いろいろな声｜'+cat,d0={who:W,en:a.w+' ／ '+b.w,ja:a.ja+' ／ '+b.ja,ipaP:{ipa:a.ipa+' ／ '+b.ipa}},dx=(x,n)=>({who:W+'｜'+n,en:x.w,ja:x.ja,ipaP:{ipa:x.ipa}});
+  const i=P&&P.units?P.units.indexOf(u):-1;
+  if(i<=0&&AUDIO.index['j:c-hv'])s.push({key:'j:c-hv',lang:'ja',phase:'いろいろな声で聞き分け',dv:d0},S(600));
+  s.push({key:'e:'+a.hk,lang:'en',phase:'1つ目',dv:dx(a,'1つ目')},S(300),{key:'j:'+a.k,lang:'ja',phase:'1つ目',dv:dx(a,'1つ目')},S(700),
+    {key:'e:'+b.hk,lang:'en',phase:'2つ目',dv:dx(b,'2つ目')},S(300),{key:'j:'+b.k,lang:'ja',phase:'2つ目',dv:dx(b,'2つ目')},S(800));
+  let last='';
+  for(let n=0;n<N;n++){
+    const ans=Math.random()<0.5?1:2,x=ans===1?a:b,vs=hvVoices(x.w).filter(k=>k!==last),vk=vs.length?vs[Math.floor(Math.random()*vs.length)]:'f:'+x.hk;last=vk;
+    const ph=(n+1)+'/'+N,q={who:W+'｜'+ph,en:'1 '+a.w+' ／ 2 '+b.w,ja:'どっち？（前へ＝1つ目・次へ＝2つ目）'},r={who:W+'｜'+ph+'｜答え',en:x.w,ja:(ans===1?'1つ目':'2つ目')+'：'+x.ja,ipaP:{ipa:x.ipa}};
+    s.push({key:'e:'+a.hk,lang:'en',phase:ph+'｜1つ目',dv:q},S(350),{key:'e:'+b.hk,lang:'en',phase:ph+'｜2つ目',dv:q},S(650),
+      {key:vk,lang:'en',phase:ph+'｜どっち？',dv:q,hvx:1},{key:'s:'+think,phase:'どっち？（前へ＝1つ目・次へ＝2つ目）',dv:q,think:'hv',hv:{ans,cat:u.cat,id:u.id}},
+      {key:'j:pl-a',lang:'ja',phase:'答え',dv:r,hva:1},S(200),{key:'j:'+x.k,lang:'ja',phase:'答え',dv:r},S(250),{key:vk,lang:'en',phase:'答え',dv:r},S(700));
+  }
+  if(o.say!=='off'&&AUDIO.index['j:c-hvsay']){
+    s.push({key:'j:c-hvsay',lang:'ja',phase:'言い分けてみよう',dv:d0},S(300));
+    for(const x of [a,b])s.push({key:'e:'+x.hk,lang:'en',phase:'言い分けてみよう',dv:dx(x,'言い分け')},mimGap('e:'+x.hk,'まねして言う',{dv:dx(x,'言い分け')}));
+  }
+  s.push(S(600));
+  s[0].meta={title:a.w+' / '+b.w,artist:'いろいろな声で聞き分け',album:'耳トレ（いろいろな声）'};
+  return s;
+}
+const hvAccTxt=c=>{const a=hvAcc(c);return a==null?'':'・正答率'+Math.round(a*100)+'%';};
+const HVP=makeListProg('HVP','hv','hv','耳トレ｜いろいろな声','hv',()=>HVU,hvSteps,updDvBoard,P=>genListHTML(P,u=>({en:u.a.w+' ／ '+u.b.w,ja:u.a.ja+' ／ '+u.b.ja,ipa:ipaHTML({ipa:u.a.ipa+' ／ '+u.b.ipa},false),meta:mcatName(u.cat)+hvAccTxt(u.cat),s:(u.a.xe||'')+' '+(u.b.xe||'')})));
+HVP.unitText=u=>({who:'いろいろな声｜'+mcatName(u.cat),en:u.a.w+' ／ '+u.b.w,ja:u.a.ja+' ／ '+u.b.ja});
+HVP.pool=sc=>HVU.filter(u=>scopeOK(u,sc));
+{const rb=HVP.rebuild;HVP.rebuild=keep=>{
+  if(store.hv.order!=='weak'){rb(keep);return;}
+  const cur=HVP.units[HVP.unitIdx];
+  const pool=lvFree(()=>HVP.pool(store.hv.scope||'all')).map(u=>{const a=hvAcc(u.cat);return {u,k:Math.random()*(a==null?1.5:1+5*(1-a))};}).sort((x,y)=>y.k-x.k).map(x=>x.u);
+  lvPost(HVP,pool,keep,cur);};}
+/* いまが「どっち？」の声〜考える間か（答えが流れる前まで） */
+function hvThink(){
+  const S_=PL.S;if(PL.prog!==HVP||!S_||PL.ri<0||PL.cont||PL.det)return null;
+  const r=S_.recs[PL.ri];if(!r)return null;const t=el.currentTime,segs=r.segs||[];
+  for(let i=0;i<segs.length;i++){const g=segs[i];if(g.st.think!=='hv')continue;
+    const ans=segs.slice(i+1).find(x=>x.st.hva),x0=segs.slice(0,i).reverse().find(x=>x.st.hvx),t0=x0?x0.start:g.start;
+    if(ans&&t>=t0-0.05&&t<ans.start-0.05)return {g,ans};}
+  return null;
+}
+function hvAnswer(n){
+  const h=hvThink();if(!h){toast('「どっち？」の声のあとに押してください');return false;}
+  const v=h.g.st.hv;if(h.g.st.hvDone)return true;h.g.st.hvDone=true;
+  const ok=n===v.ans,o=store.hv,c=o.sc[v.cat]||(o.sc[v.cat]={n:0,ok:0});c.n++;if(ok)c.ok++;
+  const w=o.w||(o.w={}),r=w[v.id]||(w[v.id]={n:0,ok:0});r.n++;if(ok)r.ok++;save();
+  toast(ok?'せいかい！':'ざんねん… '+(v.ans===1?'1つ目':'2つ目')+'でした');
+  const live=PL.playing&&!el.paused,cu=live?sxCue(ok?'hvok':'hvng'):null;PL.det=null;
+  if(cu)sxDet([cu],h.ans.start);else sxGo(h.ans.start);
+  updHvStats();return true;
+}
+function hvStatsHTML(){
+  const rows=HVCATS.map(c=>{const r=store.hv.sc[c.id],a=r&&r.n?Math.round(r.ok/r.n*100):null;return `<tr><th>${esc(c.name)}</th><td>${a==null?'—':a+'%'}</td><td>${r&&r.n?r.n+'問':''}</td></tr>`;}).join('');
+  return `<div id="hvStat"><p class="label">音のちがいごとの正答率</p><table class="hvtab">${rows}</table></div>`;
+}
+function updHvStats(){const e=document.getElementById('hvStat');if(e)e.outerHTML=hvStatsHTML();}
+function hvSettingsHTML(P){
+  const o=store.hv;return `<div class="settings"><p class="label">聞き方</p>
+    ${setRow('1組の問題','hvset','n',[[3,'3問'],[4,'4問'],[6,'6問']],Number(o.n)||4)}
+    ${setRow('考える時間','hvset','think',[[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(o.think)||3)}
+    ${setRow('言い分け','hvset','say',[['on','あり'],['off','なし']],o.say==='off'?'off':'on')}
+    ${speedRows('ear')}
+    <p class="label">範囲と順番</p>${lvRow(P)}${listScopeChips(P,HVCATS)}
+    ${setRow('順番','order','order',[['weak','苦手を多めに'],['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
+    <p class="hint">「どっち？」の声から答えが流れるまでのあいだに、イヤホンの「前へ」（1つ目）か「次へ」（2つ目）を押してください。合っていれば「せいかい」、ちがえば「ざんねん」が流れて、すぐに答えになります。押さなくても、そのまま答えが流れます（そのときは正答率に入れません）。「苦手を多めに」では、正答率の低い音のちがいが前に多めに出ます。</p>
+    ${hvStatsHTML()}</div>`;
+}
+/* カタカナ語との聞きくらべ：カタカナ（日本語の声）→ 英語（男性）→ 英語（女性）→ ちがいの説明 → 英語 → まねして言う */
+const KTS=((DATA.kt)||[]).map(x=>Object.assign({},x,{id:x.k,w:x.id}));
+const KTTYP=[{id:'強弱',name:'強く読むところ'},{id:'母音',name:'よけいな母音'},{id:'音',name:'カタカナにない音'}];
+const ktTypName=u=>u.typ.map(t=>(KTTYP.find(x=>x.id===t)||{}).name||t).join('・');
+store.kt=Object.assign({scope:'all',order:'seq',pos:0},store.kt||{});
+function ktSteps(u,P){
+  const W='カタカナ語｜'+ktTypName(u),hp=BYID[u.w]||{ipa:u.ipa},s=[];
+  const dk={who:W,en:'（カタカナでは）',ja:u.kana},de={who:W,en:u.en,ja:u.kana+'　'+u.ja,ipaP:hp},dx={who:W+'｜ちがい',en:u.en,ja:u.x,ipaP:hp};
+  const i=P&&P.units?P.units.indexOf(u):-1,ef=AUDIO.index['f:'+u.w]?'f:'+u.w:'e:'+u.w;
+  if(i<=0&&AUDIO.index['j:c-kt'])s.push({key:'j:c-kt',lang:'ja',phase:'カタカナ語との聞きくらべ',dv:de},S(600));
+  s.push({key:'j:'+u.k,lang:'ja',phase:'カタカナ',dv:dk},S(700),{key:'e:'+u.w,lang:'en',phase:'英語',dv:de},S(700),{key:ef,lang:'en',phase:'英語（もう一度）',dv:de},S(600),
+    {key:'j:'+u.k+'x',lang:'ja',phase:'ちがい',dv:dx},S(500),{key:'e:'+u.w,lang:'en',phase:'まねして言ってみよう',dv:de},mimGap('e:'+u.w,'まねして言ってみよう',{dv:de}),S(300));
+  s[0].meta={title:u.en,artist:u.kana,album:'耳トレ（カタカナ語）'};
+  return s;
+}
+const KTP=makeListProg('KTP','kt','kt','耳トレ｜カタカナ語','kt',()=>KTS,ktSteps,updDvBoard,P=>genListHTML(P,u=>({en:u.en,ja:u.kana+'　'+u.ja,ipa:ipaHTML(BYID[u.w]||{ipa:u.ipa},false),meta:ktTypName(u),s:u.kana+' '+u.x})));
+KTP.unitText=u=>({who:'カタカナ語｜'+ktTypName(u),en:u.en,ja:u.kana+'　'+u.ja});
+KTP.pool=sc=>KTS.filter(u=>sc==='fav'||sc==='review'||sc==='unheard'||sc==='all'||!sc?scopeOK(u,sc||'all'):lvOK(u)&&u.typ.includes(sc));
+function ktSettingsHTML(P){
+  return `<div class="settings"><p class="label">聞き方</p>
+    ${setRow('まねする間','wsset','mimg',[['short','短め'],['mid','ふつう'],['long','長め']],store.wset.mimg||'mid')}
+    ${speedRows('ear')}
+    <p class="label">範囲と順番</p>${lvRow(P)}${listScopeChips(P,KTTYP)}
+    ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
+    <p class="hint">カタカナの言い方を先に聞いてから英語を聞くと、ちがいがはっきりします。説明のあとにもう一度英語が流れるので、間のうちにまねして言ってみてください。「まねする間」はセット練習の「まねして言う」と共通です。</p></div>`;
 }
 
 /* 全体検索のシート */
