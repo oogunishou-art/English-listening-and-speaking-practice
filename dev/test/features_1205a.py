@@ -31,6 +31,7 @@ async def features(index):
             ctx, pg, errs = await open_page(b, 9351, vp=(390, 844))
             ev = pg.evaluate
             # 1 文の強弱
+            await ev("(()=>{store.settings.rcmark='off';store.settings.kara='off';})()")   # 12/06a：音の変化の印・カラオケ表示の span を外して、強弱だけを見る
             r = await ev("""(()=>{const f=t=>{const d=document.createElement('div');d.innerHTML=enHTML(t);return [...d.children].map(e=>e.className==='wk'?e.textContent.toLowerCase():e.className==='sw'?e.textContent.toUpperCase():e.className).join(' ');};
               return ['Could you take me to the airport?','Where are you from?','I have a car.','Would you like tea or coffee?','There is a cat on the bed.','What time does the last train leave?','Thank you.','I can’t find it.'].map(f);})()""")
             for x in r: print('   ', x)
@@ -103,8 +104,8 @@ async def features(index):
                 f"4 カタカナ → 英語 → 英語 → ちがいの説明 → まねして言う。種類（強弱・母音・音）で選べる {r['typ']}")
             # 5 新しい組・読みの作り直し
             r = await ev("""(()=>{const f=MCATS.filter(c=>c.id==='mc-fin'||c.id==='mc-ep').map(c=>MPS.filter(u=>u.cat===c.id).length);
-              const keys=[];MPS.slice(-42).forEach(u=>[u.a,u.b].forEach(x=>keys.push('e:'+x.hk,'f:'+x.hk,'j:'+x.k,'j:'+x.k+'x')));
-              return [MPS.length,f,keys.filter(k=>!AUDIO.index[k]).length,mpSteps(MPS[MPS.length-1],MPP).filter(x=>!x.key.startsWith('s:')&&!AUDIO.index[x.key]).length];})()""")
+              const keys=[];MPS.filter(u=>{const n=+u.id.slice(3);return n>=104&&n<=145;}).forEach(u=>[u.a,u.b].forEach(x=>keys.push('e:'+x.hk,'f:'+x.hk,'j:'+x.k,'j:'+x.k+'x')));
+              return [MPS.length,f,keys.filter(k=>!AUDIO.index[k]).length,mpSteps(MPID['mp-145'],MPP).filter(x=>!x.key.startsWith('s:')&&!AUDIO.index[x.key]).length];})()""")
             chk(r[0] >= 145 and r[1][0] >= 6 and r[1][1] >= 6 and r[2] == 0 and r[3] == 0, f'5 聞き分けの新しい組（全{r[0]}組・語末の音{r[1][0]}・よけいな母音{r[1][1]}）の音声がそろっている')
             r = await ev(f"""({json.dumps(JFIX)}).map(k=>{{const i=AUDIO.index[k];return i?AUDIO.packs[i[0]].file:null;}})""")
             chk(all(x and '20261205a' in x for x in r), f'5 読みを直した日本語の音声が、新しいファイルの音声にさしかわっている {r}')
