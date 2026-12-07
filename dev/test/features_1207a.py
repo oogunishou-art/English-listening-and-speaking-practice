@@ -36,7 +36,8 @@ function audit(P,box){
   S.forEach((u,ui)=>{P.unitIdx=ui;PL.prog=P;PL.playing=true;try{P.onUnit&&P.onUnit(P);}catch(e){errs.push(P.name+' onUnit '+e);}
     let st0=[];try{st0=lvFree(()=>P.build(u))||[];}catch(e){errs.push(P.name+' build '+e);return;}
     for(const st of st0){if(st.lang!=='en'||!st.key||st.key.startsWith('s:')||st.cue||!AUDIO.index[st.key])continue;
-      const a=wtOf(st.key);if(!a||a.length<2||(st.dv&&st.dv.mask))continue;
+      let a=wtOf(st.key);if(a&&st.wn>0&&st.wn<a.length)a=a.slice(0,st.wn);   // 12/07b：つなげて聞く（区切りまで）は wn 語まで
+      if(!a||a.length<2||(st.dv&&st.dv.mask))continue;
       PL.cst=st;if(st.phase!==undefined)PL.pst=st;PL.segs=[{st,start:0,clip:true}];PL.segIdx=0;
       try{P.onStep&&P.onStep(st,P);}catch(e){errs.push(P.name+' onStep '+e);continue;}
       const b=document.getElementById(box);

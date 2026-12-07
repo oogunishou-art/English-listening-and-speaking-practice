@@ -31,7 +31,8 @@ async def features(index):
             chk(r['i'] >= 150 and r['s'] >= 200 and r['c'] == 7 and r['tab'], f"1 ブロック {r['i']}個・組み合わせた文 {r['s']}本・7分類・タブ")
             chk(r['nmiss'] == 0 and r['linked'] >= r['i'] * 0.95 and r['pk'] >= r['parts'] * 0.97, f"1 音声がそろっている（かたまり・文・区切ったかたまり {r['pk']}/{r['parts']}）・例文のあるかたまり {r['linked']}")
             r = await ev("""(()=>{go('blk');const out={};for(const [k,n,P] of BLSUB){store.blk.sub=k;render();out[k]=[!!document.getElementById(P.pfx+'En'),document.querySelectorAll('[data-act=bksub]').length,P.units.length];}store.blk.sub='deck';render();return out;})()""")
-            chk(all(v[0] and v[1] == 5 and v[2] > 0 for v in r.values()), f'1 ブロックの画面：5つの練習それぞれにボード・一覧 {r}')
+            # 12/07b に「つなげて聞く」を足して6つ（ボタンの数は BLSUB の数）
+            chk(all(v[0] and v[1] == len(r) and v[2] > 0 for v in r.values()) and len(r) >= 5, f'1 ブロックの画面：練習それぞれにボード・一覧 {r}')
             r = await ev("""(()=>{const u=BLI.find(x=>(BL2S[x.id]||[]).length>=2);store.blk.ex=2;const s=blkSteps(u,BLD),k=s.map(x=>x.key).filter(x=>!x.startsWith('s:')&&!x.startsWith('j:c-'));
               const x=BLS.find(y=>y.parts.length>=3&&y.big.length&&AUDIO.index['e:'+y.id+'-g0']),z=bzSteps(x,BLZ),zk=z.map(q=>q.key).filter(q=>!q.startsWith('s:'));
               const l=blLsSteps(x,BLL),y=blSySteps(x,BLY),rh=blRhSteps(x,BLR);
