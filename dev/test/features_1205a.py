@@ -148,12 +148,13 @@ async def update(pubdir):
                 else: shutil.copy(q, d)
             U = json.load(open(os.path.join(pubdir, 'update.json'))); newv = U['appv']
             newp = [x['file'] for x in U['packs'] if x['file'] not in await ev("AUDIO.packs.map(p=>p.file)")]
-            addB = sum(x['size'] for x in U['packs'] if x['file'] in newp); dataB = sum(x['size'] for x in U['files'])
+            # 端末にある前の版の ge-data・ge-audio は数えない（12/07a：音声の目次が変わらない版もある）
+            addB = sum(x['size'] for x in U['packs'] if x['file'] in newp); dataB = sum(x['size'] for x in U['files'] if x['file'] not in files_of(old))
             await ev("checkUpdate(true)"); await pg.wait_for_selector('#netDlg[open]', timeout=15000)
             t = await ev("document.getElementById('netBody').innerText")
             m = re.search(r'合計 約([\d.]+)MB', t); mb = float(m.group(1)) if m else 0
             want = (U['code'] + dataB + addB) / 1e6
-            chk(abs(mb - want) < 1.0 and '教材データ' in t and '新しい音声' in t, f'6 更新の確認：合計 約{mb}MB（ページ＋教材データ＋新しい音声 約{want:.1f}MB）{t[:80]!r}')
+            chk(abs(mb - want) < 1.0 and '教材データ' in t and (('＋新しい音声 約' in t) == bool(newp)), f'6 更新の確認：合計 約{mb}MB（ページ＋教材データ＋新しい音声 約{want:.1f}MB）{t[:80]!r}')
             binr.clear(); await pg.click('#netDlg [data-net="yes"]')
             await pg.wait_for_function(f"typeof APPV!=='undefined'&&APPV==='{newv}'&&typeof A!=='undefined'&&A.ready", timeout=300000)
             got = sorted(x for x in set(binr) if x.endswith('.bin'))

@@ -77,7 +77,7 @@ async def features(index):
             chk(r['sc'][0] == 'j:' + r['q'] + 'sc' and r['s2'] == 'j:' + r['q'] + 'sc' and all(x in r['pat'] for x in ('slow', 'kend', 'wjx', 'scene')), f"2・16 場面→英語2回・場面のひとこと {r['sc'][:3]}")
             # ---------- 3 カラオケ・4 リズム ----------
             r = await ev("""(()=>({n:Object.keys(DATA.wt||{}).length,ph:DS.base.phrases.filter(p=>DATA.wt['e:'+p.id]).length,bs:BLS.filter(s=>DATA.wt['e:'+s.id]).length,
-              ok:Object.entries(DATA.wt).slice(0,400).every(([k,v])=>{const t=(textOfKey(k)||{}).en||(BSID[k.slice(2)]||{}).en||(BLID[k.slice(2)]||{}).en;return !t||String(v).split(',').length===t.split(/\\s+/).filter(Boolean).length;})}))()""")
+              ok:Object.entries(DATA.wt).slice(0,400).every(([k,v])=>{const t=(textOfKey(k)||{}).en||(BSID[k.slice(2)]||{}).en||(BLID[k.slice(2)]||{}).en;const a=wtOf(k);return !t||(a&&(a.length===kgToks(t).length||kgCands({key:k}).some(x=>kgToks(x).length===a.length)));})}))()""")   # 12/07a から時刻の形が変わったので wtOf で読む
             chk(r['n'] > 5000 and r['ph'] > 2500 and r['bs'] > 200 and r['ok'], f"3 語ごとの時刻（フレーズ {r['ph']}・ブロックの文 {r['bs']}・語の数が英文と同じ）")
             await ev("""(()=>{store.settings.kara='on';store.lt.pattern='e';store.lt.rep=1;store.lt.scene='off';go('listen');store.ls.sub='phrase';render();const P=LT;P.unitIdx=P.units.findIndex(p=>DATA.wt['e:'+p.id]&&p.en.split(' ').length>=6);startProg(P);})()""")
             got = None

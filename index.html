@@ -1147,6 +1147,7 @@ button.fitw{cursor:pointer}
 .rj::after{content:"";position:absolute;left:-.32em;right:-.32em;bottom:-.04em;height:.3em;border:2px solid color-mix(in srgb,var(--sky) 75%,transparent);border-top:0;border-radius:0 0 1em 1em;pointer-events:none}
 .rw{text-decoration:underline dotted color-mix(in srgb,var(--sky) 80%,transparent);text-decoration-thickness:2px;text-underline-offset:4px}
 .kgd{opacity:.55}
+.board-ja .qaq{display:inline-block;margin-top:4px;font-size:.85em;opacity:.75}
 .kgc{color:var(--sky);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIpa,body.veilen .board-ja,body.veilen .dv-ja{filter:blur(7px);opacity:.35;transition:filter .2s,opacity .2s}
 .rclist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -1297,13 +1298,13 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 <dialog id="slpDlg" class="sheetdlg" aria-label="おやすみタイマー"><div class="sheet" id="slpBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="ge-data-12eb2973.js"></script>
+<script src="ge-data-6fdf1833.js"></script>
 <script src="ge-audio-36c33438.js"></script>
 <script>
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-06b';
+const APPV='2026-12-07a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -2777,8 +2778,8 @@ function sxSeg(t){
     const st=s[i].st;
     if(st.opt){if(!PL.optReq&&!PL.det){sxGo(s[i].end+0.005);return;}PL.optReq=0;}
     PL.cst=st;if(st.phase!==undefined)PL.pst=st;document.body.classList.toggle('veilja',!!st.veil);document.body.classList.toggle('veilen',!!st.hideEn);
-    try{kgEnter(s[i],t);}catch(e){}
     if(pr.onStep)pr.onStep(st,pr);
+    try{kgEnter(s[i],t);}catch(e){}   // 12/07a：ボードを書きかえてから
     if(st.meta)setMeta(st.meta);else if(jumped&&s[j].st.meta)setMeta(s[j].st.meta);
     lockMeta(pr,s[j].st);
   }
@@ -3049,7 +3050,9 @@ function quizSteps(id,P){
 function qaText(d,P){
   if(P.line!==-2||!DATA.cq||!DATA.cq[d.id])return null;
   const c=DATA.cq[d.id];
-  return {who:'確認クイズ',en:esc(c.q),ja:P.qa==='a'?esc(c.a)+'<br>'+esc(c.aj):''};
+  // 答えのあいだは、答えの英文を大きく（カラオケ表示の色がつく）。質問は下に小さく
+  if(P.qa==='a')return {who:'確認クイズ｜答え',en:esc(c.a),ja:esc(c.aj)+'<br><span class="qaq">質問：'+esc(c.q)+'</span>'};
+  return {who:'確認クイズ',en:esc(c.q),ja:''};
 }
 function makePhraseProg(name,ds,stKey,pfx,label){
   const P={name,kind:'phrase',ds,stKey,pfx,label,units:[],unitIdx:0,loop:true,steps:[],phase:''};
@@ -3899,7 +3902,8 @@ function gramSteps(g){
     const pi=g.seg.findIndex(x=>x[0]==='p'),seg=dro?g.seg.slice(0,Math.max(0,pi)):g.seg;
     seg.forEach((x,i)=>{
       if(x[0]==='p'){s.push(S(700));ph='説明';return;}
-      const st={key:(x[0]==='ja'?'j:':'e:')+x[1],lang:x[0],phase:ph,part:'exp',dv:dvE};
+      // 12/07a：説明の中の英語は、流れているあいだボードにその英語を出す（カラオケ表示の色がつく）
+      const xe=x[0]==='en'&&DATA.wtx&&DATA.wtx['e:'+x[1]],st={key:(x[0]==='ja'?'j:':'e:')+x[1],lang:x[0],phase:ph,part:'exp',dv:xe?Object.assign({},dvE,{en:xe,note:g.pat}):dvE};
       s.push(st);if(i<seg.length-1&&seg[i+1][0]!=='p')s.push(S(x[0]===seg[i+1][0]?250:120));
     });
   }else{
@@ -3951,6 +3955,7 @@ function updGramBoard(P){
   const p=st&&st.part,it=st&&st.x;
   if(it&&(p==='ex'||p==='qa')){setHTML(x+'En',esc(it.en));setHTML(x+'Ja',esc(it.ja));setHTML(x+'Note',esc(g.title));return;}
   if(it&&p==='q'){setHTML(x+'En','<span style="opacity:.45">（英語で言ってみよう）</span>');setHTML(x+'Ja',esc(it.ja));setHTML(x+'Note',esc(g.title));return;}
+  if(st&&p==='exp'&&st.dv&&st.dv.en&&st.dv.note===g.pat){setHTML(x+'En',esc(st.dv.en));setHTML(x+'Ja','<b>'+esc(g.title)+'</b>');setHTML(x+'Note',esc(g.pat));return;}
   setHTML(x+'En',esc(g.pat));setHTML(x+'Ja','<b>'+esc(g.title)+'</b>');setHTML(x+'Note',esc(g.exp));
 }
 function gramListHTML(P){
@@ -4086,7 +4091,9 @@ function segSteps(seg,dv,phase){
   const s=[];
   seg.forEach((x,i)=>{
     if(x[0]==='p'){s.push(S(600));return;}
-    s.push({key:(x[0]==='ja'?'j:':'e:')+x[1],lang:x[0],phase,dv,gb:true,seg:true});
+    // 12/07a：説明の中の英語がボードの英文にないときは、流れているあいだその英語を出す（カラオケ表示の色がつく）
+    const t=x[0]==='en'&&DATA.wtx&&DATA.wtx['e:'+x[1]],has=t&&(' '+kgToks(dv&&dv.en).join(' ')+' ').includes(' '+kgToks(t).join(' ')+' ');
+    s.push({key:(x[0]==='ja'?'j:':'e:')+x[1],lang:x[0],phase,dv:t&&!has?Object.assign({},dv,{en:t,note:[dv&&dv.en,dv&&dv.note].filter(Boolean).join('　')}):dv,gb:true,seg:true});
     if(i<seg.length-1&&seg[i+1][0]!=='p')s.push(S(x[0]===seg[i+1][0]?250:120));
   });
   return s;
@@ -4711,7 +4718,7 @@ function talkSettingsHTML(P){
 }
 function linesHTML(d,pfx,curLine){
   return `<ol class="lines ${store.tk.hideEn?'hide-en':''} ${store.tk.showJa?'':'no-ja'}">${d.lines.map((l,i)=>
-    `<li><button class="line ${l.sp==='you'?'me':''} ${curLine===i?'now':''}" data-act="tline" data-did="${d.id}" data-arg="${i}" data-pfx="${pfx}" id="${pfx}ln${i}" data-need-audio><span class="who">${l.sp==='you'?'あなた':ROLE[l.sp]}</span><span><span class="en" lang="en">${esc(l.en)}</span><span class="ja">${esc(l.ja)}</span></span></button></li>`).join('')}</ol>`;
+    `<li><button class="line ${l.sp==='you'?'me':''} ${curLine===i?'now':''}" data-act="tline" data-did="${d.id}" data-arg="${i}" data-pfx="${pfx}" id="${pfx}ln${i}" data-need-audio><span class="who">${l.sp==='you'?'あなた':ROLE[l.sp]}</span><span><span class="en kgt" lang="en">${kgSpans(l.en)}</span><span class="ja">${esc(l.ja)}</span></span></button></li>`).join('')}</ol>`;
 }
 function renderTalkScript(P){
   const box=document.getElementById(P.pfx+'Script');const d=P.units[P.unitIdx];if(!box||!d)return;
@@ -6132,7 +6139,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
-  {v:'2026-12-06b',d:'12月6日',t:'構文コース（よく使う構文116を、頭のかたまりと言いかえで）',s:'新しい画面「構文コース」：I want to 〜・Could you 〜? のような、会話でよく使う構文（文の頭）116個を、ステップ1「基本の50」から順に覚えます。1つの構文は約2分で、日本語の説明 → 頭のかたまり（ブロックとして、ひと息で）→ まねして言う → 会話での聞こえ方（I wanna・I’m gonna など）→ 例文（頭のかたまりに色がつきます）→ 言いかえ（ていねいに・くだけて・似た言い方・強めに・やわらかく）→ 日本語を聞いて言ってみる の順に流れます。聞き終えた構文は「済み」になり、セット練習のおさらいにも入ります。日本語の説明を聞いて頭だけを言う「頭の早押し」も。一覧では、同じ働きのほかの言い方（言いかえ）も見られます。型で覚えるに、足りなかった31の型（I need to・I hope・I don’t know など）を足しました。',w:'構文コース',go:'tab:kb'},
+  {v:'2026-12-07a',d:'12月7日',t:'カラオケ表示（読んでいる語に色）を、1語だけのもの以外のすべての英語に',s:'英語が流れているあいだ、画面の英文の読んでいる語に色がつく表示（カラオケ表示）が、これまでは一部の英文（フレーズ・ブロック・構文など）だけでした。1語だけのもの（単語など）を除く、すべての英文で色がつくようにしました。セット練習・会話・例文・よく使う組み合わせ・女性やいろいろな人の声・長めのリスニング・自然な会話・耳トレ・練習・文法・型で覚える・構文コースなど、どこで流しても同じです。○ や × の印がついた文、「A → B」のように並べた表示、後ろから少しずつ・区切ったかたまりでも、流れている部分に色がつきます。ドライブモードの大きな英文にも。',w:'セット練習',go:'tab:ws'},
   {v:'2026-12-06a',d:'12月6日',t:'ブロック（音のかたまり）で聞く・話す練習ほか',s:'新しい画面「ブロック」：I’m gonna（アイムガナ）・pick it up（ピキラップ）のような音のかたまり157個を覚え、かたまりを組み合わせた文225本で「区切って聞く（小さいかたまりから文全体へ）」「組み合わせを聞き取る」「組み合わせて言う」「リズムで言う（強く読む語で拍の音）」の練習ができます。セット練習の新しく覚えるものと仕上げにも、ブロックが入ります。英語が流れているあいだ、画面の英文の読んでいる語に色がつき（カラオケ表示）、音がつながる・消えるところに印が出ます（英文を押すと説明）。流し方に「だんだん速く（0.5→0.75→1.0）」「4回で聞く」「2回→例文」「場面→英語2回」。型で覚えるに40の型と「つなぎ・反応」、差し替えノック（日本語→カウント→英語）、場面のひとこと。練習に「1文を広げる」、言いかえに「くだけた⇔ていねい」、文法に「まぎらわしい表現と答え方」、耳トレに音の変化6種類と「文の頭の弱い音」、クイズに「キーワード」（強い語を拾う）。ホームに「今日の長さ（疲れた日3分・ふつう15分・しっかり25分＋休けい）」と、夜は「寝る前のふり返り」、朝は「朝の確認」。',w:'ブロック',go:'tab:blk'},
   {v:'2026-12-05a',d:'12月5日',t:'発音の練習：まねして言う・いろいろな声・カタカナ語・文の強弱',s:'セット練習の「新しく覚える」で、英語のあとに文の長さに合わせた「まねして言う」間をあけるようにしました。6語以上の長いフレーズは、後ろから少しずつ（the station → from the station → 文全体）言えるようにします。耳トレに「いろいろな声」（聞き分けにくい2語を何人もの声で聞き、どちらかをイヤホンの前へ・次へで答える。音のちがいごとの正答率つき）と「カタカナ語」（カタカナの言い方と英語の言い方の聞きくらべ）を足しました。画面の英文は、強く読む語を太く、弱く読む語を小さく表示し、疑問文の最後に上げ下げ（↗↘）を出します（設定の「文の強弱」）。聞き分けに「語末の音」「よけいな母音」など42組を足しました。日本語の音声で、漢字の読みまちがい（「空」を「そら」と読むなど）を直しました。',w:'耳トレ',go:'tab:listen'},
   {v:'2026-12-02a',d:'12月2日',t:'組み合わせ・句動詞・雑談を増やし、通勤コースとおまかせをセット練習に',s:'よく使う組み合わせを約1,000語ぶん（約5,000組）、日常の句動詞を約200、雑談と相づちを約200文（仕事・家族・体調・スポーツ・映画と音楽・季節の雑談と、ほめる・気づかう相づちの8分類を新しく）足しました。通勤コースと今日のおまかせは、時間に入るだけセット練習を続けて流すようになりました（通勤時間はセット練習の画面で）。聞き流しは、好きなものを自由に聞く場所です。セットの終わりの声は「知らせる声」の設定（ふだんは英語）で流れ、「覚えた」になった数も知らせます。セット練習の画面に、週ごとの思い出せた率と覚えた数のグラフ。ちょうどいい会話の前に、知らないかもしれない語を2〜5つ先に流します。更新のとき、コードだけを直した版は通信が約1MBで済むようになりました。',w:'セット練習',go:'tab:ws'},
@@ -8493,7 +8500,8 @@ function cxFind(p){
 }
 function cxHL(en,p){
   const toks=cxParts(p),fs=toks.length?cxForms(toks[0],toks.length===1?p.pos:'動詞'):new Set();toks.slice(1).forEach(w=>{if(!CXPH.has(w))fs.add(w);});
-  return String(en).split(/([A-Za-z]+(?:[’'][A-Za-z]+)*)/).map((x,i)=>i%2&&fs.has(x.toLowerCase().replace(/’/g,"'"))?'<b>'+esc(x)+'</b>':esc(x)).join('');
+  // 12/07a：語ごとの span（カラオケ表示）の中で、その語を太字に
+  return kgSpans(en,w=>w.split(/([A-Za-z]+(?:[’'][A-Za-z]+)*)/).map((x,i)=>i%2&&fs.has(x.toLowerCase().replace(/’/g,"'"))?'<b>'+esc(x)+'</b>':esc(x)).join(''));
 }
 function cxKey(k){const m=k.match(/^(d\d+)-(\d+)$/);return m?dlgKey(m[1],Number(m[2])):voiceKeyFor(k);}
 const CX={name:'CX',kind:'cx',pfx:'cx',label:'この語が出てくる文',units:[],unitIdx:0,loop:false,steps:[],phase:'',cur:null,noLast:true,word:'',pid:''};
@@ -8516,7 +8524,7 @@ function cxOpen(p){
   b.innerHTML=`<div class="sheet-head"><h2>「${esc(p.en)}」が出てくる文</h2><button class="link" data-xact="close">閉じる</button></div>
     ${r.length?`<p class="hint">${r.length>=40?'たくさんあるので、難易度の近いものから40':r.length}文。フレーズ・会話・例文などから集めました。▶で1文ずつ聞けます。「まとめて流す」は 英語→日本語→英語 の順に続けて流します（この画面を閉じても流れます）。</p>
     <div class="cxnow"><button class="cxgo" id="cxGo" data-xact="go" aria-label="まとめて流す" data-need-audio>${ICON.play(22)}</button><div><b>まとめて流す（${r.length}文）</b><small id="cxPhase"></small></div></div>
-    <ul class="cxlist">${r.map((s,i)=>`<li data-i="${i}"><button class="cxsay" data-xact="say" data-arg="${esc(cxKey(s.k))}" aria-label="英語を聞く" data-need-audio>${ICON.play(16)}</button><div><p lang="en">${cxHL(s.en,p)}</p><p class="ja">${esc(s.ja)}</p><small>${esc(s.src)}</small></div></li>`).join('')}</ul>`
+    <ul class="cxlist">${r.map((s,i)=>`<li data-i="${i}"><button class="cxsay" data-xact="say" data-arg="${esc(cxKey(s.k))}" aria-label="英語を聞く" data-need-audio>${ICON.play(16)}</button><div><p lang="en" class="kgt">${cxHL(s.en,p)}</p><p class="ja">${esc(s.ja)}</p><small>${esc(s.src)}</small></div></li>`).join('')}</ul>`
     :'<p class="hint">この語が出てくる文は、まだほかの教材にありません。</p>'}`;
   if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
   cxMark();updLoad();
@@ -9019,28 +9027,65 @@ Object.assign(ACT,{
 });
 
 /* ---------- カラオケ表示（いま読んでいる語に色）・リズムの音 ---------- */
-const KG={g:null,raf:0,last:'',ac:null,nodes:[]};
+const KG={g:null,raf:0,last:'',ac:null,nodes:[],pn:[]};
 function kgOn(){return store.settings.kara!=='off';}
 function rcOn(){return store.settings.rcmark!=='off';}
 const WTC={};
-function wtOf(k){if(!k||!DATA.wt)return null;if(WTC[k])return WTC[k];const v=DATA.wt[k];if(!v)return null;const a=String(v).split(',').map(Number);WTC[k]=a;return a;}
+/* 語ごとの始まり（10ミリ秒）。12/07a から、前の語との差を36進数2けたずつつないだ文字列（前の形「0,15,31」も読める） */
+function wtOf(k){if(!k||!DATA.wt)return null;if(WTC[k])return WTC[k];const v=DATA.wt[k];if(v==null||v==='')return null;let a;const s=String(v);
+  if(/,/.test(s)||typeof v==='number')a=s.split(',').map(Number);else{a=[];let c=0;for(let i=0;i+1<s.length;i+=2){c+=parseInt(s.substr(i,2),36);a.push(c);}}
+  WTC[k]=a;return a;}
 const kgNorm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9]/g,'');
 function kgText(st){if(!st)return '';if(st.dv&&st.dv.parts)return st.dv.parts.map(p=>p.t).join(' ');const k=st.key,b=k.slice(2);
   if(st.dv&&st.dv.en&&!st.dv.mask)return st.dv.en;if(BSID[b])return BSID[b].en;if(BLID[b])return BLID[b].en;const t=textOfKey(k);return t&&t.en||'';}
+/* 12/07a：流れている音声の語を、ボードの英文の中から探す（記号だけの語・前後の語・○×などの印があってもよい。区切ったかたまり・後ろから少しずつにも） */
+const kgToks=t=>String(t==null?'':t).split(/\s+/).map(kgNorm).filter(Boolean);
+function kgCands(st){
+  const c=[],k=st.key||'',b=k.slice(2),d=st.dv,add=t=>{if(t&&typeof t==='string'&&!c.includes(t))c.push(t);};
+  if(st.kgt)add(st.kgt);if(st.bk)add(st.bk);
+  if(d&&d.parts&&d.parts.length){const c0=Array.isArray(d.cur)?d.cur:typeof d.cur==='number'&&d.cur>=0?[d.cur]:null;
+    if(c0&&k!=='e:'+(d.id||''))add(d.parts.slice(Math.min(...c0),Math.max(...c0)+1).map(p=>p.t).join(' '));add(d.parts.map(p=>p.t).join(' '));}
+  if(d&&d.en&&!d.mask)add(d.en);
+  if(BSID[b])add(BSID[b].en);if(BLID[b])add(BLID[b].en);
+  const t=textOfKey(k);if(t&&t.en)add(t.en);
+  if(DATA.wtx&&DATA.wtx[k])add(DATA.wtx[k]);
+  // 「A → B」「A ／ B」のように並べた表示は、それぞれも候補に（「1 light」の番号は読まないので除く）
+  c.slice().forEach(t=>{if(KGSEP.test(t))t.split(KGSEP).forEach(x=>add(x.replace(/^\d+\s+(?=[A-Za-z])/,'')));});
+  // 強く読む語を大文字にした文（I WANT to GO …）：大文字の語だけを読む音声もある
+  c.slice().forEach(t=>{const w=t.split(/\s+/),u=w.filter(x=>/[A-Z]{2}/.test(x)&&!/[a-z]/.test(x));if(u.length>=2&&u.length<w.length)add(u.join(' '));});
+  return c;
+}
+const KGSEP=/\s*(?:→|／|｜|\s\/\s|\s\|\s)\s*/;
+/* ボードの語（[要素, 語]）の中で、音声の n 語に当たる要素の列。見つからなければ null */
+function kgLocate(box,st,n){
+  const B=[];box.querySelectorAll('[data-i]').forEach(w=>{const x=kgNorm(w.textContent);if(x)B.push([w,x]);});if(!B.length||!n)return null;
+  const d=st.dv,cu=d&&d.parts?d.cur:null,c0=Array.isArray(cu)?Math.min(...cu):typeof cu==='number'?cu:-1;let h=0;
+  if(c0>0)h=kgToks(d.parts.slice(0,c0).map(p=>p.t).join(' ')).length;
+  for(const t of kgCands(st)){const T=kgToks(t);if(T.length!==n)continue;let best=-1;
+    for(let p=0;p+n<=B.length;p++){let ok=true;for(let j=0;j<n;j++)if(B[p+j][1]!==T[j]){ok=false;break;}if(ok&&(best<0||Math.abs(p-h)<Math.abs(best-h)))best=p;}
+    if(best>=0)return B.slice(best,best+n).map(x=>x[0]);}
+  // とびとびの語（強く読む語だけを読む音声など）：順に探す
+  for(const t of kgCands(st)){const T=kgToks(t);if(T.length!==n||n<2)continue;const r=[];let p=0;
+    for(const w of T){while(p<B.length&&B[p][1]!==w)p++;if(p>=B.length)break;r.push(B[p][0]);p++;}
+    if(r.length===n)return r;}
+  return null;
+}
+/* 会話の台本・「この語が出てくる文」の一覧の英文：語ごとの span だけ（カラオケ表示用。強弱・印はつけない）。hl は語を太字にする関数 */
+function kgSpans(t,hl){let n=0;return String(t==null?'':t).split(/(\s+)/).map(x=>!x||/^\s+$/.test(x)?esc(x):`<span data-i="${n++}">${hl?hl(x):esc(x)}</span>`).join('');}
 function kgEnter(g,t){KG.g=g;kgPaint(t,true);rhyEnter(g,t);if(kgOn()&&!KG.raf&&vis())KG.raf=requestAnimationFrame(kgLoop);}
 function kgLoop(){KG.raf=0;if(!kgOn()||!PL.playing||!vis())return;kgPaint(el.currentTime);KG.raf=requestAnimationFrame(kgLoop);}
 function kgPaint(t,force){
-  const g=KG.g;let idx=-1,txt='';
-  if(kgOn()&&PL.playing&&g&&g.clip&&g.st.lang==='en'&&!g.st.cue){const a=wtOf(g.st.key);
-    if(a){const rel=(t-g.start-0.05)*100;for(let i=0;i<a.length;i++){if(a[i]<=rel)idx=i;else break;}txt=kgNorm(kgText(g.st));
-      // ブロックの区切ったかたまり：文の中の位置から数える
-      const d=g.st.dv;if(idx>=0&&d&&d.parts&&g.st.key!=='e:'+(d.id||'')){const c0=typeof d.cur==='number'&&d.cur>=0?d.cur:Array.isArray(d.cur)?d.cur[0]:-1;
-        if(c0>0)idx+=d.parts.slice(0,c0).reduce((n,p)=>n+p.t.split(/\s+/).filter(Boolean).length,0);}}}
-  const sig=txt+'|'+idx;if(!force&&sig===KG.last)return;KG.last=sig;
+  const g=KG.g;let idx=-1,a=null;
+  if(kgOn()&&PL.playing&&g&&g.clip&&g.st.lang==='en'&&!g.st.cue){a=wtOf(g.st.key);
+    if(a){const rel=(t-g.start-0.05)*100;for(let i=0;i<a.length;i++){if(a[i]<=rel)idx=i;else break;}}}
+  // ボードが書きかわったとき（色をつけた語がなくなったとき）も、つけ直す
+  const sig=(g&&g.st?g.st.key+'@'+g.start:'')+'|'+idx;if(!force&&sig===KG.last&&KG.pn.every(e=>e.isConnected))return;KG.last=sig;
+  KG.pn.forEach(e=>e.classList.remove('kgc','kgd'));KG.pn=[];
   document.querySelectorAll('.kgc,.kgd').forEach(e=>e.classList.remove('kgc','kgd'));
-  if(idx<0||!txt)return;
-  document.querySelectorAll('.board-en,#dvEn').forEach(box=>{if(!box.offsetParent&&box.id!=='dvEn')return;if(kgNorm(box.textContent)!==txt)return;
-    box.querySelectorAll('[data-i]').forEach(w=>{const i=+w.dataset.i;if(i<idx)w.classList.add('kgd');else if(i===idx)w.classList.add('kgc');});});
+  if(idx<0||!a)return;
+  document.querySelectorAll('.board-en,#dvEn,.line.now .kgt,.cxlist li.cur .kgt').forEach(box=>{if(!box.offsetParent&&box.id!=='dvEn')return;
+    const W=kgLocate(box,g.st,a.length);if(!W)return;
+    W.forEach((w,j)=>{if(j<idx){w.classList.add('kgd');KG.pn.push(w);}else if(j===idx){w.classList.add('kgc');KG.pn.push(w);}});});
 }
 function karaRowHTML(){return setRow('いま読んでいる語に色','karaset','kara',[['on','つける'],['off','つけない']],kgOn()?'on':'off')+setRow('音の変化の印','karaset','rcmark',[['on','出す'],['off','出さない']],rcOn()?'on':'off')
   +'<p class="hint">「いま読んでいる語に色」：英語が流れているあいだ、読んでいる語に色がつきます。いっしょに声を重ねて言う（オーバーラッピング）ときの目印にしてください。「音の変化の印」：音がつながる・t がラ行のようになる・音が消える ところに、英文の下に小さな弧（‿）や点線が出ます。英文を押すと、その文の音の変化の説明が開きます。</p>';}
@@ -9443,7 +9488,7 @@ function updBar(){
 async function updAsk(){
   const u=A.upd;if(!u)return;
   const r=await netAsk({title:`新しい版があります（${esc(u.v)}）`,
-    html:`<p>更新すると、通信が発生します：ページ 約${mbOf(u.page)}MB`+(u.data?`＋教材データ 約${mbOf(u.data)}MB`:'')+(u.add==null?'＋新しい音声（あれば）':u.add?`＋新しい音声 約${mbOf(u.add)}MB`:'')+`（合計 約${mbOf(updTotal(u))}MB）。新しい音声も、いっしょに端末に保存します。</p><p>更新しなくても、いまの版と保存した音声は、そのまま使えます。</p><p class="net-hint">${netHint()}</p>`,
+    html:`<p>更新すると、通信が発生します：ページ 約${mbOf(u.page)}MB`+(u.data?`＋教材データ 約${mbOf(u.data)}MB`:'')+(u.add==null?'＋新しい音声（あれば）':u.add?`＋新しい音声 約${mbOf(u.add)}MB`:'')+`（合計 約${mbOf(updTotal(u))}MB）。${u.add===0?'':'新しい音声も、いっしょに端末に保存します。'}</p><p>更新しなくても、いまの版と保存した音声は、そのまま使えます。</p><p class="net-hint">${netHint()}</p>`,
     btns:[['yes','更新する','primary'],['later','あとで']],cancel:'later'});
   if(r!=='yes'){store.net.skipV=u.v;store.net.skipDay=dayKey();save();netCards();return;}
   doUpdate();
