@@ -78,7 +78,7 @@ async def features(index):
             chk(len(r['dv']) > 3, f"4 ドライブモードにも英文 {r['dv'][:50]}")
             # ---------- 5 お知らせから開く・番組の場所 ----------
             r = await ev("""(()=>{store.blk.sub='deck';go('home');render();wnGo('act:bnopen');const a=tab==='blk'&&store.blk.sub==='chain';
-              return {a,home:homeTabOf(BLN),drive:driveProg()===BLN,wn:WHATSNEW[0].go,kind:PROGS.BLN===BLN};})()""")
+              return {a,home:homeTabOf(BLN),drive:driveProg()===BLN,wn:(WHATSNEW.find(w=>w.v==='2026-12-07b')||{}).go,kind:PROGS.BLN===BLN};})()""")
             chk(r['a'] and r['home'] == 'blk' and r['drive'] and r['wn'] == 'act:bnopen' and r['kind'], f"5 お知らせから開く・ブロックのタブ・ドライブモードの番組 {r}")
             e = real_errors(errs)
             chk(not e, f'エラーなし {e[:3]}')

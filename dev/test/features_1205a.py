@@ -154,7 +154,8 @@ async def update(pubdir):
             t = await ev("document.getElementById('netBody').innerText")
             m = re.search(r'合計 約([\d.]+)MB', t); mb = float(m.group(1)) if m else 0
             want = (U['code'] + dataB + addB) / 1e6
-            chk(abs(mb - want) < 1.0 and '教材データ' in t and (('＋新しい音声 約' in t) == bool(newp)), f'6 更新の確認：合計 約{mb}MB（ページ＋教材データ＋新しい音声 約{want:.1f}MB）{t[:80]!r}')
+            # 12/08a：教材データが変わらない版（コードだけの版）では「教材データ」の文は出ない
+            chk(abs(mb - want) < 1.0 and (('教材データ' in t) == bool(dataB)) and (('＋新しい音声 約' in t) == bool(newp)), f'6 更新の確認：合計 約{mb}MB（ページ＋教材データ＋新しい音声 約{want:.1f}MB）{t[:80]!r}')
             binr.clear(); await pg.click('#netDlg [data-net="yes"]')
             await pg.wait_for_function(f"typeof APPV!=='undefined'&&APPV==='{newv}'&&typeof A!=='undefined'&&A.ready", timeout=300000)
             got = sorted(x for x in set(binr) if x.endswith('.bin'))
