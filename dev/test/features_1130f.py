@@ -34,6 +34,7 @@ async def main():
             chk(all(f'data-arg="{c}"' in t for c in NEW), '聞き流しの範囲に15場面が出る')
             chk(await ev("[...document.querySelectorAll('[data-act=scope][data-arg^=\"sc-\"]')].filter(b=>b.innerHTML.includes('newb')).length") == 15, '新しい場面に NEW のしるし')
             # 流す
+            await ev("view.querySelectorAll('details.setp,details.setsub').forEach(d=>d.open=true);document.querySelector('[data-act=scope][data-arg=\"sc-hospital\"]').scrollIntoView({block:'center'})")   # 12/08b：設定は開閉式
             await pg.click('[data-act=scope][data-arg="sc-hospital"]'); await asyncio.sleep(0.3)
             u = await ev("[LT.units.length,LT.units.every(u=>(u.cat||(u.p&&u.p.cat)||'')==='sc-hospital')]")
             chk(u[0] > 0 and u[1], f'範囲を「病院」にすると、病院のフレーズだけになる（{u[0]}文）')

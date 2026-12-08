@@ -798,6 +798,31 @@ dialog.netdlg::backdrop{background:rgba(0,0,0,.45)}
 p.lead.fold:not(.open){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .recnav .seg button{white-space:nowrap;padding-left:2px;padding-right:2px;font-size:12.5px}
 .foldbtn{display:block;margin:2px 0 8px auto;background:none;border:0;color:var(--sky);font:700 12.5px/1 var(--font-ja);padding:6px 2px}
+/* 12/08b：設定・一覧の開閉 */
+details.setp,details.listp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);margin:12px 0 0}
+details.setp>summary,details.listp>summary,details.setsub>summary,details.sethelp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;-webkit-tap-highlight-color:transparent}
+details.setp>summary::-webkit-details-marker,details.listp>summary::-webkit-details-marker,details.setsub>summary::-webkit-details-marker,details.sethelp>summary::-webkit-details-marker{display:none}
+details.setp>summary,details.listp>summary{padding:12px 14px;min-height:50px}
+details.setp>summary::after,details.listp>summary::after,details.setsub>summary::after,details.sethelp>summary::after{content:'';flex:none;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 2px 0 0}
+details.setp[open]>summary::after,details.listp[open]>summary::after,details.setsub[open]>summary::after,details.sethelp[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.spt{flex:none;font:700 15px/1.3 var(--font-ja);white-space:nowrap}
+.sps{flex:1 1 auto;min-width:0;font:700 12.5px/1.4 var(--font-ja);color:var(--sub);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.setp>summary .spt::before{content:'⚙';font-weight:400;margin-right:6px;color:var(--sub)}
+details.setp[open]>summary .sps{visibility:hidden}
+.setb{padding:0 14px 14px;border-top:1px solid var(--line)}
+.setb>.label:first-child,.setb>.settings>.label:first-child{margin-top:12px}
+.listb{padding:12px 12px 12px;border-top:1px solid var(--line)}
+.listb .search{margin-top:0}
+details.setsub,details.sethelp{margin-top:14px;border-top:1px dashed var(--line)}
+details.setsub>summary,details.sethelp>summary{padding:12px 0 4px;min-height:44px}
+details.setsub>summary .spt,details.sethelp>summary .spt{font-size:13.5px;color:var(--ink)}
+details.setsub>.setrow:first-of-type{margin-top:6px}
+.seg.segg{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6em,1fr))}.seg.segg2{grid-template-columns:1fr 1fr}
+.seg.segg button{white-space:normal}
+button{text-wrap:balance}   /* 2行になるときは、だいたい同じ長さに（1文字だけ次の行に落ちないように） */
+.seg[aria-label="難易度の決め方"] button{white-space:nowrap;padding-left:2px;padding-right:2px}
+@media (max-width:420px){.hgrid .hbig:not(.hres):not(.lvhome){flex-direction:column;align-items:flex-start;gap:6px;padding:12px;min-height:0}.hgrid .hbig:not(.hres):not(.lvhome) svg{width:34px;height:34px;padding:6px}.hgrid .hbig:not(.hres):not(.lvhome)>span{width:100%}}   /* せまい画面では、絵の下に名前（名前が途中で折り返さないように） */
+.setrow.wide{grid-template-columns:1fr;gap:6px}
 .dv-no{white-space:nowrap}
 .devtips{margin:6px 0 4px;padding-left:1.2em;font-size:13px;line-height:1.7}
 .devtips li{margin-bottom:4px}
@@ -1314,7 +1339,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-08a';
+const APPV='2026-12-08b';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -3488,7 +3513,7 @@ function allHTML(){
   <p class="label">流す中身（押すたびに、入れる・外すが切り替わります）</p>
   <div class="chips" role="group" aria-label="流す中身">${chips}</div>
   <div class="btnline"><button class="ghost" data-act="allreshuf">シャッフルし直す</button></div>
-  <p class="label">読み上げの順番</p>
+  ${setBox(ALL,`<p class="label">読み上げの順番</p>
   ${segHTML('読み上げの順番','ltset','pattern',PATTERNS,o.pattern)}${thinkRow()}
   <p class="label">読み上げ</p>
   ${setRow('英語の回数','ltset','rep',[[1,'1回'],[2,'2回'],[3,'3回']],o.rep)}
@@ -3497,7 +3522,7 @@ function allHTML(){
   ${voiceRow()}${dlgVoiceRow()}
   ${speedRows()}
   ${setRow('英語の後の間','ltset','gap',[[0,'なし'],[2,'2秒'],[4,'4秒'],['auto','文に合わせる']],o.gap)}
-  <p class="hint">読み上げの順番・回数・間は、聞き流し・単語・熟語の画面と共通です。会話は会話タブと同じ流れ方になります。全部流し終わると、また順番を混ぜ直して続けます。</p>`;
+  <p class="hint">読み上げの順番・回数・間は、聞き流し・単語・熟語の画面と共通です。会話は会話タブと同じ流れ方になります。全部流し終わると、また順番を混ぜ直して続けます。</p>`)}`;
 }
 function renderListen(v){
   // 12/02a：聞き流しは「好きなものを自由に聞く場所」。通勤コースはセット練習（通勤時間ぶん）になったので、ここからは外した
@@ -3506,7 +3531,7 @@ function renderListen(v){
   if(sub==='ear'){renderEar(v,head);return;}
   if(sub==='all'){if(!ALL.units.length)ALL.rebuild(false);v.innerHTML=head+allHTML();updAllBoard();return;}
   if(!LT.units.length)LT.rebuild(false);
-  v.innerHTML=head+phraseBoardHTML(LT)+phraseSettingsHTML(LT)+pickListSection(LT)+`<p class="hint"><b>雑談のネタ・相づちについて</b><br>範囲の「雑談のネタ・相づち」には、天気・週末・食べ物・ニュース・旅行・趣味の話題ごとに【話しかける】→【広げる】→【終える】の順に並べた雑談のフレーズと、驚く・共感する・聞き返す・話を広げる・考えるときの相づちが入っています。「順番どおり」で流すと、会話の流れのまま聞けます。補足欄の【　】が、会話のどの段階で使うかです。</p><p class="hint"><b>日常会話（言葉の働き別）について</b><br>話しかける・あいづち・聞き直す・お礼・おわび・誘う・断る・頼む・意見を言うなど、場面を決めずに毎日使える言い方を、言葉の働きごとに30に分けた1,000フレーズです。分け方は、文部科学省の学習指導要領（外国語）にある「言語の働きの例」と、British Council・EAQUALS の Core Inventory for General English（2011）の機能の一覧を参考にしました。英文・訳・難易度はこのアプリのために作ったものです。</p>`;
+  v.innerHTML=head+phraseBoardHTML(LT)+setBox(LT,phraseSettingsHTML(LT))+pickListSection(LT)+`<p class="hint"><b>雑談のネタ・相づちについて</b><br>範囲の「雑談のネタ・相づち」には、天気・週末・食べ物・ニュース・旅行・趣味の話題ごとに【話しかける】→【広げる】→【終える】の順に並べた雑談のフレーズと、驚く・共感する・聞き返す・話を広げる・考えるときの相づちが入っています。「順番どおり」で流すと、会話の流れのまま聞けます。補足欄の【　】が、会話のどの段階で使うかです。</p><p class="hint"><b>日常会話（言葉の働き別）について</b><br>話しかける・あいづち・聞き直す・お礼・おわび・誘う・断る・頼む・意見を言うなど、場面を決めずに毎日使える言い方を、言葉の働きごとに30に分けた1,000フレーズです。分け方は、文部科学省の学習指導要領（外国語）にある「言語の働きの例」と、British Council・EAQUALS の Core Inventory for General English（2011）の機能の一覧を参考にしました。英文・訳・難易度はこのアプリのために作ったものです。</p>`;
   updPhraseBoard(LT);
 }
 function updAutoBoard(){updMixBoard(AUTO,'時間を選ぶと始まります','10分・20分・30分から選んでください。');}
@@ -3736,7 +3761,7 @@ function renderMy(v){
     <p class="board-ja" id="myJa"></p>
     ${boardCtrl(MY)}
   </div>
-  ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],store.my.order,'data-prog="MY"')}
+  ${setBox(MY,`${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],store.my.order,'data-prog="MY"')}
   <p class="label">フレーズの読み上げ</p>
   ${segHTML('読み上げの順番','ltset','pattern',PATTERNS,o.pattern)}${thinkRow()}
   ${setRow('英語の回数','ltset','rep',[[1,'1回'],[2,'2回'],[3,'3回']],o.rep)}
@@ -3747,9 +3772,8 @@ function renderMy(v){
   ${lvRow(typeof P!=='undefined'?P:null)}${setRow('確認クイズ','tkset','quiz',[['on','会話のあとに出す'],['off','出さない']],cqOn()?'on':'off')}${thinkRow()}
   ${dlgVoiceRow()}<p class="hint">「いろいろな声」では、あなたの台詞はいつもの男性の声のまま、相手の声が場面ごとに変わります（男性・女性あわせて10人ほど。同じ場面の中では同じ人の声です）。いろいろな人の声に慣れる練習になります。「男女で話す」では、相手はおもに女性の声です（3人の場面の上司・取引先・店員と、同僚のマイクは男性）。</p>
   <p class="label">速さ</p>
-  ${speedRows()}
-  <h3 class="h3">${esc(listName(store.my.sel))}の中身（タップでそこから再生）</h3>
-  <ul class="plist" id="myList">${myListHTML()}</ul>`;
+  ${speedRows()}`)}
+  ${listBox('MY',MY.units.length+'件',`<ul class="plist" id="myList">${myListHTML()}</ul>`,esc(listName(store.my.sel))+'の中身')}`;
   updMyBoard();if(AUTO.units.length)updAutoBoard();
 }
 function myListHTML(){
@@ -3901,7 +3925,7 @@ function renderPoly(v,head){
   if(!LT6.units.length)LT6.rebuild(false);
   const nw=POLY.filter(u=>u.src==='w').length,nv=POLY.filter(u=>u.src==='pv').length,ns=POLY.filter(u=>u.src==='syn').length;
   v.innerHTML=head+`<p class="lead">同じ単語や句動詞でも、文脈によって意味（日本語訳）が変わるものを、耳だけで覚えるモードです。単語${nw}語・句動詞${nv}個・似た意味の語${ns}組（in・on・at や by・until などの前置詞の使い分け${POLY.filter(u=>u.cat==='pc-p').length}組をふくむ）、合わせて${POLY.length}項目です。見出し語 →「意味は3つです」→「1つ目」→ 意味 → 例文の訳 → 例文（英語）の順に、すべての意味を流します。最後に聞き取りクイズがあり、例文（英語）だけを聞いて「この文ではどの意味か」を考えると、「答え」と意味が流れます。画面を見たり押したりしなくても、そのまま聞き続けられます。ドライブモードでも使えます。「似た意味の語」では、say と tell、borrow と lend のように意味の近い語を、説明 → 語ごとの意味と例文 → 「どの語が使われていたか」のクイズ の順に流します。</p>`
-    +listBoardHTML(LT6)+polySettingsHTML(LT6)+pickListSection(LT6)
+    +listBoardHTML(LT6)+setBox(LT6,polySettingsHTML(LT6))+pickListSection(LT6)
     +`<p class="hint"><b>使い分けについて</b><br>単語は、このアプリの単語のうち、意味がいくつもあって日本語訳が変わりやすい語を選び、日常会話でよく使う意味を2〜4つずつ取り上げました。意味の選び方・例文・訳は、このアプリのために作ったものです。見出し語の音声と発音記号は、単語タブのものと同じです。<br>句動詞は、熟語タブの句動詞（PHaVE List：Garnier, M., &amp; Schmitt, N., 2015）のうち、同じ形で意味が2つ以上あるものです。意味の分け方は PHaVE List のとおりで、音声は熟語タブのものを使っています。</p>`;
   updPolyBoard(LT6);
 }
@@ -3995,7 +4019,7 @@ const GR=makeListProg('GR','gr','gr','文法','gram',()=>GRAM,gramSteps,updGramB
 function renderGram(v){
   if(!GR.units.length)GR.rebuild(false);
   v.innerHTML=`<p class="lead">中学から高校までの英文法${GRAM.length}項目を、耳だけで学びます。項目ごとに、大事なところ（ポイント）2〜4つ（日本語の短い説明 → 英語のお手本 → 訳）→ 例文${GRAM.length?GRAM[0].ex.length:4}つ（英語 → 訳 → 英語）→ 確認クイズ（日本語 → 考える間 → 英語）の順に流れます。画面を見なくても、そのまま聞き続けられます。ドライブモードでも使えます。「難易度」では、中学＝初級、高校（基礎）＝中級、高校（発展）＝上級です。「まちがえやすい文法」では a と the、by と until、現在完了と過去形などの使い分け、「まちがい聞き比べ」では × I'm agree. → ○ I agree. のような、まちがった言い方と正しい言い方を聞きくらべます。中学の45項目には、合図を聞いて文を言いかえる「入れかえ練習」がついています。</p>`
-    +listBoardHTML(GR)+gramSettingsHTML(GR)+pickListSection(GR)
+    +listBoardHTML(GR)+setBox(GR,gramSettingsHTML(GR))+pickListSection(GR)
     +`<p class="hint"><b>文法の項目について</b><br>項目と並べ方は、文部科学省の中学校・高等学校の学習指導要領（外国語）にある文法事項を参考にしました。説明・例文・訳・クイズは、このアプリのために作ったものです。会話でよく使う言い方を中心にしています。</p>`;
   updGramBoard(GR);
 }
@@ -4597,6 +4621,7 @@ function render(){
   ({intro:()=>renderIntro(view),home:()=>renderHome(view),more:()=>renderMore(view),practice:()=>{if(!STP.units.length)STP.rebuild(false);renderPractice(view);},listen:()=>renderListen(view),talk:()=>renderTalkTab(view),word:()=>renderWord(view),gram:()=>renderGram(view),jba:()=>renderJBA(view),blk:()=>renderBlk(view),kb:()=>renderKb(view),yt:()=>renderYT(view),my:()=>renderMy(view),me:()=>renderMe(view),quiz:()=>renderQuiz(view),rec:()=>renderRecTab(view),lvlist:()=>renderLvList(view),ws:()=>renderWs(view),pdf:()=>renderPdf(view)})[tab]();
   updLoad();syncUI();updPcAll();
   try{foldLeads();}catch(e){}
+  try{foldPanels();}catch(e){}
   // 画面を移ったら履歴に積む（スマホの「戻る」で前の画面に戻れるように）
   try{if(!NAVH.pop&&NAVH.last!==null&&tab!==NAVH.last)navPush({tab});NAVH.last=tab;}catch(e){}
 }
@@ -4610,10 +4635,17 @@ function scopeChips(ds,k,cur,withReview=true){
   return `<div class="chips" role="group" aria-label="範囲">${items.map(chip).join('')}</div>`;
 }
 function segHTML(label,act,key,opts,cur,extra=''){
-  return `<div class="seg" role="group" aria-label="${label}">${opts.map(([val,l])=>
+  // 12/08b：選択肢が多くて長いときは2〜3列に並べる（下のメニュー・画面の切りかえ＝…sub は、それぞれの並べ方のまま）
+  const ln=Math.max(0,...opts.map(o=>String(o[1]).replace(/<[^>]*>/g,'').length)),sb=/sub$|^rcset$/.test(act);
+  const gg=sb?'':opts.length>=5&&ln>=4?' segg':opts.length===4&&ln>=5?' segg segg2':'';
+  return `<div class="seg${gg}" role="group" aria-label="${label}">${opts.map(([val,l])=>
     `<button data-act="${act}" data-key="${key}" data-arg="${val}" ${extra} aria-pressed="${String(cur)===String(val)}">${l}</button>`).join('')}</div>`;
 }
-function setRow(label,act,key,opts,cur,extra=''){return `<div class="setrow"><span>${label}</span>${segHTML(label,act,key,opts,cur,extra)}</div>`;}
+function setRow(label,act,key,opts,cur,extra=''){
+  // 12/08b：見出しが長い・選択肢の文字が長いときは、見出しを上に置いて選択肢を横いっぱいに（ボタンの中で1文字だけ折り返さないように）
+  const T=t=>String(t).replace(/<[^>]*>/g,''),cw=t=>[...T(t)].reduce((a,c)=>a+(c.charCodeAt(0)<0x2000?7.2:13),0);
+  const mx=Math.max(0,...opts.filter(o=>/[^\x00-\u1fff]/.test(T(o[1]))).map(o=>cw(o[1]))),w=[...T(label)].length>=12||opts.length>=6||mx+10>180/Math.max(1,opts.length);
+  return `<div class="setrow${w?' wide':''}"><span>${label}</span>${segHTML(label,act,key,opts,cur,extra)}</div>`;}
 const SPEEDS=[[0.8,'0.8'],[0.9,'0.9'],[1,'1.0'],[1.1,'1.1'],[1.2,'1.2']];
 const PATTERNS=[['jeje','日→英→日→英'],['je','日→英'],['jpe','日→間→英'],['epj','英→間→日'],['ej','英→日'],['e','英語だけ'],['slow','だんだん速く'],['kend','4回で聞く'],['wjx','2回→例文'],['scene','場面→英語2回']];
 const boardCtrl=P=>`<div class="ctrl">
@@ -4637,7 +4669,7 @@ function phraseBoardHTML(P){
     <p class="board-note" id="${x}Note"></p>
     <p class="board-col" id="${x}Col"></p>
     ${boardCtrl(P)}
-  </div>${P.ds&&(P.ds.id==='word'||P.ds.id==='idiom')?`<button class="cxbtn" data-act="cxopen" data-prog="${P.name}">${HOMEICON.find}<span>この${P.ds.id==='word'?'単語':'熟語'}が出てくる文を見る・まとめて聞く</span></button>`:''}<div class="btnline"><button class="ghost" data-act="recopen" data-prog="${P.name}">録音して聞き比べ</button><button class="ghost" data-act="repcur" data-prog="${P.name}">音声がおかしいときは報告</button></div>`;
+  </div>${P.ds&&(P.ds.id==='word'||P.ds.id==='idiom')?`<button class="cxbtn" data-act="cxopen" data-prog="${P.name}">${HOMEICON.find}<span>この${P.ds.id==='word'?'単語':'熟語'}が出てくる文を<span class="nb">見る・まとめて聞く</span></span></button>`:''}<div class="btnline"><button class="ghost" data-act="recopen" data-prog="${P.name}">録音して聞き比べ</button><button class="ghost" data-act="repcur" data-prog="${P.name}">音声がおかしいときは報告</button></div>`;
 }
 function exRepRow(show){
   return show?setRow('例文の回数','ltset','exrep',[['same','英語と同じ'],[1,'1回'],[2,'2回'],[3,'3回']],store.lt.exrep||'same')+'<p class="hint">単語・熟語の例文は、日本語訳のあとに、英語の例文をこの回数だけくり返します（「日→間→英」では訳→間→例文、「英語だけ」では英語の例文だけ）。「英語と同じ」は、上の「英語の回数」と同じ回数です。</p>':'';
@@ -4668,15 +4700,14 @@ function phraseSettingsHTML(P){
 }
 function renderPhraseListen(v,P){
   if(!P.units.length)P.rebuild(false);
-  v.innerHTML=phraseBoardHTML(P)+phraseSettingsHTML(P)+pickListSection(P);
+  v.innerHTML=phraseBoardHTML(P)+setBox(P,phraseSettingsHTML(P))+pickListSection(P);
   updPhraseBoard(P);
 }
 /* 一覧：タップでそのフレーズから再生。★でお気に入り、フォルダに追加 */
 const pl={q:{},limit:{}};
 function pickListSection(P){
-  return `<h3 class="h3">一覧（タップでそのフレーズから再生）</h3>
-  <input type="search" class="search" data-list="${P.name}" placeholder="英語・日本語で検索" value="${esc(pl.q[P.name]||'')}" aria-label="一覧を検索">
-  <ul class="plist" id="${P.pfx}List">${pickListHTML(P)}</ul>`;
+  return listBox(P.name,P.units.length.toLocaleString()+'件',`<input type="search" class="search" data-list="${P.name}" placeholder="英語・日本語で検索" value="${esc(pl.q[P.name]||'')}" aria-label="一覧を検索">
+  <ul class="plist" id="${P.pfx}List">${pickListHTML(P)}</ul>`);
 }
 function pickListHTML(P){
   if(P.listHTML)return P.listHTML(P);
@@ -4711,23 +4742,23 @@ function talkBoardHTML(P){
 }
 function talkSettingsHTML(P){
   const o=store.tk;
-  return `<p class="label">聞き方</p>
+  return setBox(P,`<p class="label">聞き方</p>
   ${segHTML('聞き方','tkset','mode',[['flow','英語→訳つき→英語'],['line','1行ずつ英→日'],['role','ロールプレイ'],['shadow','シャドーイング'],['en','英語だけ']],o.mode)}
-  ${lvRow(typeof P!=='undefined'?P:null)}${setRow('確認クイズ','tkset','quiz',[['on','会話のあとに出す'],['off','出さない']],cqOn()?'on':'off')}${thinkRow()}
+  ${setRow('確認クイズ','tkset','quiz',[['on','会話のあとに出す'],['off','出さない']],cqOn()?'on':'off')}${thinkRow()}
   ${dlgVoiceRow()}<p class="hint">「いろいろな声」では、あなたの台詞はいつもの男性の声のまま、相手の声が場面ごとに変わります（男性・女性あわせて10人ほど。同じ場面の中では同じ人の声です）。いろいろな人の声に慣れる練習になります。「男女で話す」では、相手はおもに女性の声です（3人の場面の上司・取引先・店員と、同僚のマイクは男性）。</p>
   <p class="hint" style="margin-top:8px">${o.mode==='flow'?'1回目は英語だけで会話を通して聞き、2回目は1行ずつ日本語訳をはさみ、3回目にもう一度英語だけで聞きます。':o.mode==='line'?'1行ごとに、英語のあとに日本語訳が流れます。':o.mode==='role'?'相手のせりふは英語で流れます。あなたの番では日本語の意味が流れたあと少し間があくので、その間に英語で言ってみてください。続けてお手本の英語が流れます。運転中も声に出して練習できます。':o.mode==='shadow'?'1行ずつ、英語を聞いたあと、もう一度流れる英語に合わせて、すぐあとを追いかけて同じように言います（シャドーイング）。運転中は、声に出すだけで大丈夫です。':'英語だけで会話を通して聞きます。'}</p>
+  <p class="label">範囲と順番</p>${lvRow(P)}
   ${P.ds.id==='yt'?`<p class="label">動画で絞り込む</p>${talkScopeChips(P)}`:''}
   ${P.ds.id==='base'?`<p class="label">ジャンル・場面で選ぶ</p>${talkGroupChips(P)}<p class="hint">ジャンルと場面は、ヨーロッパ評議会の『Threshold 1990』（van Ek, J. A. &amp; Trim, J. L. M.）にある日常生活の話題の分類（人との関わり・住まい・余暇・移動と旅行・健康・買い物・食事・サービス・学び・ことば・天気など）をもとに分けています。会話文はこのアプリのために作ったものです。</p>`:''}
   ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
   ${speedRows('talk')}
-  <p class="hint">${P.units.length}場面を続けて流します。最後まで行くと最初に戻ります。</p>
+  <p class="hint">${P.units.length}場面を続けて流します。最後まで行くと最初に戻ります。</p>`)+`
   <div class="toggles">
     <button class="chip" data-act="thide" aria-pressed="${o.hideEn}">英文を隠す</button>
     <button class="chip" data-act="tja" aria-pressed="${o.showJa}">日本語を表示</button>
   </div>
   <div id="${P.pfx}Script"></div>
-  <h3 class="h3">場面の一覧（タップでその場面から再生）</h3>
-  <ul class="dlist">${P.units.map((d,i)=>`<li class="dwrap"><button class="dcard ${i===P.unitIdx?'cur':''}" data-act="topen" data-prog="${P.name}" data-arg="${i}" data-need-audio><span class="dno">${i+1}</span><span class="dt">${lvTag(d.lv)}${esc(d.title)}</span><span class="dd">${esc(d.desc)}</span><span class="dn">${d.lines.length}行<br>${pcb(d.id)}</span></button><div class="dacts">${favBtn(d.id)}${folderBtn(d.id)}</div></li>`).join('')}</ul>`;
+  ${listBox(P.name,P.units.length+'場面',`<ul class="dlist">${P.units.map((d,i)=>`<li class="dwrap"><button class="dcard ${i===P.unitIdx?'cur':''}" data-act="topen" data-prog="${P.name}" data-arg="${i}" data-need-audio><span class="dno">${i+1}</span><span class="dt">${lvTag(d.lv)}${esc(d.title)}</span><span class="dd">${esc(d.desc)}</span><span class="dn">${d.lines.length}行<br>${pcb(d.id)}</span></button><div class="dacts">${favBtn(d.id)}${folderBtn(d.id)}</div></li>`).join('')}</ul>`,'場面の一覧')}`;
 }
 function linesHTML(d,pfx,curLine){
   return `<ol class="lines ${store.tk.hideEn?'hide-en':''} ${store.tk.showJa?'':'no-ja'}">${d.lines.map((l,i)=>
@@ -4751,24 +4782,24 @@ function renderWord(v){
   if(sub==='poly'){renderPoly(v,head);return;}
   if(sub==='idiom'){
     if(!LT5.units.length)LT5.rebuild(false);
-    v.innerHTML=head+`<p class="lead">英会話でよく使う熟語${DS.idiom.phrases.length}個です。前半は「動詞＋短い語」の句動詞150個を意味ごとに分けた${DS.idiom.phrases.filter(p=>p.grp==='pv').length}項目、後半は会話でよく使う決まり文句${DS.idiom.phrases.filter(p=>p.grp==='ph').length}個です。PHaVE List にない日常の句動詞（turn on・pick up the tab・chip in など）${DS.idiom.phrases.filter(p=>p.grp==='pv2').length}個も、家・外出・人づきあい・仕事・お金などの場面ごとに入っています。熟語と意味のあとに、例文の訳（日本語）→ 例文（英語）の順に流れます（「英語だけ」のときは例文も英語だけ）。例文が流れている間は、画面にも例文の英語と日本語が出ます。例文をくり返す回数は、下の「例文の回数」で変えられます。範囲は場面ごとに選べます。「順番どおり」では、よく使われる順に流れます。「難易度」で初級・中級・上級を選ぶと、その難易度の熟語だけが流れます。最後の「慣用句」${DS.idiom.phrases.filter(p=>p.grp==='fig').length}個は、break the ice（場をなごませる）や a piece of cake（とても簡単なこと）のような、たとえを使った言い回しを、気持ち・人づきあい・仕事・時間などのテーマごとに分けたものです。</p>`+phraseBoardHTML(LT5)+phraseSettingsHTML(LT5)+pickListSection(LT5)
+    v.innerHTML=head+`<p class="lead">英会話でよく使う熟語${DS.idiom.phrases.length}個です。前半は「動詞＋短い語」の句動詞150個を意味ごとに分けた${DS.idiom.phrases.filter(p=>p.grp==='pv').length}項目、後半は会話でよく使う決まり文句${DS.idiom.phrases.filter(p=>p.grp==='ph').length}個です。PHaVE List にない日常の句動詞（turn on・pick up the tab・chip in など）${DS.idiom.phrases.filter(p=>p.grp==='pv2').length}個も、家・外出・人づきあい・仕事・お金などの場面ごとに入っています。熟語と意味のあとに、例文の訳（日本語）→ 例文（英語）の順に流れます（「英語だけ」のときは例文も英語だけ）。例文が流れている間は、画面にも例文の英語と日本語が出ます。例文をくり返す回数は、下の「例文の回数」で変えられます。範囲は場面ごとに選べます。「順番どおり」では、よく使われる順に流れます。「難易度」で初級・中級・上級を選ぶと、その難易度の熟語だけが流れます。最後の「慣用句」${DS.idiom.phrases.filter(p=>p.grp==='fig').length}個は、break the ice（場をなごませる）や a piece of cake（とても簡単なこと）のような、たとえを使った言い回しを、気持ち・人づきあい・仕事・時間などのテーマごとに分けたものです。</p>`+phraseBoardHTML(LT5)+setBox(LT5,phraseSettingsHTML(LT5))+pickListSection(LT5)
       +`<p class="hint"><b>熟語の出典</b><br>句動詞：Garnier, M., &amp; Schmitt, N. (2015). The PHaVE List: A pedagogical list of phrasal verbs and their most frequent meaning senses. <i>Language Teaching Research</i>, 19(6), 645–666.（よく使われる句動詞150個と、それぞれの主な意味。全150個・288の意味を収録）<br>決まり文句：Martinez, R., &amp; Schmitt, N. (2012). A Phrasal Expressions List. <i>Applied Linguistics</i>, 33(3), 299–320.（PHRASE List の505個のうち、第1弾の句動詞と重なるものなどを除いた449個。会話でよく使うもの246個のあとに、残りの203個を加えました）<br>慣用句：話し言葉でよく使われる比喩的な慣用句を調べた研究（Grant, L. (2005). In a manner of speaking: Assessing frequent spoken figurative idioms to assist ESL/EFL teachers. ／ Liu, D. (2003). The most frequently used spoken American English idioms: A corpus analysis and its implications. <i>TESOL Quarterly</i>, 37(4). ／ Simpson, R., &amp; Mendis, D. (2003). A corpus-based study of idioms in academic speech. <i>TESOL Quarterly</i>, 37(3).）を参考に、日常会話でよく使うものを加えて選びました。テーマ分け・難易度・意味・例文・訳はこのアプリのために作ったものです。<br>これらのリストや研究は「どの熟語を選ぶか」の根拠として使っています。日本語の意味・例文・訳・場面分けは、このアプリのために作ったものです。各熟語の出典は、カード上部の「PHaVE ○位」「PHRASE List」の表示で確かめられます。難易度は、句動詞はPHaVE Listの順位（1〜50位＝初級、51〜100位＝中級、それより下＝上級）、決まり文句はPHRASE Listの頻度の段階と話し言葉での使われ方（いちばん多い段階のもの・話し言葉でとてもよく使うもの＝初級、話し言葉でよく使うもの＝中級、話し言葉ではあまり使わないもの＝上級）でつけています。</p>`;
     updPhraseBoard(LT5);return;
   }
   if(!LT4.units.length)LT4.rebuild(false);
-  v.innerHTML=head+`<p class="lead">単語は${DS.word.phrases.length.toLocaleString()}語です。TOEICによく出る単語（TSL）1,250語、話し言葉でよく使う基本語（NGSL-Spoken）619語、一般によく使う語（NGSL）2,104語、a・the・I・in・数・曜日・月などのごく基本的な語（基本語）${DS.word.phrases.filter(p=>p.grp==='basic').length}語、日常生活でよく使う語（日常語）${DS.word.phrases.filter(p=>p.grp==='cefrj').length}語、仕事でよく使う語（ビジネス語）${DS.word.phrases.filter(p=>p.grp==='bsl').length}語に分かれています。さらに、テーマ別に、気持ちを表す語・体と症状・料理と味・家事と子育てと学校・程度の言い方（a bit・quite・totally など）の${DS.word.phrases.filter(p=>['feel','body','cook','home','degree'].includes(p.grp)).length}語があります。単語と意味のあとに、例文の訳（日本語）→ 例文（英語）の順に流れます（「英語だけ」のときは例文も英語だけ）。例文が流れている間は、画面にも例文の英語と日本語が出ます。例文をくり返す回数は、下の「例文の回数」で変えられます。読み上げの順番を「日→間→英」にすると、意味を聞いてから自分で単語を言ってみる練習になります。範囲は、TSL・NGSL・日常語・ビジネス語は出やすい順に100語ずつ、話し言葉の基本語はABC順、基本語は冠詞・代名詞・前置詞・数などのまとまりごとに分けています。「難易度」で初級・中級・上級を選ぶと、その難易度の単語だけが流れます。</p>`+phraseBoardHTML(LT4)+phraseSettingsHTML(LT4)+pickListSection(LT4)
+  v.innerHTML=head+`<p class="lead">単語は${DS.word.phrases.length.toLocaleString()}語です。TOEICによく出る単語（TSL）1,250語、話し言葉でよく使う基本語（NGSL-Spoken）619語、一般によく使う語（NGSL）2,104語、a・the・I・in・数・曜日・月などのごく基本的な語（基本語）${DS.word.phrases.filter(p=>p.grp==='basic').length}語、日常生活でよく使う語（日常語）${DS.word.phrases.filter(p=>p.grp==='cefrj').length}語、仕事でよく使う語（ビジネス語）${DS.word.phrases.filter(p=>p.grp==='bsl').length}語に分かれています。さらに、テーマ別に、気持ちを表す語・体と症状・料理と味・家事と子育てと学校・程度の言い方（a bit・quite・totally など）の${DS.word.phrases.filter(p=>['feel','body','cook','home','degree'].includes(p.grp)).length}語があります。単語と意味のあとに、例文の訳（日本語）→ 例文（英語）の順に流れます（「英語だけ」のときは例文も英語だけ）。例文が流れている間は、画面にも例文の英語と日本語が出ます。例文をくり返す回数は、下の「例文の回数」で変えられます。読み上げの順番を「日→間→英」にすると、意味を聞いてから自分で単語を言ってみる練習になります。範囲は、TSL・NGSL・日常語・ビジネス語は出やすい順に100語ずつ、話し言葉の基本語はABC順、基本語は冠詞・代名詞・前置詞・数などのまとまりごとに分けています。「難易度」で初級・中級・上級を選ぶと、その難易度の単語だけが流れます。</p>`+phraseBoardHTML(LT4)+setBox(LT4,phraseSettingsHTML(LT4))+pickListSection(LT4)
     +`<p class="hint"><b>単語の出典</b><br>TOEIC頻出：TOEIC Service List 1.2（Browne, C. &amp; Culligan, B.）の上位1,250語。<br>話し言葉の基本語：NGSL-Spoken 1.2（Browne, C. &amp; Culligan, B.）721語のうち、このアプリのほかの単語と重なるものや、a・the・数などのごく基本的な語を除いた619語。<br>一般語：NGSL 1.2（New General Service List。Browne, C., Culligan, B., &amp; Phillips, J.）2,809語のうち、このアプリのほかの単語と重なるものや、ごく基本的な語、会計の専門用語などを除いた2,104語。<br>ビジネス語：BSL 1.20（Business Service List。Browne, C. &amp; Culligan, B.）1,754語のうち、このアプリのほかの単語と重なるものや、会計・金融の専門用語、政治・事件に関する語などを除いた${DS.word.phrases.filter(p=>p.grp==='bsl').length}語。<br>TSL・NGSL-Spoken・NGSL・BSL は、いずれも CC BY-SA 4.0。意味・例文・訳・難易度はこのアプリのために作ったもので、この単語データも CC BY-SA 4.0 で提供します。難易度は、英語でその語が使われる頻度（wordfreq：Speer, R., 2022。字幕・ニュース・ウェブなどの英文をもとにした頻度）をもとに、日常でとてもよく使う語＝初級、よく使う語＝中級、それより使われることの少ない語＝上級としました。<br>日常語：CEFR-J Wordlist Version 1.5（投野由紀夫 編、東京外国語大学 投野由紀夫研究室。Open Language Profiles で公開されているもの）のA1〜B1の語のうち、このアプリのほかの単語と重なるものや、イギリス英語だけで使う語、固有名詞などを除いた${DS.word.phrases.filter(p=>p.grp==='cefrj').length}語。A1・A2の語を先に、そのあとにB1の語を、よく使われる順に並べています。CEFR-J Wordlist の利用条件にしたがって、出典を示しています。<br>基本語：これまで入れていなかった、a・the・I・you・in・and・can・will、数（zero〜billion・3番目〜100番目）、曜日・月、あいさつなどのごく基本的な語${DS.word.phrases.filter(p=>p.grp==='basic').length}語。単語の選び方・意味・例文・訳は、このアプリのために作ったものです。</p>`;
   updPhraseBoard(LT4);
 }
 function renderJBA(v){
   const sub=store.jb.sub2==='knock'?'knock':'phrase',head=`<div class="subnav">${segHTML('型で覚える','jbsub','sub',[['phrase','型を聞く'],['knock','差し替えノック']],sub)}</div>`;
   if(sub==='knock'){if(!KNP.units.length)KNP.rebuild(false);
-    v.innerHTML=head+`<p class="lead">型の例文を、日本語 → カウント（3秒・5秒）→ 英語 の順に、テンポよく続けます（瞬間英作文のノック）。同じ型を続けると、前半を固定して後ろの言葉だけを入れかえて言う力がつきます。</p>`+listBoardHTML(KNP)+knSettingsHTML(KNP)+pickListSection(KNP);updDvBoard(KNP);return;}
+    v.innerHTML=head+`<p class="lead">型の例文を、日本語 → カウント（3秒・5秒）→ 英語 の順に、テンポよく続けます（瞬間英作文のノック）。同じ型を続けると、前半を固定して後ろの言葉だけを入れかえて言う力がつきます。</p>`+listBoardHTML(KNP)+setBox(KNP,knSettingsHTML(KNP))+pickListSection(KNP);updDvBoard(KNP);return;}
   if(!LT2.units.length)LT2.rebuild(false);
   const ts=DATA.tsid?DS.jba.phrases.filter(p=>p.cat===DATA.tsid).length:0;
   v.innerHTML=head+`<p class="lead">よく使う言い方の「型」${DS.jba.cats.length}種類ごとに、例文を6つずつ続けて聞きます。同じ型をくり返し聞くと、言葉の入れ替え方が耳から身につきます。範囲で型を1つ選ぶと、その型だけをくり返せます。</p>`
     +(ts?`<button class="cxbtn" data-act="jbtsu" data-need-audio>${HOMEICON.ear}<span>つなぎ・反応（You know what? ／ That makes sense. など${ts}）を聞く</span></button>`:'')
-    +phraseBoardHTML(LT2)+phraseSettingsHTML(LT2)+pickListSection(LT2);
+    +phraseBoardHTML(LT2)+setBox(LT2,phraseSettingsHTML(LT2))+pickListSection(LT2);
   updPhraseBoard(LT2);
 }
 function renderJBAList(){
@@ -4835,7 +4866,7 @@ function renderYT(v){
     v.innerHTML=head+talkBoardHTML(TK3)+talkSettingsHTML(TK3);renderTalkScript(TK3);updTalkBoard(TK3);
   }else if(sub==='phrase'){
     if(!LT3.units.length)LT3.rebuild(false);
-    v.innerHTML=head+phraseBoardHTML(LT3)+phraseSettingsHTML(LT3)+pickListSection(LT3);updPhraseBoard(LT3);
+    v.innerHTML=head+phraseBoardHTML(LT3)+setBox(LT3,phraseSettingsHTML(LT3))+pickListSection(LT3);updPhraseBoard(LT3);
   }else{
     v.innerHTML=head+'<div class="loadbox" hidden></div>'+YTB.slice().reverse().map(b=>`<h3 class="h3">${esc(b.date)} 追加（${esc(b.label)}）</h3>`+b.videos.map(vd=>ytVideoHTML(vd)).join('')).join('');
   }
@@ -5159,8 +5190,10 @@ function markSeg(t){t.parentElement.querySelectorAll('button').forEach(b=>b.setA
 view.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t||!view.contains(t)||t.disabled)return;
   const fn=ACT[t.dataset.act];if(fn)fn(t.dataset.arg,t,e);
+  try{const sp=t.closest('details.setp');if(sp&&sp.isConnected)foldSum(sp);}catch(_){}   // 12/08b：設定の見出しの中身を新しく
 });
-view.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.ytv')){store.yt.open[d.dataset.vid]=d.open;save();updLoad();}else if(d.matches&&d.matches('details.dlg')){jl.open[d.dataset.did]=d.open;updLoad();}},true);
+view.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.ytv')){store.yt.open[d.dataset.vid]=d.open;save();updLoad();}else if(d.matches&&d.matches('details.dlg')){jl.open[d.dataset.did]=d.open;updLoad();}
+  if(d.matches&&d.matches('details[data-fold]')){const k=d.dataset.fold,v=d.open?1:0;if((store.fold[k]||0)!==v){store.fold[k]=v;save();}}},true);
 view.addEventListener('input',e=>{
   if(e.target.id==='phq'){ph.q=e.target.value;ph.limit=60;const l=$('#plist');if(l){l.innerHTML=phraseListHTML();updLoad();}}
   if(e.target.id==='jlq'){jl.q=e.target.value;jl.limit=60;const l=$('#jlist');if(l){l.innerHTML=jbaListHTML();updLoad();}}
@@ -5658,14 +5691,14 @@ function renderEar(v,head){
     v.innerHTML=head+`<div class="subnav">${earSubNav(sub)}</div>`+(sub==='hv'
       ?`<p class="lead">L と R、B と V のような聞き分けにくい2語を、いろいろな人の声で聞き分けます（${HVU.length}組）。1つ目・2つ目の語を聞いたあと、別の人の声で流れる語がどちらかを考えて、イヤホンの「前へ」で1つ目、「次へ」で2つ目を選びます（画面のボタンでも選べます）。何人もの声で聞くと、聞き分ける耳が育ちやすいといわれています。最後に、2語を言い分ける練習もします。</p>`
       :`<p class="lead">カタカナ語として知っている英語${KTS.length}語を、カタカナの言い方と英語の言い方で聞きくらべます。強く読むところ・カタカナで入りがちな母音・カタカナにない音（th・v・l と r など）のちがいを、短い説明で確かめて、まねして言います。</p>`)
-      +listBoardHTML(P)+(sub==='hv'?`<div class="hvbtns"><button type="button" class="hvb" data-act="hvans" data-arg="1">1つ目<small>前へ</small></button><button type="button" class="hvb" data-act="hvans" data-arg="2">2つ目<small>次へ</small></button></div>`+hvSettingsHTML(P):ktSettingsHTML(P))+pickListSection(P);
+      +listBoardHTML(P)+(sub==='hv'?`<div class="hvbtns"><button type="button" class="hvb" data-act="hvans" data-arg="1">1つ目<small>前へ</small></button><button type="button" class="hvb" data-act="hvans" data-arg="2">2つ目<small>次へ</small></button></div>`+setBox(P,hvSettingsHTML(P)):setBox(P,ktSettingsHTML(P)))+pickListSection(P);
     updDvBoard(P);return;}
   if(!P.units.length)P.rebuild(false);
   const lead=sub==='red'?`<p class="lead">英語は、ふだんの会話では want to が wanna、Check it out が「チェキラウ」のように、縮んだりつながったりします。音の変化${RED.length}項目を、説明 → ゆっくり → ナチュラル（男性・女性）→ 意味 → まねして言う → 聞き取りクイズ の順に流します。twenty が「トゥエニー」に聞こえるような、数字の t の音も入っています。</p>`
     :sub==='mp'?`<p class="lead">L と R、B と V、TH と S のように、日本語の耳では聞き分けにくい音のちがいを${MPS.length}組で練習します。2語 → 女性の声 → 例文 → 「どっち？」クイズ の順に流れます。13 と 30 のような数字、can と can't、文の中での聞き分けもあります。</p>`
     :`<p class="lead">英語の発音の「きまり」を、耳で覚えるモードです。名詞と動詞でアクセントが変わる語（record など）、-ed と -s の3つの読み方、強く読む語と弱く読む語のリズム、強く読む語で変わる意味、文末の上げ下げで変わる意味、付加疑問（〜ですよね）の上げ下げの、全${PRU.length}項目です。</p>`;
   v.innerHTML=head+`<div class="subnav">${earSubNav(sub)}</div>`
-    +(sub==='num'?`<p class="lead">値段・時刻・日付・年・電話番号・大きな数を、英語で聞き取る練習です（${NUMS.length}問）。13 と 30 のような聞きまちがえやすい数もあります。英語 → 考える時間 → もう一度 → 答え の順に流れます。</p>`:lead)+listBoardHTML(P)+(sub==='pr'?prSettingsHTML(P):sub==='num'?numSettingsHTML(P):earSettingsHTML(P))+pickListSection(P);
+    +(sub==='num'?`<p class="lead">値段・時刻・日付・年・電話番号・大きな数を、英語で聞き取る練習です（${NUMS.length}問）。13 と 30 のような聞きまちがえやすい数もあります。英語 → 考える時間 → もう一度 → 答え の順に流れます。</p>`:lead)+listBoardHTML(P)+(sub==='pr'?setBox(P,prSettingsHTML(P)):sub==='num'?setBox(P,numSettingsHTML(P)):setBox(P,earSettingsHTML(P)))+pickListSection(P);
   updDvBoard(P);
 }
 /* ---------- 練習タブ ---------- */
@@ -5674,13 +5707,13 @@ function renderPractice(v){
   if(!P.units.length)P.rebuild(false);
   const head=`<div class="subnav">${segHTML('表示','trsub','sub',[['st','積み上げ '+STK.length],['pa','言いかえ '+PAR.length],['rp','応答 '+RPS.length],['gw','<span class="nb">1文を</span><span class="nb">広げる</span> '+GROW.length]],sub)}</div>`;
   if(sub==='gw'){v.innerHTML=head+`<p class="lead">1つの短い文を、理由・so でつなぐ・これからのこと・自分の考え へと、少しずつ長くしていく練習です（全${GROW.length}話題・5段ずつ）。日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う の順に流れ、最後に5つの文を英語で通して聞きます。自分のことを英語で話す力（ジャーナリング）の土台になります。</p>`
-    +listBoardHTML(P)+gwSettingsHTML(P)+pickListSection(P);updDvBoard(P);return;}
+    +listBoardHTML(P)+setBox(P,gwSettingsHTML(P))+pickListSection(P);updDvBoard(P);return;}
   if(sub==='rp'){v.innerHTML=head+`<p class="lead">相手のひとこと（「週末どうだった？」など）を聞いて、すぐに返事をする練習です。全${RPS.length}問。相手の言葉 → 考える時間 → 返事の例 → 日本語の意味 の順に流れます。クイズの「返答を選ぶ」でも使います。</p>`
-    +listBoardHTML(P)+rpSettingsHTML(P)+pickListSection(P);updDvBoard(P);return;}
+    +listBoardHTML(P)+setBox(P,rpSettingsHTML(P))+pickListSection(P);updDvBoard(P);return;}
   v.innerHTML=head+(sub==='st'
     ?`<p class="lead">長い文を、後ろから少しずつ組み立てて言えるようにする練習です（バックワード・ビルドアップ）。全${STK.length}文。聞く → 間のあいだにまねして言う → 少し長くして聞く… をくり返し、最後に文全体を聞きます。</p>`
     :`<p class="lead">同じ意味を、別の言い方で言えるようにする練習です。基本の言い方${PAR.length}個それぞれに、言いかえを2〜3通り。くだけた言い方・ていねいな言い方などのニュアンスも日本語で説明します。範囲の「くだけた⇔ていねい」（${PAR.filter(u=>u.ty==='reg').length}個）は、I have to ⇔ I gotta ⇔ I’m afraid I have to leave now. のように、くだけた言い方とていねいな言い方をペアで聞きます。</p>`)
-    +listBoardHTML(P)+(sub==='st'?stSettingsHTML(P):paSettingsHTML(P))+pickListSection(P);
+    +listBoardHTML(P)+(sub==='st'?setBox(P,stSettingsHTML(P)):setBox(P,paSettingsHTML(P)))+pickListSection(P);
   updDvBoard(P);
 }
 /* ---------- スクリプト（全文）：長めのリスニング・自然な会話。いま流れている文に色がつく ---------- */
@@ -5719,8 +5752,8 @@ function renderTalkTab(v){
   v.innerHTML=head+(sub==='nat'
     ?`<p class="lead">友だちや同僚どうしの、自然な速さの会話${NATS.length}本です。um・uh などの言いよどみ、yeah・mm-hmm などの相づち、相手の話に重なるひとことも入っています。まず通しで聞き（重なりもそのまま）、次に1文ずつ訳といっしょに聞いて、最後にもう一度通しで聞きます。通しの音声は、速さの設定にかかわらず元の速さで流れます。</p>`
     :`<p class="lead">1〜2分ほどのアナウンス・留守電・お話・体験談${LONGS.length}本です。質問を3つ先に聞いてから、英語だけで通して聞き、答え合わせ（質問 → 考える間 → 答え）をします。そのあと訳といっしょに1文ずつ聞き、最後にもう一度通して聞きます。</p>`)
-    +listBoardHTML(P)+scrHTML(P)+lgSettingsHTML(P,sub==='nat'?store.nt:store.lg,sub==='nat'?'nt':'lg',sub==='nat'?[]:LCATS)
-    +`<p class="hint">「シャドーイング」をありにすると、1文ずつ「聞く → もう一度流れるのに合わせて、すぐあとを追いかけて言う」をくり返します。運転中は、声に出すだけで大丈夫です。</p>`
+    +listBoardHTML(P)+scrHTML(P)+setBox(P,lgSettingsHTML(P,sub==='nat'?store.nt:store.lg,sub==='nat'?'nt':'lg',sub==='nat'?[]:LCATS)
+    +`<p class="hint">「シャドーイング」をありにすると、1文ずつ「聞く → もう一度流れるのに合わせて、すぐあとを追いかけて言う」をくり返します。運転中は、声に出すだけで大丈夫です。</p>`)
     +`<p class="hint">「スクリプト（全文）」を開くと、いま流れている文に色がつきます。文を押すと、その文だけを聞けます。先に見ずに聞きたいときは、閉じておいてください（閉じた・開いたは覚えておきます）。</p>`+pickListSection(P);
   updDvBoard(P);renderScr(P);
   if(PL.prog===P&&PL.segs.length){const st=PL.segs[Math.max(0,PL.segIdx)].st;HB.scrK='';scrMark(P,st);}
@@ -6153,6 +6186,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+  {v:'2026-12-08b',d:'12月8日',t:'ブロック・構文コースに「読み上げの順番」と「回数」／設定と一覧を開閉式に',s:'ブロック（覚える・区切って聞く・聞き取る・組み合わせて言う・リズム・つなげて聞く）と構文コースで、セット練習のように「読み上げの順番」（英→日・日→英・日→間→英・英→間→日・英語だけ など）と、英語を聞く回数（1〜3回）を選べるようになりました。頭の早押しは、頭のかたまりの回数と例文のあり・なし、耳トレの数字は速さと範囲も選べます。また、どの画面も、再生のボードのすぐ下に「設定」の箱を置き、閉じているときは いまの順番・回数・速さ を見出しに出すようにしました。範囲・難易度と説明は箱の中でもう一段たためます。長い一覧（タップでそこから再生）もたたんであり、開くと検索できます。開いた・閉じたは画面ごとに覚えます。',w:'ブロック・構文コース',go:'tab:blk'},
   {v:'2026-12-08a',d:'12月8日',t:'自分専用（パスワードを入れた端末だけで使える、自分だけの教材の場所）',s:'新しいタブ「自分専用」：パスワードを入れた端末でだけ開ける、自分だけの教材の場所です。教材は暗号化して置くので、パスワードがないと中身は読めません。はじめに、この端末でパスワードを決めて鍵を作り、画面に出る「鍵の情報」を Claude に送ります（パスワードは送りません）。一度パスワードを入れた端末では、次からは聞きません。教材は、Gemini での英会話の記録を分析して、得意・不得意に合わせたものを入れていきます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-07b',d:'12月7日',t:'ブロックに「つなげて聞く」（長い文を、ブロックを1つずつ足しながら）',s:'長い文を、いくつかのブロック（何語かずつのかたまり）として聞き取れるようにする練習です。会話・長めのリスニング・自然な会話・フレーズ・例文の長い文を、1つ目のブロック → 1〜2つ目 → 1〜3つ目…と文の頭から1つずつ足しながら聞き、最後に文全体 → 日本語の意味 → もう一度 文全体 の順に流れます。音声は教材の文の音声を区切りのところで止めて流すので、ふつうの音のつながりのまま聞けます。画面では、いまつないでいるブロックに色がつき、これから足すブロックは薄く出ます（伏せることもできます）。範囲は種類（会話・長めのリスニングなど）とブロックの数で選べます。',w:'ブロック｜つなげて聞く',go:'act:bnopen'},
   {v:'2026-12-06a',d:'12月6日',t:'ブロック（音のかたまり）で聞く・話す練習ほか',s:'新しい画面「ブロック」：I’m gonna（アイムガナ）・pick it up（ピキラップ）のような音のかたまり157個を覚え、かたまりを組み合わせた文225本で「区切って聞く（小さいかたまりから文全体へ）」「組み合わせを聞き取る」「組み合わせて言う」「リズムで言う（強く読む語で拍の音）」の練習ができます。セット練習の新しく覚えるものと仕上げにも、ブロックが入ります。英語が流れているあいだ、画面の英文の読んでいる語に色がつき（カラオケ表示）、音がつながる・消えるところに印が出ます（英文を押すと説明）。流し方に「だんだん速く（0.5→0.75→1.0）」「4回で聞く」「2回→例文」「場面→英語2回」。型で覚えるに40の型と「つなぎ・反応」、差し替えノック（日本語→カウント→英語）、場面のひとこと。練習に「1文を広げる」、言いかえに「くだけた⇔ていねい」、文法に「まぎらわしい表現と答え方」、耳トレに音の変化6種類と「文の頭の弱い音」、クイズに「キーワード」（強い語を拾う）。ホームに「今日の長さ（疲れた日3分・ふつう15分・しっかり25分＋休けい）」と、夜は「寝る前のふり返り」、朝は「朝の確認」。',w:'ブロック',go:'tab:blk'},
@@ -6862,6 +6896,60 @@ function foldLeads(){
     p.insertAdjacentHTML('afterend','<button class="foldbtn" data-act="foldtog" aria-expanded="false">説明をすべて読む</button>');
   });
 }
+/* ---------- 12/08b：設定と一覧を開閉式に ----------
+   setBox：画面の設定をまとめて「設定」の箱に入れる（閉じているときは、読み上げの順番・回数・速さを見出しに出す）。
+   箱の中で、範囲・難易度・順番 と 説明 は、それぞれもう一段たためるようにする（foldPanels。描いたあとに並べかえる）。
+   listBox：一覧（検索つき）をたためる箱に。開いた・閉じたは画面ごとに覚える（store.fold）。はじめは閉じておく */
+store.fold=Object.assign({},store.fold||{});
+function foldOpen(k){return store.fold[k]?' open':'';}
+function setBox(P,html,t){const k='s:'+(typeof P==='string'?P:P&&P.name||tab);
+  return `<details class="setp" data-fold="${k}"${foldOpen(k)}><summary><span class="spt">${t||'設定'}</span><span class="sps"></span></summary><div class="setb">${html}</div></details>`;}
+function listBox(k,n,html,t){k='l:'+k;
+  return `<details class="listp" data-fold="${k}"${foldOpen(k)}><summary><span class="spt">${t||'一覧'}</span><span class="sps">${n}・タップでそこから再生</span></summary><div class="listb">${html}</div></details>`;}
+const SUMK=[[/^読み上げの順番$|^流し方$|^聞き方$/,v=>v],[/回数$/,(v,l)=>l.replace(/の回数$/,'')+' '+v],[/^英語の速さ/,v=>'速さ '+v],[/^順番$/,v=>v==='シャッフル'?v:'']];
+function foldTxt(x){if(!x)return '';const c=x.cloneNode(true);c.querySelectorAll('.n,.newb').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim();}
+function rangeSum(r){
+  const ch=r.querySelector('.chips:not(.lvchips) button[aria-pressed="true"]'),lv=r.querySelector('.setrow .seg[aria-label="難易度の決め方"] button[aria-pressed="true"]');
+  let sc=ch?foldTxt(ch):'';
+  if(sc==='すべて'&&ch){const g=ch.closest('.chips'),l=g&&g.getAttribute('aria-label');if(l&&l!=='範囲')sc=l;}
+  const out=[];if(sc)out.push(sc);
+  if(lv)out.push(lv.dataset.arg==='auto'?'難易度おまかせ':(r.querySelectorAll('.lvchips button[aria-pressed="true"]:not([data-act="lvall"])').length||0)+'段階');
+  r.querySelectorAll('.setrow').forEach(x=>{const l=x.firstElementChild;if(l&&l.textContent==='順番'){const p=x.querySelector('button[aria-pressed="true"]');if(p)out.push(foldTxt(p));}});
+  return out.join('・');
+}
+function foldSum(d){
+  const b=d.querySelector('.setb'),o=d.querySelector(':scope>summary .sps');if(!b||!o)return;
+  const rows=[];
+  b.querySelectorAll('.setrow').forEach(r=>{const l=r.firstElementChild,p=r.querySelector('button[aria-pressed="true"]');if(l&&p&&l.tagName==='SPAN')rows.push([l.textContent.trim(),foldTxt(p)]);});
+  b.querySelectorAll('.seg[aria-label]').forEach(g=>{if(g.parentElement.classList.contains('setrow')||g.closest('.chips'))return;const p=g.querySelector('button[aria-pressed="true"]');if(p)rows.push([g.getAttribute('aria-label'),foldTxt(p)]);});
+  const out=[];
+  SUMK.forEach(([re,f])=>{const r=rows.find(x=>re.test(x[0]));if(r){const s=f(r[1],r[0]);if(s&&!out.includes(s))out.push(s);}});
+  for(const r of rows){if(out.length>=3)break;if(SUMK.some(([re])=>re.test(r[0]))||/^(難易度|日本語の速さ)/.test(r[0]))continue;const s=r[0].replace(/（.*$/,'')+' '+r[1];if(!out.includes(s))out.push(s);}
+  o.textContent=out.slice(0,4).join('・')||'ひらいて変える';
+  d.querySelectorAll('details.setsub').forEach(r=>{const x=r.querySelector(':scope>summary .sps');if(x)x.textContent=rangeSum(r);});
+}
+function foldPanels(){
+  view.querySelectorAll('details.setp:not([data-done])').forEach(d=>{d.dataset.done='1';
+    let b=d.querySelector('.setb');if(!b)return;
+    if(b.children.length===1&&b.firstElementChild.matches('div.settings'))b=b.firstElementChild;
+    // 説明は、下の「説明を読む」にまとめる（難易度の説明はそのまま）
+    const hs=[...b.children].filter(x=>x.matches('p.hint:not(.lvsub)'));
+    if(hs.length){const h=document.createElement('details');h.className='sethelp';h.dataset.fold=d.dataset.fold+':h';if(store.fold[h.dataset.fold])h.open=true;
+      h.innerHTML='<summary><span class="spt">説明を読む</span><span class="sps">'+hs.length+'</span></summary>';hs.forEach(x=>h.appendChild(x));b.appendChild(h);}
+    // 範囲・難易度・順番（シャッフル）は、もう一段たたむ
+    const kids=[...b.children],i=kids.findIndex(x=>x.matches('p.label')&&/^(範囲|型を選ぶ|ジャンル|動画で絞り込む)/.test(x.textContent));
+    if(i>=0){const g=[];
+      for(let j=i+1;j<kids.length;j++){const x=kids[j];if(x.matches('details.sethelp'))break;
+        if(x.matches('.setrow')){const l=(x.firstElementChild||{}).textContent;if(l==='順番'){g.push(x);break;}if(l!=='難易度')break;}
+        g.push(x);}
+      if(g.length){const r=document.createElement('details'),lb=kids[i],t=lb.textContent.trim(),m=t.match(/^([^（]+)（(.+)）$/);
+        r.className='setsub';r.dataset.fold=d.dataset.fold+':r';if(store.fold[r.dataset.fold])r.open=true;
+        r.innerHTML=`<summary><span class="spt">${esc(m?m[1]:t)}</span><span class="sps"></span></summary>`;
+        lb.replaceWith(r);if(m){const p=document.createElement('p');p.className='hint lvsub';p.textContent=m[2];r.appendChild(p);}g.forEach(x=>r.appendChild(x));}}
+    foldSum(d);
+  });
+}
+try{new MutationObserver(()=>{try{foldPanels();}catch(e){}}).observe(view,{childList:true});}catch(e){}
 /* ---------- 9) ホーム ---------- */
 function todayCardHTML(){
   const H=store.habit,k=dayKey(),st=streakInfo(),R=todayRes(),kn=H.goalType==='known',g=kn?(H.goalKnown||10):(H.goal||20),tv=kn?R.ok:R.m,done=!!H.goalDays[k]||tv>=g,d=new Date();
@@ -8709,6 +8797,9 @@ NUMP.unitText=u=>({who:'数字｜'+ncatName(u.cat),en:u.en,ja:u.ans+'　'+u.ja})
 function numSettingsHTML(P){
   return `<div class="settings"><p class="label">数字の設定</p>
     ${setRow('考える時間','numset','think',[[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(store.num.think)||3)}
+    ${speedRows('ear')}
+    <p class="label">範囲と順番</p>${lvRow(P)}${listScopeChips(P,NCATS)}
+    ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
     <p class="hint">男性の声 → 考える時間 → 女性の声 → 答え（日本語）→ もう一度、の順に流れます。13 と 30、15 と 50 のような聞きまちがえやすい数、値段・時刻・日付・電話番号の言い方に耳を慣らします。</p></div>`;
 }
 
@@ -8860,73 +8951,110 @@ if(!store.wset.blk)store.wset.blk='on';
 function blMim(k,ph,x){const ix=AUDIO.index[k],es=Number(store.settings.enSpeed)||1,gm={short:1.0,mid:1.3,long:1.7}[store.blk.gap]||1.3;return Object.assign({key:'s:'+Math.min(8000,Math.round(((ix?ix[3]:1500)/es*gm+600)/100)*100),phase:ph||'まねして言ってみよう',mim:1},x||{});}
 function blDv(u,x){return Object.assign({who:'ブロック｜'+blcatName(u.cat),en:u.en,ja:u.ja,note:'聞こえ方：'+u.kana+(u.full?'（'+u.full+'）':'')+'　'+u.note},x||{});}
 function blSentsOf(u){return (BL2S[u.id]||[]).map(id=>BSID[id]).filter(s=>s&&AUDIO.index['e:'+s.id]);}
-/* かたまりを覚える：かたまり → まねする → 意味 → 女性の声 → まねする → 例文（そのかたまりの入った文） */
+/* 12/08b：ブロックの各練習で「読み上げの順番」と「回数」を選べるように（セット練習の流し方と同じ考え方）。
+   セット練習から呼ぶとき（o.pattern あり・P がブロックの画面でない）は、これまでどおりの流れ */
+const BKORD={deck:[['ej','英→日'],['je','日→英'],['jpe','日→間→英'],['epj','英→間→日'],['e','英語だけ']],
+  zoom:[['je','日→英'],['ej','英→日'],['e','英語だけ']],listen:[['ej','英→日'],['je','日→英'],['e','英語だけ']],
+  say:[['jpe','日→間→英'],['je','日→英'],['epj','英→間→日']],rhythm:[['e','英語だけ'],['je','日→英'],['ej','英→日']],
+  chain:[['ej','英→日'],['je','日→英'],['e','英語だけ']]};
+const BKREP={deck:['英語の回数',2],zoom:['文全体の回数',2],listen:['問題の回数',2],say:['お手本の回数',1],rhythm:['ふつうの速さの回数',1],chain:['文全体の回数',2]};
+store.blk.ord=Object.assign({},store.blk.ord);store.blk.rep=Object.assign({},store.blk.rep);
+function bkOrd(sub){const v=store.blk.ord[sub],L=BKORD[sub];if(v&&L.some(x=>x[0]===v))return v;
+  if(sub==='zoom'&&store.blk.ja==='off')return 'e';if(sub==='chain'&&store.bln&&store.bln.ja==='off')return 'e';return L[0][0];}
+function bkRep(sub){const v=Number(store.blk.rep[sub]);if(v>=1&&v<=3)return v;if(sub==='chain')return store.bln&&store.bln.again==='off'?1:2;return BKREP[sub][1];}
+function blThink(k,m){const ix=AUDIO.index[k],es=Number(store.settings.enSpeed)||1;
+  return m==='m'?thinkMs(Math.min(6000,Math.round(((ix?ix[3]:2000)*0.8+1600)/100)*100)):thinkMs(Math.min(9000,Math.round(((ix?ix[3]:2000)/es*1.3+1600)/100)*100));}
+/* かたまりを覚える：かたまり → まねする → 意味 → 女性の声 → まねする → 例文（そのかたまりの入った文）。順番・回数は設定で */
 function blkSteps(u,P,o){
   o=o||{};const s=[],dv=blDv(u),ek='e:'+u.id,fk=AUDIO.index['f:'+u.id]?'f:'+u.id:ek,jk='j:'+u.id,ix=AUDIO.index[ek];
-  const dq=Object.assign({},dv,{en:'',note:''});
-  if(o.pattern==='jpe'){const th=thinkMs(Math.min(6000,Math.round(((ix?ix[3]:900)*1.4+1600)/100)*100));
-    s.push({key:jk,lang:'ja',phase:'意味',dv:dq},{key:'s:'+th,phase:'英語で言ってみよう',think:'p',dv:dq},{key:ek,lang:'en',phase:'かたまり',ans:1,dv},blMim(ek,'まねして言う',{dv}));}
-  else if(o.pattern==='epj'){const th=thinkMs(Math.min(5000,Math.round(((ix?ix[3]:900)*0.8+1600)/100)*100));
-    s.push({key:ek,lang:'en',phase:'かたまり',veil:1,dv},{key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv},{key:jk,lang:'ja',phase:'意味',ans:1,dv},S(400),{key:ek,lang:'en',phase:'もう一度',dv},S(400));}
-  else{
-    if(P&&P.name==='BLD'&&!prevIs(u,P,BLID)&&AUDIO.index['j:c-bkdeck'])s.push({key:'j:c-bkdeck',lang:'ja',phase:'ブロックを覚える',dv},S(500));
-    s.push({key:ek,lang:'en',phase:'かたまり',dv},blMim(ek,'まねして言う',{dv}),{key:jk,lang:'ja',phase:'意味',dv},S(400),{key:fk,lang:'en',phase:'かたまり（女性の声）',dv},blMim(fk,'まねして言う',{dv}));
-  }
-  const nx=o.noex?0:o.xshort?1:(P&&P.name==='WS'?1:Number(store.blk.ex)||0);
+  const dq=Object.assign({},dv,{en:'',note:''}),own=!o.pattern&&P===BLD,ord=own?bkOrd('deck'):'',pat=o.pattern||(ord==='jpe'||ord==='epj'?ord:'');
+  const R=own?bkRep('deck'):pat==='jpe'?1:2,plays=[[ek,'かたまり'],[fk,'かたまり（女性の声）'],[ek,'かたまり（もう一度）']].slice(0,R);
+  const play=(i,x)=>[Object.assign({key:plays[i][0],lang:'en',phase:plays[i][1],dv},x||{}),blMim(plays[i][0],'まねして言う',{dv})];
+  if(own&&!prevIs(u,P,BLID)&&AUDIO.index['j:c-bkdeck'])s.push({key:'j:c-bkdeck',lang:'ja',phase:'ブロックを覚える',dv},S(500));
+  if(pat==='jpe'){const th=thinkMs(Math.min(6000,Math.round(((ix?ix[3]:900)*1.4+1600)/100)*100));
+    s.push({key:jk,lang:'ja',phase:'意味',dv:dq},{key:'s:'+th,phase:'英語で言ってみよう',think:'p',dv:dq});plays.forEach((_,i)=>s.push(...play(i,i?{}:{ans:1})));}
+  else if(pat==='epj'){const th=thinkMs(Math.min(5000,Math.round(((ix?ix[3]:900)*0.8+1600)/100)*100));
+    s.push({key:ek,lang:'en',phase:'かたまり',veil:1,dv},{key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv},{key:jk,lang:'ja',phase:'意味',ans:1,dv},S(400));
+    [[ek,'もう一度'],[fk,'もう一度（女性の声）']].slice(0,R-1).forEach(([k,ph])=>s.push({key:k,lang:'en',phase:ph,dv},S(400)));}
+  else{const o2=ord||'ej',ja=[{key:jk,lang:'ja',phase:'意味',dv},S(400)];
+    if(o2==='je')s.push(...ja);
+    s.push(...play(0));if(o2==='ej')s.push(...ja);
+    for(let i=1;i<plays.length;i++)s.push(...play(i));}
+  const nx=o.noex?0:o.xshort?1:(P&&P.name==='WS'?1:Number(store.blk.ex)||0),xo=own?ord:'ej';
   if(nx>0){const ss=blSentsOf(u),r0=store.srs[u.id],n0=r0?(r0.n||0):0,pick=[];
     for(let i=0;i<Math.min(nx,ss.length);i++)pick.push(ss[(n0+i)%ss.length]);
     if(pick.length){if(AUDIO.index['j:c-bkex'])s.push(S(300),{key:'j:c-bkex',lang:'ja',phase:'例文',dv});
-      pick.forEach((x,i)=>{const d={who:'ブロック｜例文 '+(i+1)+'/'+pick.length,en:x.en,ja:x.ja,parts:x.parts,hl:u.id};
-        s.push(S(300),{key:'e:'+x.id,lang:'en',phase:'例文 '+(i+1)+'/'+pick.length,dv:d},blMim('e:'+x.id,'まねして言う',{dv:d}));
-        if(store.blk.ja!=='off')s.push({key:'j:'+x.id,lang:'ja',phase:'例文の意味',dv:d},S(400));});}}
+      pick.forEach((x,i)=>{const ph='例文 '+(i+1)+'/'+pick.length,d={who:'ブロック｜'+ph,en:x.en,ja:x.ja,parts:x.parts,hl:u.id},xk='e:'+x.id,xj={key:'j:'+x.id,lang:'ja',phase:'例文の意味',dv:d},jon=store.blk.ja!=='off';
+        s.push(S(300));
+        if(xo==='jpe'){const dqx=Object.assign({},d,{mask:1});
+          s.push(Object.assign({},xj,{phase:'例文の日本語',dv:dqx}),{key:'s:'+blThink(xk,'p'),phase:'英語で言ってみよう',think:'p',dv:dqx},{key:xk,lang:'en',phase:ph,ans:1,dv:d},blMim(xk,'まねして言う',{dv:d}));}
+        else if(xo==='epj')s.push({key:xk,lang:'en',phase:ph,veil:1,dv:d},{key:'s:'+blThink(xk,'m'),phase:'意味を思い出そう',think:'m',veil:1,dv:d},Object.assign({},xj,{ans:1}),S(400));
+        else{if(xo==='je'&&jon)s.push(xj,S(300));
+          s.push({key:xk,lang:'en',phase:ph,dv:d},blMim(xk,'まねして言う',{dv:d}));
+          if(xo!=='je'&&xo!=='e'&&jon)s.push(xj,S(400));}});}}
   s.push(S(600));s[0].meta={title:u.en,artist:u.ja,album:'ブロック'};
   return s;
 }
 function bzDv(x,cur,who){return {who:who||'ブロック｜区切って聞く',en:x.en,ja:x.ja,parts:x.parts,cur,id:x.id,note:x.sc?'場面：'+x.sc:''};}
 /* 区切って聞く：文全体 → かたまりごとに まねする → 大きなかたまり → 文全体を まねする（小さいかたまりから、だんだん大きく） */
 function bzSteps(x,P,o){
-  o=o||{};const s=[],ek='e:'+x.id,N=x.parts.length;
-  if(P&&P.name==='BLZ'&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bkzoom'])s.push({key:'j:c-bkzoom',lang:'ja',phase:'区切って聞く',dv:bzDv(x,-1)},S(500));
+  o=o||{};const s=[],ek='e:'+x.id,N=x.parts.length,own=P===BLZ,ord=own?bkOrd('zoom'):(store.blk.ja!=='off'&&!o.noja?'je':'e'),R=own?bkRep('zoom'):2;
+  const ja=[{key:'j:'+x.id,lang:'ja',phase:'意味',dv:bzDv(x,-1)},S(500)];
+  if(own&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bkzoom'])s.push({key:'j:c-bkzoom',lang:'ja',phase:'区切って聞く',dv:bzDv(x,-1)},S(500));
   if(store.blk.sc==='on'&&AUDIO.index['j:'+x.id+'sc'])s.push({key:'j:'+x.id+'sc',lang:'ja',phase:'場面',dv:bzDv(x,-1)},S(400));
-  if(store.blk.ja!=='off'&&!o.noja)s.push({key:'j:'+x.id,lang:'ja',phase:'意味',dv:bzDv(x,-1)},S(500));
+  if(ord==='je')s.push(...ja);
   s.push({key:ek,lang:'en',phase:'文全体',dv:bzDv(x,-1)},S(700));
   x.parts.forEach((p,i)=>{if(!AUDIO.index[p.k])return;const d=bzDv(x,i);s.push({key:p.k,lang:'en',phase:'かたまり '+(i+1)+'/'+N,dv:d},blMim(p.k,'まねして言う '+(i+1)+'/'+N,{dv:d}));});
   (x.big||[]).forEach((g,i)=>{const k='e:'+x.id+'-g'+i;if(!AUDIO.index[k])return;const d=bzDv(x,g);s.push({key:k,lang:'en',phase:'大きなかたまり',dv:d},blMim(k,'まねして言う',{dv:d}));});
   s.push({key:ek,lang:'en',phase:'文全体',dv:bzDv(x,'all')},blMim(ek,'まねして言う（文全体）',{dv:bzDv(x,'all')}));
-  if(AUDIO.index['f:'+x.id])s.push({key:'f:'+x.id,lang:'en',phase:'文全体（女性の声）',dv:bzDv(x,'all')},S(700));
+  if(R>=2&&AUDIO.index['f:'+x.id])s.push({key:'f:'+x.id,lang:'en',phase:'文全体（女性の声）',dv:bzDv(x,'all')},S(700));
+  if(R>=3)s.push({key:ek,lang:'en',phase:'文全体（もう一度）',dv:bzDv(x,'all')},S(700));
+  if(ord==='ej')s.push(...ja);
   s.push(S(500));s[0].meta={title:x.en,artist:x.ja,album:'ブロック'};
   return s;
 }
 /* 組み合わせを聞き取る：ふつうの速さで2回（英語はかくす）→ 考える間 → 答え（かたまりごと）→ もう一度 → 意味 */
 function blLsSteps(x,P){
-  const s=[],ek='e:'+x.id,fk=AUDIO.index['f:'+x.id]?'f:'+x.id:ek,N=x.parts.length,think=(Number(store.blk.think)||3)*1000;
+  const s=[],ek='e:'+x.id,fk=AUDIO.index['f:'+x.id]?'f:'+x.id:ek,N=x.parts.length,think=(Number(store.blk.think)||3)*1000,own=P===BLL,ord=own?bkOrd('listen'):'ej',R=own?bkRep('listen'):2;
   const dq={who:'ブロック｜聞き取り',en:'',ja:'（いくつのかたまりが、どう組み合わさっていた？）',parts:x.parts,mask:1};
-  if(P&&P.name==='BLL'&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bklisten'])s.push({key:'j:c-bklisten',lang:'ja',phase:'聞き取る',dv:dq},S(500));
-  s.push({key:ek,lang:'en',phase:'1回目',nat:1,dv:dq},S(900),{key:fk,lang:'en',phase:'2回目',nat:1,dv:dq},{key:'s:'+think,phase:'どのかたまりが入っていた？',dv:dq});
+  if(own&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bklisten'])s.push({key:'j:c-bklisten',lang:'ja',phase:'聞き取る',dv:dq},S(500));
+  if(ord==='je')s.push({key:'j:'+x.id,lang:'ja',phase:'意味',dv:Object.assign({},dq,{ja:x.ja})},S(500));
+  const pl=[ek,fk,ek];for(let i=0;i<R;i++){s.push({key:pl[i],lang:'en',phase:(i+1)+'回目',nat:1,dv:dq});if(i<R-1)s.push(S(900));}
+  s.push({key:'s:'+think,phase:'どのかたまりが入っていた？',dv:dq});
   if(AUDIO.index['j:c-bkans'])s.push({key:'j:c-bkans',lang:'ja',phase:'答え',dv:bzDv(x,-1,'ブロック｜答え')},S(300));
   x.parts.forEach((p,i)=>{if(!AUDIO.index[p.k])return;s.push({key:p.k,lang:'en',phase:'答え '+(i+1)+'/'+N,dv:bzDv(x,i,'ブロック｜答え')},S(500));});
-  s.push({key:ek,lang:'en',phase:'もう一度（ふつうの速さ）',nat:1,dv:bzDv(x,'all','ブロック｜答え')},S(400),{key:'j:'+x.id,lang:'ja',phase:'意味',dv:bzDv(x,'all','ブロック｜答え')},S(700));
+  s.push({key:ek,lang:'en',phase:'もう一度（ふつうの速さ）',nat:1,dv:bzDv(x,'all','ブロック｜答え')},S(400));
+  if(ord==='ej')s.push({key:'j:'+x.id,lang:'ja',phase:'意味',dv:bzDv(x,'all','ブロック｜答え')},S(700));else s.push(S(300));
   s[0].meta={title:'聞き取り｜ブロック',artist:x.ja,album:'ブロック'};
   return s;
 }
 /* 組み合わせて言う：日本語（画面にはかたまりの意味のヒント）→ 考える間 → お手本 → まねする */
 function blSySteps(x,P){
-  const s=[],ek='e:'+x.id,ix=AUDIO.index[ek],es=Number(store.settings.enSpeed)||1;
+  const s=[],ek='e:'+x.id,own=P===BLY,ord=own?bkOrd('say'):'jpe',R=own?bkRep('say'):1;
   const hint=x.parts.map(p=>p.b&&BLID[p.b]?BLID[p.b].ja:'').filter(Boolean).join(' ＋ ');
-  const dq={who:'ブロック｜組み合わせて言う',en:'',ja:x.ja,note:hint?'ヒント：'+hint:''};
-  if(P&&P.name==='BLY'&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bksay'])s.push({key:'j:c-bksay',lang:'ja',phase:'組み合わせて言う',dv:dq},S(500));
+  const dq={who:'ブロック｜組み合わせて言う',en:'',ja:x.ja,note:hint?'ヒント：'+hint:''},dm=bzDv(x,'all','ブロック｜お手本');
+  const pl=[[ek,'お手本'],[AUDIO.index['f:'+x.id]?'f:'+x.id:ek,'お手本（女性の声）'],[ek,'お手本（もう一度）']].slice(0,R);
+  const model=(i,a)=>[Object.assign({key:pl[i][0],lang:'en',phase:pl[i][1],dv:dm},a||{}),blMim(pl[i][0],'まねして言う',{dv:dm})];
+  if(own&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bksay'])s.push({key:'j:c-bksay',lang:'ja',phase:'組み合わせて言う',dv:dq},S(500));
   if(store.blk.sc==='on'&&AUDIO.index['j:'+x.id+'sc'])s.push({key:'j:'+x.id+'sc',lang:'ja',phase:'場面',dv:dq},S(400));
-  const think=thinkMs(Math.min(9000,Math.round(((ix?ix[3]:2000)/es*1.3+1600)/100)*100));
-  s.push({key:'j:'+x.id,lang:'ja',phase:'日本語',dv:dq},{key:'s:'+think,phase:'英語で言ってみよう',think:'p',dv:dq},{key:ek,lang:'en',phase:'お手本',ans:1,dv:bzDv(x,'all','ブロック｜お手本')},blMim(ek,'まねして言う',{dv:bzDv(x,'all','ブロック｜お手本')}),S(500));
-  s[0].meta={title:'組み合わせて言う｜ブロック',artist:x.ja,album:'ブロック'};
+  if(ord==='epj'){s.push({key:ek,lang:'en',phase:'英語',veil:1,dv:dm},{key:'s:'+blThink(ek,'m'),phase:'意味を思い出そう',think:'m',veil:1,dv:dm},{key:'j:'+x.id,lang:'ja',phase:'意味',ans:1,dv:dm},S(400));
+    pl.forEach((_,i)=>s.push(...model(i)));}
+  else{s.push({key:'j:'+x.id,lang:'ja',phase:'日本語',dv:dq});
+    s.push(ord==='jpe'?{key:'s:'+blThink(ek,'p'),phase:'英語で言ってみよう',think:'p',dv:dq}:S(400));
+    pl.forEach((_,i)=>s.push(...model(i,i||ord!=='jpe'?{}:{ans:1})));}
+  s.push(S(500));s[0].meta={title:'組み合わせて言う｜ブロック',artist:x.ja,album:'ブロック'};
   return s;
 }
 /* リズムで言う：ゆっくり（拍つき）→ ふつう（拍つき）→ 拍だけ鳴らして言う → お手本 */
 function blRhSteps(x,P){
-  const s=[],ek='e:'+x.id,ix=AUDIO.index[ek],d=bzDv(x,'all','ブロック｜リズムで言う'),r=Number(store.blk.rate)||0.8;
-  if(P&&P.name==='BLR'&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bkrhythm'])s.push({key:'j:c-bkrhythm',lang:'ja',phase:'リズムで言う',dv:d},S(500));
-  s.push({key:ek,lang:'en',phase:'ゆっくり（拍つき）',rate:r,beat:ek,dv:d},S(500),{key:ek,lang:'en',phase:'ふつう（拍つき）',rate:1,beat:ek,dv:d},S(500),
-    {key:'s:'+Math.round((ix?ix[3]:2000)+900),phase:'拍に合わせて言う',beatS:ek,mim:1,dv:d},S(300),{key:ek,lang:'en',phase:'お手本',rate:1,dv:d},S(800));
+  const s=[],ek='e:'+x.id,ix=AUDIO.index[ek],d=bzDv(x,'all','ブロック｜リズムで言う'),r=Number(store.blk.rate)||0.8,own=P===BLR,ord=own?bkOrd('rhythm'):'e',R=own?bkRep('rhythm'):1;
+  const ja=[{key:'j:'+x.id,lang:'ja',phase:'意味',dv:d},S(500)];
+  if(own&&!prevIs(x,P,BSID)&&AUDIO.index['j:c-bkrhythm'])s.push({key:'j:c-bkrhythm',lang:'ja',phase:'リズムで言う',dv:d},S(500));
+  if(ord==='je')s.push(...ja);
+  s.push({key:ek,lang:'en',phase:'ゆっくり（拍つき）',rate:r,beat:ek,dv:d},S(500));
+  for(let i=0;i<R;i++)s.push({key:ek,lang:'en',phase:'ふつう（拍つき）'+(R>1?' '+(i+1)+'/'+R:''),rate:1,beat:ek,dv:d},S(500));
+  s.push({key:'s:'+Math.round((ix?ix[3]:2000)+900),phase:'拍に合わせて言う',beatS:ek,mim:1,dv:d},S(300),{key:ek,lang:'en',phase:'お手本',rate:1,dv:d},S(800));
+  if(ord==='ej')s.push(...ja);
   s[0].meta={title:'リズムで言う｜ブロック',artist:x.ja,album:'ブロック'};
   return s;
 }
@@ -8966,14 +9094,15 @@ const LCGAP={short:600,mid:1000,long:1600};
 function lcDv(u,pre,ph){return {who:'ブロック｜つなげて聞く'+(ph?'｜'+ph:''),en:pre>0&&pre<u.parts.length?u.parts.slice(0,pre).map(p=>p.t).join(' '):u.en,ja:pre<0?u.ja:'',parts:u.parts,cur:pre>0?[0,pre-1]:'all',pre:pre>0&&pre<u.parts.length?pre:0,note:(LCCATS.find(c=>c[0]===u.cat)||['',''])[1]};}
 /* 1つ目のブロック → 1〜2つ目 → …（区切りのところで止める）→ 文全体 → 日本語 → もう一度 文全体 */
 function lcSteps(u,P){
-  const s=[],N=u.parts.length,o=store.bln,gap=LCGAP[o.gap]||1000,us=P&&P.units||[];
+  const s=[],N=u.parts.length,o=store.bln,gap=LCGAP[o.gap]||1000,us=P&&P.units||[],ord=bkOrd('chain'),R=bkRep('chain');
   if(P&&P.name==='BLN'&&us.indexOf(u)<=0&&AUDIO.index['j:c-lcintro'])s.push({key:'j:c-lcintro',lang:'ja',phase:'つなげて聞く',dv:lcDv(u,1)},S(500));
+  if(ord==='je'&&AUDIO.index[u.jk])s.push({key:u.jk,lang:'ja',phase:'意味',dv:lcDv(u,-1,'意味')},S(600));
   let n=0;
   for(let k=1;k<N;k++){n+=u.parts[k-1].t.split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;   // 語の数（kgToks と同じ数え方）
     s.push({key:u.k,lang:'en',fr:u.fr[k-1],wn:n,phase:'つなげて '+k+'/'+N,dv:lcDv(u,k,k+'/'+N)},S(gap));}
   s.push({key:u.k,lang:'en',phase:'文全体 '+N+'/'+N,dv:lcDv(u,N,'文全体')},S(Math.round(gap*1.2)));
-  if(o.ja!=='off'&&AUDIO.index[u.jk])s.push({key:u.jk,lang:'ja',phase:'意味',dv:lcDv(u,-1,'意味')},S(600));
-  if(o.again!=='off')s.push({key:u.k,lang:'en',phase:'もう一度（文全体）',dv:lcDv(u,-1,'もう一度')},S(900));
+  if(ord==='ej'&&AUDIO.index[u.jk])s.push({key:u.jk,lang:'ja',phase:'意味',dv:lcDv(u,-1,'意味')},S(600));
+  for(let i=1;i<R;i++)s.push({key:u.k,lang:'en',phase:'もう一度（文全体）'+(R>2?' '+i+'/'+(R-1):''),dv:lcDv(u,-1,'もう一度')},S(900));
   s.push(S(400));s[0].meta={title:u.en,artist:u.ja,album:'ブロック｜つなげて聞く'};
   return s;
 }
@@ -8983,28 +9112,33 @@ BLN.pool=sc=>LCU.filter(u=>sc==='b3'||sc==='b4'||sc==='b5'?lvOK(u)&&(sc==='b5'?u
 const BLSUB=[['deck','覚える',BLD],['zoom','区切って聞く',BLZ],['listen','聞き取る',BLL],['say','組み合わせて言う',BLY],['rhythm','リズム',BLR],['chain','つなげて聞く',BLN]];
 function blProg(){return (BLSUB.find(x=>x[0]===store.blk.sub)||BLSUB[0])[2];}
 function blSettingsHTML(P){
-  const o=store.blk,sub=store.blk.sub;
-  if(sub==='chain'){const b=store.bln;return `<p class="label">聞き方</p>
+  const o=store.blk,sub=store.blk.sub,ord=bkOrd(sub),rep=bkRep(sub);
+  const top=`<p class="label">読み上げの順番</p>${segHTML('読み上げの順番','bkord',sub,BKORD[sub],ord)}
+    <p class="label">聞き方</p>${setRow(BKREP[sub][0],'bkrep',sub,[[1,'1回'],[2,'2回'],[3,'3回']],rep)}`;
+  const ohint=`<p class="hint"><b>読み上げの順番</b>：「英→日」は英語のあとに日本語の意味、「日→英」は意味を聞いてから英語です。「日→間→英」は日本語のあとに少し間があくので、その間に英語で言ってみます。「英→間→日」は英語を聞いて、間のあいだに意味を思い出します。「英語だけ」は日本語を流しません。<b>回数</b>を増やすと、女性の声・もう一度 の順に英語が増えます。</p>`;
+  if(sub==='chain'){const b=store.bln;return top+`
     ${setRow('あいだの間','bnset','gap',[['short','短め'],['mid','ふつう'],['long','長め']],b.gap||'mid')}
-    ${setRow('日本語の意味','bnset','ja',[['on','流す'],['off','流さない']],b.ja==='off'?'off':'on')}
-    ${setRow('最後にもう一度','bnset','again',[['on','流す'],['off','流さない']],b.again==='off'?'off':'on')}
     ${setRow('これから足すブロック','bnset','next',[['dim','薄く出す'],['hide','伏せる']],b.next==='hide'?'hide':'dim')}
     ${speedRows()}
     <p class="label">範囲と順番</p>${lvRow(P)}${listScopeChips(P,[...LCCATS.map(([id,name])=>({id,name})),{id:'b3',name:'3つのブロック'},{id:'b4',name:'4つ'},{id:'b5',name:'5つ以上'}])}
     ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
     ${karaRowHTML()}
+    <p class="hint"><b>回数</b>：文全体を、ブロックをつなげ終わったあと何回聞くかです（2回目からは「もう一度」）。</p>
     <p class="hint">長い文は、何語かずつのかたまり（ブロック）の組み合わせでできています。1つ目のブロック → 1〜2つ目 → 1〜3つ目…と、文の頭から1つずつ足しながら聞き、最後に文全体を聞きます。音声は、教材の文の音声を区切りのところで止めて流すので、文の中のふつうの音のつながりのまま聞けます。ブロックは、接続詞・前置詞・関係詞・長い主語・句読点などの切れ目で、2〜6語くらいに分けてあります。</p>`;}
-  return `<p class="label">聞き方</p>
+  return top+`
     ${sub==='deck'?setRow('例文','bkset','ex',[[0,'なし'],[1,'1つ'],[2,'2つ'],[3,'3つ']],Number(o.ex)):''}
-    ${sub!=='listen'?setRow('まねする間','bkset','gap',[['short','短め'],['mid','ふつう'],['long','長め']],o.gap||'mid'):''}
+    ${sub==='deck'&&(ord==='ej'||ord==='je')?setRow('例文の日本語','bkset','ja',[['on','流す'],['off','流さない']],o.ja==='off'?'off':'on'):''}
+    ${sub!=='listen'&&sub!=='rhythm'?setRow('まねする間','bkset','gap',[['short','短め'],['mid','ふつう'],['long','長め']],o.gap||'mid'):''}
     ${sub==='listen'?setRow('考える時間','bkset','think',[[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(o.think)||3):''}
-    ${sub==='zoom'||sub==='deck'?setRow('日本語の意味','bkset','ja',[['on','流す'],['off','流さない']],o.ja==='off'?'off':'on'):''}
+    ${sub==='say'||(sub==='deck'&&(ord==='jpe'||ord==='epj'))?thinkRow():''}
     ${sub==='zoom'||sub==='say'?setRow('場面のひとこと','bkset','sc',[['off','流さない'],['on','流す']],o.sc==='on'?'on':'off'):''}
     ${sub==='rhythm'?setRow('拍の音','bkset','beat',[['on','鳴らす'],['off','鳴らさない']],o.beat==='off'?'off':'on')+setRow('はじめの速さ','bkset','rate',[[0.7,'0.7'],[0.8,'0.8'],[0.9,'0.9']],Number(o.rate)||0.8):''}
     ${speedRows()}
     <p class="label">範囲と順番</p>${lvRow(P)}${listScopeChips(P,BLC.map(c=>({id:c.id,name:c.name})))}
     ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
-    ${karaRowHTML()}`;
+    ${karaRowHTML()}
+    ${ohint}
+    <p class="hint">${{deck:'回数：1回＝かたまりを1回、2回＝女性の声でもう1回、3回＝さらにもう1回。例文も、読み上げの順番に合わせて流れます（「日→間→英」なら例文の日本語のあとに間）。',zoom:'回数：最後に文全体を まねして言ったあと、女性の声（2回）・もう一度（3回）を足します。',listen:'回数：答えの前に、英語を何回聞くかです（1回目は男性、2回目は女性の声）。「日→英」は、意味を先に聞いてから聞き取ります。',say:'回数：お手本を何回聞いて、まねするかです（2回目は女性の声）。「英→間→日」は、英語を聞いて意味を思い出す練習になります。',rhythm:'回数：ふつうの速さ（拍つき）を何回聞くかです。'}[sub]}</p>`;
 }
 function renderBlk(v){
   const P=blProg(),sub=store.blk.sub;if(!P.units.length)P.rebuild(false);
@@ -9014,7 +9148,7 @@ function renderBlk(v){
     listen:`ふつうの速さの文を2回聞いて（英語は伏せてあります）、どんなかたまりが組み合わさっていたかを考えます。そのあと、答えがかたまりごとに流れます。単語ではなく、かたまりで聞き取る練習です。`,
     say:`日本語を聞いて、かたまりを組み合わせて英語で言います。画面には、使うかたまりの意味がヒントで出ます。考える間に「次へ」を押すと「言えた」になります。`,
     rhythm:`英語は、強く読む語が一定の間隔（拍）で並びます。強く読む語に合わせて小さな音が鳴るので、拍に乗って言う練習をします。ゆっくり（拍つき）→ ふつう（拍つき）→ 拍だけが鳴るあいだに自分で言う → お手本 の順です。拍の音は画面がついているときに、いちばん正確に鳴ります。`}[sub];
-  v.innerHTML=`<div class="subnav">${segHTML('ブロック','bksub','sub',BLSUB.map(([k,n])=>[k,n]),sub)}</div><p class="lead">${lead}</p>`+listBoardHTML(P)+blSettingsHTML(P)+pickListSection(P);
+  v.innerHTML=`<div class="subnav">${segHTML('ブロック','bksub','sub',BLSUB.map(([k,n])=>[k,n]),sub)}</div><p class="lead">${lead}</p>`+listBoardHTML(P)+setBox(P,blSettingsHTML(P))+pickListSection(P);
   updBlBoard(P);
 }
 Object.assign(ACT,{
@@ -9022,6 +9156,9 @@ Object.assign(ACT,{
   bnset(arg,t){store.bln[t.dataset.key]=arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);if(t.dataset.key==='next'&&PL.prog===BLN)updBlBoard(BLN);},
   bksub(arg){store.blk.sub=arg;save();render();window.scrollTo(0,0);},
   bkset(arg,t){const k=t.dataset.key;store.blk[k]=['ex','think','rate'].includes(k)?Number(arg):arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
+  // 12/08b：読み上げの順番（出す行が変わるので描き直す）・回数
+  bkord(arg,t){store.blk.ord[t.dataset.key]=arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}render();},
+  bkrep(arg,t){store.blk.rep[t.dataset.key]=Math.max(1,Math.min(3,Number(arg)||1));save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
   karaset(arg,t){store.settings[t.dataset.key]=arg==='off'?'off':'on';save();DV.sig='';kgPaint(el.currentTime,true);render();},
 });
 
@@ -9325,6 +9462,9 @@ function kbDv(u,x){return Object.assign({who:kbWho(u),en:u.stem,ja:u.ja,note:'�
 function kbExDv(u,e,ph){return {who:kbWho(u,ph),en:e.p.en,ja:e.p.ja,parts:e.x.parts,id:e.p.id,ipaP:e.p,note:'頭のかたまり：'+u.stem+(u.red?'（'+u.red+'）':'')};}
 function kbPaDv(u,pa,i){const x=pa[Math.max(0,i)];return {who:kbWho(u,'言いかえ'),en:x.en,ja:pa[0].ja||u.ja,pa,pai:i,ipaP:x.ipa?{ipa:x.ipa}:null};}
 /* レッスン（o.pattern が jpe・epj のときは、セット練習のおさらい・寝る前・朝の短い形） */
+const KBORD=[['je','日→英'],['ej','英→日'],['jpe','日→間→英'],['epj','英→間→日'],['e','英語だけ']];
+function kbOrd(){const v=store.kb.ord;return KBORD.some(x=>x[0]===v)?v:'je';}
+function kbRep(){const v=Number(store.kb.rep);return v>=1&&v<=3?v:2;}
 function kbSteps(u,P,o){
   o=o||{};const s=[],N=kbNo(u),es=Number(store.settings.enSpeed)||1,dv=kbDv(u),sk=u.sk,ix=AUDIO.index[sk],jk='j:'+u.id,exs=kbExOf(u);
   const r0=store.srs[u.id],n0=r0?(r0.n||0):0;
@@ -9338,21 +9478,33 @@ function kbSteps(u,P,o){
       s.push(S(300),{key:'e:'+e.p.id,lang:'en',phase:'例文',dv:d},S(300),{key:'j:'+e.p.id,lang:'ja',phase:'例文の意味',dv:d});}
     s.push(S(500));s[0].meta={title:u.en,artist:u.ja,album:'構文コース'};return s;
   }
-  if(P&&P.name==='KBP'&&!prevIs(u,P,KBID)&&AUDIO.index['j:c-kbintro'])s.push({key:'j:c-kbintro',lang:'ja',phase:'構文コース',dv},S(500));
-  s.push({key:jk,lang:'ja',phase:'構文 '+N,dv},S(400));
-  // 頭のかたまり → まねする → 会話の音（縮んだ形）か女性の声 → まねする
-  s.push({key:sk,lang:'en',phase:'頭のかたまり',dv},kbMim(sk,'まねして言う',{dv}));
-  if(u.rk&&AUDIO.index[u.rk]){const b=BLID[u.b],dr=Object.assign({},dv,{en:u.red,ipaP:b&&b.ipa?{ipa:b.ipa}:null});
-    if(AUDIO.index['j:c-kbred'])s.push({key:'j:c-kbred',lang:'ja',phase:'会話の音',dv:dr});
-    s.push({key:u.rk,lang:'en',phase:'会話の音：'+u.red,dv:dr},kbMim(u.rk,'まねして言う',{dv:dr}));}
-  else if(u.fk&&u.fk!==sk&&AUDIO.index[u.fk])s.push({key:u.fk,lang:'en',phase:'頭のかたまり（女性の声）',dv},kbMim(u.fk,'まねして言う',{dv}));
-  // 例文（2回目からは別の例文にずらす）
+  // 12/08b：読み上げの順番（日→英・英→日・日→間→英・英→間→日・英語だけ）と、頭のかたまりの回数（1〜3回）
+  const own=P===KBP,ord=own?kbOrd():'je',R=own?kbRep():2,ja=[{key:jk,lang:'ja',phase:'構文 '+N,dv},S(400)];
+  if(own&&!prevIs(u,P,KBID)&&AUDIO.index['j:c-kbintro'])s.push({key:'j:c-kbintro',lang:'ja',phase:'構文コース',dv},S(500));
+  // 頭のかたまり →（会話の音（縮んだ形）か女性の声）→（もう一度）。それぞれのあとに まねする
+  const hp=[{key:sk,lang:'en',phase:'頭のかたまり',dv}],bb=BLID[u.b],hasF=u.fk&&u.fk!==sk&&AUDIO.index[u.fk];
+  if(u.rk&&AUDIO.index[u.rk]){const dr=Object.assign({},dv,{en:u.red,ipaP:bb&&bb.ipa?{ipa:bb.ipa}:null});
+    hp.push({key:u.rk,lang:'en',phase:'会話の音：'+u.red,dv:dr,cue:AUDIO.index['j:c-kbred']?{key:'j:c-kbred',lang:'ja',phase:'会話の音',dv:dr}:null});}
+  if(hasF&&!hp.some(h=>h.key===u.fk))hp.push({key:u.fk,lang:'en',phase:'頭のかたまり（女性の声）',dv});
+  hp.push({key:sk,lang:'en',phase:'頭のかたまり（もう一度）',dv});
+  const H=hp.slice(0,R),hd=(h,x)=>{const a=[],st=Object.assign({},h,x||{});delete st.cue;if(h.cue)a.push(h.cue);a.push(st,kbMim(h.key,'まねして言う',{dv:h.dv}));return a;};
+  if(ord==='jpe'){const dq=Object.assign({},dv,{en:'',note:u.js,ipaP:null}),ix=AUDIO.index[sk],th=thinkMs(Math.min(6000,Math.round(((ix?ix[3]:900)*1.4+1600)/100)*100));
+    s.push({key:jk,lang:'ja',phase:'構文 '+N,dv:dq},{key:'s:'+th,phase:'頭のかたまりを言ってみよう',think:'p',dv:dq});H.forEach((h,i)=>s.push(...hd(h,i?null:{ans:1})));}
+  else if(ord==='epj'){const ix=AUDIO.index[sk],th=thinkMs(Math.min(5000,Math.round(((ix?ix[3]:900)*0.8+1600)/100)*100));
+    s.push({key:sk,lang:'en',phase:'頭のかたまり',veil:1,dv},{key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv},{key:jk,lang:'ja',phase:'意味',ans:1,dv},S(400));H.slice(1).forEach(h=>s.push(...hd(h)));}
+  else{if(ord==='je')s.push(...ja);s.push(...hd(H[0]));if(ord==='ej')s.push(...ja);H.slice(1).forEach(h=>s.push(...hd(h)));}
+  // 例文（2回目からは別の例文にずらす）。読み上げの順番に合わせる
   const NX=Math.min(exs.length,Number(store.kb.ex)||3),pick=[];
   for(let i=0;i<NX;i++){const e=exs[(n0*NX+i)%exs.length];if(!pick.includes(e))pick.push(e);}
   if(pick.length){if(AUDIO.index['j:c-kbex'])s.push(S(300),{key:'j:c-kbex',lang:'ja',phase:'例文',dv});
-    pick.forEach((e,i)=>{const ph='例文 '+(i+1)+'/'+pick.length,d=kbExDv(u,e,ph);s.push(S(300),{key:'e:'+e.p.id,lang:'en',phase:ph,dv:d});
-      if(store.kb.ja!=='off')s.push(S(200),{key:'j:'+e.p.id,lang:'ja',phase:'例文の意味',dv:d});
-      s.push(kbMim('e:'+e.p.id,'まねして言う',{dv:d}));});}
+    pick.forEach((e,i)=>{const ph='例文 '+(i+1)+'/'+pick.length,d=kbExDv(u,e,ph),xk='e:'+e.p.id,xi=AUDIO.index[xk],xj={key:'j:'+e.p.id,lang:'ja',phase:'例文の意味',dv:d};
+      if(ord==='jpe'){const dq={who:kbWho(u,ph),en:'',ja:e.p.ja,note:'ヒント：'+u.en+'（'+u.ja+'）'},th=thinkMs(Math.min(9000,Math.round(((xi?xi[3]:2200)/es*1.3+1600)/100)*100));
+        s.push(S(300),{key:'j:'+e.p.id,lang:'ja',phase:'例文の日本語',dv:dq},{key:'s:'+th,phase:'英語で言ってみよう',think:'p',dv:dq},{key:xk,lang:'en',phase:ph,ans:1,dv:d},kbMim(xk,'まねして言う',{dv:d}));}
+      else if(ord==='epj'){const th=thinkMs(Math.min(6000,Math.round(((xi?xi[3]:2200)*0.8+1600)/100)*100));
+        s.push(S(300),{key:xk,lang:'en',phase:ph,veil:1,dv:d},{key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv:d},Object.assign({},xj,{ans:1}),S(400));}
+      else{s.push(S(300),{key:xk,lang:'en',phase:ph,dv:d});
+        if(ord!=='e'&&store.kb.ja!=='off')s.push(S(200),xj);
+        s.push(kbMim(xk,'まねして言う',{dv:d}));}});}
   // 言いかえ：もとの文 →（ていねいに言うと など）→ 言いかえた文
   const pa=(u.pa||[]).filter(x=>AUDIO.index[x.k]);
   if(store.kb.para!=='off'&&pa.length>1){
@@ -9378,9 +9530,10 @@ function kbqSteps(u,P){
   s.push({key:'j:'+u.id,lang:'ja',phase:'日本語',dv:dq},S(200));
   const tk=AUDIO.index['e:c-tick']?'e:c-tick':null,tl=tk?AUDIO.index[tk][3]:0;
   for(let c=0;c<N;c++){if(tk)s.push(Object.assign({key:tk,lang:'en',fixed:true,phase:'カウント '+(N-c),dv:dq},c===0?{think:'p'}:{}));s.push({key:'s:'+Math.max(200,Math.round(1000-tl)),phase:'カウント '+(N-c),dv:dq});}
-  s.push({key:u.sk,lang:'en',phase:'頭のかたまり',ans:1,dv},S(400));
+  const QR=Math.max(1,Math.min(3,Number(store.kb.qrep)||1)),qk=[u.sk,u.fk&&u.fk!==u.sk&&AUDIO.index[u.fk]?u.fk:u.sk,u.sk];
+  for(let r=0;r<QR;r++)s.push(Object.assign({key:qk[r],lang:'en',phase:'頭のかたまり'+(QR>1?' '+(r+1)+'/'+QR:''),dv},r?{}:{ans:1}),S(400));
   const exs=kbExOf(u),r0=store.srs[u.id],n0=r0?(r0.n||0):0;
-  if(exs.length){const e=exs[n0%exs.length],d=kbExDv(u,e,'例文');s.push({key:'e:'+e.p.id,lang:'en',phase:'例文',dv:d},S(700));}
+  if(store.kb.qex!=='off'&&exs.length){const e=exs[n0%exs.length],d=kbExDv(u,e,'例文');s.push({key:'e:'+e.p.id,lang:'en',phase:'例文',dv:d},S(700));}
   s[0].meta={title:u.en,artist:u.ja,album:'構文コース｜頭の早押し'};
   return s;
 }
@@ -9467,21 +9620,28 @@ function kbSettingsHTML(P){
   const o=store.kb;
   if(P===KBQ)return `<p class="label">早押しの設定</p>
     ${setRow('カウント','knset','cnt',[[3,'3秒'],[5,'5秒']],Number(store.kn.cnt)||3)}
+    ${setRow('頭のかたまりの回数','kbset','qrep',[[1,'1回'],[2,'2回'],[3,'3回']],Number(o.qrep)||1)}
+    ${setRow('例文','kbset','qex',[['on','流す'],['off','流さない']],o.qex==='off'?'off':'on')}
     ${speedRows('jba')}
     <p class="label">範囲と順番</p>${kbScopeChips(P)}
     ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
     <p class="hint">「したい、と言うとき」のような日本語の説明を聞いたら、カウント（ピッ、ピッ、ピッ）のあいだに I want to のような頭のかたまりだけを言います。そのあとお手本の頭と、例文が1つ流れます。カウントのあいだにイヤホンの「次へ」を押すと「言えた」になり、すぐお手本へ進みます。</p>`;
-  return `<p class="label">聞き方</p>
+  const ord=kbOrd();
+  return `<p class="label">読み上げの順番</p>${segHTML('読み上げの順番','kbset','ord',KBORD,ord)}
+    <p class="label">聞き方</p>
+    ${setRow('頭のかたまりの回数','kbset','rep',[[1,'1回'],[2,'2回'],[3,'3回']],kbRep())}
     ${setRow('例文','kbset','ex',[[2,'2つ'],[3,'3つ'],[6,'6つ']],Number(o.ex)||3)}
-    ${setRow('例文の日本語','kbset','ja',[['on','流す'],['off','流さない']],o.ja==='off'?'off':'on')}
+    ${ord==='je'||ord==='ej'?setRow('例文の日本語','kbset','ja',[['on','流す'],['off','流さない']],o.ja==='off'?'off':'on'):''}
     ${setRow('言いかえ','kbset','para',[['on','流す'],['off','流さない']],o.para==='off'?'off':'on')}
     ${setRow('日本語から言ってみる','kbset','say',[[0,'なし'],[1,'1つ'],[2,'2つ']],Number(o.say)||0)}
     ${setRow('まねする間','kbset','gap',[['short','短め'],['mid','ふつう'],['long','長め']],o.gap||'mid')}
+    ${ord==='jpe'||ord==='epj'||Number(o.say)>0?thinkRow():''}
     ${speedRows('jba')}
     <p class="label">範囲と順番</p>${kbScopeChips(P)}
     ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
     ${karaRowHTML()}
     <p class="hint"><b>頭のかたまり</b>：I want to（アイワナ）・Could you（クッジュー）のように、構文の頭は何語かが1つの音になって、ひと息で言われます。1語ずつではなく、かたまりのまま耳と口で覚えると、言いたいときにすぐ出てきて、聞くときも聞き取りやすくなります。例文では、頭のかたまりに色がつきます。</p>
+    <p class="hint"><b>読み上げの順番</b>：「日→英」は構文の日本語の説明のあとに頭のかたまり、「英→日」は頭のかたまりのあとに説明です。「日→間→英」は説明のあとの間に頭のかたまりを言ってみて、例文も日本語 → 間 → 英語 になります。「英→間→日」は英語を聞いて意味を思い出す練習、「英語だけ」は日本語を流しません。<b>頭のかたまりの回数</b>：1回＝男性の声だけ、2回＝会話の音（縮んだ形）か女性の声も、3回＝さらにもう1回。</p>
     <p class="hint"><b>言いかえ</b>：同じことを、ほかの構文で言いかえた文が流れます。画面には「ていねいに」「くだけて」「似た言い方」「強めに」「やわらかく」の印と、ニュアンスの説明が出ます。一覧の「言いかえ」は、同じ働きのほかの言い方です。</p>`;
 }
 function renderKb(v){
@@ -9489,13 +9649,13 @@ function renderKb(v){
   const lead=sub==='course'?`<p class="lead">英会話でよく使う構文（I want to 〜・Could you 〜? のような文の頭）${KBF.length}個を、ステップ1「基本の50」から順に覚えるコースです。1つの構文は約2分で、日本語の説明 → <b>頭のかたまり</b>（ブロック）→ まねして言う → 会話での聞こえ方（I wanna など）→ 例文（頭のかたまりに色がつきます）→ <b>言いかえ</b>（ていねいに・くだけて など）→ 日本語を聞いて言ってみる の順に流れます。聞き終えた構文は、セット練習のおさらいにも入ります。</p>`
     :`<p class="lead">日本語の説明（「したい、と言うとき」など）を聞いて、カウントのあいだに頭のかたまり（I want to など）だけを言います。言いたいことから、すぐに構文を選ぶ練習です。はじめは、コースで聞き終えた構文（済み）から出ます。</p>`;
   v.innerHTML=`<div class="subnav">${segHTML('構文コース','kbsub','sub',[['course','コース'],['quick','頭の早押し']],sub)}</div>${lead}${sub==='course'?`<div id="kbTop">${kbTopHTML()}</div>`:''}`
-    +listBoardHTML(P)+kbSettingsHTML(P)+pickListSection(P)
+    +listBoardHTML(P)+setBox(P,kbSettingsHTML(P))+pickListSection(P)
     +`<p class="hint"><b>構文の選び方</b>：英会話の本や動画でよく取り上げられる「会話の型」と、話し言葉でとくによく使われる語の並び（Biber ほかの lexical bundles の研究）を参考に、日常会話でよく使うものを選び、働き（したい・予定・頼む・考え・気持ちなど）ごとに分けました。決まった言い回しを、ひとつの音のかたまり（ひとつの抑揚）で取り出せるようになると、話すときの間が減ることが研究で示されています（Lin, P. 2018. <i>The Prosody of Formulaic Sequences</i> など）。例文・言いかえ・訳は、このアプリのために作ったものです。例文は「型で覚える」の文と同じです。</p>`;
   updKbBoard(P);
 }
 Object.assign(ACT,{
   kbsub(arg){store.kb.sub=arg==='quick'?'quick':'course';save();render();window.scrollTo(0,0);},
-  kbset(arg,t){const k=t.dataset.key;store.kb[k]=['ex','say'].includes(k)?Number(arg):arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
+  kbset(arg,t){const k=t.dataset.key;store.kb[k]=['ex','say','rep','qrep'].includes(k)?Number(arg):arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}if(k==='ord'||k==='say')render();else markSeg(t);},
   kbgo(){const nx=kbNext();if(!nx){toast('すべての構文を聞きました');return;}store.kb.sub='course';Object.assign(store.kbc,{scope:'all',order:'seq'});save();
     KBP.rebuild(false);KBP.unitIdx=Math.max(0,KBP.units.indexOf(nx));render();startProg(KBP);},
 });
@@ -9711,7 +9871,7 @@ function renderMe(v){
     else if(ME.err)h+=`<div class="mecard"><p>教材を開けませんでした：${esc(ME.err)}</p><button class="ghost" data-act="meload">もう一度</button></div>`;
     else if(ME.need>0)h+=`<div class="mecard"><p>${ME.units.length?'新しい自分専用の教材があります。':'自分専用の教材を、この端末に読み込みます。'}暗号化したまま端末に保存し、開くのはこの端末の中だけです。</p><p class="hint" style="margin-top:4px">${esc(netHint())}</p><button class="primary" data-act="meload">教材を読み込む（約${mbOf(ME.need)}MB）</button></div>`;
     if(!MEFILES.length)h+=`<div class="mecard"><p>まだ教材はありません。Gemini での英会話の記録を分析して、得意・不得意に合わせた教材をここに入れていきます。</p></div>`;
-    else if(ME.units.length&&!ME.loading){if(!MEP.units.length)MEP.rebuild(false);h+=listBoardHTML(MEP)+meSettingsHTML(MEP)+pickListSection(MEP);}
+    else if(ME.units.length&&!ME.loading){if(!MEP.units.length)MEP.rebuild(false);h+=listBoardHTML(MEP)+setBox(MEP,meSettingsHTML(MEP))+pickListSection(MEP);}
     h+=`<button class="ghost melock" data-act="melock">この端末をロックする</button>`;
   }
   v.innerHTML=h;
