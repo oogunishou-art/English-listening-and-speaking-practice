@@ -7,6 +7,7 @@
    （PBKDF2-SHA256・it 回 → AES-GCM、追加データ＝公開の鍵）。鍵の情報（v・t・pub・salt・it・iv・wpk）は公開してよい（パスワードがないと開けない）。
 ■ 教材.json：{"cats":[{"id","name"}], "units":[{"id":"me-0001","cat","lv","en","ja","note","ipa"}],
               "clips":{"e:me-0001":"MP3 のパス" または {"path","ms"}, "f:me-0001":…, "j:me-0001":…}, "wt":{"e:me-0001":"…"}}
+   clips のパスは絶対パスか、教材.json のあるフォルダからの相対パス（dev/tools/megen.py が作る教材.json は相対パス）。
    MP3 はアプリの音声と同じ形（packlib.encode_all で作ったもの：24kHz・48kbps・はじめに Info のフレーム 192 バイト、そのあと 144 バイトのフレーム）。
    キーは e:（英語）・f:（英語の女性の声。なければ e: で流れる）・j:（日本語）＋ me- で始まる id。wt は語ごとの時刻（カラオケ表示。dev/tools/wtime.py の形）。
 ■ ファイルの形：'GEMY0001'＋header の長さ（4バイト・LE）＋header（JSON：v・epk・salt・iv）＋暗号文（AES-GCM、追加データ＝header のバイト列）。
@@ -119,7 +120,11 @@ if __name__ == '__main__':
     key = opt(a, '--key'); files = opt(a, '--files')
     if a[0] == 'key': print(json.dumps(parse_key(a[1]), separators=(',', ':')))
     elif a[0] == 'build':
-        M = json.load(open(a[1], encoding='utf-8')); out = build(M, a[2], a[3], key); print(json.dumps(out))
+        M = json.load(open(a[1], encoding='utf-8')); base = os.path.dirname(os.path.abspath(a[1]))
+        for kk, v in M['clips'].items():   # 音声のパスが相対パスなら、教材.json のあるフォルダから（12/09〜。megen.py の教材.json）
+            p = v if isinstance(v, str) else v['path']
+            if not os.path.isabs(p): p = os.path.join(base, p); M['clips'][kk] = p if isinstance(v, str) else dict(v, path=p)
+        out = build(M, a[2], a[3], key); print(json.dumps(out))
     elif a[0] == 'set':
         set_code(a[1], key, json.load(open(files)) if files else None); print('ok', a[1])
     else: print(__doc__)
