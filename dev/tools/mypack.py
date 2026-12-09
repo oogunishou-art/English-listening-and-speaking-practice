@@ -14,6 +14,9 @@
    鍵＝HKDF-SHA256(ECDH(使い捨ての秘密の鍵, 持ち主の公開の鍵), salt, 'ge-my-v1')。
    中身＝JSON の長さ（4バイト・LE）＋JSON（v・cats・units・index：{キー:[位置,バイト数,長さms]}・wt）＋音声（'GEPK0001'＋0 が8バイト＋MP3。位置はここから数える）。
    1ファイル 9MB をこえるときは、教材を分けて何ファイルかにする（それぞれのファイルだけで開ける）。
+■ 言いかえ（12/09b〜）：units[].alts＝[{id:"me-0001-a1",k,en,ja,kana,note,ipa}]。音声 e:/f:/j:me-0001-a1 は me-0001 と同じファイルに入る。
+   me-cue- で始まるキー（言いかえの前に流す日本語）は、どの文のものでもないので、どのファイルにも入れる。
+   "update": true の教材.json は、前のファイルにある文の差しかえ（同じ id の文はあとのファイルのものになる）。もとの文の英語の音声がなくてもよい。
 ■ 教材のもと（教材.json と MP3）はリポジトリに入れない（リポジトリは公開）。もとは持ち主の Google ドライブに置き、作り直すときに使う。"""
 import sys, os, re, json, base64, hashlib, struct
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -85,7 +88,11 @@ def build(M, outdir, tag, key):
     for u in units:
         assert re.match(r'^me-[0-9a-z-]+$', u.get('id', '')) and u.get('en') and u.get('ja'), f'教材の形がちがいます：{u}'
         assert u['id'] not in ids, f'id が重なっています：{u["id"]}'; ids.add(u['id'])
-        assert ('e:' + u['id']) in M['clips'], f'英語の音声がありません：{u["id"]}'
+        assert M.get('update') or ('e:' + u['id']) in M['clips'], f'英語の音声がありません：{u["id"]}'
+        for x in u.get('alts') or []:
+            assert x.get('id', '').startswith(u['id'] + '-') and x.get('en') and x.get('ja'), f'言いかえの形がちがいます：{x}'
+            assert x['id'] not in ids, f'id が重なっています：{x["id"]}'; ids.add(x['id'])
+            assert ('e:' + x['id']) in M['clips'], f'言いかえの英語の音声がありません：{x["id"]}'
     groups, cur, size = [], [], 0
     for u in units:
         s = sum(len(open(clip_of(v)[0], 'rb').read()) for kk, v in M['clips'].items() if owns(u, kk))
@@ -94,7 +101,7 @@ def build(M, outdir, tag, key):
     if cur: groups.append(cur)
     os.makedirs(outdir, exist_ok=True); out = []
     for n, g in enumerate(groups, 1):
-        cl = {kk: v for kk, v in M['clips'].items() if any(owns(u, kk) for u in g)}
+        cl = {kk: v for kk, v in M['clips'].items() if kk[2:].startswith('me-cue-') or any(owns(u, kk) for u in g)}
         cs = sorted({u.get('cat') for u in g if u.get('cat')}); cats = [c for c in M.get('cats', []) if c['id'] in cs]
         buf = seal(payload(cats, g, cl, M.get('wt')), k['pub'])
         sha = hashlib.sha256(buf).hexdigest(); fn = f'mypk-{tag}-{n}-{sha[:8]}.bin'

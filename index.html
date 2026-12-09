@@ -457,6 +457,13 @@ details.pd{margin:6px 0}details.pd summary{font:700 13px var(--font-ja);color:va
 #view{zoom:var(--z,1)}
 .topbtns{gap:6px}.topbtns .gear{width:40px;height:40px}.top h1{min-width:0}
 .row .txt .meta{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
+.row .txt .mekana,.mealt .mekn{display:block;font-size:12px;line-height:1.45;color:var(--sub);margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.row .mealts{grid-column:2/-1;margin-top:-6px;min-width:0}
+.row .mealts>summary{cursor:pointer;font:700 12.5px/1.6 var(--font-ja);color:var(--sub);width:max-content;max-width:100%}
+.mealt{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
+.mealt .k{display:inline-block;font:700 11px/1.3 var(--font-ja);color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin:0 6px 2px 0;vertical-align:1px;white-space:nowrap}
+.mealt .en{font-size:14px;line-height:1.45}
+.mealt .ja{display:block;font-size:12.5px;color:var(--sub)}
 .row .txt .tag{margin-right:6px}
 .btnline .link{display:block;margin:6px auto 0}
 #srchRes .plist{margin-top:6px}
@@ -1339,7 +1346,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-09a';
+const APPV='2026-12-09b';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -1654,7 +1661,7 @@ function btnLearn(dir){
   const early=G>0&&!heard&&BTN.cur&&BTN.cur.u===r.unit&&now-BTN.cur.t<G&&BTN.back!==r.unit&&BTN.prev&&btnReal(BTN.prev.u);
   const L0=store.okLog&&store.okLog[0],pid=early?BTN.prev.u.id:null;
   // 考える間（英→間→日・日→間→英）：答えが流れる前の「次へ」＝わかった・言えた。押すまでの時間を記録して、すぐ答えへ（11/30g）
-  {const t=el.currentTime,segs=r.segs||[],th=segs.find(g=>g.st.think&&!g.st.ex),ans=th&&segs.find(g=>g.st.ans&&!g.st.ex&&g.start>=th.start);
+  {const t=el.currentTime,segs=r.segs||[],th=segs.find(g=>g.st.think&&!g.st.ex&&!g.st.alt),ans=th&&segs.find(g=>g.st.ans&&!g.st.ex&&g.start>=th.start);
    const inTh=th&&ans&&t>=th.start-0.05&&t<ans.start-0.05,inPr=th&&ans&&t>=r.start-0.05&&t<th.start-0.05;
    if(dir>0&&(inTh||(inPr&&!early))){
      const u=r.unit,id=u&&u.id;
@@ -1668,6 +1675,9 @@ function btnLearn(dir){
    }
    const tx=segs.find(g=>g.st.think==='x'),ax=tx&&segs.find(g=>g.st.ans&&g.st.ex&&g.start>=tx.start);
    if(dir>0&&tx&&ax&&t>=tx.start-0.05&&t<ax.start-0.05){PL.det=null;if(BTN.cur&&BTN.cur.u===r.unit)BTN.cur.t=0;sxGo(ax.start);return;}
+   // 12/09b：自分専用の言いかえの考える間：「次へ」で、その言いかえの答えへ
+   if(dir>0)for(const g of segs){if(!(g.st.alt&&g.st.think))continue;const a2=segs.find(h=>h.st.ans2&&h.start>=g.start);
+     if(a2&&t>=g.start-0.05&&t<a2.start-0.05){PL.det=null;if(BTN.cur&&BTN.cur.u===r.unit)BTN.cur.t=0;const c=live?sxCue('ok'):null;if(c)sxDet([c],a2.start);else sxGo(a2.start);return;}}
    const cs=PL.segs&&PL.segs[PL.segIdx];
    if(dir<0&&cs&&cs.st&&cs.st.nat){const sl=segs.find(g=>g.st.slow&&g.st.ex&&g.start>=cs.start);if(sl){PL.optReq=1;PL.det=null;if(BTN.cur&&BTN.cur.u===r.unit)BTN.cur.t=0;sxGo(sl.start);return;}}
   }
@@ -4282,7 +4292,7 @@ function updDvBoard(P){
   if(!u){setHTML(x+'Cat','');setHTML(x+'En','この範囲（難易度）にはありません');['Ipa','Ja','Note'].forEach(k=>setHTML(x+k,''));return;}
   const d=(st&&st.dv)||(P.unitText&&!P.ukind?P.unitText(u):unitInfo({kind:P.ukind,u}));
   setHTML(x+'Cat',esc((d.who||'')+(u.lv&&!(st&&st.dv)?'｜'+LVNAME[u.lv]:'')));setHTML(x+'En',esc(d.en||''));setHTML(x+'Ipa',d.ipaP?ipaHTML(d.ipaP,false):sIpaH(d.en));
-  setHTML(x+'Ja',esc(d.ja||''));setHTML(x+'Note',esc(d.note||''));
+  setHTML(x+'Ja',esc(d.ja||''));setHTML(x+'Note',esc((d.kana&&meKanaOn()?'聞こえ方：'+d.kana+(d.note?'　':''):'')+(d.note||'')));   // 12/09b：自分専用の聞こえ方（カタカナ）
 }
 function genListHTML(P,f){
   const q=(pl.q[P.name]||'').trim().toLowerCase(),lim=pl.limit[P.name]||40;
@@ -6186,6 +6196,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+  {v:'2026-12-09b',d:'12月9日',t:'自分専用に「言いかえ」と「カタカナの聞こえ方」',s:'自分専用の教材で、元の文のあとに、同じことのいろいろな言い方を流せるようになりました（「やさしく言うと」「ほかの言い方」などと日本語で知らせてから）。やさしい＝かんたんな単語での言いかえ、ふつう＝ほかの言い方、むずかしい＝こなれた言い方と文をつなげた言い方で、流す難易度は設定でいくつでも選べます。元の文を流さずに、言いかえだけを聞くこともできます。つなげて読むところは、かたまりごとに区切ったカタカナの聞こえ方（例：クッジュ ヘルプミ キャリー ディスボックス）をボードと一覧に出します（設定で消せます）。一覧の「言いかえ」を開くと、文ごとの言いかえを読めます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-08b',d:'12月8日',t:'ブロック・構文コースに「読み上げの順番」と「回数」／設定と一覧を開閉式に',s:'ブロック（覚える・区切って聞く・聞き取る・組み合わせて言う・リズム・つなげて聞く）と構文コースで、セット練習のように「読み上げの順番」（英→日・日→英・日→間→英・英→間→日・英語だけ など）と、英語を聞く回数（1〜3回）を選べるようになりました。頭の早押しは、頭のかたまりの回数と例文のあり・なし、耳トレの数字は速さと範囲も選べます。また、どの画面も、再生のボードのすぐ下に「設定」の箱を置き、閉じているときは いまの順番・回数・速さ を見出しに出すようにしました。範囲・難易度と説明は箱の中でもう一段たためます。長い一覧（タップでそこから再生）もたたんであり、開くと検索できます。開いた・閉じたは画面ごとに覚えます。',w:'ブロック・構文コース',go:'tab:blk'},
   {v:'2026-12-08a',d:'12月8日',t:'自分専用（パスワードを入れた端末だけで使える、自分だけの教材の場所）',s:'新しいタブ「自分専用」：パスワードを入れた端末でだけ開ける、自分だけの教材の場所です。教材は暗号化して置くので、パスワードがないと中身は読めません。はじめに、この端末でパスワードを決めて鍵を作り、画面に出る「鍵の情報」を Claude に送ります（パスワードは送りません）。一度パスワードを入れた端末では、次からは聞きません。教材は、Gemini での英会話の記録を分析して、得意・不得意に合わせたものを入れていきます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-07b',d:'12月7日',t:'ブロックに「つなげて聞く」（長い文を、ブロックを1つずつ足しながら）',s:'長い文を、いくつかのブロック（何語かずつのかたまり）として聞き取れるようにする練習です。会話・長めのリスニング・自然な会話・フレーズ・例文の長い文を、1つ目のブロック → 1〜2つ目 → 1〜3つ目…と文の頭から1つずつ足しながら聞き、最後に文全体 → 日本語の意味 → もう一度 文全体 の順に流れます。音声は教材の文の音声を区切りのところで止めて流すので、ふつうの音のつながりのまま聞けます。画面では、いまつないでいるブロックに色がつき、これから足すブロックは薄く出ます（伏せることもできます）。範囲は種類（会話・長めのリスニングなど）とブロックの数で選べます。',w:'ブロック｜つなげて聞く',go:'act:bnopen'},
@@ -6906,7 +6917,7 @@ function setBox(P,html,t){const k='s:'+(typeof P==='string'?P:P&&P.name||tab);
   return `<details class="setp" data-fold="${k}"${foldOpen(k)}><summary><span class="spt">${t||'設定'}</span><span class="sps"></span></summary><div class="setb">${html}</div></details>`;}
 function listBox(k,n,html,t){k='l:'+k;
   return `<details class="listp" data-fold="${k}"${foldOpen(k)}><summary><span class="spt">${t||'一覧'}</span><span class="sps">${n}・タップでそこから再生</span></summary><div class="listb">${html}</div></details>`;}
-const SUMK=[[/^読み上げの順番$|^流し方$|^聞き方$/,v=>v],[/回数$/,(v,l)=>l.replace(/の回数$/,'')+' '+v],[/^英語の速さ/,v=>'速さ '+v],[/^順番$/,v=>v==='シャッフル'?v:'']];
+const SUMK=[[/^読み上げの順番$|^流し方$|^聞き方$/,v=>v],[/回数$/,(v,l)=>l.replace(/の回数$/,'')+' '+v],[/^言いかえ$/,v=>'言いかえ '+v],[/^英語の速さ/,v=>'速さ '+v],[/^順番$/,v=>v==='シャッフル'?v:'']];
 function foldTxt(x){if(!x)return '';const c=x.cloneNode(true);c.querySelectorAll('.n,.newb').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim();}
 function rangeSum(r){
   const ch=r.querySelector('.chips:not(.lvchips) button[aria-pressed="true"]'),lv=r.querySelector('.setrow .seg[aria-label="難易度の決め方"] button[aria-pressed="true"]');
@@ -6920,7 +6931,7 @@ function rangeSum(r){
 function foldSum(d){
   const b=d.querySelector('.setb'),o=d.querySelector(':scope>summary .sps');if(!b||!o)return;
   const rows=[];
-  b.querySelectorAll('.setrow').forEach(r=>{const l=r.firstElementChild,p=r.querySelector('button[aria-pressed="true"]');if(l&&p&&l.tagName==='SPAN')rows.push([l.textContent.trim(),foldTxt(p)]);});
+  b.querySelectorAll('.setrow').forEach(r=>{const l=r.firstElementChild,p=r.querySelector('button[aria-pressed="true"]');if(l&&l.tagName==='SPAN'&&r.dataset.sum!=null){rows.push([l.textContent.trim(),r.dataset.sum]);return;}if(l&&p&&l.tagName==='SPAN')rows.push([l.textContent.trim(),foldTxt(p)]);});
   b.querySelectorAll('.seg[aria-label]').forEach(g=>{if(g.parentElement.classList.contains('setrow')||g.closest('.chips'))return;const p=g.querySelector('button[aria-pressed="true"]');if(p)rows.push([g.getAttribute('aria-label'),foldTxt(p)]);});
   const out=[];
   SUMK.forEach(([re,f])=>{const r=rows.find(x=>re.test(x[0]));if(r){const s=f(r[1],r[0]);if(s&&!out.includes(s))out.push(s);}});
@@ -9678,9 +9689,15 @@ function kbTodoRow(row,sb){
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
 const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"}];   // 教材のファイル：[{file,size,sha}]
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"}];   // 教材のファイル：[{file,size,sha}]
 const ME={priv:null,keyLocal:null,units:[],cats:[],bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
-store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on'},store.me||{});
+store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on',alt:'123',base:'on',kana:'on'},store.me||{});   // 12/09b：alt＝流す言いかえの難易度（1やさしい・2ふつう・3むずかしい）・base＝元の文・kana＝カタカナの聞こえ方
+/* 12/09b：言いかえ。u.alts＝[{id:'＜文の id＞-a1',k,en,ja,kana,note,ipa}]、k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと。
+   音声 e:/f:/j:＋言いかえの id、言いかえの前に j:me-cue-＜k＞（「やさしく言うと」など）。kana＝聞こえ方（つなげて読むかたまりごとに空白で区切ったカタカナ） */
+const MEALT={easy:['やさしく言うと',1,'やさしく'],alt:['ほかの言い方',2,'ほかの言い方'],nat:['こなれた言い方',3,'こなれた'],join:['つなげて言うと',3,'つなげて']};
+const meAltLv=()=>String(store.me.alt==null?'123':store.me.alt);
+const meKanaOn=()=>store.me.kana!=='off';
+const meAlts=u=>(u.alts||[]).filter(a=>MEALT[a.k]&&meAltLv().includes(String(MEALT[a.k][1])));
 const meB64e=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s);};
 const meB64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const meCan=()=>!!(window.crypto&&crypto.subtle&&window.TextEncoder);
@@ -9789,29 +9806,47 @@ function meRefresh(){
 function meSteps(u,P){
   const o=store.me,es=Number(store.settings.enSpeed)||1,W='自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),s=[];
   const ek='e:'+u.id,fk=AUDIO.index['f:'+u.id]?'f:'+u.id:ek,jk='j:'+u.id,hasJ=!!AUDIO.index[jk];
-  const ipaP=u.ipa?{ipa:u.ipa}:null,dq={who:W,en:'',ja:u.ja},da={who:W,en:u.en,ja:u.ja,note:u.note||'',ipaP},de={who:W,en:u.en,ja:'',ipaP};
+  const ipaP=u.ipa?{ipa:u.ipa}:null,dq={who:W,en:'',ja:u.ja},da={who:W,en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP},de={who:W,en:u.en,ja:'',ipaP};
   const ix=AUDIO.index[ek],d0=ix?ix[3]:2000,rep=Math.max(1,Math.min(3,Number(o.rep)||2));
-  const ens=(n,ph)=>{const r=[];for(let i=0;i<n;i++){r.push({key:i%2?fk:ek,lang:'en',phase:i?'もう一度':ph,dv:da});
-    r.push(o.mim==='off'?S(500):{key:'s:'+mimMs(ek),phase:'まねして言ってみよう',mim:1,dv:da});}return r;};
-  if(o.pat==='jpe'&&hasJ){
-    const th=thinkMs(Math.min(8000,Math.round((d0/es*1.2+1200)/100)*100));
-    s.push({key:jk,lang:'ja',phase:'日本語',dv:dq},S(300),{key:'s:'+th,phase:'英語で言ってみよう',think:'p',dv:dq});
-    const e=ens(rep,'英語');e[0].ans=1;s.push(...e);
-  }else if(o.pat==='epj'&&hasJ){
-    const th=thinkMs(Math.min(6000,Math.round((d0/es*0.8+1600)/100)*100));
-    s.push({key:ek,lang:'en',phase:'英語',veil:1,dv:de},{key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv:de},{key:jk,lang:'ja',phase:'意味',ans:1,dv:da},S(500),...ens(Math.max(1,rep-1),'もう一度'));
-  }else{s.push(...ens(rep,'英語'));if(hasJ)s.push({key:jk,lang:'ja',phase:'意味',dv:da},S(500));}
+  const ens=(n,ph,k1,k2,d)=>{const r=[];for(let i=0;i<n;i++){r.push({key:i%2?k2:k1,lang:'en',phase:i?'もう一度':ph,dv:d});
+    r.push(o.mim==='off'?S(500):{key:'s:'+mimMs(k1),phase:'まねして言ってみよう',mim:1,dv:d});}return r;};
+  /* ひとつの文（元の文・言いかえ）を流し方どおりに。言いかえは前に「やさしく言うと」などを流し、英語の回数は2回まで */
+  /* 言いかえの考える間は alt・答えは ans2（考える間の「次へ」で答えへ。「言えた」の記録は元の文だけ） */
+  const one=(k1,k2,kj,d,dQ,dE,n,dur,al)=>{
+    const A=al?{alt:1}:{},AN=al?{ans2:1}:{ans:1};
+    if(o.pat==='jpe'&&kj){
+      const th=thinkMs(Math.min(8000,Math.round((dur/es*1.2+1200)/100)*100));
+      s.push({key:kj,lang:'ja',phase:'日本語',dv:dQ},S(300),Object.assign({key:'s:'+th,phase:al?'言ってみよう':'英語で言ってみよう',think:'p',dv:dQ},A));
+      const e=ens(n,'英語',k1,k2,d);Object.assign(e[0],AN);s.push(...e);
+    }else if(o.pat==='epj'&&kj){
+      const th=thinkMs(Math.min(6000,Math.round((dur/es*0.8+1600)/100)*100));
+      s.push({key:k1,lang:'en',phase:'英語',veil:1,dv:dE},Object.assign({key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv:dE},A),Object.assign({key:kj,lang:'ja',phase:'意味',dv:d},AN),S(500),...ens(Math.max(1,n-1),'もう一度',k1,k2,d));
+    }else{s.push(...ens(n,'英語',k1,k2,d));if(kj)s.push({key:kj,lang:'ja',phase:'意味',dv:d},S(500));}
+  };
+  const alts=meAlts(u).filter(a=>AUDIO.index['e:'+a.id]);
+  if(o.base!=='off'||!alts.length)one(ek,fk,hasJ?jk:null,da,dq,de,rep,d0);
+  for(const a of alts){
+    const [nm]=MEALT[a.k],Wa=W+'｜'+nm,ak='e:'+a.id,af=AUDIO.index['f:'+a.id]?'f:'+a.id:ak,aj=AUDIO.index['j:'+a.id]?'j:'+a.id:null,ck='j:me-cue-'+a.k;
+    const aip=a.ipa?{ipa:a.ipa}:null,dA={who:Wa,en:a.en,ja:a.ja,note:a.note||'',kana:a.kana||'',ipaP:aip},ai=AUDIO.index[ak];
+    if(s.length)s.push(S(500));
+    s.push(AUDIO.index[ck]?{key:ck,lang:'ja',phase:nm,dv:{who:Wa,en:'',ja:nm}}:{key:'s:600',phase:nm,dv:{who:Wa,en:'',ja:nm}},S(250));
+    one(ak,af,aj,dA,{who:Wa,en:'',ja:a.ja},{who:Wa,en:a.en,ja:'',ipaP:aip},Math.min(2,rep),ai?ai[3]:2000,1);
+  }
   s.push(S(600));
   s[0].meta={title:u.en,artist:u.ja,album:'自分専用'};
   return s;
 }
+function meAltLines(u){
+  const al=meAlts(u);if(!al.length)return '';
+  return `<details class="mealts"><summary>言いかえ ${al.length}</summary>${al.map(a=>`<p class="mealt"><span class="k">${esc(MEALT[a.k][2])}</span><span class="en" lang="en">${esc(a.en)}</span>${a.kana&&meKanaOn()?`<span class="mekn">${esc(a.kana)}</span>`:''}<span class="ja">${esc(a.ja)}</span></p>`).join('')}</details>`;
+}
 function meListHTML(P){
   const q=(pl.q[P.name]||'').trim().toLowerCase(),lim=pl.limit[P.name]||40;
-  const it=P.units.map((u,i)=>({u,i})).filter(x=>!q||(x.u.en+' '+x.u.ja+' '+(x.u.note||'')).toLowerCase().includes(q));
+  const it=P.units.map((u,i)=>({u,i})).filter(x=>!q||[x.u.en,x.u.ja,x.u.note||'',x.u.kana||'',...(x.u.alts||[]).map(a=>a.en+' '+a.ja)].join(' ').toLowerCase().includes(q));
   if(!it.length)return '<li class="empty">見つかりませんでした。</li>';
   return it.slice(0,lim).map(({u,i})=>`<li class="row pick ${i===P.unitIdx?'cur':''}" data-idx="${i}">
     <button class="play" data-act="lpick" data-prog="${P.name}" data-arg="${i}" aria-label="ここから再生" data-need-audio>${ICON.play(18)}</button>
-    <div class="txt" data-act="lpick" data-prog="${P.name}" data-arg="${i}"><span class="en" lang="en">${esc(u.en)}</span><span class="ja">${esc(u.ja)}</span>${meCatName(u.cat)||u.lv?`<span class="meta">${esc([meCatName(u.cat),u.lv?LVNAME[u.lv]:''].filter(Boolean).join('・'))}</span>`:''}</div></li>`).join('')
+    <div class="txt" data-act="lpick" data-prog="${P.name}" data-arg="${i}"><span class="en" lang="en">${esc(u.en)}</span>${u.kana&&meKanaOn()?`<span class="mekana">聞こえ方 ${esc(u.kana)}</span>`:''}<span class="ja">${esc(u.ja)}</span>${meCatName(u.cat)||u.lv?`<span class="meta">${esc([meCatName(u.cat),u.lv?LVNAME[u.lv]:''].filter(Boolean).join('・'))}</span>`:''}</div>${meAltLines(u)}</li>`).join('')
     +(it.length>lim?`<li style="list-style:none"><button class="more" data-act="plmore" data-prog="${P.name}">さらに表示（残り${it.length-lim}）</button></li>`:'');
 }
 const MEP=makeListProg('MEP','me','me','自分専用','me',()=>ME.units,meSteps,updDvBoard,meListHTML);
@@ -9825,7 +9860,7 @@ MEP.rebuild=keep=>{   // 自分のための教材なので、難易度で外さ�
   MEP.unitIdx=Math.max(0,i);
 };
 MEP.onWrap=pr=>{if(store.me.order==='shuffle')pr.units=shuffle(pr.units);};
-MEP.unitText=u=>({who:'自分専用',en:u.en,ja:u.ja});
+MEP.unitText=u=>({who:'自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP:u.ipa?{ipa:u.ipa}:null});
 function meScopeChips(P){
   const cur=store.me.scope||'all',items=[['all','すべて'],['unheard','まだ聞いていない'],['review','要復習'],...ME.cats.filter(c=>ME.units.some(u=>u.cat===c.id)).map(c=>[c.id,c.name])];
   return `<div class="chips" role="group" aria-label="範囲">${items.map(([id,nm])=>`<button class="chip" data-act="scope" data-for="${P.name}" data-arg="${id}" aria-pressed="${cur===id}">${esc(nm)}<span class="n">${P.pool(id).length}</span></button>`).join('')}</div>`;
@@ -9836,11 +9871,21 @@ function meSettingsHTML(P){
     <div class="mepat"><span>流し方</span>${segHTML('流し方','meset','pat',[['jpe','日→間→英'],['epj','英→間→日'],['ej','英→日']],o.pat)}</div>
     ${setRow('英語の回数','meset','rep',[['1','1回'],['2','2回'],['3','3回']],String(o.rep))}
     ${setRow('まねする間','meset','mim',[['on','あり'],['off','なし']],o.mim==='off'?'off':'on')}
+    ${meAltRow()}
+    ${setRow('元の文','meset','base',[['on','流す'],['off','流さない']],o.base==='off'?'off':'on')}
+    ${setRow('カタカナの聞こえ方','meset','kana',[['on','表示する'],['off','表示しない']],meKanaOn()?'on':'off')}
     ${speedRows()}
     <p class="label">範囲と順番</p>${meScopeChips(P)}
     ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
     ${karaRowHTML()}
-    <p class="hint">日→間→英：日本語を聞いて、間のうちに英語で言ってみてから、英語を聞きます（間のうちにイヤホンの「次へ」で「言えた」）。英→間→日：英語を聞いて、意味を思い出してから日本語を聞きます。</p>`;
+    <p class="hint">日→間→英：日本語を聞いて、間のうちに英語で言ってみてから、英語を聞きます（間のうちにイヤホンの「次へ」で「言えた」）。英→間→日：英語を聞いて、意味を思い出してから日本語を聞きます。</p>
+    <p class="hint">言いかえ：元の文のあとに、同じことのいろいろな言い方を流します（「やさしく言うと」などと日本語で知らせてから）。やさしい＝かんたんな単語での言いかえ。ふつう＝ほかの言い方。むずかしい＝こなれた言い方と、文をつなげた言い方。いくつでも選べます（全部消すと元の文だけ）。元の文を「流さない」にすると、言いかえだけを流します。</p>
+    <p class="hint">カタカナの聞こえ方：つなげて読むかたまりごとに区切ったカタカナです（例：クッジュ ヘルプミ キャリー ディスボックス）。ネイティブの音に近づけるための目安です。</p>`;
+}
+function meAltRow(){
+  const v=meAltLv(),nm=[['1','やさしい'],['2','ふつう'],['3','むずかしい']],on=nm.filter(x=>v.includes(x[0]));
+  const sum=!on.length?'なし':on.length===3?'ぜんぶ':on.map(x=>x[1]).join('・');
+  return `<div class="setrow wide" data-sum="${sum}"><span>言いかえ</span><div class="seg" role="group" aria-label="言いかえ">${nm.map(([a,l])=>`<button data-act="mealt" data-arg="${a}" aria-pressed="${v.includes(a)}">${l}</button>`).join('')}</div></div>`;
 }
 const mePassHTML=(two,ac)=>`<label class="label" for="meP1">パスワード</label><input class="in mepass" type="password" id="meP1" autocomplete="${ac}" autocapitalize="off" autocorrect="off" spellcheck="false">
   ${two?`<label class="label" for="meP2">もう一度（確かめ）</label><input class="in mepass" type="password" id="meP2" autocomplete="${ac}" autocapitalize="off" autocorrect="off" spellcheck="false">`:''}
@@ -9878,6 +9923,7 @@ function renderMe(v){
   const i1=$('#meP1');if(i1)i1.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT[(!k||ME.redo)?'mecreate':'meunlock']();}});
   if(ME.priv&&ME.units.length&&!ME.loading)updDvBoard(MEP);
 }
+function meRelist(){const l=document.getElementById(MEP.pfx+'List');if(l){l.innerHTML=pickListHTML(MEP);try{updLoad();}catch(e){}}if(tab==='me'&&ME.units.length)updDvBoard(MEP);}
 function meBusy(msg){ME.busy=msg||'';const m=$('#meMsg');if(m)m.textContent=ME.busy;document.querySelectorAll('[data-act="mecreate"],[data-act="meunlock"]').forEach(b=>b.disabled=!!msg);}
 Object.assign(ACT,{
   async mecreate(){
@@ -9908,7 +9954,13 @@ Object.assign(ACT,{
   meredox(){ME.redo=false;render();},
   mekeycopy(){copyText(meKeyText());},
   meload(){meAfterUnlock(true);},
-  meset(arg,t){store.me[t.dataset.key]=arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);},
+  meset(arg,t){store.me[t.dataset.key]=arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);if(t.dataset.key==='kana')meRelist();},
+  mealt(arg,t){   // 12/09b：言いかえの難易度は、いくつでも選べる
+    let v=meAltLv();v=v.includes(arg)?v.replace(arg,''):[...v+arg].sort().join('');store.me.alt=v;save();
+    if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}
+    t.setAttribute('aria-pressed',String(v.includes(arg)));const r=t.closest('.setrow');
+    if(r){const on=[['1','やさしい'],['2','ふつう'],['3','むずかしい']].filter(x=>v.includes(x[0]));r.dataset.sum=!on.length?'なし':on.length===3?'ぜんぶ':on.map(x=>x[1]).join('・');}
+    meRelist();},
   meshow(arg,t){const on=!!t.checked;document.querySelectorAll('.mepass').forEach(i=>i.type=on?'text':'password');},
 });
 

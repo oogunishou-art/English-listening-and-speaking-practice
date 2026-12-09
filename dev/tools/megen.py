@@ -3,6 +3,12 @@
   文.json：{"cats":[{"id","name"}], "units":[{"id":"me-0001","cat","lv","en","ja","note","src"?,"say"?,"jtts"?}]}
      say ＝英語を読ませる文（略語など表示とちがう読み方のとき。例 BCAA → "B C A-A"）
      jtts＝日本語を読ませる文（読みまちがいの直し。なければ dev/lib/ja_rules.fix の結果）
+     kana＝聞こえ方（カタカナ。つなげて読むかたまりごとに空白で区切る）
+     alts＝言いかえ（12/09b〜）：[{"id":"me-0001-a1","k":"easy|alt|nat|join","en","ja","kana","note","say"?,"jtts"?}]
+           k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと（easy＜alt＜nat・join）
+           音声は e:／f:／j: ＋ 言いかえの id（me-0001-a1 は me-0001 のもの。mypack.py が同じファイルに入れる）
+  "cues"：{"me-cue-easy":"やさしく言うと", …}＝言いかえの前に流す日本語（j: だけ。どのファイルにも入る）
+  "skip_base": true＝もとの文の音声は前のファイルにあるので作らない（文に kana・alts を足して差しかえるとき）。教材.json に "update": true
   作業フォルダに wav/・mp3/・res.json（途中から再開できる）・教材.json（音声のパスは作業フォルダからの相対パス）を書く。
   ipa は say（なければ en）から作る（tts.use_hetero() のあとの ipa_ja.for_text）。
 ■ 音声の決まり（これまでの教材と同じ）
@@ -80,27 +86,35 @@ def main(src, wd):
     S = json.load(open(src, encoding='utf-8')); os.makedirs(wd + '/wav', exist_ok=True)
     out = wd + '/res.json'; R = json.load(open(out)) if os.path.exists(out) else {}
     fn = lambda k: wd + '/wav/' + k.replace(':', '_') + '.wav'
+    skip = bool(S.get('skip_base')); items = []   # (id, en, ja, say, jtts, 英語の音声を作るか)
     for u in S['units']:
         assert re.match(r'^me-[0-9a-z-]+$', u['id']) and u.get('en') and u.get('ja'), u
         u['ipa'] = u.get('ipa') or ipa_ja.for_text(u.get('say') or u['en'], single=False)[0]
-        jt = u.get('jtts') or ja_rules.fix(u['ja'])
-        jobs = [('e:', 'en', u['en'], u.get('say'), VOICES['e']), ('f:', 'en', u['en'], u.get('say'), VOICES['f']), ('j:', 'ja', u['ja'], jt, None)]
-        for px, lang, text, say, vo in jobs:
-            k = px + u['id']; sig = dict(t=text, say=say)
+        if not skip: items.append((u['id'], u['en'], u['ja'], u.get('say'), u.get('jtts'), True))
+        for x in u.get('alts') or []:
+            assert x['id'].startswith(u['id'] + '-') and x.get('en') and x.get('ja') and x.get('k') in ('easy', 'alt', 'nat', 'join'), x
+            x['ipa'] = x.get('ipa') or ipa_ja.for_text(x.get('say') or x['en'], single=False)[0]
+            items.append((x['id'], x['en'], x['ja'], x.get('say'), x.get('jtts'), True))
+    for cid, t in (S.get('cues') or {}).items():
+        assert re.match(r'^me-cue-[a-z]+$', cid), cid; items.append((cid, '', t, None, None, False))
+    for iid, te, tj, say, jtts, has_e in items:
+        jobs = ([('e:', 'en', te, say, VOICES['e']), ('f:', 'en', te, say, VOICES['f'])] if has_e else []) + [('j:', 'ja', tj, jtts or ja_rules.fix(tj), None)]
+        for px, lang, text, say2, vo in jobs:
+            k = px + iid; sig = dict(t=text, say=say2)
             if k in R and all(R[k].get(x) == y for x, y in sig.items()): continue
             if lang == 'ja':
-                a, sr = tts.ja(say or text); save_wav(fn(k), a, sr); R[k] = dict(wav=fn(k), p=9, **sig)
+                a, sr = tts.ja(say2 or text); save_wav(fn(k), a, sr); R[k] = dict(wav=fn(k), p=9, **sig)
             else:
-                r = gen_en(text, say, vo)
+                r = gen_en(text, say2, vo)
                 if r is None or r[0]['p'] < 2: R[k] = dict(wav=None, p=r[0]['p'] if r else 0, heard=r[0]['heard'] if r else [], **sig)
                 else: info, a, sr = r; save_wav(fn(k), a, sr); info.update(wav=fn(k), **sig); R[k] = info
             print(k, R[k].get('p'), R[k].get('sc'), (R[k].get('heard') or [''])[:1], flush=True)
             json.dump(R, open(out, 'w'), ensure_ascii=False)
-    bad = [u['id'] for u in S['units'] if not (R.get('e:' + u['id']) or {}).get('wav')]
+    bad = [i[0] for i in items if i[5] and not (R.get('e:' + i[0]) or {}).get('wav')]
     if bad: sys.exit(f'男性の声が合格しなかった文：{bad}（en か say を直して、もう一度動かす）')
     from packlib import encode_all
     import wtime
-    jobs = [(k, R[k]['wav'], k.replace(':', '_')) for u in S['units'] for k in (p + u['id'] for p in ('e:', 'f:', 'j:')) if (R.get(k) or {}).get('wav')]
+    jobs = [(k, R[k]['wav'], k.replace(':', '_')) for i in items for k in (p + i[0] for p in ('e:', 'f:', 'j:')) if (R.get(k) or {}).get('wav')]
     ms = encode_all(jobs, wd + '/mp3')
     clips = {k: {'path': 'mp3/' + n + '.mp3', 'ms': ms[n]} for k, w, n in jobs}
     pack = wd + '/wtpack.bin'; idx = {}; buf = bytearray()
@@ -108,12 +122,19 @@ def main(src, wd):
         if k.startswith('j:'): continue
         b = open(wd + '/' + c['path'], 'rb').read(); idx[k] = [0, len(buf), len(b), c['ms']]; buf += b
     open(pack, 'wb').write(buf)
-    cands = {k: {'rt': [u['en']], 'x': [u['say']] if u.get('say') else []} for u in S['units'] for k in ('e:' + u['id'], 'f:' + u['id']) if k in idx}
+    cands = {k: {'rt': [i[1]], 'x': [i[3]] if i[3] else []} for i in items if i[5] for k in ('e:' + i[0], 'f:' + i[0]) if k in idx}
     wt, wtx, low = wtime.make(cands, {'packs': [{'file': pack}], 'index': idx}); os.remove(pack)
-    units = [{x: u[x] for x in ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src') if x in u} for u in S['units']]
-    json.dump({'cats': S['cats'], 'units': units, 'clips': clips, 'wt': wt}, open(wd + '/教材.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    nof = [u['id'] for u in S['units'] if 'f:' + u['id'] not in clips]
-    print(f"教材.json：{len(units)}文・音声{len(clips)}・語ごとの時刻{len(wt)}（合わなかったもの {[x[0] for x in low]}）・女性の声なし {nof}")
+    F = ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src', 'kana')
+    units = []
+    for u in S['units']:
+        v = {x: u[x] for x in F if x in u}
+        if u.get('alts'): v['alts'] = [{x: a[x] for x in ('id', 'k', 'en', 'ja', 'kana', 'note', 'ipa') if x in a} for a in u['alts']]
+        units.append(v)
+    M = {'cats': S['cats'], 'units': units, 'clips': clips, 'wt': wt}
+    if skip: M['update'] = True
+    json.dump(M, open(wd + '/教材.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    nof = [i[0] for i in items if i[5] and 'f:' + i[0] not in clips]
+    print(f"教材.json：{len(units)}文（言いかえ {sum(len(u.get('alts') or []) for u in units)}）・音声{len(clips)}・語ごとの時刻{len(wt)}（合わなかったもの {[x[0] for x in low]}）・女性の声なし {nof}")
 
 if __name__ == '__main__':
     if len(sys.argv) < 3: print(__doc__); sys.exit()
