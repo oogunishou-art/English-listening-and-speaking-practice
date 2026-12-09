@@ -1339,7 +1339,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-08b';
+const APPV='2026-12-09a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -9677,8 +9677,8 @@ function kbTodoRow(row,sb){
    ・解除は端末ごとに1回：秘密の鍵は取り出せない形（extractable:false）で IndexedDB（geMe）に入れる。入れられない端末では localStorage（geMe.p8）。ロックすると消す。
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
-const MEKEY=null;   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[];   // 教材のファイル：[{file,size,sha}]
+const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"}];   // 教材のファイル：[{file,size,sha}]
 const ME={priv:null,keyLocal:null,units:[],cats:[],bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
 store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on'},store.me||{});
 const meB64e=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s);};

@@ -17,7 +17,7 @@ def site_for(index=None):
     shutil.copy(index, os.path.join(site, 'index.html'))
     d = os.path.dirname(os.path.abspath(index))
     for f in os.listdir(d):
-        if (((f.startswith('geadd-') or f.startswith('pdf-fonts-')) and f.endswith('.bin')) or (f.startswith('ge-') and f.endswith('.js'))) and not os.path.exists(os.path.join(site, f)):
+        if (((f.startswith('geadd-') or f.startswith('pdf-fonts-') or f.startswith('mypk-')) and f.endswith('.bin')) or (f.startswith('ge-') and f.endswith('.js'))) and not os.path.exists(os.path.join(site, f)):
             os.symlink(os.path.join(d, f), os.path.join(site, f))
     return site
 def serve(site, port):

@@ -54,7 +54,11 @@ async def ready(pg):
     await wait(pg, "ME.state==='ready'", 200)
 
 async def features(index):
-    site = site_for(index); srv = serve(site, 9365); work = '/tmp/ge-me-test'
+    site = site_for(index); work = '/tmp/ge-me-test'
+    # 12/09a から本物の鍵の情報（MEKEY）と教材（MEFILES）が入っているので、テストのページでは「まだ鍵がない」状態に戻してから試す
+    ip = os.path.join(site, 'index.html'); t = open(ip, encoding='utf-8').read()
+    t = re.sub(r'const MEKEY=(null|\{[^;]*\});', 'const MEKEY=null;', t, count=1); t = re.sub(r'const MEFILES=\[[^;]*\];', 'const MEFILES=[];', t, count=1)
+    open(ip, 'w', encoding='utf-8').write(t); srv = serve(site, 9365)
     shutil.rmtree(work, ignore_errors=True)
     try:
         async with async_playwright() as p:
