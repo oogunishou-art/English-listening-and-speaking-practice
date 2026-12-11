@@ -104,10 +104,10 @@ async def features(index):
             lab = await ev("[...document.querySelectorAll('#view .label, #view optgroup')].map(x=>x.textContent||x.label).filter(t=>/一日を話す/.test(t)).length")
             chk(r6['kind'] == 'dt' and r6['has'] and r6b == {'tab': 'practice', 'sub': 'dy', 'u': 'dt-05'} and lab >= 1, f"6 mixUnit {r6['kind']}・{r6['who']}・{r6['nm']}・openItem {r6b}・聞き流しに「一日を話す」 {lab}")
             # ---------- 7 ----------
-            r7 = await ev("(()=>{const w=WHATSNEW[0];return {v:w.v,go:w.go,appv:APPV};})()")
-            await ev("go('home');store.tr.sub='st';wnGo(WHATSNEW[0].go)"); await asyncio.sleep(0.4)
+            r7 = await ev("(()=>{const w=WHATSNEW.find(x=>x.go==='act:dtopen')||{};return {v:w.v,go:w.go,appv:APPV};})()")   # 12/10a のお知らせ（あとの版では先頭でなくなる）
+            await ev("go('home');store.tr.sub='st';wnGo('act:dtopen')"); await asyncio.sleep(0.4)
             r7b = await ev("({tab,sub:store.tr.sub})")
-            chk(r7['v'] == r7['appv'] and r7['go'] == 'act:dtopen' and r7b == {'tab': 'practice', 'sub': 'dy'}, f"7 お知らせ {r7}・開く {r7b}")
+            chk(r7['v'] and r7['v'] >= '2026-12-10a' and r7['v'] <= r7['appv'] and r7b == {'tab': 'practice', 'sub': 'dy'}, f"7 お知らせ {r7}・開く {r7b}")
             e = real_errors(errs); chk(not e, f"7 ページのエラー {e[:3]}")
             await b.close()
     finally:

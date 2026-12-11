@@ -14,6 +14,7 @@
    鍵＝HKDF-SHA256(ECDH(使い捨ての秘密の鍵, 持ち主の公開の鍵), salt, 'ge-my-v1')。
    中身＝JSON の長さ（4バイト・LE）＋JSON（v・cats・units・index：{キー:[位置,バイト数,長さms]}・wt）＋音声（'GEPK0001'＋0 が8バイト＋MP3。位置はここから数える）。
    1ファイル 9MB をこえるときは、教材を分けて何ファイルかにする（それぞれのファイルだけで開ける）。
+■ 会話（12/11a〜）：units[] に t（題）・sit（場面）・ls＝[{s:'q'|'a',en,ja,kana,ipa}] があるものは会話。音声は e:/f:/j:<id>-<行>・j:<id>t（どれも <id> のもの）。
 ■ 言いかえ（12/09b〜）：units[].alts＝[{id:"me-0001-a1",k,en,ja,kana,note,ipa}]。音声 e:/f:/j:me-0001-a1 は me-0001 と同じファイルに入る。
    me-cue- で始まるキー（言いかえの前に流す日本語）は、どの文のものでもないので、どのファイルにも入れる。
    "update": true の教材.json は、前のファイルにある文の差しかえ（同じ id の文はあとのファイルのものになる）。もとの文の英語の音声がなくてもよい。
@@ -88,7 +89,11 @@ def build(M, outdir, tag, key):
     for u in units:
         assert re.match(r'^me-[0-9a-z-]+$', u.get('id', '')) and u.get('en') and u.get('ja'), f'教材の形がちがいます：{u}'
         assert u['id'] not in ids, f'id が重なっています：{u["id"]}'; ids.add(u['id'])
-        assert M.get('update') or ('e:' + u['id']) in M['clips'], f'英語の音声がありません：{u["id"]}'
+        if u.get('ls'):   # 会話（12/11a〜）：行ごとの音声（自分 e:<id>-<行>、相手 f: か e:）
+            for i, l in enumerate(u['ls']):
+                ks = [f"{p}:{u['id']}-{i}" for p in ('e', 'f')]
+                assert l.get('s') in ('q', 'a') and any(k in M['clips'] for k in (ks if l['s'] == 'q' else ks[:1])), f'会話の音声がありません：{u["id"]} の {i} 行目'
+        else: assert M.get('update') or ('e:' + u['id']) in M['clips'], f'英語の音声がありません：{u["id"]}'
         for x in u.get('alts') or []:
             assert x.get('id', '').startswith(u['id'] + '-') and x.get('en') and x.get('ja'), f'言いかえの形がちがいます：{x}'
             assert x['id'] not in ids, f'id が重なっています：{x["id"]}'; ids.add(x['id'])

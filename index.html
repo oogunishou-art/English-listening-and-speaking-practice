@@ -1346,7 +1346,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-10a';
+const APPV='2026-12-11a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -6202,6 +6202,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+  {v:'2026-12-11a',d:'12月11日',t:'自分専用に「会話で練習」',s:'自分専用の教材で、会話の形のものも流せるようになりました。相手の質問（女性の声）と意味を聞いて、あなたの答えを流し方どおりに言ってみて（日→間→英なら、日本語 → 考える間 → お手本 → まねする）、最後に会話を通して聞きます。一覧の「会話を読む」で、会話の文・聞こえ方・日本語を読めます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-10a',d:'12月10日',t:'「今日を話す」：一日の出来事を時間の順に英語で',s:'「今日どうだった？」などの質問に、朝 → 仕事 → 帰ってから → 気持ち・これから の順で答える練習を30話足しました（練習 ＞ 今日を話す）。日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う で一文ずつ答え、最後に会話を通して聞きます。セット練習の仕上げにも入ります（5分以上のセット）。一日を話す言い回し138（時系列のつなぎ・朝の習慣・仕事でしたこと・うまくいかなかったこと・帰ってから・今日の気持ち・明日のこと・相手にたずねる）も足し、セット練習の「新しく覚える」にまぜます（設定で「入れない」「多め」も選べます）。聞き流しのフレーズの「一日を話す」でも聞けます。',w:'練習',go:'act:dtopen'},
   {v:'2026-12-09b',d:'12月9日',t:'自分専用に「言いかえ」と「カタカナの聞こえ方」',s:'自分専用の教材で、元の文のあとに、同じことのいろいろな言い方を流せるようになりました（「やさしく言うと」「ほかの言い方」などと日本語で知らせてから）。やさしい＝かんたんな単語での言いかえ、ふつう＝ほかの言い方、むずかしい＝こなれた言い方と文をつなげた言い方で、流す難易度は設定でいくつでも選べます。元の文を流さずに、言いかえだけを聞くこともできます。つなげて読むところは、かたまりごとに区切ったカタカナの聞こえ方（例：クッジュ ヘルプミ キャリー ディスボックス）をボードと一覧に出します（設定で消せます）。一覧の「言いかえ」を開くと、文ごとの言いかえを読めます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-08b',d:'12月8日',t:'ブロック・構文コースに「読み上げの順番」と「回数」／設定と一覧を開閉式に',s:'ブロック（覚える・区切って聞く・聞き取る・組み合わせて言う・リズム・つなげて聞く）と構文コースで、セット練習のように「読み上げの順番」（英→日・日→英・日→間→英・英→間→日・英語だけ など）と、英語を聞く回数（1〜3回）を選べるようになりました。頭の早押しは、頭のかたまりの回数と例文のあり・なし、耳トレの数字は速さと範囲も選べます。また、どの画面も、再生のボードのすぐ下に「設定」の箱を置き、閉じているときは いまの順番・回数・速さ を見出しに出すようにしました。範囲・難易度と説明は箱の中でもう一段たためます。長い一覧（タップでそこから再生）もたたんであり、開くと検索できます。開いた・閉じたは画面ごとに覚えます。',w:'ブロック・構文コース',go:'tab:blk'},
@@ -9766,7 +9767,7 @@ function kbTodoRow(row,sb){
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
 const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"}];   // 教材のファイル：[{file,size,sha}]
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"}];   // 教材のファイル：[{file,size,sha}]
 const ME={priv:null,keyLocal:null,units:[],cats:[],bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
 store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on',alt:'123',base:'on',kana:'on'},store.me||{});   // 12/09b：alt＝流す言いかえの難易度（1やさしい・2ふつう・3むずかしい）・base＝元の文・kana＝カタカナの聞こえ方
 /* 12/09b：言いかえ。u.alts＝[{id:'＜文の id＞-a1',k,en,ja,kana,note,ipa}]、k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと。
@@ -9880,7 +9881,36 @@ function meRefresh(){
   render();
 }
 /* ---------- 流し方：日→間→英（初期。言えなかったことを言う練習）・英→間→日・英→日 ---------- */
+/* 12/11a：会話で練習（u.ls がある文）。題 j:<id>t → 行ごとに 相手 f:（なければ e:）＋意味 j:、あなた は流し方どおり（日→間→英・英→間→日・英→日）
+   → 最後に通して（j:c-dyall のあと全部の行）。考える間：1つ目は think:'p'＋ans（言えた）、2つ目からは alt＋ans2（「次へ」で答えへ） */
+function meConvSteps(u,P){
+  const o=store.me,es=Number(store.settings.enSpeed)||1,s=[],W='自分専用｜会話で練習｜'+u.t;
+  const k=(px,i)=>px+':'+u.id+'-'+i,has=key=>!!AUDIO.index[key],dT={who:W,en:'',ja:u.t+'（'+u.sit+'）'};
+  s.push(has('j:'+u.id+'t')?{key:'j:'+u.id+'t',lang:'ja',phase:u.t,dv:dT}:{key:'s:800',phase:u.t,dv:dT},S(500));
+  let first=true;
+  u.ls.forEach((l,i)=>{
+    if(l.s==='q'){const d={who:W+'｜相手',en:l.en,ja:l.ja},qk=has(k('f',i))?k('f',i):k('e',i);
+      s.push({key:qk,lang:'en',phase:'相手',dv:d},S(300));if(has(k('j',i)))s.push({key:k('j',i),lang:'ja',phase:'相手の言葉の意味',dv:d},S(300));return;}
+    const ek=k('e',i),jk=k('j',i),ipaP=l.ipa?{ipa:l.ipa}:null,Wa=W+'｜あなた';
+    const d={who:Wa,en:l.en,ja:l.ja,kana:l.kana||'',ipaP},dq={who:Wa,en:'',ja:l.ja},dE={who:Wa,en:l.en,ja:'',ipaP};
+    const ix=AUDIO.index[ek],dur=ix?ix[3]:2500,mm=()=>o.mim==='off'?S(500):{key:'s:'+mimMs(ek),phase:'まねして言ってみよう',mim:1,dv:d};
+    const A=first?{}:{alt:1},AN=first?{ans:1}:{ans2:1};
+    if(o.pat==='jpe'&&has(jk)){const th=thinkMs(Math.min(10000,Math.round((dur/es*1.3+1600)/100)*100));
+      s.push({key:jk,lang:'ja',phase:'日本語',dv:dq},S(200),Object.assign({key:'s:'+th,phase:'英語で言ってみよう',think:'p',dv:dq},A),Object.assign({key:ek,lang:'en',phase:'お手本',dv:d},AN),mm());}
+    else if(o.pat==='epj'&&has(jk)){const th=thinkMs(Math.min(6000,Math.round((dur/es*0.8+1600)/100)*100));
+      s.push({key:ek,lang:'en',phase:'英語',veil:1,dv:dE},Object.assign({key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv:dE},A),Object.assign({key:jk,lang:'ja',phase:'意味',dv:d},AN),S(400),{key:ek,lang:'en',phase:'もう一度',dv:d},mm());}
+    else{s.push({key:ek,lang:'en',phase:'あなた',dv:d},mm());if(has(jk))s.push({key:jk,lang:'ja',phase:'意味',dv:d},S(400));}
+    first=false;
+  });
+  s.push(S(400));if(has('j:c-dyall'))s.push({key:'j:c-dyall',lang:'ja',phase:'通して聞く',dv:{who:W+'｜通して',en:'',ja:'最後に、通して聞きましょう'}},S(400));
+  u.ls.forEach((l,i)=>{const q=l.s==='q',key=q?(has(k('f',i))?k('f',i):k('e',i)):k('e',i);
+    s.push({key,lang:'en',phase:'通して聞く',dv:{who:W+'｜通して｜'+(q?'相手':'あなた'),en:l.en,ja:l.ja,kana:q?'':(l.kana||'')}},S(q?350:450));});
+  s.push(S(600));
+  const a0=u.ls.find(l=>l.s==='a');s[0].meta={title:a0?a0.en:u.t,artist:u.t,album:'自分専用'};
+  return s;
+}
 function meSteps(u,P){
+  if(u.ls)return meConvSteps(u,P);
   const o=store.me,es=Number(store.settings.enSpeed)||1,W='自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),s=[];
   const ek='e:'+u.id,fk=AUDIO.index['f:'+u.id]?'f:'+u.id:ek,jk='j:'+u.id,hasJ=!!AUDIO.index[jk];
   const ipaP=u.ipa?{ipa:u.ipa}:null,dq={who:W,en:'',ja:u.ja},da={who:W,en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP},de={who:W,en:u.en,ja:'',ipaP};
@@ -9914,12 +9944,13 @@ function meSteps(u,P){
   return s;
 }
 function meAltLines(u){
+  if(u.ls)return `<details class="mealts"><summary>会話を読む（${u.ls.length}行）</summary>${u.ls.map(l=>`<p class="mealt"><span class="k">${l.s==='q'?'相手':'あなた'}</span><span class="en" lang="en">${esc(l.en)}</span>${l.kana&&meKanaOn()?`<span class="mekn">${esc(l.kana)}</span>`:''}<span class="ja">${esc(l.ja)}</span></p>`).join('')}</details>`;
   const al=meAlts(u);if(!al.length)return '';
   return `<details class="mealts"><summary>言いかえ ${al.length}</summary>${al.map(a=>`<p class="mealt"><span class="k">${esc(MEALT[a.k][2])}</span><span class="en" lang="en">${esc(a.en)}</span>${a.kana&&meKanaOn()?`<span class="mekn">${esc(a.kana)}</span>`:''}<span class="ja">${esc(a.ja)}</span></p>`).join('')}</details>`;
 }
 function meListHTML(P){
   const q=(pl.q[P.name]||'').trim().toLowerCase(),lim=pl.limit[P.name]||40;
-  const it=P.units.map((u,i)=>({u,i})).filter(x=>!q||[x.u.en,x.u.ja,x.u.note||'',x.u.kana||'',...(x.u.alts||[]).map(a=>a.en+' '+a.ja)].join(' ').toLowerCase().includes(q));
+  const it=P.units.map((u,i)=>({u,i})).filter(x=>!q||[x.u.en,x.u.ja,x.u.note||'',x.u.kana||'',...(x.u.alts||[]).map(a=>a.en+' '+a.ja),...(x.u.ls||[]).map(l=>l.en+' '+l.ja)].join(' ').toLowerCase().includes(q));
   if(!it.length)return '<li class="empty">見つかりませんでした。</li>';
   return it.slice(0,lim).map(({u,i})=>`<li class="row pick ${i===P.unitIdx?'cur':''}" data-idx="${i}">
     <button class="play" data-act="lpick" data-prog="${P.name}" data-arg="${i}" aria-label="ここから再生" data-need-audio>${ICON.play(18)}</button>
@@ -9957,6 +9988,7 @@ function meSettingsHTML(P){
     ${karaRowHTML()}
     <p class="hint">日→間→英：日本語を聞いて、間のうちに英語で言ってみてから、英語を聞きます（間のうちにイヤホンの「次へ」で「言えた」）。英→間→日：英語を聞いて、意味を思い出してから日本語を聞きます。</p>
     <p class="hint">言いかえ：元の文のあとに、同じことのいろいろな言い方を流します（「やさしく言うと」などと日本語で知らせてから）。やさしい＝かんたんな単語での言いかえ。ふつう＝ほかの言い方。むずかしい＝こなれた言い方と、文をつなげた言い方。いくつでも選べます（全部消すと元の文だけ）。元の文を「流さない」にすると、言いかえだけを流します。</p>
+    <p class="hint">会話で練習：Gemini とのやりとりを手本の会話に組み直したものです。相手の質問（女性の声）と意味を聞いて、あなたの答えを流し方どおりに言ってみます（日→間→英なら、日本語 → 考える間 → お手本 → まねする）。最後に会話を通して聞きます。英語の回数・言いかえは、会話では使いません。</p>
     <p class="hint">カタカナの聞こえ方：つなげて読むかたまりごとに区切ったカタカナです（例：クッジュ ヘルプミ キャリー ディスボックス）。ネイティブの音に近づけるための目安です。</p>`;
 }
 function meAltRow(){

@@ -7,6 +7,8 @@
      alts＝言いかえ（12/09b〜）：[{"id":"me-0001-a1","k":"easy|alt|nat|join","en","ja","kana","note","say"?,"jtts"?}]
            k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと（easy＜alt＜nat・join）
            音声は e:／f:／j: ＋ 言いかえの id（me-0001-a1 は me-0001 のもの。mypack.py が同じファイルに入れる）
+     ls＝会話（12/11a〜。「会話で練習」）：{"id","cat","lv","t"（題）,"sit"（場面。日付は「12月11日」のように書く＝読み上げるので）,"tjtts"?（題の読み）,"en","ja","note","ls":[{"s":"q"（相手）,"en","ja","jtts"?}|{"s":"a"（自分）,"en","ja","kana","say"?,"jtts"?}]}
+           音声は 題 j:<id>t、相手 f:<id>-<行>（女性の声。合格しなければ男性の声 e:）・j:、自分 e:<id>-<行>・j:。会話の文そのものの e:<id> は作らない
   "cues"：{"me-cue-easy":"やさしく言うと", …}＝言いかえの前に流す日本語（j: だけ。どのファイルにも入る）
   "skip_base": true＝もとの文の音声は前のファイルにあるので作らない（文に kana・alts を足して差しかえるとき）。教材.json に "update": true
   作業フォルダに wav/・mp3/・res.json（途中から再開できる）・教材.json（音声のパスは作業フォルダからの相対パス）を書く。
@@ -86,19 +88,28 @@ def main(src, wd):
     S = json.load(open(src, encoding='utf-8')); os.makedirs(wd + '/wav', exist_ok=True)
     out = wd + '/res.json'; R = json.load(open(out)) if os.path.exists(out) else {}
     fn = lambda k: wd + '/wav/' + k.replace(':', '_') + '.wav'
-    skip = bool(S.get('skip_base')); items = []   # (id, en, ja, say, jtts, 英語の音声を作るか)
+    skip = bool(S.get('skip_base')); items = []   # (id, en, ja, say, jtts, 作る英語の声：'ef'・'e'・'f'（相手。だめなら e）・''（日本語だけ）)
     for u in S['units']:
         assert re.match(r'^me-[0-9a-z-]+$', u['id']) and u.get('en') and u.get('ja'), u
+        if u.get('ls'):   # 会話
+            assert u.get('t') and u.get('sit'), u
+            items.append((u['id'] + 't', '', f"{u['t']}。{u['sit']}。", None, u.get('tjtts'), ''))   # tjtts＝題の読みを直すとき
+            for i, l in enumerate(u['ls']):
+                assert l.get('s') in ('q', 'a') and l.get('en') and l.get('ja'), l
+                if l['s'] == 'a': l['ipa'] = l.get('ipa') or ipa_ja.for_text(l.get('say') or l['en'], single=False)[0]
+                items.append((f"{u['id']}-{i}", l['en'], l['ja'], l.get('say'), l.get('jtts'), 'f' if l['s'] == 'q' else 'e'))
+            continue
         u['ipa'] = u.get('ipa') or ipa_ja.for_text(u.get('say') or u['en'], single=False)[0]
-        if not skip: items.append((u['id'], u['en'], u['ja'], u.get('say'), u.get('jtts'), True))
+        if not skip: items.append((u['id'], u['en'], u['ja'], u.get('say'), u.get('jtts'), 'ef'))
         for x in u.get('alts') or []:
             assert x['id'].startswith(u['id'] + '-') and x.get('en') and x.get('ja') and x.get('k') in ('easy', 'alt', 'nat', 'join'), x
             x['ipa'] = x.get('ipa') or ipa_ja.for_text(x.get('say') or x['en'], single=False)[0]
-            items.append((x['id'], x['en'], x['ja'], x.get('say'), x.get('jtts'), True))
+            items.append((x['id'], x['en'], x['ja'], x.get('say'), x.get('jtts'), 'ef'))
     for cid, t in (S.get('cues') or {}).items():
-        assert re.match(r'^me-cue-[a-z]+$', cid), cid; items.append((cid, '', t, None, None, False))
-    for iid, te, tj, say, jtts, has_e in items:
-        jobs = ([('e:', 'en', te, say, VOICES['e']), ('f:', 'en', te, say, VOICES['f'])] if has_e else []) + [('j:', 'ja', tj, jtts or ja_rules.fix(tj), None)]
+        assert re.match(r'^me-cue-[a-z]+$', cid), cid; items.append((cid, '', t, None, None, ''))
+    for iid, te, tj, say, jtts, ev in items:
+        jobs = [(p + ':', 'en', te, say, VOICES[p]) for p in ev] + [('j:', 'ja', tj, jtts or ja_rules.fix(tj), None)]
+        if ev == 'f' and ('f:' + iid) in R and not R['f:' + iid].get('wav'): jobs.append(('e:', 'en', te, say, VOICES['e']))   # 相手の声が合格しなかった
         for px, lang, text, say2, vo in jobs:
             k = px + iid; sig = dict(t=text, say=say2)
             if k in R and all(R[k].get(x) == y for x, y in sig.items()): continue
@@ -110,7 +121,9 @@ def main(src, wd):
                 else: info, a, sr = r; save_wav(fn(k), a, sr); info.update(wav=fn(k), **sig); R[k] = info
             print(k, R[k].get('p'), R[k].get('sc'), (R[k].get('heard') or [''])[:1], flush=True)
             json.dump(R, open(out, 'w'), ensure_ascii=False)
-    bad = [i[0] for i in items if i[5] and not (R.get('e:' + i[0]) or {}).get('wav')]
+            if ev == 'f' and px == 'f:' and not R[k].get('wav') and not any(j[0] == 'e:' for j in jobs): jobs.append(('e:', 'en', te, say, VOICES['e']))
+    ok = lambda k: bool((R.get(k) or {}).get('wav'))
+    bad = [i[0] for i in items if ('e' in i[5] and not ok('e:' + i[0])) or (i[5] == 'f' and not ok('f:' + i[0]) and not ok('e:' + i[0]))]
     if bad: sys.exit(f'男性の声が合格しなかった文：{bad}（en か say を直して、もう一度動かす）')
     from packlib import encode_all
     import wtime
@@ -122,19 +135,20 @@ def main(src, wd):
         if k.startswith('j:'): continue
         b = open(wd + '/' + c['path'], 'rb').read(); idx[k] = [0, len(buf), len(b), c['ms']]; buf += b
     open(pack, 'wb').write(buf)
-    cands = {k: {'rt': [i[1]], 'x': [i[3]] if i[3] else []} for i in items if i[5] for k in ('e:' + i[0], 'f:' + i[0]) if k in idx}
+    cands = {k: {'rt': [i[1]], 'x': [i[3]] if i[3] else []} for i in items if i[1] for k in ('e:' + i[0], 'f:' + i[0]) if k in idx}
     wt, wtx, low = wtime.make(cands, {'packs': [{'file': pack}], 'index': idx}); os.remove(pack)
     F = ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src', 'kana')
     units = []
     for u in S['units']:
         v = {x: u[x] for x in F if x in u}
         if u.get('alts'): v['alts'] = [{x: a[x] for x in ('id', 'k', 'en', 'ja', 'kana', 'note', 'ipa') if x in a} for a in u['alts']]
+        if u.get('ls'): v.update(t=u['t'], sit=u['sit'], ls=[{x: l[x] for x in ('s', 'en', 'ja', 'kana', 'ipa') if x in l} for l in u['ls']])
         units.append(v)
     M = {'cats': S['cats'], 'units': units, 'clips': clips, 'wt': wt}
     if skip: M['update'] = True
     json.dump(M, open(wd + '/教材.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    nof = [i[0] for i in items if i[5] and 'f:' + i[0] not in clips]
-    print(f"教材.json：{len(units)}文（言いかえ {sum(len(u.get('alts') or []) for u in units)}）・音声{len(clips)}・語ごとの時刻{len(wt)}（合わなかったもの {[x[0] for x in low]}）・女性の声なし {nof}")
+    nof = [i[0] for i in items if 'f' in i[5] and 'f:' + i[0] not in clips]
+    print(f"教材.json：{len(units)}文（言いかえ {sum(len(u.get('alts') or []) for u in units)}・会話の行 {sum(len(u.get('ls') or []) for u in units)}）・音声{len(clips)}・語ごとの時刻{len(wt)}（合わなかったもの {[x[0] for x in low]}）・女性の声なし {nof}")
 
 if __name__ == '__main__':
     if len(sys.argv) < 3: print(__doc__); sys.exit()
