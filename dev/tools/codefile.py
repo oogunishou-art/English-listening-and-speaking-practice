@@ -8,7 +8,7 @@
   ファイル名は中身のハッシュなので、中身が変わらなければ同じ名前のまま＝更新のときに読み直さない
   （コードだけ直した版なら、更新の通信は約0.8MB）。sw.js が3つとも端末に保存し、電波がなくても開ける。
   index.html の <head> には、前の版（12/01c まで）のアプリが更新のときに読む「音声ファイルの一覧」（コメントの中）を入れる。
-  version.txt・update.json（{appv, page＝3つの合計, code＝index.html, files:[{file,size}], packs}）もいっしょに書く。
+  version.txt・update.json（{appv, page＝3つの合計, code＝index.html, files:[{file,size}], packs, me＝自分専用の教材のファイル（12/12c〜）}）もいっしょに書く。
 
 ■ 作業する形（ひとつのファイル）：DATA と AUDIO の行がページの中にある index.html（12/01c までの形）。
   dev の道具（packlib.span・pdf_fonts など）とテストは、この形を使う。公開する形からは full で作れる。
@@ -107,6 +107,8 @@ def pub(full, outdir):
     # page：前の版（12/01c まで）のアプリは、ページと2つのファイルを全部読むので合計。12/02a からは code と files で、端末にないファイルの分だけ数える
     u = {'appv': v, 'page': code + sum(f['size'] for f in files), 'code': code, 'files': files,
          'packs': [{'file': p['file'], 'size': p['size']} for p in A['packs']]}
+    m = re.search(r'const MEFILES=(\[[^;]*\]);', h)   # 12/12c：自分専用の教材のファイル（暗号化）。自分専用を開いている端末は、更新のときにいっしょに保存する
+    if m: u['me'] = [{'file': f['file'], 'size': f['size'], 'sha': f.get('sha', '')} for f in json.loads(m.group(1))]
     open(os.path.join(outdir, 'update.json'), 'w').write(json.dumps(u, separators=(',', ':')) + '\n')
     print('ok', outdir, 'index.html', code, '/', ' '.join(f"{f['file']} {f['size']}" for f in files), '/ version', v, '/ packs', len(A['packs']))
 

@@ -1367,7 +1367,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-12b';
+const APPV='2026-12-12c';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -6224,6 +6224,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-12c',d:'12月12日',t:'自分専用の教材も、更新のときにいっしょに保存',s:'自分専用を開いている端末では、新しい版に更新するときに、自分専用の新しい教材（暗号化したファイル）もいっしょに端末に保存するようになりました。更新の確認に「＋自分専用の教材 約○MB」と出ます。これまでは自分専用の画面を開いたときに読み込んでいましたが、これからは使うときには通信しません。',w:'自分専用',go:'tab:me'},
 {v:'2026-12-12b',d:'12月12日',t:'自分専用の「大切な言葉」を、毎日のセット練習のはじめに',s:'自分専用に入れた「大切な言葉」を、セット練習の毎回のはじめに流すようになりました（自分専用を開いた端末だけ）。流し方・英語の回数は自分専用の設定のとおりで、言いかえは流しません。自分専用の「えらんで聞く」の一番上にも出ます。セット練習の設定「はじめに大切な言葉」で、流さないこともできます。',w:'セット練習',go:'tab:ws'},
 {v:'2026-12-12a',d:'12月12日',t:'自分専用を「えらんで聞く」で選びやすく',s:'自分専用の画面に「えらんで聞く」を足しました。話題・練習のしかた（言えなかったこと・会話で練習 など）・日付のタイルをタップすると、その中の文がすぐ最初から流れます。「順番どおり／シャッフル」も、ここですぐ切りかえられます。タイルには、文の数と、聞いた数が出ます。一覧は日付ごとに見出しがつきます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-11a',d:'12月11日',t:'自分専用に「会話で練習」',s:'自分専用の教材で、会話の形のものも流せるようになりました。相手の質問（女性の声）と意味を聞いて、あなたの答えを流し方どおりに言ってみて（日→間→英なら、日本語 → 考える間 → お手本 → まねする）、最後に会話を通して聞きます。一覧の「会話を読む」で、会話の文・聞こえ方・日本語を読めます。',w:'自分専用',go:'tab:me'},
@@ -10092,7 +10093,7 @@ function renderMe(v){
       <button class="primary" data-act="mekeycopy">鍵の情報をコピーする</button></div>`;
     if(ME.loading)h+=`<div class="mecard"><p>${esc(ME.busy||'教材を開いています…')}</p></div>`;
     else if(ME.err)h+=`<div class="mecard"><p>教材を開けませんでした：${esc(ME.err)}</p><button class="ghost" data-act="meload">もう一度</button></div>`;
-    else if(ME.need>0)h+=`<div class="mecard"><p>${ME.units.length?'新しい自分専用の教材があります。':'自分専用の教材を、この端末に読み込みます。'}暗号化したまま端末に保存し、開くのはこの端末の中だけです。</p><p class="hint" style="margin-top:4px">${esc(netHint())}</p><button class="primary" data-act="meload">教材を読み込む（約${mbOf(ME.need)}MB）</button></div>`;
+    else if(ME.need>0)h+=`<div class="mecard"><p>${ME.units.length?'新しい自分専用の教材があります。':'自分専用の教材を、この端末に読み込みます。'}暗号化したまま端末に保存し、開くのはこの端末の中だけです。一度保存すれば、通信なしで使えます。</p><p class="hint" style="margin-top:4px">次からは、新しい版に更新するときに、自分専用の教材もいっしょに保存します（使うときには通信しません）。</p><p class="hint" style="margin-top:4px">${esc(netHint())}</p><button class="primary" data-act="meload">教材を読み込む（約${mbOf(ME.need)}MB）</button></div>`;
     if(!MEFILES.length)h+=`<div class="mecard"><p>まだ教材はありません。Gemini での英会話の記録を分析して、得意・不得意に合わせた教材をここに入れていきます。</p></div>`;
     else if(ME.units.length&&!ME.loading){if(!MEP.units.length)MEP.rebuild(false);h+=listBoardHTML(MEP)+meMenuHTML(MEP)+setBox(MEP,meSettingsHTML(MEP))+pickListSection(MEP);}
     h+=`<button class="ghost melock" data-act="melock">この端末をロックする</button>`;
@@ -10169,7 +10170,7 @@ async function checkUpdate(manual){
     // 12/02a から：ページ（code）と教材データのファイル（files）は別。端末にまだないファイルの分だけ数える
     let page=ok&&info.page?info.page:10e6,data=0;
     if(ok&&info.code&&Array.isArray(info.files)){const sh=await shellCache();page=info.code;for(const f of info.files)if(!(sh&&await sh.match(shellKey(f.file))))data+=f.size||0;}
-    A.upd={v:t,page,data,files:ok&&Array.isArray(info.files)?info.files:[],add:ok?info.packs.filter(p=>!have.has(p.file)).reduce((s,p)=>s+(p.size||0),0):null};
+    A.upd={v:t,page,data,files:ok&&Array.isArray(info.files)?info.files:[],add:ok?info.packs.filter(p=>!have.has(p.file)).reduce((s,p)=>s+(p.size||0),0):null,me:ok?await meUpdBytes(info.me):0};
     netCards();
     if(!manual){
       if(store.net.skipV===t&&store.net.skipDay===dayKey())return;
@@ -10187,7 +10188,7 @@ function updBar(){
 async function updAsk(){
   const u=A.upd;if(!u)return;
   const r=await netAsk({title:`新しい版があります（${esc(u.v)}）`,
-    html:`<p>更新すると、通信が発生します：ページ 約${mbOf(u.page)}MB`+(u.data?`＋教材データ 約${mbOf(u.data)}MB`:'')+(u.add==null?'＋新しい音声（あれば）':u.add?`＋新しい音声 約${mbOf(u.add)}MB`:'')+`（合計 約${mbOf(updTotal(u))}MB）。${u.add===0?'':'新しい音声も、いっしょに端末に保存します。'}</p><p>更新しなくても、いまの版と保存した音声は、そのまま使えます。</p><p class="net-hint">${netHint()}</p>`,
+    html:`<p>更新すると、通信が発生します：ページ 約${mbOf(u.page)}MB`+(u.data?`＋教材データ 約${mbOf(u.data)}MB`:'')+(u.add==null?'＋新しい音声（あれば）':u.add?`＋新しい音声 約${mbOf(u.add)}MB`:'')+(u.me?`＋自分専用の教材 約${mbOf(u.me)}MB`:'')+`（合計 約${mbOf(updTotal(u))}MB）。${(()=>{const w=[u.add!==0?'新しい音声':'',u.me?'自分専用の教材':''].filter(Boolean);return w.length?w.join('と')+'も、いっしょに端末に保存します。':'';})()}</p>${u.me?'<p>自分専用の教材は、暗号化したまま保存します。更新のあとは、通信なしで使えます。</p>':''}<p>更新しなくても、いまの版と保存した音声は、そのまま使えます。</p><p class="net-hint">${netHint()}</p>`,
     btns:[['yes','更新する','primary'],['later','あとで']],cancel:'later'});
   if(r!=='yes'){store.net.skipV=u.v;store.net.skipDay=dayKey();save();netCards();return;}
   doUpdate();
@@ -10234,6 +10235,15 @@ async function doUpdate(){
       }
     }
     if(stop)throw STOP;
+    // 12/12c：自分専用の教材（自分専用を開いている端末だけ）。保存先は音声と同じ（meAfterUnlock が読む場所）
+    {const need=await meUpdNeed(meFilesOf(txt));
+      if(need.length){const mc=A.cache||await caches.open('geneng-v1-'+AUDIO.build),tot=need.reduce((s,f)=>s+f.size,0)||1;let done=0;
+        for(const f of need){
+          if(stop)throw STOP;
+          const lab=n=>`自分専用の教材を保存しています（${mbOf(done+n)}MB ／ ${mbOf(tot)}MB）`;set(done/tot,lab(0));
+          await loadPack(f,mc,n=>set(Math.min(0.99,(done+n)/tot),lab(n)));done+=f.size;
+        }}}
+    if(stop)throw STOP;
     set(1,'切りかえています…');
     const c=await caches.open('geshell-v1');await c.put(new URL('./index.html',location.href).href,new Response(txt,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
     await shellPrune(new Set(files));
@@ -10250,7 +10260,18 @@ const GEFILE=/^ge-(data|audio)-[0-9a-f]{8}\.js$/;
 function geFilesOf(html){return [...String(html).matchAll(/<script src="(ge-(?:data|audio)-[0-9a-f]{8}\.js)"><\/script>/g)].map(m=>m[1]);}
 function shellKey(f){return new URL(f,location.href).href;}
 async function shellCache(){try{return 'caches' in window?await caches.open('geshell-v1'):null;}catch(e){return null;}}
-function updTotal(u){return (u.page||0)+(u.data||0)+(u.add||0);}
+function updTotal(u){return (u.page||0)+(u.data||0)+(u.add||0)+(u.me||0);}
+/* 12/12c：自分専用の教材（暗号化したファイル）も、版の更新のときにいっしょに保存する（使うときに通信しないように）。
+   保存するのは、自分専用を開いている端末だけ（ほかの人の端末には読み込まない）。まだ端末にないファイルの分だけ数える */
+const meUpdOn=()=>{try{return !!ME.priv&&'caches' in window;}catch(e){return false;}};
+async function meUpdNeed(list){
+  if(!meUpdOn()||!Array.isArray(list))return [];
+  const c=A.cache||await caches.open('geneng-v1-'+AUDIO.build),out=[];
+  for(const f of list)if(f&&/^mypk-[\w-]+\.bin$/.test(f.file||'')&&f.size&&!(await packCached(f,c)))out.push(f);
+  return out;
+}
+async function meUpdBytes(list){try{return (await meUpdNeed(list)).reduce((s,f)=>s+f.size,0);}catch(e){return 0;}}
+const meFilesOf=html=>{try{const m=/const MEFILES=(\[[^;]*\]);/.exec(String(html));return m?JSON.parse(m[1]):[];}catch(e){return [];}};
 /* ファイルの中の const NAME={…}; の行（JSON）を取り出す */
 function constOf(t,name){const i=t.indexOf('const '+name+'=');if(i<0)throw new Error('no '+name);let j=t.indexOf('\n',i);if(j<0)j=t.length;return JSON.parse(t.slice(i+name.length+7,j).trim().replace(/;$/,''));}
 /* 読みながら進み具合を出す */
