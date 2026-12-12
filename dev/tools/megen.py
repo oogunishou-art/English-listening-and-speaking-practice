@@ -10,6 +10,7 @@
      ls＝会話（12/11a〜。「会話で練習」）：{"id","cat","lv","t"（題）,"sit"（場面。日付は「12月11日」のように書く＝読み上げるので）,"tjtts"?（題の読み）,"en","ja","note","ls":[{"s":"q"（相手）,"en","ja","jtts"?}|{"s":"a"（自分）,"en","ja","kana","say"?,"jtts"?}]}
            音声は 題 j:<id>t、相手 f:<id>-<行>（女性の声。合格しなければ男性の声 e:）・j:、自分 e:<id>-<行>・j:。会話の文そのものの e:<id> は作らない
   "cues"：{"me-cue-easy":"やさしく言うと", …}＝言いかえの前に流す日本語（j: だけ。どのファイルにも入る）
+  "tps"：[{"id":"tp-…","name"}]＝話題（12/12a〜。units[].tp で文に話題をつける）。"patch"：[{"id","tp"}]＝前のファイルの文に足す項目（アプリが同じ id の文に重ねる）
   "skip_base": true＝もとの文の音声は前のファイルにあるので作らない（文に kana・alts を足して差しかえるとき）。教材.json に "update": true
   作業フォルダに wav/・mp3/・res.json（途中から再開できる）・教材.json（音声のパスは作業フォルダからの相対パス）を書く。
   ipa は say（なければ en）から作る（tts.use_hetero() のあとの ipa_ja.for_text）。
@@ -137,7 +138,7 @@ def main(src, wd):
     open(pack, 'wb').write(buf)
     cands = {k: {'rt': [i[1]], 'x': [i[3]] if i[3] else []} for i in items if i[1] for k in ('e:' + i[0], 'f:' + i[0]) if k in idx}
     wt, wtx, low = wtime.make(cands, {'packs': [{'file': pack}], 'index': idx}); os.remove(pack)
-    F = ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src', 'kana')
+    F = ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src', 'kana', 'tp')
     units = []
     for u in S['units']:
         v = {x: u[x] for x in F if x in u}
@@ -145,6 +146,8 @@ def main(src, wd):
         if u.get('ls'): v.update(t=u['t'], sit=u['sit'], ls=[{x: l[x] for x in ('s', 'en', 'ja', 'kana', 'ipa') if x in l} for l in u['ls']])
         units.append(v)
     M = {'cats': S['cats'], 'units': units, 'clips': clips, 'wt': wt}
+    for x in ('tps', 'patch'):   # 12/12a：話題（tps）と、前のファイルの文に足す項目（patch）
+        if S.get(x): M[x] = S[x]
     if skip: M['update'] = True
     json.dump(M, open(wd + '/教材.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     nof = [i[0] for i in items if 'f' in i[5] and 'f:' + i[0] not in clips]

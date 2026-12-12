@@ -17,6 +17,7 @@
 ■ 会話（12/11a〜）：units[] に t（題）・sit（場面）・ls＝[{s:'q'|'a',en,ja,kana,ipa}] があるものは会話。音声は e:/f:/j:<id>-<行>・j:<id>t（どれも <id> のもの）。
 ■ 言いかえ（12/09b〜）：units[].alts＝[{id:"me-0001-a1",k,en,ja,kana,note,ipa}]。音声 e:/f:/j:me-0001-a1 は me-0001 と同じファイルに入る。
    me-cue- で始まるキー（言いかえの前に流す日本語）は、どの文のものでもないので、どのファイルにも入れる。
+   "tps"（話題）・"patch"（前のファイルの文に足す項目 [{id,tp}]。アプリは同じ id の文に重ねる）は、1つめのファイルに入る（12/12a〜）。
    "update": true の教材.json は、前のファイルにある文の差しかえ（同じ id の文はあとのファイルのものになる）。もとの文の英語の音声がなくてもよい。
 ■ 教材のもと（教材.json と MP3）はリポジトリに入れない（リポジトリは公開）。もとは持ち主の Google ドライブに置き、作り直すときに使う。"""
 import sys, os, re, json, base64, hashlib, struct
@@ -54,7 +55,7 @@ def clip_of(v):
 
 def owns(u, k): return k[2:] == u['id'] or (k[2:].startswith(u['id']) and not k[2 + len(u['id'])].isdigit())
 
-def payload(cats, units, clips, wt):
+def payload(cats, units, clips, wt, extra=None):
     pack = bytearray(PACK); index = {}; placed = {}
     for k, v in clips.items():
         assert KEYRE.match(k), f'キーは e:/f:/j: ＋ me- で始めます：{k}'
@@ -62,6 +63,7 @@ def payload(cats, units, clips, wt):
         if p not in placed: placed[p] = len(pack); pack += b
         index[k] = [placed[p], len(b), ms]
     J = {'v': 1, 'cats': cats, 'units': units, 'index': index, 'wt': {k: v for k, v in (wt or {}).items() if KEYRE.match(k) and k in index}}
+    J.update(extra or {})
     j = json.dumps(J, ensure_ascii=False, separators=(',', ':')).encode()
     return struct.pack('<I', len(j)) + j + bytes(pack)
 
@@ -108,7 +110,8 @@ def build(M, outdir, tag, key):
     for n, g in enumerate(groups, 1):
         cl = {kk: v for kk, v in M['clips'].items() if kk[2:].startswith('me-cue-') or any(owns(u, kk) for u in g)}
         cs = sorted({u.get('cat') for u in g if u.get('cat')}); cats = [c for c in M.get('cats', []) if c['id'] in cs]
-        buf = seal(payload(cats, g, cl, M.get('wt')), k['pub'])
+        ex = {x: M[x] for x in ('tps', 'patch') if M.get(x)} if n == 1 else {}   # 12/12a：話題と、前の文に足す項目は1つめのファイルに
+        buf = seal(payload(cats, g, cl, M.get('wt'), ex), k['pub'])
         sha = hashlib.sha256(buf).hexdigest(); fn = f'mypk-{tag}-{n}-{sha[:8]}.bin'
         open(os.path.join(outdir, fn), 'wb').write(buf); out.append({'file': fn, 'size': len(buf), 'sha': sha})
     return out

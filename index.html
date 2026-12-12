@@ -331,6 +331,24 @@ details.pd{margin:6px 0}details.pd summary{font:700 13px var(--font-ja);color:va
 .memsg{min-height:1.4em;margin-top:8px;font:700 13px var(--font-ja);color:var(--ng)}
 .mekey{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin-top:8px}
 .melock{margin-top:24px}
+.memenu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);margin:12px 0 0}
+.memenu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:50px;-webkit-tap-highlight-color:transparent}
+.memenu>summary::-webkit-details-marker{display:none}
+.memenu>summary::after{content:'';flex:none;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 2px 0 0}
+.memenu[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.memenu>summary .spt::before{content:'▶';font-size:11px;margin-right:6px;color:var(--sky);vertical-align:1px}
+.memb{padding:0 14px 14px}.memb .label{display:block;margin:14px 0 6px}
+.mehint{margin:0 0 8px;font:400 12.5px/1.5 var(--font-ja);color:var(--sub)}
+.meord{display:flex;align-items:center;gap:10px;margin:0 0 10px}.meord>span{flex:none;font:700 13px var(--font-ja);color:var(--sub)}.meord .seg{flex:1 1 auto;min-width:0}
+.metiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metiles.me3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:58px;padding:9px 11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.metile .mtn{font:700 14px/1.35 var(--font-ja);word-break:keep-all;overflow-wrap:anywhere}
+.metile .mtc{font:400 11.5px/1.35 var(--font-ja);color:var(--sub)}.metile .mtc i{font-style:normal;white-space:nowrap}.metile .mtn.lg{font-size:12.5px}
+.metile .mtb{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}.metile .mtb b{display:block;height:100%;background:var(--sky)}
+.metile[aria-pressed="true"]{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);background:var(--chip)}
+.metile:disabled{opacity:.45}
+.plist .mehd{list-style:none;margin:14px 0 2px;padding:0 2px;font:700 12.5px var(--font-ja);color:var(--sub)}
+.plist .mehd:first-child{margin-top:4px}
 .mepat{margin-top:6px}.mepat>span{display:block;font:700 13px/1.4 var(--font-ja);color:var(--sub);margin:10px 0 6px}.mepat .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mepat .seg button{white-space:nowrap}
 .ncard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .ncard .ja{font:700 18px/1.5 var(--font-ja);display:block}.ncard .en{font:600 20px/1.5 var(--font-en);display:block;margin-top:8px}
@@ -1346,7 +1364,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-11a';
+const APPV='2026-12-12a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -6202,6 +6220,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-12a',d:'12月12日',t:'自分専用を「えらんで聞く」で選びやすく',s:'自分専用の画面に「えらんで聞く」を足しました。話題・練習のしかた（言えなかったこと・会話で練習 など）・日付のタイルをタップすると、その中の文がすぐ最初から流れます。「順番どおり／シャッフル」も、ここですぐ切りかえられます。タイルには、文の数と、聞いた数が出ます。一覧は日付ごとに見出しがつきます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-11a',d:'12月11日',t:'自分専用に「会話で練習」',s:'自分専用の教材で、会話の形のものも流せるようになりました。相手の質問（女性の声）と意味を聞いて、あなたの答えを流し方どおりに言ってみて（日→間→英なら、日本語 → 考える間 → お手本 → まねする）、最後に会話を通して聞きます。一覧の「会話を読む」で、会話の文・聞こえ方・日本語を読めます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-10a',d:'12月10日',t:'「今日を話す」：一日の出来事を時間の順に英語で',s:'「今日どうだった？」などの質問に、朝 → 仕事 → 帰ってから → 気持ち・これから の順で答える練習を30話足しました（練習 ＞ 今日を話す）。日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う で一文ずつ答え、最後に会話を通して聞きます。セット練習の仕上げにも入ります（5分以上のセット）。一日を話す言い回し138（時系列のつなぎ・朝の習慣・仕事でしたこと・うまくいかなかったこと・帰ってから・今日の気持ち・明日のこと・相手にたずねる）も足し、セット練習の「新しく覚える」にまぜます（設定で「入れない」「多め」も選べます）。聞き流しのフレーズの「一日を話す」でも聞けます。',w:'練習',go:'act:dtopen'},
   {v:'2026-12-09b',d:'12月9日',t:'自分専用に「言いかえ」と「カタカナの聞こえ方」',s:'自分専用の教材で、元の文のあとに、同じことのいろいろな言い方を流せるようになりました（「やさしく言うと」「ほかの言い方」などと日本語で知らせてから）。やさしい＝かんたんな単語での言いかえ、ふつう＝ほかの言い方、むずかしい＝こなれた言い方と文をつなげた言い方で、流す難易度は設定でいくつでも選べます。元の文を流さずに、言いかえだけを聞くこともできます。つなげて読むところは、かたまりごとに区切ったカタカナの聞こえ方（例：クッジュ ヘルプミ キャリー ディスボックス）をボードと一覧に出します（設定で消せます）。一覧の「言いかえ」を開くと、文ごとの言いかえを読めます。',w:'自分専用',go:'tab:me'},
@@ -9767,8 +9786,8 @@ function kbTodoRow(row,sb){
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
 const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"}];   // 教材のファイル：[{file,size,sha}]
-const ME={priv:null,keyLocal:null,units:[],cats:[],bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"}];   // 教材のファイル：[{file,size,sha}]
+const ME={priv:null,keyLocal:null,units:[],cats:[],tps:[],patch:{},bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
 store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on',alt:'123',base:'on',kana:'on'},store.me||{});   // 12/09b：alt＝流す言いかえの難易度（1やさしい・2ふつう・3むずかしい）・base＝元の文・kana＝カタカナの聞こえ方
 /* 12/09b：言いかえ。u.alts＝[{id:'＜文の id＞-a1',k,en,ja,kana,note,ipa}]、k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと。
    音声 e:/f:/j:＋言いかえの id、言いかえの前に j:me-cue-＜k＞（「やさしく言うと」など）。kana＝聞こえ方（つなげて読むかたまりごとに空白で区切ったカタカナ） */
@@ -9827,7 +9846,7 @@ async function meLockNow(){
 }
 function meClear(){
   ME.keys.forEach(k=>delete AUDIO.index[k]);ME.wt.forEach(k=>{try{delete DATA.wt[k];}catch(e){}});
-  ME.keys=[];ME.wt=[];ME.bufs={};ME.units=[];ME.cats=[];ME.done.clear();ME.need=0;ME.err='';
+  ME.keys=[];ME.wt=[];ME.bufs={};ME.units=[];ME.cats=[];ME.tps=[];ME.patch={};ME.done.clear();ME.need=0;ME.err='';
   try{MEP.units=[];MEP._pool=[];MEP.unitIdx=0;}catch(e){}
 }
 /* 教材のファイルを解いて、教材・音声・語ごとの時刻を入れる（同じ id はあとのファイルが優先） */
@@ -9845,7 +9864,11 @@ async function meOpen(f,buf){
   for(const [k,v] of Object.entries(J.index||{})){if(!/^[a-z]:me-/.test(k))continue;AUDIO.index[k]=[pid,...v];if(!ME.keys.includes(k))ME.keys.push(k);}
   for(const [k,v] of Object.entries(J.wt||{})){if(!/^[a-z]:me-/.test(k))continue;DATA.wt[k]=v;if(!ME.wt.includes(k))ME.wt.push(k);}
   for(const c of J.cats||[]){const i=ME.cats.findIndex(x=>x.id===c.id);if(i>=0)ME.cats[i]=c;else ME.cats.push(c);}
+  for(const c of J.tps||[]){const i=ME.tps.findIndex(x=>x.id===c.id);if(i>=0)ME.tps[i]=c;else ME.tps.push(c);}
+  for(const q of J.patch||[]){if(/^me-/.test(q.id||''))ME.patch[q.id]=Object.assign(ME.patch[q.id]||{},q);}
   for(const u of J.units||[]){if(!/^me-/.test(u.id||''))continue;const i=ME.units.findIndex(x=>x.id===u.id);if(i>=0)ME.units[i]=u;else ME.units.push(u);}
+  // 12/12a：patch＝前のファイルの文に、あとのファイルで足す項目（話題 tp など）。文にない項目だけ重ねる（読みこむ順がちがっても同じになる）
+  for(const u of ME.units){const q=ME.patch[u.id];if(q)for(const k in q)if(k!=='id'&&u[k]==null)u[k]=q[k];}
   ME.done.add(f.file);
 }
 /* 端末に保存してある分は、すぐ解く。ない分は通信の量だけ数えておく（force：読み込む） */
@@ -9952,13 +9975,28 @@ function meListHTML(P){
   const q=(pl.q[P.name]||'').trim().toLowerCase(),lim=pl.limit[P.name]||40;
   const it=P.units.map((u,i)=>({u,i})).filter(x=>!q||[x.u.en,x.u.ja,x.u.note||'',x.u.kana||'',...(x.u.alts||[]).map(a=>a.en+' '+a.ja),...(x.u.ls||[]).map(l=>l.en+' '+l.ja)].join(' ').toLowerCase().includes(q));
   if(!it.length)return '<li class="empty">見つかりませんでした。</li>';
-  return it.slice(0,lim).map(({u,i})=>`<li class="row pick ${i===P.unitIdx?'cur':''}" data-idx="${i}">
+  const hd=!q&&store.me.order!=='shuffle'&&!String(store.me.scope||'').startsWith('dt:');let pd='';
+  return it.slice(0,lim).map(({u,i})=>{const d=meDay(u),H=hd&&d!==pd?`<li class="mehd">${esc(meDayName(d))}の分</li>`:'';pd=d;return H+`<li class="row pick ${i===P.unitIdx?'cur':''}" data-idx="${i}">
     <button class="play" data-act="lpick" data-prog="${P.name}" data-arg="${i}" aria-label="ここから再生" data-need-audio>${ICON.play(18)}</button>
-    <div class="txt" data-act="lpick" data-prog="${P.name}" data-arg="${i}"><span class="en" lang="en">${esc(u.en)}</span>${u.kana&&meKanaOn()?`<span class="mekana">聞こえ方 ${esc(u.kana)}</span>`:''}<span class="ja">${esc(u.ja)}</span>${meCatName(u.cat)||u.lv?`<span class="meta">${esc([meCatName(u.cat),u.lv?LVNAME[u.lv]:''].filter(Boolean).join('・'))}</span>`:''}</div>${meAltLines(u)}</li>`).join('')
+    <div class="txt" data-act="lpick" data-prog="${P.name}" data-arg="${i}"><span class="en" lang="en">${esc(u.en)}</span>${u.kana&&meKanaOn()?`<span class="mekana">聞こえ方 ${esc(u.kana)}</span>`:''}<span class="ja">${esc(u.ja)}</span>${meCatName(u.cat)||u.lv||u.tp?`<span class="meta">${esc([meTpName(u.tp),meCatName(u.cat),u.lv?LVNAME[u.lv]:''].filter(Boolean).join('・'))}</span>`:''}</div>${meAltLines(u)}</li>`;}).join('')
     +(it.length>lim?`<li style="list-style:none"><button class="more" data-act="plmore" data-prog="${P.name}">さらに表示（残り${it.length-lim}）</button></li>`:'');
 }
 const MEP=makeListProg('MEP','me','me','自分専用','me',()=>ME.units,meSteps,updDvBoard,meListHTML);
-MEP.pool=sc=>ME.units.filter(u=>sc==='review'?!!store.weak[u.id]:sc==='unheard'?unheard(u.id):(sc==='all'||!sc||u.cat===sc));
+/* 12/12a：範囲は すべて・まだ聞いていない・要復習・練習のしかた（cat）・話題（tp:＜id＞）・日付（dt:＜教材の日＞） */
+const meDay=u=>String(u.src||'').slice(0,10);
+const meDayName=d=>{const m=/^\d{4}-(\d\d)-(\d\d)$/.exec(d||'');return m?Number(m[1])+'月'+Number(m[2])+'日':(d||'');};
+const meTpName=id=>((ME.tps.find(t=>t.id===id)||{}).name||'');
+function meIn(u,sc){
+  if(!sc||sc==='all')return true;if(sc==='review')return !!store.weak[u.id];if(sc==='unheard')return unheard(u.id);
+  if(sc.startsWith('tp:'))return u.tp===sc.slice(3);if(sc.startsWith('dt:'))return meDay(u)===sc.slice(3);return u.cat===sc;
+}
+function meScopeName(sc){
+  if(!sc||sc==='all')return 'ぜんぶ';if(sc==='review')return '要復習';if(sc==='unheard')return 'まだ聞いていない';
+  if(sc.startsWith('tp:'))return meTpName(sc.slice(3))||'話題';if(sc.startsWith('dt:'))return meDayName(sc.slice(3))+'の分';return meCatName(sc)||'練習のしかた';
+}
+const meDays=()=>[...new Set(ME.units.map(meDay).filter(Boolean))].sort();
+const meCatsSorted=()=>ME.cats.filter(c=>ME.units.some(u=>u.cat===c.id)).sort((a,b)=>(a.id==='me-conv')-(b.id==='me-conv'));
+MEP.pool=sc=>ME.units.filter(u=>meIn(u,sc));
 MEP.rebuild=keep=>{   // 自分のための教材なので、難易度で外さない
   const cur=MEP.units[MEP.unitIdx];let pool=MEP.pool(store.me.scope||'all');
   if(store.me.order==='shuffle')pool=shuffle(pool);
@@ -9969,9 +10007,22 @@ MEP.rebuild=keep=>{   // 自分のための教材なので、難易度で外さ�
 };
 MEP.onWrap=pr=>{if(store.me.order==='shuffle')pr.units=shuffle(pr.units);};
 MEP.unitText=u=>({who:'自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP:u.ipa?{ipa:u.ipa}:null});
-function meScopeChips(P){
-  const cur=store.me.scope||'all',items=[['all','すべて'],['unheard','まだ聞いていない'],['review','要復習'],...ME.cats.filter(c=>ME.units.some(u=>u.cat===c.id)).map(c=>[c.id,c.name])];
-  return `<div class="chips" role="group" aria-label="範囲">${items.map(([id,nm])=>`<button class="chip" data-act="scope" data-for="${P.name}" data-arg="${id}" aria-pressed="${cur===id}">${esc(nm)}<span class="n">${P.pool(id).length}</span></button>`).join('')}</div>`;
+/* 12/12a：えらんで聞く。話題・練習のしかた・日付のタイルをタップすると、その範囲を最初から流す。順番どおり／シャッフルもここで */
+function meTile(id,name,P,sub){
+  const us=P.pool(id),n=us.length,h=us.filter(u=>!unheard(u.id)).length,cur=(store.me.scope||'all')===id,bar=id!=='review'&&id!=='unheard'&&n;
+  return `<button class="metile" data-act="mego" data-arg="${esc(id)}" aria-pressed="${cur}"${n?' data-need-audio':' disabled'}><span class="mtn${[...name].length>=9?' lg':''}">${esc(name)}</span><span class="mtc">${[n+'件',bar?'聞いた '+h:'',sub||''].filter(Boolean).map((x,i,a)=>`<i>${esc(x)}${i<a.length-1?'・':''}</i>`).join('')}</span>${bar?`<i class="mtb" aria-hidden="true"><b style="width:${Math.round(h/n*100)}%"></b></i>`:''}</button>`;
+}
+function meMenuHTML(P){
+  const k='m:me',sc=store.me.scope||'all',days=meDays(),last=days[days.length-1],tps=ME.tps.filter(t=>ME.units.some(u=>u.tp===t.id));
+  const sum=meScopeName(sc)+' '+P.pool(sc).length+'件・'+(store.me.order==='shuffle'?'シャッフル':'順番どおり');
+  return `<details class="memenu" data-fold="${k}"${store.fold[k]===0?'':' open'}><summary><span class="spt">えらんで聞く</span><span class="sps">${esc(sum)}</span></summary><div class="memb">
+    <p class="mehint">タップすると、そこから流れます</p>
+    <div class="meord"><span>順番</span>${segHTML('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],store.me.order==='shuffle'?'shuffle':'seq',`data-prog="${P.name}"`)}</div>
+    <div class="metiles">${meTile('all','ぜんぶ',P)}${meTile('unheard','まだ聞いていない',P)}${meTile('review','要復習',P)}${last?meTile('dt:'+last,'新しく入った分',P,meDayName(last)):''}</div>
+    ${tps.length?`<p class="label">話題で選ぶ</p><div class="metiles">${tps.map(t=>meTile('tp:'+t.id,t.name,P)).join('')}</div>`:''}
+    <p class="label">練習のしかたで選ぶ</p><div class="metiles">${meCatsSorted().map(c=>meTile(c.id,c.name,P)).join('')}</div>
+    ${days.length>1?`<p class="label">日付で選ぶ</p><div class="metiles me3">${days.map(d=>meTile('dt:'+d,meDayName(d),P)).join('')}</div>`:''}
+  </div></details>`;
 }
 function meSettingsHTML(P){
   const o=store.me;
@@ -9983,9 +10034,8 @@ function meSettingsHTML(P){
     ${setRow('元の文','meset','base',[['on','流す'],['off','流さない']],o.base==='off'?'off':'on')}
     ${setRow('カタカナの聞こえ方','meset','kana',[['on','表示する'],['off','表示しない']],meKanaOn()?'on':'off')}
     ${speedRows()}
-    <p class="label">範囲と順番</p>${meScopeChips(P)}
-    ${setRow('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],P.st().order,`data-prog="${P.name}"`)}
     ${karaRowHTML()}
+    <p class="hint">えらんで聞く（12/12a）：話題（筋トレ・食べ物など）・練習のしかた（言えなかったこと・会話で練習など）・日付のどれかをタップすると、その中の文を最初から流します。「順番どおり／シャッフル」は、その上で切りかえます（流しているときに切りかえると、次の文から）。タイルの「聞いた」は、一度でも流した文の数です。</p>
     <p class="hint">日→間→英：日本語を聞いて、間のうちに英語で言ってみてから、英語を聞きます（間のうちにイヤホンの「次へ」で「言えた」）。英→間→日：英語を聞いて、意味を思い出してから日本語を聞きます。</p>
     <p class="hint">言いかえ：元の文のあとに、同じことのいろいろな言い方を流します（「やさしく言うと」などと日本語で知らせてから）。やさしい＝かんたんな単語での言いかえ。ふつう＝ほかの言い方。むずかしい＝こなれた言い方と、文をつなげた言い方。いくつでも選べます（全部消すと元の文だけ）。元の文を「流さない」にすると、言いかえだけを流します。</p>
     <p class="hint">会話で練習：Gemini とのやりとりを手本の会話に組み直したものです。相手の質問（女性の声）と意味を聞いて、あなたの答えを流し方どおりに言ってみます（日→間→英なら、日本語 → 考える間 → お手本 → まねする）。最後に会話を通して聞きます。英語の回数・言いかえは、会話では使いません。</p>
@@ -10025,7 +10075,7 @@ function renderMe(v){
     else if(ME.err)h+=`<div class="mecard"><p>教材を開けませんでした：${esc(ME.err)}</p><button class="ghost" data-act="meload">もう一度</button></div>`;
     else if(ME.need>0)h+=`<div class="mecard"><p>${ME.units.length?'新しい自分専用の教材があります。':'自分専用の教材を、この端末に読み込みます。'}暗号化したまま端末に保存し、開くのはこの端末の中だけです。</p><p class="hint" style="margin-top:4px">${esc(netHint())}</p><button class="primary" data-act="meload">教材を読み込む（約${mbOf(ME.need)}MB）</button></div>`;
     if(!MEFILES.length)h+=`<div class="mecard"><p>まだ教材はありません。Gemini での英会話の記録を分析して、得意・不得意に合わせた教材をここに入れていきます。</p></div>`;
-    else if(ME.units.length&&!ME.loading){if(!MEP.units.length)MEP.rebuild(false);h+=listBoardHTML(MEP)+setBox(MEP,meSettingsHTML(MEP))+pickListSection(MEP);}
+    else if(ME.units.length&&!ME.loading){if(!MEP.units.length)MEP.rebuild(false);h+=listBoardHTML(MEP)+meMenuHTML(MEP)+setBox(MEP,meSettingsHTML(MEP))+pickListSection(MEP);}
     h+=`<button class="ghost melock" data-act="melock">この端末をロックする</button>`;
   }
   v.innerHTML=h;
@@ -10063,6 +10113,13 @@ Object.assign(ACT,{
   meredox(){ME.redo=false;render();},
   mekeycopy(){copyText(meKeyText());},
   meload(){meAfterUnlock(true);},
+  mego(arg){   // 12/12a：えらんで聞く。タップした範囲を最初から流す（いま流している範囲なら、そのまま）
+    const P=MEP,same=(store.me.scope||'all')===arg&&PL.prog===P&&PL.playing;
+    if(!same){store.me.scope=arg;store.me.pos=0;save();P.rebuild(false);P.unitIdx=0;
+      if(!P.units.length){toast('ここには、まだ文がありません');render();return;}
+      startProg(P);render();toast(meScopeName(arg)+'：'+P.units.length+'件'+(store.me.order==='shuffle'?'（シャッフル）':''));}
+    const b=document.querySelector('#view .board');if(b)b.scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});
+  },
   meset(arg,t){store.me[t.dataset.key]=arg;save();if(PL.prog){if(PL.playing)prefetch();else PL.prog.stale=true;}markSeg(t);if(t.dataset.key==='kana')meRelist();},
   mealt(arg,t){   // 12/09b：言いかえの難易度は、いくつでも選べる
     let v=meAltLv();v=v.includes(arg)?v.replace(arg,''):[...v+arg].sort().join('');store.me.alt=v;save();
