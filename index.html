@@ -331,6 +331,27 @@ details.pd{margin:6px 0}details.pd summary{font:700 13px var(--font-ja);color:va
 .memsg{min-height:1.4em;margin-top:8px;font:700 13px var(--font-ja);color:var(--ng)}
 .mekey{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin-top:8px}
 .melock{margin-top:24px}
+dialog.wddlg .sheet{padding:14px 16px 18px}
+.wdhead{display:flex;align-items:flex-start;gap:8px}.wdhead>div{flex:1 1 auto;min-width:0}
+.wdw{display:block;font:700 28px/1.2 var(--font-en);overflow-wrap:anywhere}
+.wdhead .ipa{display:block;margin-top:4px;font-size:16px}.wdto{display:block;margin-top:4px}.wdto>span[lang]{font:600 17px var(--font-en);margin-right:8px}.wdto .ipa{display:inline;font-size:16px}
+.wdsay{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--sky);display:grid;place-items:center;padding:0}
+.wdhead .link{flex:none;padding:10px 4px}
+.wdnote{margin:8px 0 0;font:700 13px/1.5 var(--font-ja);color:var(--sub)}
+.wdg{margin-top:12px}.wdp{display:inline-block;font:700 12px/1.2 var(--font-ja);padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--ink);margin-right:6px}
+.wdg ol{margin:6px 0 0;padding-left:1.5em}.wdg li{font-size:15px;line-height:1.6;margin:3px 0}
+.wdt{display:inline-block;font:700 11px/1.35 var(--font-ja);color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+.wdbase,.wdapp,.wddl{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.wdbase .label .link{font:700 15px var(--font-en);padding:0}
+.wdai{margin:8px 0 12px}.wdai>p{margin:0;font-size:15px;line-height:1.6}.wdlv{color:var(--sub)}
+.wdx{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px}.wdx p{margin:0;min-width:0}.wdx p span{display:block;font:600 16px/1.4 var(--font-en)}.wdx small{display:block;color:var(--sub);font-size:13px;line-height:1.5}
+.wdxs{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0}
+.wdil{list-style:none;padding:0;margin:6px 0 0}.wdil button{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin:4px 0}
+.wdil b{font:600 16px var(--font-en)}.wdil span{font-size:13px;color:var(--sub)}
+.wddl p{margin:0 0 8px;line-height:1.6}
+.wdsrc{margin:14px 0 0;font-size:11px;line-height:1.5;color:var(--sub)}
+body.driving dialog.wddlg .wdw{font-size:36px}body.driving dialog.wddlg .wdg li{font-size:18px}
+.plist .txt,.line,.mealt,#wsList .wsrow{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .memenu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);margin:12px 0 0}
 .memenu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:50px;-webkit-tap-highlight-color:transparent}
 .memenu>summary::-webkit-details-marker{display:none}
@@ -1297,6 +1318,8 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
       <label class="setsel">画面の色<select id="setTheme"><option value="auto">スマホの設定に合わせる</option><option value="light">明るい</option><option value="dark">暗い（ダークモード）</option></select></label>
       <label class="switch"><input type="checkbox" id="setEnOnly">英語だけ集中モード（日本語の声を流さない）</label>
       <p>オンにすると、意味・訳・案内などの日本語の声をとばして、英語だけを続けて流します。どの画面でも、次の区切りから反映されます。</p>
+      <label class="switch"><input type="checkbox" id="setWdTap">単語を押して、意味・品詞・発音記号を出す</label>
+      <p>再生のボード・ドライブモード・例文などの英語は、単語をタップ。一覧の行や会話の台本（押すと再生するところ）は、単語を長押しします。意味は英和辞書（一度だけ保存）から出します。</p>
       <label class="switch"><input type="checkbox" id="setLock">ロック画面に、今流れている英文と意味を出す</label>
       <label class="switch"><input type="checkbox" id="setKindSpeed">英語の速さを、種類ごとに変える</label>
       <p>オンにすると、各画面の「英語の速さ」は、その種類（単語・会話・文法・耳トレなど）だけに効きます。マイリストやオールシャッフル、通勤コースでは、それぞれの種類の速さで流れます。</p>
@@ -1315,6 +1338,8 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
       <p id="offStat"></p>
       <p id="dlStat"></p>
       <button type="button" class="ghost" id="dlNow">すべての音声を保存する</button>
+      <p id="dictStat"></p>
+      <button type="button" class="ghost" id="dictNow">英和辞書を保存する</button>
       <label class="setsel">保存していない音声を流すとき<select id="setNetAsk"><option value="ask">たずねる（おすすめ）</option><option value="auto">たずねずに読み込む</option></select></label>
       <label class="setsel">新しい版の確認<select id="setUpdCheck"><option value="ask">起動したときに確かめて、たずねる</option><option value="manual">自分で確かめる（下のボタン）</option></select></label>
       <p>通信が発生するとき（音声の保存・新しい版への更新・PDF の文字の読み込み）は、先にたずねます。起動したときの通信は、新しい版があるかの確認（数十バイト）だけです。保存した音声は、更新しなくても、電波がなくても、いつでも使えます。iPhone はホーム画面に追加したアプリで使ってください（Safari で開いたままだと、保存したデータが消されることがあります）。</p>
@@ -1327,6 +1352,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
       <p><b>教材について</b><br>英文と日本語訳は、日常や仕事でよく使う言い方をもとに作った学習用の例です。補足欄には、使う場面や言い方のこつを書いています。人物の名前（ケン、リサなど）は例です。</p>
       <p><b>音声</b><br>英語：Piper TTSで合成。あなた役 Ryan（RyanSpeech、CC BY-NC-SA 4.0）、ほかの役 LibriTTS（CC BY 4.0。会話の「いろいろな声」も LibriTTS のいろいろな話者）。<br>英語の別の声：女性（アメリカ英語）LibriTTS 話者60（CC BY 4.0）、女性（イギリス英語）Piper Southern English Female（OpenSLR 83、CC BY-SA 4.0）。会話の確認クイズも LibriTTS 話者60。<br>日本語：VOICEVOX:冥鳴ひまり<br>疑問文の文末は、英語の基本どおり、Yes/No で答える疑問文（Do you…? など）は上げ、疑問詞の疑問文（What…? など）と「A or B?」の選ぶ疑問文は下げるように、合成した音声の声の高さを整えています（付加疑問の …, isn't it? と How about…? は、上げても下げても自然なので、そのままです）。<br>非営利の学習目的で使用しています。</p>
       <p><b>会話の場面分け</b><br>van Ek, J. A., &amp; Trim, J. L. M. (1991). <i>Threshold 1990</i>. Council of Europe. の日常生活の話題分類をもとに、ジャンルと場面を分けています。会話文はこのアプリのために作りました。</p>
+      <p><b>英和辞書（単語を押したとき）</b><br>EJDict-hand（kujirahand、パブリックドメイン）をもとに、品詞ごとに意味をしぼって入れています。発音記号は、アプリの音声と同じしくみで作ったものです。</p>
       <p><b>単語・熟語の出典</b><br>単語：TOEIC Service List 1.2（Browne, C. &amp; Culligan, B.、CC BY-SA 4.0）。<br>句動詞：Garnier, M., &amp; Schmitt, N. (2015). The PHaVE List. <i>Language Teaching Research</i>, 19(6), 645–666.<br>決まり文句：Martinez, R., &amp; Schmitt, N. (2012). A Phrasal Expressions List. <i>Applied Linguistics</i>, 33(3), 299–320.<br>リストは選ぶ根拠として使い、意味・例文・訳はこのアプリのために作りました。</p>
       <p>© 2026 大國将</p>
     </div>
@@ -1354,6 +1380,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 </div>
 <dialog id="srchDlg" class="sheetdlg" aria-label="ぜんぶから探す"><div class="sheet" id="srchBody"></div></dialog>
 <dialog id="cxDlg" class="sheetdlg" aria-label="この語が出てくる文"><div class="sheet" id="cxBody"></div></dialog>
+<dialog id="wdDlg" class="sheetdlg wddlg" aria-label="単語の意味"><div class="sheet" id="wdBody"></div></dialog>
 <dialog id="qcDlg" class="sheetdlg" aria-label="抜き打ち確認"><div class="sheet" id="qcBody"></div></dialog>
 <dialog id="dxDlg" class="sheetdlg" aria-label="5分診断"><div class="sheet" id="dxBody"></div></dialog>
 <dialog id="netDlg" class="netdlg" aria-label="通信の確認"><div class="sheet" id="netBody"></div></dialog>
@@ -1367,7 +1394,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-12c';
+const APPV='2026-12-12d';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -5268,12 +5295,13 @@ $('#resetAll').addEventListener('click',()=>{if(!confirm('クイズの正解数�
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 dlg.addEventListener('close',()=>render());
 function syncDataSet(){
+  try{wdStat();}catch(e){}
   const d=$('#setNetAsk');if(d)d.value=store.net.ask==='auto'?'auto':'ask';const u=$('#setUpdCheck');if(u)u.value=store.net.upd==='manual'?'manual':'ask';updOffStat();
   const r=$('#setBkRemind');if(r)r.checked=store.bk.remind!==false;
   const l=$('#bkLast');if(l)l.textContent=store.bk.last?store.bk.last.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'):'まだありません';updDL();
 }
 $('#dlNow').addEventListener('click',()=>netSaveAsk());
-function syncLearnSet(){const a=$('#setBtnLearn'),b=$('#setAutoSpeed'),c=$('#setVoice');if(a)a.checked=!!store.settings.btnLearn;if(b)b.checked=!!store.settings.autoSpeed;if(c)c.value=store.settings.voice||'ryan';const d=$('#setCueLang');if(d)d.value=store.settings.cueLang==='ja'?'ja':'en';const sp=$('#setSoftPause');if(sp)sp.value=store.settings.softPause==null?'15':String(store.settings.softPause);const S2=store.settings;$('#setFs').value=S2.fs||'m';$('#setTheme').value=S2.theme||'auto';$('#setEnOnly').checked=!!S2.enOnly;$('#setLock').checked=S2.lockText!==false;$('#setKindSpeed').checked=!!S2.kindSpeed;const g=$('#setBtnGrace');if(g)g.value=String(store.settings.btnGrace==null?5:store.settings.btnGrace);}
+function syncLearnSet(){const w=$('#setWdTap');if(w)w.checked=store.settings.wdtap!==false;const a=$('#setBtnLearn'),b=$('#setAutoSpeed'),c=$('#setVoice');if(a)a.checked=!!store.settings.btnLearn;if(b)b.checked=!!store.settings.autoSpeed;if(c)c.value=store.settings.voice||'ryan';const d=$('#setCueLang');if(d)d.value=store.settings.cueLang==='ja'?'ja':'en';const sp=$('#setSoftPause');if(sp)sp.value=store.settings.softPause==null?'15':String(store.settings.softPause);const S2=store.settings;$('#setFs').value=S2.fs||'m';$('#setTheme').value=S2.theme||'auto';$('#setEnOnly').checked=!!S2.enOnly;$('#setLock').checked=S2.lockText!==false;$('#setKindSpeed').checked=!!S2.kindSpeed;const g=$('#setBtnGrace');if(g)g.value=String(store.settings.btnGrace==null?5:store.settings.btnGrace);}
 dlg.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='setBtnLearn')store.settings.btnLearn=e.target.checked;
@@ -5281,6 +5309,7 @@ dlg.addEventListener('change',e=>{
   else if(id==='setVoice')store.settings.voice=e.target.value;
   else if(id==='setCueLang')store.settings.cueLang=e.target.value;
   else if(id==='setSoftPause'){store.settings.softPause=e.target.value;save();return;}
+  else if(id==='setWdTap'){store.settings.wdtap=e.target.checked;save();return;}
   else if(id==='setNetAsk'){store.net.ask=e.target.value==='auto'?'auto':'ask';save();return;}
   else if(id==='setUpdCheck'){store.net.upd=e.target.value==='manual'?'manual':'ask';save();return;}
   else if(id==='setBkRemind'){store.bk.remind=e.target.checked;save();return;}
@@ -6224,6 +6253,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-12d',d:'12月12日',t:'単語を押すと、意味・品詞・発音記号',s:'英語の単語を押すと、品詞（名詞・動詞など）と意味、発音記号、その語の音声が出るようになりました。再生のボード・ドライブモード・例文などはタップ、一覧の行や会話の台本（押すと再生するところ）は長押しです。went → go、stopped → stop のような形の変化や、it’s などの短縮形も、もとの語で引きます。アプリの単語・熟語の教材にある語なら、例文と「この語が出てくる文」も出ます。意味は英和辞書（約4万語）から出し、辞書ははじめて使うときに一度だけ保存します（あとは通信なし）。設定の「単語を押して、意味・品詞・発音記号を出す」で止められます。',w:'すべての画面',go:'tab:home'},
 {v:'2026-12-12c',d:'12月12日',t:'自分専用の教材も、更新のときにいっしょに保存',s:'自分専用を開いている端末では、新しい版に更新するときに、自分専用の新しい教材（暗号化したファイル）もいっしょに端末に保存するようになりました。更新の確認に「＋自分専用の教材 約○MB」と出ます。これまでは自分専用の画面を開いたときに読み込んでいましたが、これからは使うときには通信しません。',w:'自分専用',go:'tab:me'},
 {v:'2026-12-12b',d:'12月12日',t:'自分専用の「大切な言葉」を、毎日のセット練習のはじめに',s:'自分専用に入れた「大切な言葉」を、セット練習の毎回のはじめに流すようになりました（自分専用を開いた端末だけ）。流し方・英語の回数は自分専用の設定のとおりで、言いかえは流しません。自分専用の「えらんで聞く」の一番上にも出ます。セット練習の設定「はじめに大切な言葉」で、流さないこともできます。',w:'セット練習',go:'tab:ws'},
 {v:'2026-12-12a',d:'12月12日',t:'自分専用を「えらんで聞く」で選びやすく',s:'自分専用の画面に「えらんで聞く」を足しました。話題・練習のしかた（言えなかったこと・会話で練習 など）・日付のタイルをタップすると、その中の文がすぐ最初から流れます。「順番どおり／シャッフル」も、ここですぐ切りかえられます。タイルには、文の数と、聞いた数が出ます。一覧は日付ごとに見出しがつきます。',w:'自分専用',go:'tab:me'},
@@ -9479,7 +9509,7 @@ Object.assign(ACT,{
   rcclose(){$('#rcDlg').close();},
   rcgo(arg){$('#rcDlg').close();store.rd.scope=arg;store.rd.pos=0;store.ear.sub='red';save();RD.rebuild(false);RD.unitIdx=0;ACT.hgo('ear');},
 });
-document.addEventListener('click',e=>{const en=e.target.closest&&e.target.closest('.board-en');if(!en||!rcOn()||en.closest('#rcDlg'))return;if(!en.querySelector('.rj,.rw'))return;rcOpen(en.textContent);});
+document.addEventListener('click',e=>{if(e.wdDone)return;const en=e.target.closest&&e.target.closest('.board-en');if(!en||!rcOn()||en.closest('#rcDlg'))return;if(!en.querySelector('.rj,.rw'))return;rcOpen(en.textContent);});
 $('#rcDlg').addEventListener('click',e=>{const d=$('#rcDlg');if(e.target===d){d.close();return;}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const fn=ACT[t.dataset.act];if(fn)fn(t.dataset.arg,t,e);});
 
 /* ---------- キーワードを拾う（クイズ）：文を聞いて、聞こえた強い語を選ぶ。6割以上拾えたら合格 ---------- */
@@ -10150,6 +10180,193 @@ Object.assign(ACT,{
   meshow(arg,t){const on=!!t.checked;document.querySelectorAll('.mepass').forEach(i=>i.type=on?'text':'password');},
 });
 
+/* ===================== 12/12d：単語をタップして意味（英和辞書） =====================
+   押しても何も起きない英文（再生のボード・ドライブモード・例文・「この語が出てくる文」など）は「タップ」、
+   押すと再生する英文（一覧の行・会話の台本など）は「長押し」で、その語の 品詞・意味・発音記号・音声・アプリの教材（単語・熟語）を出す。
+   辞書：EJDict-hand（https://github.com/kujirahand/EJDict 、パブリックドメイン）を dev/tools/dictgen.py で1行1語にしたファイル DICTF
+   （見出し語<TAB>発音記号<TAB>品詞ごとの意味<TAB>もとの書き方）。一度だけ保存（音声と同じ Cache Storage）、あとは通信なし。
+   英語を隠しているとき（考える間のぼかし・台本の「英語をかくす」）は出さない。設定「単語をタップして意味を出す」で止められる */
+const DICTF={"file":"dict-ej-e45d8e91.txt","size":3967461,"sha":"e45d8e91aff08076a5c39b10a0d207e1be1c1459e51e31e2359f54454b90725b"};   // 英和辞書のファイル：{file,size,sha}（dev/tools/dictgen.py が作る）
+store.dict=Object.assign({saved:''},store.dict||{});
+const WD={map:null,loading:null,got:0,cur:'',dl:false};
+const WDPOS={n:'名詞',v:'動詞',a:'形容詞',d:'副詞',p:'前置詞',c:'接続詞',r:'代名詞',i:'間投詞',x:'助動詞',t:'冠詞',k:'短縮形',f:'接頭辞',s:'接尾辞',q:'固有名詞',o:'そのほか'};
+const WDTAG={'自':'自動詞','他':'他動詞','C':'数えられる','U':'数えられない','米':'アメリカ','英':'イギリス','話':'話し言葉','俗':'俗語','文':'書き言葉','古':'古い言い方','まれ':'まれ'};
+const WDSL={gimme:'give me',lemme:'let me',dunno:"don't know",wanna:'want to',gotta:'got to',kinda:'kind of',sorta:'sort of',outta:'out of',gotcha:'got you',whatcha:'what are you',didja:'did you',couldja:'could you',dontcha:"don't you",ya:'you',yeah:'yes',yep:'yes',nope:'no',cause:'because',cuz:'because',ain:"am not"};   // 会話のくだけた言い方
+const WDC={"'s":'is / has（「〜の」のときも）',"'re":'are',"'ve":'have',"'ll":'will',"'d":'would / had',"'m":'am',"n't":'not'};
+const wdOn=()=>store.settings.wdtap!==false;
+const wdMB=()=>`約${mbOf(DICTF.size)}MB（通信は約${Math.max(1,Math.round(DICTF.size*0.4/1e6*10)/10)}MB）`;
+async function wdCache(){return A.cache||('caches' in window?await caches.open('geneng-v1-'+AUDIO.build):null);}
+async function wdCached(){try{const c=await wdCache();return !!(c&&await packCached(DICTF,c));}catch(e){return false;}}
+/* 辞書を読む（force：保存していなければ通信して保存する。しないときは、保存してあるときだけ読む） */
+async function wdLoad(force){
+  if(WD.map)return WD.map;if(WD.loading)return WD.loading;
+  WD.loading=(async()=>{
+    const c=await wdCache(),have=!!(c&&await packCached(DICTF,c));
+    if(!have&&!force)return null;
+    if(!have&&navigator.onLine===false)throw new Error('いまは電波がありません');
+    const buf=await loadPack(DICTF,c,n=>{WD.got=n;wdProg();});
+    const txt=new TextDecoder().decode(buf),m=new Map();
+    for(const line of txt.split('\n')){const i=line.indexOf('\t');if(i>0)m.set(line.slice(0,i),line);}
+    WD.map=m;if(store.dict.saved!==DICTF.file){store.dict.saved=DICTF.file;save();}
+    return m;
+  })();
+  try{return await WD.loading;}finally{WD.loading=null;}
+}
+function wdEntry(k){
+  const l=WD.map&&WD.map.get(k);if(!l)return null;const f=l.split('\t');
+  return {k,ipa:f[1]||'',hw:f[3]||k,g:(f[2]||'').split('\x1e').filter(Boolean).map(x=>({p:x[0],s:x.slice(1).split('\x1f')}))};
+}
+/* 語の形（went・stopped・it's など）から、辞書の見出し語をさがす。has：見出し語があるか */
+function wdStem(w,has){
+  if(has(w))return {k:w};
+  if(WDSL[w]){const f=WDSL[w].split(' ')[0];return {k:has(f)?f:w,note:`${w} ＝ ${WDSL[w]}（会話のくだけた言い方）`};}
+  const m=/^(.+?)('s|'re|'ve|'ll|'d|'m|n't)$/.exec(w);
+  if(m){const b={ca:'can',wo:'will',sha:'shall'}[m[1]]||m[1];if(has(b))return {k:b,note:`${w} ＝ ${b} ＋ ${WDC[m[2]]}`};}
+  const cvc=s=>/[^aeiou][aeiou][^aeiouwxy]$/.test(s),N=(x,lab)=>({k:x,note:`${w} → ${x}（${lab}）`});
+  const st=(s,lab)=>{const c=/(.)\1$/.test(s)?[s,s.slice(0,-1)]:cvc(s)||(s.length<=2&&!/^(go|be|do)$/.test(s))?[s+'e',s]:[s,s+'e'];for(const x of c)if(x.length>=2&&has(x))return N(x,lab);return null;};
+  let r=null,q;
+  const Y=[[/^(.+)ies$/,'複数形・3人称単数'],[/^(.+)ied$/,'過去形・過去分詞'],[/^(.+)iest$/,'最上級'],[/^(.+)ier$/,'比較級'],[/^(.+)ily$/,'副詞の形']];
+  for(const [re,lab] of Y)if((q=re.exec(w))&&q[1].length>=2&&has(q[1]+'y'))return N(q[1]+'y',lab);
+  if((q=/^(.+)ing$/.exec(w))&&(r=st(q[1],'-ing形')))return r;
+  if((q=/^(.+)ed$/.exec(w))&&(r=st(q[1],'過去形・過去分詞')))return r;
+  if((q=/^(.+)est$/.exec(w))&&(r=st(q[1],'最上級')))return r;
+  if((q=/^(.+)er$/.exec(w))&&(r=st(q[1],'比較級')))return r;
+  if((q=/^(.+)s$/.exec(w))&&has(q[1]))return N(q[1],'複数形・3人称単数');
+  if((q=/^(.+)es$/.exec(w))&&has(q[1]))return N(q[1],'複数形・3人称単数');
+  if((q=/^(.+)ly$/.exec(w))&&has(q[1]))return N(q[1],'副詞の形');
+  return null;
+}
+const wdNorm=t=>String(t||'').replace(/[’‘ʼ]/g,"'").replace(/^[^A-Za-z]+/,'').replace(/[^A-Za-z]+$/,'');
+/* アプリの単語・熟語 */
+let WDAPP=null;
+function wdAppIdx(){
+  if(WDAPP)return WDAPP;const W=new Map(),I=new Map();
+  for(const p of DS.word.phrases){const k=p.en.toLowerCase();if(!W.has(k))W.set(k,[]);W.get(k).push(p);}
+  for(const p of DS.idiom.phrases){const k=p.en.toLowerCase().split(/\s+/)[0];if(!I.has(k))I.set(k,[]);if(!I.get(k).some(x=>x.en===p.en))I.get(k).push(p);}
+  return WDAPP={W,I};
+}
+const wdIpa=ipa=>ipa?`<span class="ipa">${('/'+ipa+'/').split(' ').map(w=>'<span class="iw">'+esc(w).replace(/(.)́(ːr|ər|ː|[iuʊ])?/g,(m,a,b)=>'<b class="a1">'+a+'</b>'+(b?'<b>'+b+'</b>':'')).replace(/(.)̀/g,'<span class="a2">$1</span>')+'</span>').join(' ')}</span>`:'';
+const wdSense=s=>esc(s).replace(/〔([^〕]+)〕/g,(m,x)=>`<span class="wdt">${esc(WDTAG[x]||x)}</span>`);
+const wdGroups=(e,max)=>e.g.map(g=>`<div class="wdg"><span class="wdp">${WDPOS[g.p]||''}</span><ol>${g.s.slice(0,max||9).map(s=>`<li>${wdSense(s)}</li>`).join('')}</ol></div>`).join('');
+const WDSPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function wdRender(word){
+  const b=$('#wdBody');if(!b)return;
+  const lw=word.toLowerCase(),X=wdAppIdx(),has=k=>WD.map?WD.map.has(k):X.W.has(k)||X.I.has(k);
+  const st=wdStem(lw==='i'?'i':lw,has)||{k:lw},e=WD.map?wdEntry(st.k):null;
+  // went・children など、辞書に「go の過去」とある語は、もとの語の意味も出す
+  let base=null;if(e){const s0=(e.g[0]&&e.g[0].s[0])||'',bm=/^(?:〔[^〕]*〕)*([A-Za-z]+)\s*の(過去|複数|三人称|比較|最上|現在分詞|過去分詞)/.exec(s0);
+    if(bm&&bm[1].toLowerCase()!==st.k){const be=wdEntry(bm[1].toLowerCase());if(be)base=be;}}
+  const key=k=>{const ws=X.W.get(k);return ws&&ws[0]&&AUDIO.index[voiceKeyFor(ws[0].id)]?voiceKeyFor(ws[0].id):'';};
+  const k0=(base&&base.k)||st.k,W=X.W.get(st.k)||X.W.get(k0)||[],I=X.I.get(st.k)||X.I.get(k0)||[],sk=key(lw)||key(st.k)||'';
+  const same=e&&e.k===(lw==='i'?'i':lw);   // 形がちがう語（stopped → stop など）は、発音記号を見出し語の横に出す
+  let h=`<div class="wdhead"><div><b class="wdw" lang="en">${esc(word)}</b>${same&&e.ipa?wdIpa(e.ipa):e&&!same?`<span class="wdto"><span lang="en">→ ${esc(e.hw)}</span>${e.ipa?wdIpa(e.ipa):''}</span>`:''}</div>
+    <button type="button" class="wdsay" data-wact="say" data-key="${esc(sk)}" data-w="${esc(sk?st.k:word)}" aria-label="発音を聞く">${WDSPK}</button><button type="button" class="link" data-wact="close">閉じる</button></div>`;
+  if(st.note)h+=`<p class="wdnote">${esc(st.note)}</p>`;
+  const parts=!e&&WD.map&&lw.includes('-')?lw.split('-').filter(Boolean).slice(0,3).map(x=>{const r=wdStem(x,has);return r&&wdEntry(r.k);}).filter(Boolean):[];
+  if(e)h+=wdGroups(e);
+  else if(parts.length)h+=`<p class="wdnote">${esc(lw)} ＝ ${parts.map(x=>esc(x.hw)).join(' ＋ ')}</p>`+parts.map(x=>`<section class="wdbase"><p class="label"><button type="button" class="link" data-wact="look" data-w="${esc(x.hw)}" lang="en">${esc(x.hw)}</button></p>${wdGroups(x,2)}</section>`).join('');
+  else if(WD.map)h+=`<p class="wdnote">この語は、英和辞書にありませんでした（人や場所の名前など）。</p>`;
+  if(base)h+=`<section class="wdbase"><p class="label"><button type="button" class="link" data-wact="look" data-w="${esc(base.hw)}" lang="en">${esc(base.hw)}</button> の意味</p>${wdGroups(base,2)}</section>`;
+  if(W.length||I.length){
+    h+=`<section class="wdapp">`;
+    if(W.length)h+=`<p class="label">アプリの単語</p>`+W.slice(0,3).map(p=>{const xk=voiceKeyFor(p.id+'x');return `<div class="wdai"><p><span class="wdp">${esc(p.pos||'単語')}</span>${esc(p.ja)}${p.lv?` <small class="wdlv">${esc(LVNAME[p.lv]||'')}</small>`:''}</p>
+      ${p.xe?`<div class="wdx">${AUDIO.index[xk]?`<button type="button" class="wdxs" data-wact="say" data-key="${esc(xk)}" data-w="${esc(p.xe)}" aria-label="例文を聞く">${ICON.play(14)}</button>`:''}<p><span lang="en">${esc(p.xe)}</span><small>${esc(p.xj||'')}</small></p></div>`:''}
+      <button type="button" class="ghost inline" data-wact="cx" data-arg="${esc(p.id)}">この語が出てくる文</button></div>`;}).join('');
+    if(I.length)h+=`<p class="label">この語ではじまる熟語</p><ul class="wdil">${I.slice(0,5).map(p=>`<li><button type="button" data-wact="cx" data-arg="${esc(p.id)}"><b lang="en">${esc(p.en)}</b><span>${esc(p.ja)}</span></button></li>`).join('')}</ul>`;
+    h+=`</section>`;
+  }
+  if(!WD.map)h+=WD.dl?`<section class="wddl"><p>英和辞書を保存しています…</p><div class="loadbar"><i id="wdBar" style="width:${Math.round(WD.got/DICTF.size*100)}%"></i></div></section>`
+    :`<section class="wddl"><p>英和辞書を保存すると、品詞・意味・発音記号が出ます（${wdMB()}・一度だけ）。保存したあとは、通信なしで使えます。</p><p class="hint">${esc(netHint())}</p><button type="button" class="primary inline" data-wact="dl">英和辞書を保存する</button></section>`;
+  if(WD.ctx&&WD.ctx.rc)h+=`<div class="btnline"><button type="button" class="ghost" data-wact="rc">この文の音の変化を見る</button></div>`;   // 音の変化の印がある文（前はボードの英語を押すと開いた）
+  h+=`<p class="wdsrc">英和辞書：EJDict-hand（パブリックドメイン）。一覧の行・会話の台本は、単語を長押しすると出ます。</p>`;
+  b.innerHTML=h;
+}
+function wdProg(){const i=document.getElementById('wdBar');if(i)i.style.width=Math.round(WD.got/DICTF.size*100)+'%';const s=document.getElementById('dictStat');if(s&&WD.dl)s.textContent='英和辞書を保存しています（'+mbOf(WD.got)+'MB ／ '+mbOf(DICTF.size)+'MB）';}
+async function wdDownload(){
+  if(WD.map||WD.dl)return;WD.dl=true;WD.got=0;if(WD.cur)wdRender(WD.cur);
+  try{await wdLoad(true);toast('英和辞書を保存しました。次からは通信なしで使えます');}
+  catch(e){toast('英和辞書を保存できませんでした（'+(e&&e.message||e)+'）。電波のよいところで、もう一度お試しください');}
+  finally{WD.dl=false;const d=$('#wdDlg');if(WD.cur&&d&&d.open)wdRender(WD.cur);wdStat();}
+}
+async function wdShow(raw,ctx){
+  const w=wdNorm(raw);if(!w||!/[A-Za-z]/.test(w))return;
+  WD.cur=w;WD.ctx=ctx||null;const d=$('#wdDlg');
+  if(!WD.map&&!WD.dl){try{await wdLoad(false);}catch(e){}}
+  wdRender(w);
+  if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+  if(!WD.map&&!WD.dl&&netQuiet()&&navigator.onLine!==false)wdDownload();   // 設定「たずねずに読み込む」のとき
+}
+async function wdSay(key,word){
+  if(key&&AUDIO.index[key]){try{const d=await clipPCM(key),ac=rhyCtx();if(d&&ac){const bf=ac.createBuffer(1,d.length,SR);bf.getChannelData(0).set(d);const s=ac.createBufferSource();s.buffer=bf;s.connect(ac.destination);s.start();return;}}catch(e){}}
+  try{if(!window.speechSynthesis)throw 0;const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast('この端末では、この語の音声を出せません');}
+}
+/* 押したところの語 */
+const WDBOX='.board-en,#dvEn,.kgt,[lang="en"],.en';
+const WDACT='[data-act],button,a,label,summary,input,select,textarea,[data-xact],[data-yact],[data-h],[data-s],[role="button"]';
+function wdBoxOf(t){const b=t&&t.closest?t.closest(WDBOX):null;return b&&!b.closest('[data-wact]')?b:null;}
+function wdHidden(b){
+  if(document.body.classList.contains('veilen')&&b.closest('.board,#drive'))return true;
+  for(let e=b,i=0;e&&i<5;i++,e=e.parentElement){const cs=getComputedStyle(e);if(/blur/.test(cs.filter)||cs.visibility==='hidden'||cs.color==='rgba(0, 0, 0, 0)')return true;}
+  return false;
+}
+function wdAt(x,y,t,box){
+  let txt='';const sp=t.closest('span[data-i]');
+  if(sp&&sp!==box&&box.contains(sp))txt=sp.textContent;
+  else{
+    let n=null,o=0;
+    try{if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){n=r.startContainer;o=r.startOffset;}}
+      else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){n=p.offsetNode;o=p.offset;}}}catch(e){}
+    if(!n||n.nodeType!==3||!box.contains(n))return '';
+    const s=n.textContent,re=/[A-Za-z'’\-]/;let a=o;
+    if(!re.test(s[a]||'')&&a>0&&re.test(s[a-1]))a--;
+    if(!re.test(s[a]||''))return '';
+    let b=a;while(a>0&&re.test(s[a-1]))a--;while(b<s.length&&re.test(s[b]))b++;txt=s.slice(a,b);
+  }
+  return /[A-Za-z]/.test(txt)?txt:'';
+}
+const WDLP={t:0,x:0,y:0,fired:false};
+document.addEventListener('pointerdown',e=>{
+  WDLP.fired=false;clearTimeout(WDLP.t);WDLP.t=0;
+  if(!wdOn()||(e.button||0)>0)return;const t=e.target,box=wdBoxOf(t);if(!box||!t.closest(WDACT)||t.closest('#wdDlg'))return;
+  WDLP.x=e.clientX;WDLP.y=e.clientY;
+  WDLP.t=setTimeout(()=>{WDLP.t=0;if(wdHidden(box))return;const w=wdAt(WDLP.x,WDLP.y,t,box);if(!w)return;
+    WDLP.fired=true;try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}wdShow(w);},520);
+},true);
+document.addEventListener('pointermove',e=>{if(WDLP.t&&Math.hypot(e.clientX-WDLP.x,e.clientY-WDLP.y)>10){clearTimeout(WDLP.t);WDLP.t=0;}},true);
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(WDLP.t);WDLP.t=0;},true));
+document.addEventListener('contextmenu',e=>{if(WDLP.fired||WDLP.t)e.preventDefault();},true);
+document.addEventListener('click',e=>{
+  if(WDLP.fired){WDLP.fired=false;e.preventDefault();e.stopPropagation();return;}   // 長押しのあとの「押した」は、再生にしない
+  if(!wdOn())return;const t=e.target,box=wdBoxOf(t);if(!box||t.closest(WDACT))return;
+  try{if(String(getSelection()||'').length>1)return;}catch(x){}
+  if(wdHidden(box))return;
+  const w=wdAt(e.clientX,e.clientY,t,box);if(!w||t.closest('.rj,.rw'))return;   // 音の変化の印を押したときは、これまでどおり「この文の音の変化」
+  e.wdDone=true;const bd=box.closest('.board-en');
+  wdShow(w,bd&&typeof rcOn==='function'&&rcOn()&&bd.querySelector('.rj,.rw')?{rc:bd.textContent}:null);
+},true);
+$('#wdDlg').addEventListener('click',e=>{
+  const d=$('#wdDlg');if(e.target===d){d.close();return;}
+  const t=e.target.closest('[data-wact]');if(!t)return;const a=t.dataset.wact;
+  if(a==='close')d.close();
+  else if(a==='say')wdSay(t.dataset.key,t.dataset.w);
+  else if(a==='look')wdShow(t.dataset.w);
+  else if(a==='dl')wdDownload();
+  else if(a==='cx'){const p=BYID[t.dataset.arg];if(p){d.close();cxOpen(p);}}
+  else if(a==='rc'&&WD.ctx&&WD.ctx.rc){d.close();rcOpen(WD.ctx.rc);}
+});
+/* 設定：英和辞書の状態 */
+async function wdStat(){
+  const s=document.getElementById('dictStat'),btn=document.getElementById('dictNow');if(!s)return;
+  if(WD.dl)return wdProg();
+  const ok=WD.map||await wdCached();
+  s.textContent=ok?`英和辞書（単語をタップしたとき）：保存済み（約${mbOf(DICTF.size)}MB）`:`英和辞書（単語をタップしたとき）：まだ保存していません（${wdMB()}）`;
+  if(btn)btn.hidden=!!ok;
+}
+$('#dictNow').addEventListener('click',()=>wdDownload());
+/* 12/12d：更新のとき、英和辞書を保存してある端末では、新しい辞書もいっしょに保存する */
+const dictFileOf=html=>{try{const m=/const DICTF=(\{[^;]*\});/.exec(String(html));return m?JSON.parse(m[1]):null;}catch(e){return null;}};
+async function dictUpdNeed(nd){try{if(!nd||!store.dict.saved||nd.file===store.dict.saved||!/^dict-ej-[0-9a-f]{8}\.txt$/.test(nd.file))return null;const c=await wdCache();return c&&!(await packCached(nd,c))?nd:null;}catch(e){return null;}}
+
 /* ===================== 起動 ===================== */
 [LT,LT2,TK,TK2,LT3,TK3,MY].forEach(P=>P.rebuild(false));
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
@@ -10170,7 +10387,7 @@ async function checkUpdate(manual){
     // 12/02a から：ページ（code）と教材データのファイル（files）は別。端末にまだないファイルの分だけ数える
     let page=ok&&info.page?info.page:10e6,data=0;
     if(ok&&info.code&&Array.isArray(info.files)){const sh=await shellCache();page=info.code;for(const f of info.files)if(!(sh&&await sh.match(shellKey(f.file))))data+=f.size||0;}
-    A.upd={v:t,page,data,files:ok&&Array.isArray(info.files)?info.files:[],add:ok?info.packs.filter(p=>!have.has(p.file)).reduce((s,p)=>s+(p.size||0),0):null,me:ok?await meUpdBytes(info.me):0};
+    A.upd={v:t,page,data,files:ok&&Array.isArray(info.files)?info.files:[],add:ok?info.packs.filter(p=>!have.has(p.file)).reduce((s,p)=>s+(p.size||0),0):null,me:ok?await meUpdBytes(info.me):0,dict:ok&&info.dict?((await dictUpdNeed(info.dict))||{}).size||0:0};
     netCards();
     if(!manual){
       if(store.net.skipV===t&&store.net.skipDay===dayKey())return;
@@ -10188,7 +10405,7 @@ function updBar(){
 async function updAsk(){
   const u=A.upd;if(!u)return;
   const r=await netAsk({title:`新しい版があります（${esc(u.v)}）`,
-    html:`<p>更新すると、通信が発生します：ページ 約${mbOf(u.page)}MB`+(u.data?`＋教材データ 約${mbOf(u.data)}MB`:'')+(u.add==null?'＋新しい音声（あれば）':u.add?`＋新しい音声 約${mbOf(u.add)}MB`:'')+(u.me?`＋自分専用の教材 約${mbOf(u.me)}MB`:'')+`（合計 約${mbOf(updTotal(u))}MB）。${(()=>{const w=[u.add!==0?'新しい音声':'',u.me?'自分専用の教材':''].filter(Boolean);return w.length?w.join('と')+'も、いっしょに端末に保存します。':'';})()}</p>${u.me?'<p>自分専用の教材は、暗号化したまま保存します。更新のあとは、通信なしで使えます。</p>':''}<p>更新しなくても、いまの版と保存した音声は、そのまま使えます。</p><p class="net-hint">${netHint()}</p>`,
+    html:`<p>更新すると、通信が発生します：ページ 約${mbOf(u.page)}MB`+(u.data?`＋教材データ 約${mbOf(u.data)}MB`:'')+(u.add==null?'＋新しい音声（あれば）':u.add?`＋新しい音声 約${mbOf(u.add)}MB`:'')+(u.me?`＋自分専用の教材 約${mbOf(u.me)}MB`:'')+(u.dict?`＋英和辞書 約${mbOf(u.dict)}MB`:'')+`（合計 約${mbOf(updTotal(u))}MB）。${(()=>{const w=[u.add!==0?'新しい音声':'',u.me?'自分専用の教材':'',u.dict?'英和辞書':''].filter(Boolean);return w.length?w.join('と')+'も、いっしょに端末に保存します。':'';})()}</p>${u.me?'<p>自分専用の教材は、暗号化したまま保存します。更新のあとは、通信なしで使えます。</p>':''}<p>更新しなくても、いまの版と保存した音声は、そのまま使えます。</p><p class="net-hint">${netHint()}</p>`,
     btns:[['yes','更新する','primary'],['later','あとで']],cancel:'later'});
   if(r!=='yes'){store.net.skipV=u.v;store.net.skipDay=dayKey();save();netCards();return;}
   doUpdate();
@@ -10244,6 +10461,10 @@ async function doUpdate(){
           await loadPack(f,mc,n=>set(Math.min(0.99,(done+n)/tot),lab(n)));done+=f.size;
         }}}
     if(stop)throw STOP;
+    // 12/12d：英和辞書を保存してある端末では、新しい辞書もいっしょに保存する
+    {const nd=await dictUpdNeed(dictFileOf(txt));
+      if(nd){const mc=await wdCache();set(0,'英和辞書を保存しています…');await loadPack(nd,mc,n=>set(Math.min(0.99,n/nd.size),`英和辞書を保存しています（${mbOf(n)}MB ／ ${mbOf(nd.size)}MB）`));store.dict.saved=nd.file;save();}}
+    if(stop)throw STOP;
     set(1,'切りかえています…');
     const c=await caches.open('geshell-v1');await c.put(new URL('./index.html',location.href).href,new Response(txt,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
     await shellPrune(new Set(files));
@@ -10260,7 +10481,7 @@ const GEFILE=/^ge-(data|audio)-[0-9a-f]{8}\.js$/;
 function geFilesOf(html){return [...String(html).matchAll(/<script src="(ge-(?:data|audio)-[0-9a-f]{8}\.js)"><\/script>/g)].map(m=>m[1]);}
 function shellKey(f){return new URL(f,location.href).href;}
 async function shellCache(){try{return 'caches' in window?await caches.open('geshell-v1'):null;}catch(e){return null;}}
-function updTotal(u){return (u.page||0)+(u.data||0)+(u.add||0)+(u.me||0);}
+function updTotal(u){return (u.page||0)+(u.data||0)+(u.add||0)+(u.me||0)+(u.dict||0);}
 /* 12/12c：自分専用の教材（暗号化したファイル）も、版の更新のときにいっしょに保存する（使うときに通信しないように）。
    保存するのは、自分専用を開いている端末だけ（ほかの人の端末には読み込まない）。まだ端末にないファイルの分だけ数える */
 const meUpdOn=()=>{try{return !!ME.priv&&'caches' in window;}catch(e){return false;}};
