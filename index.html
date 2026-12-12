@@ -340,13 +340,16 @@ details.pd{margin:6px 0}details.pd summary{font:700 13px var(--font-ja);color:va
 .memb{padding:0 14px 14px}.memb .label{display:block;margin:14px 0 6px}
 .mehint{margin:0 0 8px;font:400 12.5px/1.5 var(--font-ja);color:var(--sub)}
 .meord{display:flex;align-items:center;gap:10px;margin:0 0 10px}.meord>span{flex:none;font:700 13px var(--font-ja);color:var(--sub)}.meord .seg{flex:1 1 auto;min-width:0}
-.metiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metiles.me3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metiles+.metiles{margin-top:8px}.metiles.me3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .metile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:58px;padding:9px 11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .metile .mtn{font:700 14px/1.35 var(--font-ja);word-break:keep-all;overflow-wrap:anywhere}
 .metile .mtc{font:400 11.5px/1.35 var(--font-ja);color:var(--sub)}.metile .mtc i{font-style:normal;white-space:nowrap}.metile .mtn.lg{font-size:12.5px}
 .metile .mtb{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}.metile .mtb b{display:block;height:100%;background:var(--sky)}
 .metile[aria-pressed="true"]{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);background:var(--chip)}
 .metile:disabled{opacity:.45}
+.metiles .metile.mecore{grid-column:1/-1;border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.metiles .metile.mecore .mtn::before{content:'★';color:var(--acc);margin-right:6px}
+.metiles .metile.mecore[aria-pressed="true"]{box-shadow:inset 4px 0 0 var(--acc),inset 0 0 0 1px var(--acc)}
 .plist .mehd{list-style:none;margin:14px 0 2px;padding:0 2px;font:700 12.5px var(--font-ja);color:var(--sub)}
 .plist .mehd:first-child{margin-top:4px}
 .mepat{margin-top:6px}.mepat>span{display:block;font:700 13px/1.4 var(--font-ja);color:var(--sub);margin:10px 0 6px}.mepat .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mepat .seg button{white-space:nowrap}
@@ -1364,7 +1367,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-12a';
+const APPV='2026-12-12b';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -4070,7 +4073,7 @@ store.course.secs=Object.assign({review:true,new:true,word:true,jpe:true,talk:tr
 store.badAudio=store.badAudio&&typeof store.badAudio==='object'?store.badAudio:{};
 store.okLog=Array.isArray(store.okLog)?store.okLog:[];
 store.settings.ks=store.settings.ks&&typeof store.settings.ks==='object'?store.settings.ks:{};
-const KINDNAME={p:'フレーズ',d:'会話',pl:'使い分け',g:'文法',rd:'音の変化',mp:'聞き分け',hv:'いろいろな声',kt:'カタカナ語',bk:'ブロック',bs:'ブロックの文',gw:'1文を広げる',dt:'今日を話す',kb:'構文',lg:'長めのリスニング',nt:'自然な会話',pr:'発音のルール',st:'積み上げ',pa:'言いかえ',rs:'応答',nm:'数字'};
+const KINDNAME={me:'自分専用',p:'フレーズ',d:'会話',pl:'使い分け',g:'文法',rd:'音の変化',mp:'聞き分け',hv:'いろいろな声',kt:'カタカナ語',bk:'ブロック',bs:'ブロックの文',gw:'1文を広げる',dt:'今日を話す',kb:'構文',lg:'長めのリスニング',nt:'自然な会話',pr:'発音のルール',st:'積み上げ',pa:'言いかえ',rs:'応答',nm:'数字'};
 const rcatName=id=>(RCATS.find(c=>c.id===id)||{}).name||'';
 const mcatName=id=>(MCATS.find(c=>c.id===id)||{}).name||'';
 const lcatName=id=>(LCATS.find(c=>c.id===id)||{}).name||'';
@@ -4129,6 +4132,7 @@ function unitInfo(m){
     case 'bk':return {who:'ブロック｜'+blcatName(u.cat),en:u.en,ja:u.ja,note:'聞こえ方：'+u.kana+(u.full?'（'+u.full+'）':''),ipaP:u.ipa?{ipa:u.ipa}:null};
     case 'bs':return {who:'ブロックの文',en:u.en,ja:u.ja,note:u.parts.map(p=>p.t).join(' ｜ '),ipaP:u.ipa?{ipa:u.ipa}:null};
     case 'gw':return {who:'1文を広げる｜'+u.topic,en:u.ss[0].en,ja:u.ss[0].ja,note:u.ss.map(x=>x.en).join(' → ')};
+    case 'me':{const x=u||{};return {who:'自分専用｜大切な言葉',en:x.en||'',ja:x.ja||'',note:x.note||''};}
     case 'dt':{const a=u.ls.filter(l=>l.s==='a');return {who:'今日を話す｜'+u.t,en:a[0]?a[0].en:'',ja:u.t+'（'+u.sit+'）',note:a.map(l=>l.en).join(' ')};}
     case 'kb':return {who:'構文 '+kbNo(u)+'｜'+kbgName(u.g),en:u.en,ja:u.ja,note:'聞こえ方：'+u.kana+(u.red?'（会話では '+u.red+'）':'')+'　'+u.use,ipaP:u.ipa?{ipa:u.ipa}:null};
   }
@@ -6220,6 +6224,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-12b',d:'12月12日',t:'自分専用の「大切な言葉」を、毎日のセット練習のはじめに',s:'自分専用に入れた「大切な言葉」を、セット練習の毎回のはじめに流すようになりました（自分専用を開いた端末だけ）。流し方・英語の回数は自分専用の設定のとおりで、言いかえは流しません。自分専用の「えらんで聞く」の一番上にも出ます。セット練習の設定「はじめに大切な言葉」で、流さないこともできます。',w:'セット練習',go:'tab:ws'},
 {v:'2026-12-12a',d:'12月12日',t:'自分専用を「えらんで聞く」で選びやすく',s:'自分専用の画面に「えらんで聞く」を足しました。話題・練習のしかた（言えなかったこと・会話で練習 など）・日付のタイルをタップすると、その中の文がすぐ最初から流れます。「順番どおり／シャッフル」も、ここですぐ切りかえられます。タイルには、文の数と、聞いた数が出ます。一覧は日付ごとに見出しがつきます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-11a',d:'12月11日',t:'自分専用に「会話で練習」',s:'自分専用の教材で、会話の形のものも流せるようになりました。相手の質問（女性の声）と意味を聞いて、あなたの答えを流し方どおりに言ってみて（日→間→英なら、日本語 → 考える間 → お手本 → まねする）、最後に会話を通して聞きます。一覧の「会話を読む」で、会話の文・聞こえ方・日本語を読めます。',w:'自分専用',go:'tab:me'},
   {v:'2026-12-10a',d:'12月10日',t:'「今日を話す」：一日の出来事を時間の順に英語で',s:'「今日どうだった？」などの質問に、朝 → 仕事 → 帰ってから → 気持ち・これから の順で答える練習を30話足しました（練習 ＞ 今日を話す）。日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う で一文ずつ答え、最後に会話を通して聞きます。セット練習の仕上げにも入ります（5分以上のセット）。一日を話す言い回し138（時系列のつなぎ・朝の習慣・仕事でしたこと・うまくいかなかったこと・帰ってから・今日の気持ち・明日のこと・相手にたずねる）も足し、セット練習の「新しく覚える」にまぜます（設定で「入れない」「多め」も選べます）。聞き流しのフレーズの「一日を話す」でも聞けます。',w:'練習',go:'act:dtopen'},
@@ -7134,7 +7139,7 @@ const wsLenHTML=()=>{const m=Number(store.wset.mins)||3;
 const WSEC={go:['c-ws','セット練習'],nx:['c-wsnx','次のセット'],rv:[AUDIO.index['j:c-wsrv2']?'c-wsrv2':'c-wsrv','おさらい'],nw:['c-wsnw','新しく覚える'],ck:['c-wsck','確認'],th:['c-wsth','テーマ'],
   talk:[AUDIO.index['j:c-wsftk']?'c-wsftk':'c-talk','仕上げ：会話'],frs:['c-wsfrs','仕上げ：応答'],fear:['c-wsfear','仕上げ：耳トレ'],ffit:['c-wsffit','仕上げ：ちょうどいい'],ffitp:[AUDIO.index['j:c-wsffit2']?'c-wsffit2':'c-wsffit','仕上げ：ちょうどいい'],fth:['c-wsthd','仕上げ：テーマの会話'],
   ok:['c-wsok','セット完了'],end:['c-wsend','続けるとき'],rp:['c-wsrp','もう一度'],ng:['c-wsng','思い出せなかったもの'],
-  fblk:['c-wsblk','仕上げ：ブロック'],fday:['c-wsfday','仕上げ：今日を話す'],brk:['c-brk','休けい'],night:['c-night','寝る前のふり返り'],morn:['c-morning','朝の確認']};
+  fblk:['c-wsblk','仕上げ：ブロック'],fday:['c-wsfday','仕上げ：今日を話す'],core:['me-cue-core','大切な言葉'],brk:['c-brk','休けい'],night:['c-night','寝る前のふり返り'],morn:['c-morning','朝の確認']};
 const WSFAM=[['base','フレーズ'],['word','単語'],['idiom','熟語']];
 const WSAMT={low:[10,'少なめ'],mid:[20,'ふつう'],high:[30,'多め']};
 const WSFIN=[['talk','会話','talk'],['rsp','応答','frs'],['ear','耳トレ','fear'],['fit','ちょうどいい','ffit'],['blk','ブロック','fblk'],['day','今日を話す','fday']];
@@ -7142,10 +7147,15 @@ const WSSECN={rv:'おさらい',nw:'新しく覚える',ck:'確認',fin:'仕上�
 const WS={name:'WS',kind:'mix',pfx:'ws',label:'セット練習',units:[],unitIdx:0,loop:false,steps:[],phase:'',line:-1,jaNow:false,qa:'',inEx:false};
 WS.st=()=>store.wset;
 function wsUnit(it){
+  // 12/12b：自分専用の「大切な言葉」（k:'me'）。教材がまだ開いていないときは、あとで探す（項目の並びを変えないように、外さない）
+  if(it.k==='me'){let u=null;try{u=ME.units.find(x=>x.id===it.id)||null;}catch(e){}return {kind:'me',id:it.id,u,sec:it.sec};}
   if(it.k==='a')return WSEC[it.sec]?{kind:'a',id:'c:ws-'+it.sec,sec:it.sec,key:'j:'+WSEC[it.sec][0],nw:it.nw||null,did:it.did||null,m:it.m||0}:null;
   const m=mixUnit(it.id);return m?Object.assign(m,{sec:it.sec,o:it.o||null}):null;
 }
+const wsCoreO=()=>({alt:'',rep:store.me.rep||'2',mim:store.wset.mim==='off'?'off':'on'});
 WS.build=u=>{
+  if(u.kind==='me'){if(!u.u)try{u.u=ME.units.find(x=>x.id===u.id)||null;}catch(e){}return u.u&&AUDIO.index['e:'+u.id]?meSteps(u.u,WS,wsCoreO()):[S(100)];}
+  if(u.kind==='a'&&u.sec==='core'&&!AUDIO.index[u.key])return [S(100)];
   if(u.kind!=='a')return mixSteps(u,WS,'セット練習',Object.assign({tmode:'flow'},u.sec==='nw'&&store.wset.mim!=='off'?{mim:1}:{},u.o||{}));
   const s=[{key:u.key,lang:'ja',phase:WSEC[u.sec][1],meta:{title:'セット練習',artist:u.sec==='end'?'「次へ」で次のセット':WSEC[u.sec][1],album:'セット練習'}}];
   // テーマ：案内のあとに会話の場面名（t:）
@@ -7182,7 +7192,7 @@ function wsSetRange(i){
 }
 function wsSetIds(i){
   const U=WS.units,[a,b]=wsSetRange(i),ids=[];
-  for(let j=a+1;j<b;j++){const x=U[j];if(x.kind==='a')continue;if(x.id&&!ids.includes(x.id))ids.push(x.id);}
+  for(let j=a+1;j<b;j++){const x=U[j];if(x.kind==='a'||x.kind==='me')continue;if(x.id&&!ids.includes(x.id))ids.push(x.id);}
   return ids;
 }
 /* セットの中の「思い出せた」（考える間の「次へ」・「覚えた」）と、聞き終えた項目（12/01c：セットの記録とふり返りの声に使う） */
@@ -7212,7 +7222,7 @@ function wsClear(i){
 function wsRecord(i){
   const w=store.wset,U=WS.units,[a,b]=wsSetRange(i),cs=w.cs||{ok:{},h:{}},k=dayKey();
   const by={rv:[],nw:[],ck:[],fin:[]};let th=null;
-  for(let j=a+1;j<b;j++){const x=U[j];if(x.kind==='a'){if(x.sec==='th')th=x.did;continue;}const s=by[x.sec]?x.sec:'fin';if(x.id&&!by[s].includes(x.id))by[s].push(x.id);}
+  for(let j=a+1;j<b;j++){const x=U[j];if(x.kind==='me')continue;if(x.kind==='a'){if(x.sec==='th')th=x.did;continue;}const s=by[x.sec]?x.sec:'fin';if(x.id&&!by[s].includes(x.id))by[s].push(x.id);}
   const all=[...by.rv,...by.nw,...by.ck,...by.fin],ok=[...new Set([...by.rv,...by.ck].filter(id=>cs.ok[id]))];
   const ng=[...new Set([...by.rv.filter(id=>cs.h['rv:'+id]),...by.ck.filter(id=>cs.h['ck:'+id])])].filter(id=>!cs.ok[id]);
   const kn=[...new Set(all)].filter(id=>{const r=store.srs[id];return r&&r.k===k&&(r.b||0)>=4;});
@@ -7299,6 +7309,9 @@ function wsCompose(c,first){
   const FB=K.length?Math.min(300,Math.max(30,B*0.2)):0;
   const info={no:c.no,rv:0,nw:0,fin:'',theme:null,reason:'',target,newToday:c.newToday+c.newPlan};
   let T=B-wsEst(ann(first?'go':'nx'))-wsEst(ann('ok'));
+  // 12/12b：自分専用の「大切な言葉」を、毎回のセットのはじめに（自分専用を開いた端末で、設定が「流す」のとき）
+  const core=w.core!=='off'&&AUDIO.index['j:me-cue-core']?meCore().map(u=>({k:'me',id:u.id,sec:'core'})):[];
+  if(core.length)T-=wsEst(ann('core'))+core.reduce((a,it)=>a+wsEst(it),0);
   let allow=Math.max(0,target-c.newToday-c.newPlan);
   // 仕上げ（テーマのセットなら、その会話）
   // テーマは、おさらいがたまっていないときだけ（このセットに入りそうなおさらいの数を引いても、まだ15以上残るなら入れない）
@@ -7355,6 +7368,7 @@ function wsCompose(c,first){
       let t=0;for(const id of c.low){if(c.used.has(id))continue;const it={k:'x',id,sec:'rv',o:wsRvO(id)},e=wsEst(it);if(rv.length&&t+e>T)break;rv.push(it);c.used.add(id);t+=e;}}
   }
   items.push(Object.assign(ann(first?'go':'nx'),c.mins?{m:M}:{}));
+  if(core.length)items.push(ann('core'),...core);
   if(rv.length)items.push(ann('rv'),...rv);
   if(th&&nw.length)items.push({k:'a',sec:'th',did:th.d.id});
   if(nw.length)items.push(ann('nw'),...nw,ann('ck'),...nw.map(x=>({k:'x',id:x.id,sec:'ck',o:ckO})));
@@ -7362,7 +7376,7 @@ function wsCompose(c,first){
   for(const f of ext)items.push(ann(f.sec),...f.items);
   items.push({k:'a',sec:'ok',nw:nw.map(x=>x.id)});
   c.prev=nw.map(x=>x.id);c.newPlan+=nw.length;c.no++;
-  Object.assign(info,{rv:rv.length,nw:nw.length,fin:fin?fin.kind:'',theme:th?th.d:null,sec:Math.round(items.reduce((a,it)=>a+wsEst(it),0))});
+  Object.assign(info,{core:core.length,rv:rv.length,nw:nw.length,fin:fin?fin.kind:'',theme:th?th.d:null,sec:Math.round(items.reduce((a,it)=>a+wsEst(it),0))});
   return {items,info};
 }
 /* 1つのセット・続けて流すセットを組む */
@@ -7378,7 +7392,7 @@ function wsBuild(cnt,cont,mins){
 /* 次のセットの見通し（カードに出す。組むのと同じ計算を、記録を変えずに） */
 const WSP={sig:'',v:null};
 function wsPreview(){
-  const w=store.wset,sig=[dayKey(),Object.keys(store.srs).length,(store.okLog||[]).length,Object.keys(store.weak).length,w.n,w.mins,w.amt,w.theme,JSON.stringify(w.fin),w.fi,(w.prev||[]).join(),store.lt.pattern,store.lt.rep,store.lt.col,totalPlays()].join('|');
+  const w=store.wset,sig=[dayKey(),Object.keys(store.srs).length,(store.okLog||[]).length,Object.keys(store.weak).length,w.n,w.mins,w.amt,w.theme,JSON.stringify(w.fin),w.fi,(w.prev||[]).join(),store.lt.pattern,store.lt.rep,store.lt.col,totalPlays(),meCore().length,w.core].join('|');
   if(WSP.sig===sig&&WSP.v)return WSP.v;
   let v=null;try{v=wsCompose(wsCtx(),true).info;}catch(e){v=null;}
   WSP.sig=sig;WSP.v=v;return v;
@@ -7386,7 +7400,7 @@ function wsPreview(){
 function wsPlanText(v){
   if(!v)return '';
   const f=v.theme?'テーマの会話':v.fin?(WSFIN.find(x=>x[0]===v.fin)||[])[1]:'';
-  return [v.rv?`おさらい ${v.rv}`:'',v.nw?`新しく ${v.nw}＋確認`:'',f?`仕上げ：${f}`:''].filter(Boolean).join('・');
+  return [v.core?`大切な言葉 ${v.core}`:'',v.rv?`おさらい ${v.rv}`:'',v.nw?`新しく ${v.nw}＋確認`:'',f?`仕上げ：${f}`:''].filter(Boolean).join('・');
 }
 /* 記録から流す（12/01c）：もう一度（同じ中身）・思い出せなかったものだけ */
 function wsReplay(i,ng){
@@ -7558,6 +7572,7 @@ function renderWs(v){
   ${setRow('通勤コースの時間（分）','csmins','m',[10,15,20,30,45,60].map(n=>[n,String(n)]),store.course.mins||20)}
   <p class="hint">ホームの「通勤コース」は、この時間に入るだけ、セット練習を続けて流します（いまは ${wsTimePlan(store.course.mins||20).len}分×${wsTimePlan(store.course.mins||20).n}セット）。</p>
   <p class="hint">新しいものの量は、その日にはじめて聞く単語・熟語・フレーズの1日の目安（少なめ10・ふつう20・多め30）です。おさらいがたまっているときは、目安より少なくなります。</p>
+  ${meCore().length?setRow('はじめに大切な言葉','wsset','core',[['on','流す'],['off','流さない']],w.core==='off'?'off':'on')+`<p class="hint">自分専用の「大切な言葉」（${meCore().length}つ）を、毎回のセットのはじめに流します（自分専用を開いた端末だけ）。流し方・英語の回数は自分専用の設定のとおりで、言いかえは流しません。言いかえは、自分専用の画面で聞けます。</p>`:''}
   ${wsFinRowHTML()}
   ${setRow('テーマのあるセット','wsset','theme',[['3','3セットごと'],['0','入れない']],w.theme==='0'?'0':'3')}
   ${colRowHTML()}
@@ -7577,8 +7592,8 @@ function updWsBoard(){
   if(!u){['Cat','Who','Ja','Note'].forEach(k=>setHTML(x+k,''));setHTML(x+'En','「1セット」を押すと始まります');return;}
   if(wsAfterEnd(P)){const h=wsLastH();setHTML(x+'No','');setHTML(x+'Of','');setHTML(x+'Cat','セット練習');setHTML(x+'Who','');setHTML(x+'En','セット完了！');setHTML(x+'Ja','「次へ」（イヤホンの次へ）で、次のセットを始めます');setHTML(x+'Note',h?esc('このセット：'+wsSumText(h)):'');return;}
   const sn=WSEC[u.sec]?WSEC[u.sec][1]:WSSECN[u.sec]||'';
-  if(u.kind==='a'){setHTML(x+'Cat','セット練習');setHTML(x+'Who','');const d=u.sec==='th'&&DLG[u.did];setHTML(x+'En',esc(d?'テーマ：'+d.title:sn));setHTML(x+'Ja',esc((DATA.ann||{})[WSEC[u.sec][0]]||''));setHTML(x+'Note','');return;}
-  if(u.kind!=='p'&&u.kind!=='d'){genMixBoard(P,x,u,sn);return;}
+  if(u.kind==='a'){setHTML(x+'Cat','セット練習');setHTML(x+'Who','');const d=u.sec==='th'&&DLG[u.did];setHTML(x+'En',esc(d?'テーマ：'+d.title:sn));setHTML(x+'Ja',esc(u.sec==='core'?'はじめに、大切にしている言葉を聞いて、言ってみましょう':(DATA.ann||{})[WSEC[u.sec][0]]||''));setHTML(x+'Note','');return;}
+  if(u.kind!=='p'&&u.kind!=='d'){genMixBoard(P,x,u,u.kind==='me'?'セット練習':sn);return;}
   if(u.kind==='p'&&colShow(P,x,u.p,sn))return;
   if(u.kind==='p'){
     const p=u.p,ds=dsOf(p.id),cur=PL.prog===P,ex=cur&&P.inEx&&p.xe,jp=cur&&((u.o&&u.o.pattern)||store.lt.pattern)==='jpe';
@@ -9786,7 +9801,7 @@ function kbTodoRow(row,sb){
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
 const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"}];   // 教材のファイル：[{file,size,sha}]
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"},{"file":"mypk-20261212b-1-095aebc8.bin","size":680099,"sha":"095aebc810b9c37ac0e1d83b004a7816b551bf32de458a16e57af10f9dc60d93"}];   // 教材のファイル：[{file,size,sha}]
 const ME={priv:null,keyLocal:null,units:[],cats:[],tps:[],patch:{},bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
 store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on',alt:'123',base:'on',kana:'on'},store.me||{});   // 12/09b：alt＝流す言いかえの難易度（1やさしい・2ふつう・3むずかしい）・base＝元の文・kana＝カタカナの聞こえ方
 /* 12/09b：言いかえ。u.alts＝[{id:'＜文の id＞-a1',k,en,ja,kana,note,ipa}]、k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと。
@@ -9794,7 +9809,7 @@ store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on'
 const MEALT={easy:['やさしく言うと',1,'やさしく'],alt:['ほかの言い方',2,'ほかの言い方'],nat:['こなれた言い方',3,'こなれた'],join:['つなげて言うと',3,'つなげて']};
 const meAltLv=()=>String(store.me.alt==null?'123':store.me.alt);
 const meKanaOn=()=>store.me.kana!=='off';
-const meAlts=u=>(u.alts||[]).filter(a=>MEALT[a.k]&&meAltLv().includes(String(MEALT[a.k][1])));
+const meAlts=(u,lv)=>(u.alts||[]).filter(a=>MEALT[a.k]&&(lv==null?meAltLv():String(lv)).includes(String(MEALT[a.k][1])));
 const meB64e=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s);};
 const meB64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const meCan=()=>!!(window.crypto&&crypto.subtle&&window.TextEncoder);
@@ -9932,9 +9947,9 @@ function meConvSteps(u,P){
   const a0=u.ls.find(l=>l.s==='a');s[0].meta={title:a0?a0.en:u.t,artist:u.t,album:'自分専用'};
   return s;
 }
-function meSteps(u,P){
+function meSteps(u,P,ov){   // ov：設定を一部だけ変えて流す（12/12b：セット練習の「大切な言葉」は言いかえなし）
   if(u.ls)return meConvSteps(u,P);
-  const o=store.me,es=Number(store.settings.enSpeed)||1,W='自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),s=[];
+  const o=ov?Object.assign({},store.me,ov):store.me,es=Number(store.settings.enSpeed)||1,W='自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),s=[];
   const ek='e:'+u.id,fk=AUDIO.index['f:'+u.id]?'f:'+u.id:ek,jk='j:'+u.id,hasJ=!!AUDIO.index[jk];
   const ipaP=u.ipa?{ipa:u.ipa}:null,dq={who:W,en:'',ja:u.ja},da={who:W,en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP},de={who:W,en:u.en,ja:'',ipaP};
   const ix=AUDIO.index[ek],d0=ix?ix[3]:2000,rep=Math.max(1,Math.min(3,Number(o.rep)||2));
@@ -9953,7 +9968,7 @@ function meSteps(u,P){
       s.push({key:k1,lang:'en',phase:'英語',veil:1,dv:dE},Object.assign({key:'s:'+th,phase:'意味を思い出そう',think:'m',veil:1,dv:dE},A),Object.assign({key:kj,lang:'ja',phase:'意味',dv:d},AN),S(500),...ens(Math.max(1,n-1),'もう一度',k1,k2,d));
     }else{s.push(...ens(n,'英語',k1,k2,d));if(kj)s.push({key:kj,lang:'ja',phase:'意味',dv:d},S(500));}
   };
-  const alts=meAlts(u).filter(a=>AUDIO.index['e:'+a.id]);
+  const alts=meAlts(u,ov&&ov.alt!=null?ov.alt:null).filter(a=>AUDIO.index['e:'+a.id]);
   if(o.base!=='off'||!alts.length)one(ek,fk,hasJ?jk:null,da,dq,de,rep,d0);
   for(const a of alts){
     const [nm]=MEALT[a.k],Wa=W+'｜'+nm,ak='e:'+a.id,af=AUDIO.index['f:'+a.id]?'f:'+a.id:ak,aj=AUDIO.index['j:'+a.id]?'j:'+a.id:null,ck='j:me-cue-'+a.k;
@@ -9994,8 +10009,11 @@ function meScopeName(sc){
   if(!sc||sc==='all')return 'ぜんぶ';if(sc==='review')return '要復習';if(sc==='unheard')return 'まだ聞いていない';
   if(sc.startsWith('tp:'))return meTpName(sc.slice(3))||'話題';if(sc.startsWith('dt:'))return meDayName(sc.slice(3))+'の分';return meCatName(sc)||'練習のしかた';
 }
+/* 12/12b：大切にしている言葉（core:1 の文）。毎日のセット練習のはじめに流す・えらんで聞くの一番上 */
+const meCore=()=>{try{return ME.units.filter(u=>u.core&&!u.ls&&AUDIO.index['e:'+u.id]);}catch(e){return [];}};
+const meCoreCat=()=>{const u=meCore()[0];return u?u.cat:'';};
 const meDays=()=>[...new Set(ME.units.map(meDay).filter(Boolean))].sort();
-const meCatsSorted=()=>ME.cats.filter(c=>ME.units.some(u=>u.cat===c.id)).sort((a,b)=>(a.id==='me-conv')-(b.id==='me-conv'));
+const meCatsSorted=()=>ME.cats.filter(c=>c.id!==meCoreCat()&&ME.units.some(u=>u.cat===c.id)).sort((a,b)=>(a.id==='me-conv')-(b.id==='me-conv'));
 MEP.pool=sc=>ME.units.filter(u=>meIn(u,sc));
 MEP.rebuild=keep=>{   // 自分のための教材なので、難易度で外さない
   const cur=MEP.units[MEP.unitIdx];let pool=MEP.pool(store.me.scope||'all');
@@ -10008,9 +10026,9 @@ MEP.rebuild=keep=>{   // 自分のための教材なので、難易度で外さ�
 MEP.onWrap=pr=>{if(store.me.order==='shuffle')pr.units=shuffle(pr.units);};
 MEP.unitText=u=>({who:'自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP:u.ipa?{ipa:u.ipa}:null});
 /* 12/12a：えらんで聞く。話題・練習のしかた・日付のタイルをタップすると、その範囲を最初から流す。順番どおり／シャッフルもここで */
-function meTile(id,name,P,sub){
+function meTile(id,name,P,sub,cls){
   const us=P.pool(id),n=us.length,h=us.filter(u=>!unheard(u.id)).length,cur=(store.me.scope||'all')===id,bar=id!=='review'&&id!=='unheard'&&n;
-  return `<button class="metile" data-act="mego" data-arg="${esc(id)}" aria-pressed="${cur}"${n?' data-need-audio':' disabled'}><span class="mtn${[...name].length>=9?' lg':''}">${esc(name)}</span><span class="mtc">${[n+'件',bar?'聞いた '+h:'',sub||''].filter(Boolean).map((x,i,a)=>`<i>${esc(x)}${i<a.length-1?'・':''}</i>`).join('')}</span>${bar?`<i class="mtb" aria-hidden="true"><b style="width:${Math.round(h/n*100)}%"></b></i>`:''}</button>`;
+  return `<button class="metile${cls?' '+cls:''}" data-act="mego" data-arg="${esc(id)}" aria-pressed="${cur}"${n?' data-need-audio':' disabled'}><span class="mtn${[...name].length>=9?' lg':''}">${esc(name)}</span><span class="mtc">${[n+'件',bar?'聞いた '+h:'',sub||''].filter(Boolean).map((x,i,a)=>`<i>${esc(x)}${i<a.length-1?'・':''}</i>`).join('')}</span>${bar?`<i class="mtb" aria-hidden="true"><b style="width:${Math.round(h/n*100)}%"></b></i>`:''}</button>`;
 }
 function meMenuHTML(P){
   const k='m:me',sc=store.me.scope||'all',days=meDays(),last=days[days.length-1],tps=ME.tps.filter(t=>ME.units.some(u=>u.tp===t.id));
@@ -10018,6 +10036,7 @@ function meMenuHTML(P){
   return `<details class="memenu" data-fold="${k}"${store.fold[k]===0?'':' open'}><summary><span class="spt">えらんで聞く</span><span class="sps">${esc(sum)}</span></summary><div class="memb">
     <p class="mehint">タップすると、そこから流れます</p>
     <div class="meord"><span>順番</span>${segHTML('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],store.me.order==='shuffle'?'shuffle':'seq',`data-prog="${P.name}"`)}</div>
+    ${meCoreCat()?`<div class="metiles">${meTile(meCoreCat(),meCatName(meCoreCat())||'大切な言葉',P,store.wset.core==='off'?'':'毎日のセット練習のはじめにも','mecore')}</div>`:''}
     <div class="metiles">${meTile('all','ぜんぶ',P)}${meTile('unheard','まだ聞いていない',P)}${meTile('review','要復習',P)}${last?meTile('dt:'+last,'新しく入った分',P,meDayName(last)):''}</div>
     ${tps.length?`<p class="label">話題で選ぶ</p><div class="metiles">${tps.map(t=>meTile('tp:'+t.id,t.name,P)).join('')}</div>`:''}
     <p class="label">練習のしかたで選ぶ</p><div class="metiles">${meCatsSorted().map(c=>meTile(c.id,c.name,P)).join('')}</div>
