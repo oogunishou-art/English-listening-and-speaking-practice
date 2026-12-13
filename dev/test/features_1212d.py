@@ -109,12 +109,12 @@ async def features(index):
             chk(not v1 and not v2 and v3 and '保存済み' in st['s'] and st['b'] and st['sw'], f"6 隠しているとき {v1}・オフのとき {v2}・オンで {v3}・設定「{st['s']}」")
             # ---------- 7 ----------
             await ev("openDrive()"); await asyncio.sleep(0.6)
-            await ev("$('#dvEn').innerHTML=kgSpans('Knowledge is my armor.')"); await asyncio.sleep(0.2)
-            pos = await ev(WPOS + "('#dvEn','armor')")
+            await ev("$('#dvEn').innerHTML=kgSpans('The bridge is very old.')"); await asyncio.sleep(0.2)
+            pos = await ev(WPOS + "('#dvEn','bridge')")
             if pos: await pg.mouse.click(pos['x'], pos['y']); await asyncio.sleep(0.5)
             r7 = await ev(POP); vis = await ev("(()=>{const r=$('#wdDlg').getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+20);return !!(e&&e.closest('#wdDlg'));})()")
             await ev("$('#wdDlg').close();try{closeDrive()}catch(e){$('#dvExit').click()}"); await asyncio.sleep(0.3)
-            chk(r7['open'] and r7['w'] == 'armor' and 'よろい' in r7['t'] and vis, f"7 ドライブモード：{r7['w']}・前に見える {vis}")
+            chk(r7['open'] and r7['w'] == 'bridge' and '橋' in r7['t'] and vis, f"7 ドライブモード：{r7['w']}・前に見える {vis}")
             # ---------- 8 ----------
             r8 = await ev("""(async()=>{const a=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10,sha:'x'}),b=await dictUpdNeed(DICTF);const sv=store.dict.saved;store.dict.saved='';const c=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10});store.dict.saved=sv;return {a:!!a,b:!!b,c:!!c};})()""")
             chk(r8['a'] and not r8['b'] and not r8['c'], f"8 新しい辞書だけ数える・保存していない端末では数えない：{r8}")
