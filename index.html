@@ -435,8 +435,39 @@ body.driving dialog.wddlg .wdw{font-size:36px}body.driving dialog.wddlg .wdg li{
 .bd b.jp{font:700 14px/1.6 var(--font-ja)}
 .bd span{display:block;font:700 11.5px/1.35 var(--font-ja)}
 .bd small{display:block;font-size:10.5px;margin-top:2px}
-.bd.on{border:1.5px solid #E8B000;background:#FFF6DA;color:var(--ink)}
-.bd.on b{color:#A87400}
+.bd b.sm{font-size:18px;line-height:1.5}
+.bd.on{border:1.5px solid var(--bc,#E8B000);background:var(--bb,#FFF6DA);color:var(--ink)}
+.bd.on b{color:var(--bt,#A87400)}
+.bd.nx{border-style:solid;color:var(--ink)}
+.bd.nx small{color:var(--sub)}
+.bt0{--bc:#C98A4B;--bb:#FBEFE3;--bt:#93541A}
+.bt1{--bc:#9AA5B1;--bb:#F1F3F6;--bt:#55616D}
+.bt2{--bc:#E8B000;--bb:#FFF6DA;--bt:#A87400}
+.bt3{--bc:#33AE9F;--bb:#E2F6F3;--bt:#137767}
+.bt4{--bc:#7B6CF0;--bb:#EFEBFF;--bt:#5243C4}
+.bmed{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--font-ja);font-style:normal;border:2px solid var(--bc);background:var(--bb);color:var(--bt)}
+.bmed.none{border:2px dashed var(--line);background:var(--bg);color:var(--line)}
+.bbar{display:block;height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:6px}
+.bbar>i{display:block;height:100%;border-radius:3px;background:var(--led)}
+.bbar.big{height:10px;border-radius:5px;margin-top:4px}
+.btiers{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.btr{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--font-ja);color:var(--sub);white-space:nowrap}
+.btr .bmed{width:20px;height:20px;font-size:10px;border-width:1.5px}
+.btr b{font:700 16px var(--font-cond);color:var(--ink)}
+.bnears{list-style:none;margin:0;padding:0}
+.bnear{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.bnear:first-child{border-top:0}
+.bgt{flex:1;min-width:0}
+.bgt b{display:block;font:700 14px/1.45 var(--font-ja)}
+.bgt small{display:block;font-size:12px;line-height:1.5;color:var(--sub);margin-top:1px}
+.bgp{border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--surface)}
+.bgp summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.bgp summary::-webkit-details-marker{display:none}
+.bgp[open] summary{border-bottom:1px solid var(--line)}
+.bgc{flex:none;font:700 20px/1 var(--font-cond);text-align:right;white-space:nowrap}
+.bgc small{font-size:13px;color:var(--sub);margin-left:1px}
+.bgp .badges{padding:4px 10px 12px}
+.bgp .hint{margin:0;padding:0 12px 12px}
 .remrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .remrow input[type=time]{font:700 20px var(--font-cond);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
 #csList .row{grid-template-columns:1fr}
@@ -528,10 +559,12 @@ html[data-theme="dark"] #toast,html[data-theme="dark"] .update{background:#E4EBF
 @media (prefers-color-scheme: dark){html[data-theme="auto"] #toast,html[data-theme="auto"] .update{background:#E4EBF2;color:#0E1621}}
 html[data-theme="dark"] .update .primary{background:#2F80D0;color:#fff}
 @media (prefers-color-scheme: dark){html[data-theme="auto"] .update .primary{background:#2F80D0;color:#fff}}
-html[data-theme="dark"] .bd.on{background:#2E2710;border-color:#8A6A00}
-@media (prefers-color-scheme: dark){html[data-theme="auto"] .bd.on{background:#2E2710;border-color:#8A6A00}}
-html[data-theme="dark"] .bd.on b{color:#FFC53D}
-@media (prefers-color-scheme: dark){html[data-theme="auto"] .bd.on b{color:#FFC53D}}
+html[data-theme="dark"] .bt0{--bc:#8A5A2E;--bb:#2E2216;--bt:#E8A866}
+html[data-theme="dark"] .bt1{--bc:#66717C;--bb:#23272C;--bt:#C9D2DB}
+html[data-theme="dark"] .bt2{--bc:#8A6A00;--bb:#2E2710;--bt:#FFC53D}
+html[data-theme="dark"] .bt3{--bc:#2A8C80;--bb:#10302C;--bt:#6FE0D2}
+html[data-theme="dark"] .bt4{--bc:#5E50C8;--bb:#221C3E;--bt:#B6ACFF}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .bt0{--bc:#8A5A2E;--bb:#2E2216;--bt:#E8A866}html[data-theme="auto"] .bt1{--bc:#66717C;--bb:#23272C;--bt:#C9D2DB}html[data-theme="auto"] .bt2{--bc:#8A6A00;--bb:#2E2710;--bt:#FFC53D}html[data-theme="auto"] .bt3{--bc:#2A8C80;--bb:#10302C;--bt:#6FE0D2}html[data-theme="auto"] .bt4{--bc:#5E50C8;--bb:#221C3E;--bt:#B6ACFF}}
 html[data-theme="dark"] .cd.l1{background:#4A3C14;color:var(--ink)}
 @media (prefers-color-scheme: dark){html[data-theme="auto"] .cd.l1{background:#4A3C14;color:var(--ink)}}
 html[data-theme="dark"] .cd.l2{background:#7A5E10;color:var(--ink)}
@@ -1394,7 +1427,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-13a';
+const APPV='2026-12-14a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -1461,8 +1494,8 @@ const store=(()=>{let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}
   s.auto=Object.assign({mins:20,mix:'both'},s.auto||{});
   s.srs=s.srs||{};s.srsLog=s.srsLog||{};s.notes=Array.isArray(s.notes)?s.notes:[];
   s.course=Object.assign({mins:20,day:'',items:[],idx:0,done:''},s.course||{});
-  s.habit=Object.assign({goal:20,voice:true,rest:{},goalDays:{},badges:{},playLog:{},remind:'07:30',remindDays:'daily',weekSeen:'',bInit:false},s.habit||{});
-  for(const k of ['rest','goalDays','badges','playLog'])if(!s.habit[k]||typeof s.habit[k]!=='object')s.habit[k]={};
+  s.habit=Object.assign({goal:20,voice:true,rest:{},goalDays:{},badges:{},playLog:{},remind:'07:30',remindDays:'daily',weekSeen:'',bInit:false,bVer:0,dvs:0,wdN:0,tod:{}},s.habit||{});
+  for(const k of ['rest','goalDays','badges','playLog','tod'])if(!s.habit[k]||typeof s.habit[k]!=='object')s.habit[k]={};
   return s;})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 /* ===================== 記録タブ（2026-11-17b） ===================== */
@@ -1567,28 +1600,105 @@ function goalCheck(k){
   if(H.voice&&PL.playing)queueCue(cueKey('goal'));
   updTodayBar();setTimeout(()=>checkBadges(),2700);
 }
-/* バッジ */
+/* バッジ（12/14：種類と節目を大きく増やした。前の版でもらったバッジのidはそのまま使う） */
+const BTIER=['ブロンズ','シルバー','ゴールド','プラチナ','ダイヤ'];
+const BSEC=[['listen','聞いた量'],['habit','続ける'],['learn','覚える・練習'],['cover','コンプリート']];
+const bTier=(b,i)=>Math.min(4,Math.floor(i*5/b.th.length));
+const bId=(b,th)=>b.id?b.id(th):b.g+'-'+th;
+const bNum=n=>Number(n).toLocaleString();
+const bMin=n=>n<60?n+'分':(n%60?(n/60).toFixed(1):n/60)+'時間';
+function badgeLabel(b,th){const l=b.lab(th);return b.cov?(th===100?l[0]+'（全部聞いた）':l[0]+' '+l[1]):l[0]+' '+l[1];}
+/* 毎日聞いた週（月曜〜日曜）・毎日聞いた月の数。休みにした日も聞いた日と同じに数える */
+function bFull(){
+  const today=dayKey(),rest=new Set(Object.values(store.habit.rest||{})),ok=k=>activeDay(k)||rest.has(k),wk={},mo={};
+  for(const k in store.log){if(k>today||!activeDay(k))continue;wk[weekKeyOf(k)]=1;mo[k.slice(0,7)]=1;}
+  let w=0,m=0;
+  for(const s in wk){if(shiftDay(s,6)>today)continue;let f=true;for(let i=0;i<7&&f;i++)f=ok(shiftDay(s,i));if(f)w++;}
+  for(const ym in mo){const n=ymDays(ym),dd=d=>ym+'-'+String(d).padStart(2,'0');if(dd(n)>today)continue;let f=true;for(let d=1;d<=n&&f;d++)f=ok(dd(d));if(f)m++;}
+  return {w,m};
+}
+/* 種類ごとに「聞いたもの / ぜんぶ」 */
+function covStats(){
+  const sig=totalPlays()+'|'+Object.keys(store.srs).length;if(HB.cov&&HB.covS===sig)return HB.cov;
+  const R={},add=(k,id)=>{const r=R[k]||(R[k]={h:0,n:0});r.n++;if(store.plays[id]>0||store.srs[id])r.h++;};
+  for(const k of ['base','word','idiom','jba','yt'])(DS[k]&&DS[k].phrases||[]).forEach(p=>add(k,p.id));
+  for(const d of [...DS.base.dialogs,...DS.jba.dialogs,...DS.yt.dialogs])add('talk',d.id);
+  for(const u of (DATA.poly&&DATA.poly.units)||[])add('poly',u.id);
+  for(const g of (DATA.gram&&DATA.gram.items)||[])add('gram',g.id);
+  for(const u of [...((DATA.red&&DATA.red.units)||[]),...((DATA.mp&&DATA.mp.units)||[]),...PRU])add('ear',u.id);
+  for(const u of (DATA.long&&DATA.long.items)||[])add('long',u.id);
+  for(const u of (DATA.nat&&DATA.nat.items)||[])add('nat',u.id);
+  for(const u of [...STK,...PAR])add('tr',u.id);
+  HB.covS=sig;HB.cov=R;return R;
+}
+function meCov(){const r={h:0,n:0};if(typeof ME==='undefined'||ME.state!=='ready')return r;for(const u of ME.units){r.n++;if(store.plays[u.id]>0||store.srs[u.id])r.h++;}return r;}
+/* 聞いた時間を、ドライブモード・朝・夜に分けても数える（12/14から） */
+function bdTime(s,k){
+  if(!(s>0))return;const H=store.habit,h=new Date().getHours();
+  try{if(DV.on)H.dvs=(H.dvs||0)+s;}catch(e){}
+  const w=h>=4&&h<8?'am':(h>=20||h<4)?'pm':'';if(!w)return;
+  const T=H.tod&&typeof H.tod==='object'?H.tod:(H.tod={}),o=T[w]&&typeof T[w]==='object'?T[w]:(T[w]={});o[k]=(o[k]||0)+s;
+}
 function badgeDefs(){
-  const allD=()=>[...DS.base.dialogs,...DS.jba.dialogs,...DS.yt.dialogs];
-  const heardN=a=>a.filter(x=>store.srs[x.id]||store.plays[x.id]).length;
-  return [
-    {g:'plays',th:[100,500,1000,3000,10000],lab:n=>['再生',n+'回'],val:totalPlays,unit:'回'},
-    {g:'hours',th:[1,5,10,30,50,100],lab:n=>['累計',n+'時間'],val:()=>Object.values(store.log).reduce((a,b)=>a+b,0)/3600,unit:'時間'},
-    {g:'streak',th:[3,7,14,30,60,100,200,365],lab:n=>['連続',n+'日'],val:()=>streakInfo().n,unit:'日'},
-    {g:'known',th:[10,50,100,300,1000],lab:n=>['覚えた',n+'個'],val:knownCount,unit:'個'},
-    {g:'goal',th:[1,10,30,100],lab:n=>['目標達成',n+'日'],val:()=>Object.keys(store.habit.goalDays).length,unit:'日'},
-    ...[['base','英会話フレーズ',()=>DS.base.phrases],['word','単語',()=>DS.word.phrases],['idiom','熟語',()=>DS.idiom.phrases],['talk','会話',allD]].map(([id,name,arr])=>(
-      {g:'all-'+id,th:[1],jp:true,lab:()=>[name,'全部聞いた'],val:()=>{const a=arr();return a.length&&heardN(a)>=a.length?1:0;},prog:()=>{const a=arr();return heardN(a)+' / '+a.length;}}))
+  const H=store.habit,C={},memo=(k,f)=>(k in C)?C[k]:(C[k]=f());
+  const LG=()=>memo('lg',()=>{let tot=0,days=0,best=0;const wk={},mo={};
+    for(const k in store.log){const s=store.log[k]||0;tot+=s;if(s>=60)days++;if(s>best)best=s;const w=weekKeyOf(k),y=k.slice(0,7);wk[w]=(wk[w]||0)+s;mo[y]=(mo[y]||0)+s;}
+    let bw=0,bm=0;for(const w in wk)bw=Math.max(bw,wk[w]);for(const y in mo)bm=Math.max(bm,mo[y]);return {tot,days,best,bw,bm};});
+  const SL=()=>memo('sl',()=>{let ok=0,rc=0,ag=0;for(const k in store.srsLog){const x=store.srsLog[k]||{};ok+=x.okb||0;rc+=x.rc||0;ag+=x.again||0;}return {ok,rc,ag};});
+  const PS=()=>memo('ps',()=>{let met=0,me=0,bp=0;for(const k in store.plays){const v=store.plays[k]||0;if(!v||k.startsWith('c:'))continue;met++;if(k.startsWith('me-'))me+=v;}
+    for(const k in H.playLog)bp=Math.max(bp,H.playLog[k]||0);return {met,me,bp};});
+  const FS=()=>memo('fs',bFull),CV=()=>memo('cv',covStats);
+  const T=H.tod||{},dn=o=>{let n=0;for(const k in (o&&typeof o==='object')?o:{})if((o[k]||0)>=300)n++;return n;};
+  const sumO=o=>{let s=0;for(const k in o||{})s+=Number(o[k])||0;return s;};
+  const meOn=()=>typeof ME!=='undefined'&&ME.state==='ready';
+  const D=[
+    /* 聞いた量 */
+    {s:'listen',g:'plays',name:'再生回数',th:[100,250,500,1000,2000,3000,5000,7500,10000,15000,20000,30000,50000,75000,100000],lab:n=>['再生',bNum(n)+'回'],val:totalPlays,unit:'回'},
+    {s:'listen',g:'hours',name:'累計の時間',th:[1,3,5,10,20,30,50,75,100,150,200,300,500,750,1000],lab:n=>['累計',bNum(n)+'時間'],val:()=>LG().tot/3600,unit:'時間',dec:1},
+    {s:'listen',g:'met',name:'聞いたもの（種類の数）',th:[50,100,300,500,1000,2000,3000,5000,7500,10000,15000],lab:n=>['聞いたもの',bNum(n)+'個'],val:()=>PS().met,unit:'個'},
+    {s:'listen',g:'bday',name:'1日でいちばん長く聞いた',th:[30,60,90,120,180,240,300,360,480],lab:n=>['1日で',bMin(n)],val:()=>LG().best/60,unit:'分'},
+    {s:'listen',g:'bplay',name:'1日でいちばん多く聞いた',th:[30,50,100,200,300,500,1000],lab:n=>['1日で',bNum(n)+'回'],val:()=>PS().bp,unit:'回'},
+    {s:'listen',g:'bweek',name:'1週間でいちばん長く聞いた',th:[2,5,10,15,20,30,40],lab:n=>['1週間で',n+'時間'],val:()=>LG().bw/3600,unit:'時間',dec:1},
+    {s:'listen',g:'bmon',name:'1か月でいちばん長く聞いた',th:[5,10,20,30,40,50,60,80,100],lab:n=>['1か月で',n+'時間'],val:()=>LG().bm/3600,unit:'時間',dec:1},
+    {s:'listen',g:'drive',name:'ドライブモードで聞いた',th:[1,5,10,30,50,100,200,300,500],lab:n=>['ドライブ',n+'時間'],val:()=>(H.dvs||0)/3600,unit:'時間',dec:1,since:1},
+    {s:'listen',g:'me',name:'自分専用の教材',th:[10,50,100,300,500,1000,3000,5000],lab:n=>['自分専用',bNum(n)+'回'],val:()=>PS().me,unit:'回',vis:meOn},
+    /* 続ける */
+    {s:'habit',g:'streak',name:'連続日数',th:[3,7,10,14,21,30,45,60,90,100,150,200,250,300,365,500,730,1000],lab:n=>['連続',bNum(n)+'日'],val:()=>streakInfo().n,unit:'日'},
+    {s:'habit',g:'days',name:'聞いた日（1分以上）',th:[3,7,14,30,50,75,100,150,200,300,365,500,730,1000],lab:n=>['聞いた日',bNum(n)+'日'],val:()=>LG().days,unit:'日'},
+    {s:'habit',g:'goal',name:'目標を達成した日',th:[1,5,10,20,30,50,75,100,150,200,300,365,500,730,1000],lab:n=>['目標達成',bNum(n)+'日'],val:()=>Object.keys(H.goalDays).length,unit:'日'},
+    {s:'habit',g:'pweek',name:'毎日聞いた週',th:[1,2,4,8,12,26,52,104],lab:n=>['毎日聞いた週',n+'週'],val:()=>FS().w,unit:'週'},
+    {s:'habit',g:'pmon',name:'毎日聞いた月',th:[1,2,3,6,12,24],lab:n=>['毎日聞いた月',n+'か月'],val:()=>FS().m,unit:'か月'},
+    {s:'habit',g:'am',name:'朝の英語（4時〜8時に5分以上）',th:[1,7,30,50,100,200,365],lab:n=>['朝の英語',n+'日'],val:()=>dn(T.am),unit:'日',since:1},
+    {s:'habit',g:'pm',name:'夜の英語（20時から5分以上）',th:[1,7,30,50,100,200,365],lab:n=>['夜の英語',n+'日'],val:()=>dn(T.pm),unit:'日',since:1},
+    /* 覚える・練習 */
+    {s:'learn',g:'known',name:'覚えた数',th:[10,25,50,100,200,300,500,750,1000,1500,2000,3000,5000,7500,10000],lab:n=>['覚えた',bNum(n)+'個'],val:knownCount,unit:'個'},
+    {s:'learn',g:'kg',name:'英語の筋力（ベンチプレス換算）',th:[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160],lab:n=>['英語の筋力',n+'kg'],val:()=>Number(H.rank)||0,unit:'kg',dec:1},
+    {s:'learn',g:'ok',name:'「覚えた」を押した',th:[10,50,100,300,500,1000,2000,3000,5000,10000],lab:n=>['「覚えた」',bNum(n)+'回'],val:()=>SL().ok,unit:'回'},
+    {s:'learn',g:'rc',name:'わかった・言えた',th:[10,50,100,300,1000,3000,5000],lab:n=>['わかった',bNum(n)+'回'],val:()=>SL().rc,unit:'回'},
+    {s:'learn',g:'again',name:'「もう一度」で苦手に挑戦',th:[10,50,100,300,1000,3000],lab:n=>['「もう一度」',bNum(n)+'回'],val:()=>SL().ag,unit:'回'},
+    {s:'learn',g:'sets',name:'セット練習',th:[1,10,30,50,100,200,300,500,1000],lab:n=>['セット練習',bNum(n)+'セット'],val:()=>Math.max(Number(store.wset.n)||0,sumO(store.wset.log)),unit:'セット'},
+    {s:'learn',g:'study',name:'座学',th:[1,3,5,10,20,30,50,100,200],lab:n=>['座学',n+'時間'],val:()=>Math.max(Number(store.study&&store.study.tot)||0,sumO(store.study&&store.study.log))/3600,unit:'時間',dec:1},
+    {s:'learn',g:'look',name:'単語を調べた',th:[10,30,100,300,500,1000,2000],lab:n=>['単語を調べた',bNum(n)+'回'],val:()=>Number(H.wdN)||0,unit:'回',since:1}
   ];
+  /* コンプリート：種類ごとに聞いた割合。前の版の「全部聞いた」は同じidのまま */
+  for(const [k,nm] of [['base','英会話フレーズ'],['word','単語'],['idiom','熟語'],['talk','会話'],['poly','使い分け'],['gram','文法'],['ear','耳トレ'],['long','長めのリスニング'],['nat','自然な会話'],['tr','練習'],['jba','型で覚える'],['yt','YouTube'],['me','自分専用の教材']]){
+    const old=['base','word','idiom','talk'].includes(k),st=()=>k==='me'?memo('me',meCov):(CV()[k]||{h:0,n:0});
+    D.push({s:'cover',g:'cov-'+k,name:nm,cov:1,th:[10,25,50,75,90,100],id:th=>th===100&&old?'all-'+k+'-1':'cov-'+k+'-'+th,
+      lab:n=>[nm,n===100?'全部':n+'%'],val:()=>{const r=st();return r.n?r.h/r.n*100:0;},cnt:st,unit:'%',
+      vis:k==='me'?meOn:()=>st().n>0});
+  }
+  return D;
 }
 function checkBadges(mode){
-  const H=store.habit,today=dayKey(),got=[],quiet=mode==='init'&&!H.bInit;
+  const H=store.habit,today=dayKey(),got=[],quiet=mode==='init'&&!H.bInit,mig=!quiet&&(H.bVer||0)<2;
   if(mode==='init')H.bInit=true;
   for(const b of badgeDefs()){let v=null;
-    for(const th of b.th){const id=b.g+'-'+th;if(H.badges[id])continue;if(v===null)v=b.val();
-      if(v>=th){H.badges[id]=today;const l=b.lab(th);got.push(b.jp?l[1]+'（'+l[0]+'）':l[0]+l[1]);}else break;}}
+    for(const th of b.th){const id=bId(b,th);if(H.badges[id])continue;if(v===null)v=b.val();
+      if(v>=th){H.badges[id]=today;got.push(badgeLabel(b,th));}else break;}}
+  if((H.bVer||0)<2){H.bVer=2;save();}
   if(got.length||quiet)save();
   if(!got.length||quiet)return got;
+  if(mig){toast(`バッジが増えました。これまでの記録で ${got.length}個もらいました`);return got;}
   toast('バッジ獲得：'+got.slice(0,2).join('・')+(got.length>2?' ほか':''));
   if(mode!=='init'&&H.voice&&PL.playing)queueCue(cueKey('badge'));
   return got;
@@ -2429,7 +2539,7 @@ function trackListen(pr,t){
   if(pr&&pr.name==='one'&&typeof STY!=='undefined'&&STY.on&&!STY.sum&&document.visibilityState==='visible'){PL.lastT=t;return;}
   if(PL.playing&&!el.paused&&el.src!==SILENT){
     const dt=t-(PL.lastT||0);
-    if(dt>0&&dt<2){const k=dayKey(),t0=store.log[k]||0;store.log[k]=t0+dt/(el.playbackRate||1);progCheck(pr,t0,store.log[k],k);volTime(pr,dt/(el.playbackRate||1),k);goalCheck(k);if(Date.now()-lastSave>15000){lastSave=Date.now();save();checkBadges();growCheck();}}
+    if(dt>0&&dt<2){const k=dayKey(),t0=store.log[k]||0;store.log[k]=t0+dt/(el.playbackRate||1);bdTime(dt/(el.playbackRate||1),k);progCheck(pr,t0,store.log[k],k);volTime(pr,dt/(el.playbackRate||1),k);goalCheck(k);if(Date.now()-lastSave>15000){lastSave=Date.now();save();checkBadges();growCheck();}}
     if(!PL.counted&&pr.name!=='one'&&!PL.det&&PL.dur>0&&t-(PL.base||0)>PL.dur*0.5&&!cueOnly(pr)){
       PL.counted=true;const u=pr.units[pr.unitIdx];const id=u&&u.id;PL.cntU=u;
       if(id){store.plays[id]=(store.plays[id]||0)+1;if(!String(id).startsWith('c:')){const H=store.habit,dk=dayKey();H.playLog[dk]=(H.playLog[dk]||0)+1;volNote(id,dk);if(typeof monPc==='function')monPc(id);}save();checkBadges();updPcAll();updTodayBar();}
@@ -3775,17 +3885,39 @@ function weekHTML(){
   <p class="hint">週は月曜はじまりです。月曜日（その週はじめて開いたとき）に、先週のまとめを画面の上でお知らせします。「覚えた」は間隔反復で4段階目に入った数で、この版から記録します。</p></section>`;
 }
 function badgesHTML(){
-  const H=store.habit;let on=0;const cells=[];
-  for(const b of badgeDefs()){let v=null;
-    for(const th of b.th){const id=b.g+'-'+th,[l1,l2]=b.lab(th),big=b.jp?`<b class="jp">${esc(l2)}</b><span>${esc(l1)}</span>`:`<b>${esc(l2)}</b><span>${esc(l1)}</span>`;
-      if(H.badges[id]){on++;cells.push(`<div class="bd on">${big}<small>${esc(H.badges[id].slice(5).replace('-','/'))}</small></div>`);continue;}
-      if(v===null)v=b.val();
-      const left=b.prog?b.prog():'あと'+(b.g==='hours'?Math.max(0.1,th-v).toFixed(1):Math.max(1,Math.ceil(th-v)))+b.unit;
-      cells.push(`<div class="bd">${big}<small>${esc(left)}</small></div>`);break;}
+  const H=store.habit,defs=badgeDefs().filter(b=>!b.vis||b.vis()||b.th.some(th=>H.badges[bId(b,th)]));
+  const fmtLeft=(b,th,v,short)=>{
+    if(b.cov){const r=b.cnt(),need=Math.max(1,Math.ceil(th/100*r.n-1e-9)-r.h);return `あと${bNum(need)}個`+(short?'':`（${bNum(r.h)} / ${bNum(r.n)}）`);}
+    if(b.unit==='分'){const m=Math.max(1,Math.ceil(th-v));return 'あと'+bMin(m);}
+    return 'あと'+(b.dec?Math.max(0.1,Math.ceil((th-v)*10-1e-9)/10).toFixed(1):bNum(Math.max(1,Math.ceil(th-v-1e-9))))+b.unit;
+  };
+  const cell=(b,th,i,st,left)=>{const [l1,l2]=b.lab(th),t=bTier(b,i),jp=/^[^0-9]/.test(l2),sm=l2.length>6;
+    return `<div class="bd${st==='on'?' on bt'+t:st==='next'?' nx':''}" title="${esc(BTIER[t])}"><b class="${jp?'jp':sm?'sm':''}">${esc(l2)}</b><span>${esc(l1)}</span><small>${st==='on'?esc(H.badges[bId(b,th)].slice(5).replace('-','/')):st==='next'?esc(left):esc(BTIER[t])}</small></div>`;};
+  let on=0,all=0;const tiers=[0,0,0,0,0],near=[],recent=[],secs={};
+  for(const b of defs){
+    let got=0,top=-1,nxt=null,v=null;
+    b.th.forEach((th,i)=>{if(H.badges[bId(b,th)]){got++;top=i;tiers[bTier(b,i)]++;recent.push({b,th,i,d:H.badges[bId(b,th)]});}});
+    const ni=b.th.findIndex(th=>!H.badges[bId(b,th)]);
+    if(ni>=0){v=b.val();const th=b.th[ni],prev=ni>0?b.th[ni-1]:0,p=Math.max(0,Math.min(0.999,(v-prev)/(th-prev||1)));nxt={th,i:ni,p,left:fmtLeft(b,th,v),ls:fmtLeft(b,th,v,1)};near.push({b,...nxt});}
+    on+=got;all+=b.th.length;
+    const cells=b.th.map((th,i)=>H.badges[bId(b,th)]?cell(b,th,i,'on'):i===ni?cell(b,th,i,'next',nxt.ls):cell(b,th,i,'off')).join('');
+    const sub=nxt?`次：${esc(badgeLabel(b,nxt.th))}・${esc(nxt.left)}`:'ぜんぶ獲得しました';
+    (secs[b.s]=secs[b.s]||{on:0,all:0,h:[]}).h.push(`<details class="bgp" data-g="${esc(b.g)}"${HB.bOpen&&HB.bOpen[b.g]?' open':''}><summary><span class="bmed${top>=0?' bt'+bTier(b,top):' none'}" aria-hidden="true">★</span><span class="bgt"><b>${esc(b.name)}</b><small>${sub}</small>${nxt?`<i class="bbar"><i style="width:${(nxt.p*100).toFixed(1)}%"></i></i>`:''}</span><span class="bgc">${got}<small>/${b.th.length}</small></span></summary><div class="badges">${cells}</div>${b.since?'<p class="hint">12月14日の版から数えています。</p>':''}</details>`);
+    secs[b.s].on+=got;secs[b.s].all+=b.th.length;
   }
-  return `<section class="rec"><h3 class="h3">バッジ<span class="n">${on}個</span></h3><div class="badges">${cells.join('')}</div>
-  <p class="hint">再生回数・累計時間・連続日数・覚えた数・目標達成の日数が節目に届くと、バッジがもらえます。聞いている途中なら「新しいバッジを獲得しました」と声でも知らせます。</p></section>`;
+  near.sort((a,b)=>b.p-a.p);recent.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.i/b.b.th.length-a.i/a.b.th.length);
+  const nearH=near.slice(0,3).map(x=>`<li class="bnear"><span class="bmed bt${bTier(x.b,x.i)}" aria-hidden="true">★</span><span class="bgt"><b>${esc(badgeLabel(x.b,x.th))}</b><small>${esc(x.left)}</small><i class="bbar"><i style="width:${(x.p*100).toFixed(1)}%"></i></i></span></li>`).join('');
+  const recH=recent.slice(0,6).map(x=>cell(x.b,x.th,x.i,'on')).join('');
+  const tierH=BTIER.map((n,i)=>`<span class="btr"><i class="bmed bt${i}" aria-hidden="true">★</i>${n}<b>${tiers[i]}</b></span>`).join('');
+  return `<section class="rec"><h3 class="h3">バッジ<span class="n">${on} / ${all}個</span></h3>
+  <i class="bbar big" role="img" aria-label="${on} / ${all}個"><i style="width:${all?(on/all*100).toFixed(1):0}%"></i></i>
+  <div class="btiers">${tierH}</div>
+  ${nearH?`<p class="label">もうすぐもらえる</p><ul class="bnears">${nearH}</ul>`:''}
+  ${recH?`<p class="label">最近もらった</p><div class="badges">${recH}</div>`:''}
+  <p class="hint">節目に届くとバッジがもらえます。ブロンズ → シルバー → ゴールド → プラチナ → ダイヤの順に、上のバッジほど遠い目標です。聞いている途中なら「新しいバッジを獲得しました」と声でも知らせます。</p></section>
+  ${BSEC.filter(([s])=>secs[s]).map(([s,nm])=>`<section class="rec"><h3 class="h3">${nm}<span class="n">${secs[s].on} / ${secs[s].all}</span></h3>${secs[s].h.join('')}</section>`).join('')}`;
 }
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('bgp'))(HB.bOpen=HB.bOpen||{})[d.dataset.g]=d.open;},true);
 function remindHTML(){
   const H=store.habit;
   return `<section class="rec"><h3 class="h3">毎日のお知らせ</h3>
@@ -6253,6 +6385,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-14a',d:'12月14日',t:'バッジを約10倍に増やしました',s:'バッジを32個から約300個に増やしました。再生回数・累計時間・連続日数などの節目を細かく、そしてずっと先（再生10万回・1000時間・連続1000日など）まで足しました。新しい種類も足しています。1日・1週間・1か月でいちばん長く聞いた時間、聞いたもの（種類の数）、毎日聞いた週・月、目標を達成した日、英語の筋力、「覚えた」「わかった」「もう一度」を押した回数、セット練習、座学、教材ごとのコンプリート（10%〜全部）などです。ドライブモードで聞いた時間、朝（4時〜8時）・夜（20時から）の英語、単語を調べた回数は、この版から数えます。バッジはブロンズ・シルバー・ゴールド・プラチナ・ダイヤの5段階で、上ほど遠い目標です。バッジの画面では、もうすぐもらえるバッジと、種類ごとの次の目標まであとどれだけかが見られます。これまでの記録で届いているバッジは、更新したときにまとめてもらえます。',w:'記録 ＞ バッジ',go:'act:gobadge'},
 {v:'2026-12-12d',d:'12月12日',t:'単語を押すと、意味・品詞・発音記号',s:'英語の単語を押すと、品詞（名詞・動詞など）と意味、発音記号、その語の音声が出るようになりました。再生のボード・ドライブモード・例文などはタップ、一覧の行や会話の台本（押すと再生するところ）は長押しです。went → go、stopped → stop のような形の変化や、it’s などの短縮形も、もとの語で引きます。アプリの単語・熟語の教材にある語なら、例文と「この語が出てくる文」も出ます。意味は英和辞書（約4万語）から出し、辞書ははじめて使うときに一度だけ保存します（あとは通信なし）。設定の「単語を押して、意味・品詞・発音記号を出す」で止められます。',w:'すべての画面',go:'tab:home'},
 {v:'2026-12-12c',d:'12月12日',t:'自分専用の教材も、更新のときにいっしょに保存',s:'自分専用を開いている端末では、新しい版に更新するときに、自分専用の新しい教材（暗号化したファイル）もいっしょに端末に保存するようになりました。更新の確認に「＋自分専用の教材 約○MB」と出ます。これまでは自分専用の画面を開いたときに読み込んでいましたが、これからは使うときには通信しません。',w:'自分専用',go:'tab:me'},
 {v:'2026-12-12a',d:'12月12日',t:'自分専用を「えらんで聞く」で選びやすく',s:'自分専用の画面に「えらんで聞く」を足しました。話題・練習のしかた（言えなかったこと・会話で練習 など）・日付のタイルをタップすると、その中の文がすぐ最初から流れます。「順番どおり／シャッフル」も、ここですぐ切りかえられます。タイルには、文の数と、聞いた数が出ます。一覧は日付ごとに見出しがつきます。',w:'自分専用',go:'tab:me'},
@@ -8509,7 +8642,7 @@ function stTick(){
   if(!STY.on||document.visibilityState!=='visible'||STY.sum)return;
   const s=store.study,c=s.cur;if(!c)return;const k=dayKey();
   c.sec=(c.sec||0)+1;s.log[k]=(s.log[k]||0)+1;s.tot=(s.tot||0)+1;
-  store.log[k]=(store.log[k]||0)+STW.time;try{goalCheck(k);}catch(e){}
+  store.log[k]=(store.log[k]||0)+STW.time;bdTime(STW.time,k);try{goalCheck(k);}catch(e){}
   try{const kd=kindOfId(c.ids[c.idx]);if(kd){const L=volL(k,false);L.t[kd]=(L.t[kd]||0)+STW.time;}}catch(e){}
   const t=document.getElementById('stTime');if(t)t.textContent=stClock(c.sec);
   if(++STY.n%15===0)save();
@@ -10301,6 +10434,7 @@ async function wdShow(raw,ctx){
   WD.cur=w;WD.ctx=ctx||null;const d=$('#wdDlg');
   if(!WD.map&&!WD.dl){try{await wdLoad(false);}catch(e){}}
   wdRender(w);
+  {const H=store.habit;H.wdN=(Number(H.wdN)||0)+1;save();setTimeout(()=>checkBadges(),600);}
   if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
   if(!WD.map&&!WD.dl&&netQuiet()&&navigator.onLine!==false)wdDownload();   // 設定「たずねずに読み込む」のとき
 }
@@ -10652,8 +10786,8 @@ function monCalHTML(ym){
   <div class="callegend"><span>短い</span><i class="cd l1"></i><i class="cd l2"></i><i class="cd l3"></i><i class="cd l4"></i><span>長い</span><span class="lg"><b></b>目標達成</span></div>`;
 }
 function badgeName(id){
-  for(const b of badgeDefs())for(const th of b.th)if(b.g+'-'+th===id){const l=b.lab(th);return b.jp?l[1]+'（'+l[0]+'）':l[0]+l[1];}
-  return '';
+  if(!HB.bName){HB.bName={};for(const b of badgeDefs())for(const th of b.th)HB.bName[bId(b,th)]=badgeLabel(b,th);}
+  return HB.bName[id]||'';
 }
 function monItemRow(x,cnt){
   const mu=mixUnit(x.id);if(!mu)return '';const i=unitInfo(mu),key=sayKey(x.id),ok=key&&AUDIO.index[key];
@@ -10734,6 +10868,7 @@ function monthReview(){
 }
 Object.assign(ACT,{
   gomon(){store.rec.sub='month';HB.monYM=ymOf(dayKey());save();go('rec');window.scrollTo(0,0);},
+  gobadge(){store.rec.sub='badge';save();go('rec');window.scrollTo(0,0);},
   monm(arg){HB.monYM=ymShift(HB.monYM||ymOf(dayKey()),Number(arg)||0);render();},
   mgoal(){const ym=ymOf(dayKey());store.mon.goal[ym]=monGoalSuggest(ym);save();render();toast('今月の目安を決めました。ホームに進み具合が出ます');},
   mgoaloff(){delete store.mon.goal[ymOf(dayKey())];save();render();toast('今月の目安を外しました');},
