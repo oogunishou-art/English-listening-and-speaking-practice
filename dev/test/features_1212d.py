@@ -3,11 +3,11 @@
 1 英和辞書を保存していないとき：ボードの単語をタップ → 意味の箱（アプリの単語の意味・「英和辞書を保存する」）。保存すると品詞・意味・発音記号、store.dict.saved
 2 保存したあとは、開き直しても辞書の通信なしで意味が出る。update.json に dict
 3 形の変化・短縮形・くだけた言い方・複合語：stopped → stop、went → go の意味も、dunno、fifty-five。辞書にない語はそう出る
-4 アプリの単語：例文・「この語が出てくる文」（cxDlg が開く）・この語ではじまる熟語
+4 アプリの単語：意味の箱の「アプリの単語」・熟語・例文・「全部の文を見る」（cxDlg が開く）（12/14c から箱の形が変わった）
 5 一覧の行：長押しで意味が出て、再生しない。ふつうのタップは、これまでどおり再生（意味は出ない）
 6 英語を隠しているとき（veilen）は出さない。設定でオフにすると出さない。設定に英和辞書の状態
 7 ドライブモードの英語をタップしても出る（ドライブモードの上に出る）
-8 更新：辞書を保存してある端末で辞書が新しくなったら、保存するものに数える（dictUpdNeed）
+8 更新：辞書が新しくなったら、保存するものに数える（dictUpdNeed）。12/14c から、まだ保存していない端末も数える（単語の意味を止めているときは数えない）
 10 音の変化の印がある文：単語をタップすると意味の箱に「この文の音の変化を見る」→ 開く。ボードを（語でないところを）押したときは、これまでどおり「この文の音の変化」
 9 360px ではみ出さない・ボタンの1文字の折り返しなし、ページのエラー"""
 import asyncio, sys, os, json, re
@@ -78,11 +78,11 @@ async def features(index):
                 f"3 形の変化など：{[(k, v[:40]) for k, v in res.items()][:4]}…")
             # ---------- 4 ----------
             await ev("wdShow('go')"); await asyncio.sleep(0.2)
-            r4 = await ev("({app:!!$('#wdDlg .wdapp'),idi:$$('#wdDlg .wdil li').length,ex:!!$('#wdDlg .wdx')})") if await ev("typeof $$==='function'") else await ev("({app:!!document.querySelector('#wdDlg .wdapp'),idi:document.querySelectorAll('#wdDlg .wdil li').length,ex:!!document.querySelector('#wdDlg .wdx')})")
+            r4 = await ev("({app:/アプリの単語/.test(($('#wdsM')||{}).textContent||''),idi:document.querySelectorAll('#wdsI .wdil li').length,ex:!!document.querySelector('#wdsE .wdx')})")
             await ev("wdShow('vacation')"); await asyncio.sleep(0.2)
-            await pg.click('#wdDlg [data-wact="cx"]'); await asyncio.sleep(0.4)
+            await pg.click('#wdDlg [data-wact="all"]'); await asyncio.sleep(0.4)
             cx = await ev("({cx:$('#cxDlg').open,wd:$('#wdDlg').open})"); await ev("$('#cxDlg').close()")
-            chk(r4['app'] and r4['idi'] >= 1 and cx['cx'] and not cx['wd'], f"4 アプリの単語・熟語 {r4}・「この語が出てくる文」 {cx}")
+            chk(r4['app'] and r4['idi'] >= 1 and r4['ex'] and cx['cx'] and not cx['wd'], f"4 アプリの単語・熟語・例文 {r4}・「全部の文を見る」 {cx}")
             # ---------- 5 ----------
             await ev("store.fold=Object.assign(store.fold||{},{'l:LT':1});go('listen');render();scrollTo(0,0)"); await asyncio.sleep(0.6)
             lp = await ev("""(()=>{const t=[...document.querySelectorAll('.plist li.row .txt .en')].find(x=>x.offsetParent&&/^[A-Za-z]/.test(x.textContent));if(!t)return null;t.scrollIntoView({block:'center'});
@@ -116,8 +116,8 @@ async def features(index):
             await ev("$('#wdDlg').close();try{closeDrive()}catch(e){$('#dvExit').click()}"); await asyncio.sleep(0.3)
             chk(r7['open'] and r7['w'] == 'bridge' and '橋' in r7['t'] and vis, f"7 ドライブモード：{r7['w']}・前に見える {vis}")
             # ---------- 8 ----------
-            r8 = await ev("""(async()=>{const a=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10,sha:'x'}),b=await dictUpdNeed(DICTF);const sv=store.dict.saved;store.dict.saved='';const c=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10});store.dict.saved=sv;return {a:!!a,b:!!b,c:!!c};})()""")
-            chk(r8['a'] and not r8['b'] and not r8['c'], f"8 新しい辞書だけ数える・保存していない端末では数えない：{r8}")
+            r8 = await ev("""(async()=>{const a=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10,sha:'x'}),b=await dictUpdNeed(DICTF);const sv=store.dict.saved;store.dict.saved='';const c=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10});store.settings.wdtap=false;const d=await dictUpdNeed({file:'dict-ej-00000000.txt',size:10});store.settings.wdtap=true;store.dict.saved=sv;return {a:!!a,b:!!b,c:!!c,d:!!d};})()""")
+            chk(r8['a'] and not r8['b'] and r8['c'] and not r8['d'], f"8 新しい辞書だけ数える・保存していない端末でも数える・意味を止めていれば数えない：{r8}")
             # ---------- 10 ----------
             await ev("store.settings.rcmark='on';store.ls=store.ls||{};store.ls.sub='phrase';go('listen');render();scrollTo(0,0)"); await asyncio.sleep(0.5)
             await ev("setHTML('ltEn',esc('Pick it up, please.'))"); await asyncio.sleep(0.2)

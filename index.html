@@ -351,6 +351,45 @@ dialog.wddlg .sheet{padding:14px 16px 18px}
 .wddl p{margin:0 0 8px;line-height:1.6}
 .wdsrc{margin:14px 0 0;font-size:11px;line-height:1.5;color:var(--sub)}
 body.driving dialog.wddlg .wdw{font-size:36px}body.driving dialog.wddlg .wdg li{font-size:18px}
+/* 12/14c：意味の箱（全部を1枚で）・あとで聞く */
+.wdback{display:block;justify-self:start;padding:2px 0;font:700 14px var(--font-ja)}
+.wdback span{font-family:var(--font-en)}
+.wdlt{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;width:100%;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:700 15px/1.4 var(--font-ja);text-align:left}
+.wdlt>span{font-size:20px;line-height:1;color:var(--led)}
+.wdlt small{flex-basis:100%;font:500 12px/1.4 var(--font-en);color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wdlt.on{border-color:var(--led);box-shadow:0 0 0 1px var(--led)}
+.wdchunk{display:grid;gap:2px;width:100%;margin:0;padding:10px 14px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);text-align:left}
+.wdchunk small{font:700 11px var(--font-ja);color:var(--sub)}.wdchunk b{font:700 18px/1.3 var(--font-en);color:var(--sky)}.wdchunk span{font-size:13px;line-height:1.5;color:var(--sub)}
+.wdnav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin:0 -16px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.wdnav button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:700 13px/1.2 var(--font-ja);white-space:nowrap}
+.wdsec{margin:0;padding-top:2px;scroll-margin-top:56px}
+.wdh{margin:0 0 4px;font:700 13px/1.4 var(--font-ja);color:var(--sub)}.wdh small{font-weight:500}
+.wdsub{margin:12px 0 2px}
+.wdchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wdchip{padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--sky);font:600 15px/1.3 var(--font-en)}
+.wdx .wdxl{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--sub);font-size:16px;line-height:1;padding:0;margin-left:auto}
+.wdx .wdxl.on{color:var(--led);border-color:var(--led)}
+.wdx b{color:var(--sky)}
+.wdmk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.wdmk button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:700 14px/1.3 var(--font-ja);text-align:left}
+.wdmk button span{min-width:0}.wdmk button b{flex:none;font:700 17px var(--font-cond);color:var(--sky)}
+.wdall{margin-top:8px}
+.wdok{color:var(--ok,#1E8E5A);font-weight:700}
+body.driving dialog.wddlg .wdchunk b{font-size:22px}body.driving dialog.wddlg .wdlt{font-size:18px;padding:14px 16px}body.driving dialog.wddlg .wdil b,body.driving dialog.wddlg .wdchip{font-size:18px}
+.dv-ctrl{flex-wrap:wrap;row-gap:10px}
+.dv-lt{order:-1;flex:0 0 100%;display:flex !important;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:28px !important;border:2px solid #444 !important;background:#141414;color:#fff;font:700 18px var(--font-ja)}
+.dv-lt .ic{font-size:24px;line-height:1;color:var(--led)}
+.dv-lt .n{min-width:28px;padding:2px 8px;border-radius:999px;background:#2a2a2a;font:700 14px var(--font-cond);color:#ddd}
+.dv-lt.on{border-color:var(--led) !important;background:#2a2410}
+.ltbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ltbtns .primary{display:flex;align-items:center;justify-content:center;gap:6px}
+.ltbtns button{white-space:nowrap;padding-left:8px;padding-right:8px}
+.ltlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ltlist li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:var(--surface)}
+.ltlist li.cur{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky)}
+.ltlist li div{min-width:0;flex:1;display:grid;gap:3px}.ltlist p{margin:0;line-height:1.5}.ltlist .ja{font-size:13px;color:var(--sub)}.ltlist small{font-size:11px;color:var(--sub)}
+.ltdel{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--sub);font-size:15px;padding:0}
+.ltset{display:grid;gap:4px;margin-top:4px}
 .plist .txt,.line,.mealt,#wsList .wsrow{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .memenu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);margin:12px 0 0}
 .memenu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:50px;-webkit-tap-highlight-color:transparent}
@@ -926,6 +965,7 @@ button{text-wrap:balance}   /* 2行になるときは、だいたい同じ長さ
   #drive .dv-pc{grid-area:pc;text-align:right;font-size:14px;min-height:0;align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #drive .dv-bar{grid-area:bar;margin:6px 0 0}
   #drive .dv-ctrl{grid-area:ctrl;flex-direction:column;justify-content:center;gap:10px;padding:0}
+  #drive .dv-ctrl{flex-wrap:nowrap}#drive .dv-lt{flex:none;width:auto;height:44px;padding:0 14px;font-size:14px}#drive .dv-lt .tx{display:none}
   #drive #dvPlay{width:96px;height:96px}
   #drive #dvPrev,#drive #dvNext{width:66px;height:66px}
   #drive .dv-ctrl svg{width:30px;height:30px}
@@ -1353,6 +1393,11 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
       <p>オンにすると、意味・訳・案内などの日本語の声をとばして、英語だけを続けて流します。どの画面でも、次の区切りから反映されます。</p>
       <label class="switch"><input type="checkbox" id="setWdTap">単語を押して、意味・品詞・発音記号を出す</label>
       <p>再生のボード・ドライブモード・例文などの英語は、単語をタップ。一覧の行や会話の台本（押すと再生するところ）は、単語を長押しします。意味は英和辞書（一度だけ保存）から出します。</p>
+      <p><b>あとで聞く</b></p>
+      <label class="switch"><input type="checkbox" id="setLtAuto">ドライブモードで英語の語を押したら、その文を「あとで聞く」に入れる</label>
+      <label class="switch"><input type="checkbox" id="setLtEar">イヤホンの「前へ」で、いまの文を「あとで聞く」に入れる（「もう一度」はそのまま）</label>
+      <p>ドライブモードの「☆ あとで聞く」でも入れられます（もう一度押すと外します）。「覚えた」を押すと、自動でリストから外れます。</p>
+      <button type="button" class="ghost" data-act="ltopen">「あとで聞く」の一覧</button>
       <label class="switch"><input type="checkbox" id="setLock">ロック画面に、今流れている英文と意味を出す</label>
       <label class="switch"><input type="checkbox" id="setKindSpeed">英語の速さを、種類ごとに変える</label>
       <p>オンにすると、各画面の「英語の速さ」は、その種類（単語・会話・文法・耳トレなど）だけに効きます。マイリストやオールシャッフル、通勤コースでは、それぞれの種類の速さで流れます。</p>
@@ -1406,6 +1451,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
   <p class="dv-nx" id="dvNx"></p><div class="dv-phase" id="dvPhase"></div><div class="dv-bar" aria-hidden="true"><i id="dvBar"></i></div>
   <div class="dv-pc" id="dvPc"></div><button type="button" class="dv-slp" id="dvSlp" hidden aria-label="おやすみタイマー"></button>
   <div class="dv-ctrl">
+    <button type="button" id="dvLater" class="dv-lt" aria-pressed="false"><span class="ic" aria-hidden="true">☆</span><span class="tx">あとで聞く</span></button>
     <button type="button" id="dvPrev" aria-label="前へ"></button>
     <button type="button" id="dvPlay" aria-label="再生"></button>
     <button type="button" id="dvNext" aria-label="次へ"></button>
@@ -1414,6 +1460,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 <dialog id="srchDlg" class="sheetdlg" aria-label="ぜんぶから探す"><div class="sheet" id="srchBody"></div></dialog>
 <dialog id="cxDlg" class="sheetdlg" aria-label="この語が出てくる文"><div class="sheet" id="cxBody"></div></dialog>
 <dialog id="wdDlg" class="sheetdlg wddlg" aria-label="単語の意味"><div class="sheet" id="wdBody"></div></dialog>
+<dialog id="ltDlg" class="sheetdlg" aria-label="あとで聞く"><div class="sheet" id="ltBody"></div></dialog>
 <dialog id="qcDlg" class="sheetdlg" aria-label="抜き打ち確認"><div class="sheet" id="qcBody"></div></dialog>
 <dialog id="dxDlg" class="sheetdlg" aria-label="5分診断"><div class="sheet" id="dxBody"></div></dialog>
 <dialog id="netDlg" class="netdlg" aria-label="通信の確認"><div class="sheet" id="netBody"></div></dialog>
@@ -1427,7 +1474,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-14b';
+const APPV='2026-12-14c';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -1808,6 +1855,7 @@ function btnBackOne(){
 }
 function btnLearn(dir){
   const pr=PL.prog;
+  if(dir>0&&pr===LATER&&store.settings.btnLearn){const u=LATER.units[LATER.unitIdx];if(u&&!u.id&&u.lid)ltGrad(u.lid);}
   if(pr===HVP&&hvThink()){hvAnswer(dir<0?1:2);return;}
   if(dir>0&&wsAfterEnd()){wsNextSet();return;}
   if(!store.settings.btnLearn||!pr||pr.name==='one'){if(dir>0)jumpPL(1);else prevSmart();return;}
@@ -2720,7 +2768,7 @@ if('mediaSession' in navigator){
   h('pause',()=>{if(PL.soft)resumePL();else if(PL.playing)pauseUser();});
   h('stop',()=>pausePL());
   h('nexttrack',()=>btnLearn(1));
-  h('previoustrack',()=>btnLearn(-1));
+  h('previoustrack',()=>{try{ltEar();}catch(e){}btnLearn(-1);});   // 12/14c：いまの文を「あとで聞く」にも入れる（設定で止められる）
   h('seekto',d=>{if(!d||typeof d.seekTime!=='number'||!PL.S||PL.ri<0||PL.cont)return;PL.det=null;sxGo(PL.base+Math.max(0,Math.min(d.seekTime,PL.dur-0.05)));});
 }
 
@@ -4656,7 +4704,9 @@ function okCount(k){return ((store.srsLog[k||dayKey()]||{}).okb)||0;}
 function noteOk(id,prev,first){
   const k=dayKey(),L=store.srsLog[k]||(store.srsLog[k]={new:0,rev:0,ok:0,again:0});L.okb=(L.okb||0)+1;
   store.okLog.unshift({id,t:Date.now(),d:k,prev,first,known:(!prev||(prev.b||0)<4)&&srsBox(id)>=4});
-  if(store.okLog.length>40)store.okLog.length=40;save();goalCheck(k);HB.tb='';updTodayBar();
+  if(store.okLog.length>40)store.okLog.length=40;
+  try{const g=ltGrad(id);if(g)store.okLog[0].lt=g;}catch(e){}   // 12/14c：「あとで聞く」から卒業
+  save();goalCheck(k);HB.tb='';updTodayBar();
   if(document.visibilityState==='visible'&&!DV.on)undoBar(store.okLog[0]);
 }
 let undoT=0;
@@ -4671,6 +4721,7 @@ function undoOk(t){
   if(e.prev)store.srs[e.id]=e.prev;else delete store.srs[e.id];
   const L=store.srsLog[e.d];if(L){L.okb=Math.max(0,(L.okb||0)-1);const kk=e.first?'new':'ok';L[kk]=Math.max(0,(L[kk]||0)-1);if(e.known)L.known=Math.max(0,(L.known||0)-1);}
   store.okLog.splice(i,1);
+  if(e.lt&&!ltHas(e.lt.id)){store.later.items.unshift(e.lt);ltChanged();}   // 卒業も取り消す
   const H=store.habit;if(H.goalDays[e.d]&&!goalMet(e.d))delete H.goalDays[e.d];
   HB.tb='';save();updTodayBar();toast('「覚えた」を取り消しました');if(tab==='rec')render();
 }
@@ -5279,6 +5330,8 @@ const ACT={
   bkhome(){backupExport();},
   cxopen(arg,t){const P=progOf(t);const p=P&&P.units[P.unitIdx];if(p)cxOpen(p);},
   qcopen(){qcOpen();},
+  ltopen(){ltOpen();},
+  ltplay(){ltPlay();},
   qclater(){store.qc.last=shiftDay(dayKey(),-23);save();render();toast('1週間後に、またおすすめします');},
   dxopen(){dxOpen();},
   numset(arg,t){store.num[t.dataset.key]=Number(arg);save();markSeg(t);if(PL.prog===NUMP){if(PL.playing)prefetch();else NUMP.stale=true;}},
@@ -5433,7 +5486,7 @@ function syncDataSet(){
   const l=$('#bkLast');if(l)l.textContent=store.bk.last?store.bk.last.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'):'まだありません';updDL();
 }
 $('#dlNow').addEventListener('click',()=>netSaveAsk());
-function syncLearnSet(){const w=$('#setWdTap');if(w)w.checked=store.settings.wdtap!==false;const a=$('#setBtnLearn'),b=$('#setAutoSpeed'),c=$('#setVoice');if(a)a.checked=!!store.settings.btnLearn;if(b)b.checked=!!store.settings.autoSpeed;if(c)c.value=store.settings.voice||'ryan';const d=$('#setCueLang');if(d)d.value=store.settings.cueLang==='ja'?'ja':'en';const sp=$('#setSoftPause');if(sp)sp.value=store.settings.softPause==null?'15':String(store.settings.softPause);const S2=store.settings;$('#setFs').value=S2.fs||'m';$('#setTheme').value=S2.theme||'auto';$('#setEnOnly').checked=!!S2.enOnly;$('#setLock').checked=S2.lockText!==false;$('#setKindSpeed').checked=!!S2.kindSpeed;const g=$('#setBtnGrace');if(g)g.value=String(store.settings.btnGrace==null?5:store.settings.btnGrace);}
+function syncLearnSet(){const w=$('#setWdTap');if(w)w.checked=store.settings.wdtap!==false;{const a1=$('#setLtAuto'),a2=$('#setLtEar');if(a1)a1.checked=store.later.auto!==false;if(a2)a2.checked=store.later.ear!==false;}const a=$('#setBtnLearn'),b=$('#setAutoSpeed'),c=$('#setVoice');if(a)a.checked=!!store.settings.btnLearn;if(b)b.checked=!!store.settings.autoSpeed;if(c)c.value=store.settings.voice||'ryan';const d=$('#setCueLang');if(d)d.value=store.settings.cueLang==='ja'?'ja':'en';const sp=$('#setSoftPause');if(sp)sp.value=store.settings.softPause==null?'15':String(store.settings.softPause);const S2=store.settings;$('#setFs').value=S2.fs||'m';$('#setTheme').value=S2.theme||'auto';$('#setEnOnly').checked=!!S2.enOnly;$('#setLock').checked=S2.lockText!==false;$('#setKindSpeed').checked=!!S2.kindSpeed;const g=$('#setBtnGrace');if(g)g.value=String(store.settings.btnGrace==null?5:store.settings.btnGrace);}
 dlg.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='setBtnLearn')store.settings.btnLearn=e.target.checked;
@@ -5442,6 +5495,7 @@ dlg.addEventListener('change',e=>{
   else if(id==='setCueLang')store.settings.cueLang=e.target.value;
   else if(id==='setSoftPause'){store.settings.softPause=e.target.value;save();return;}
   else if(id==='setWdTap'){store.settings.wdtap=e.target.checked;save();return;}
+  else if(id==='setLtAuto'||id==='setLtEar'){store.later[id==='setLtAuto'?'auto':'ear']=e.target.checked;save();return;}
   else if(id==='setNetAsk'){store.net.ask=e.target.value==='auto'?'auto':'ask';save();return;}
   else if(id==='setUpdCheck'){store.net.upd=e.target.value==='manual'?'manual':'ask';save();return;}
   else if(id==='setBkRemind'){store.bk.remind=e.target.checked;save();return;}
@@ -5515,6 +5569,7 @@ function fitText(el,max,min){
 }
 function dvUpdate(){
   if(!DV.on)return;
+  try{dvLtBtn();}catch(e){}
   const before=DV.sig;
   const P=driveProg();let info=null;
   if(PL.prog===P&&PL.segs.length){
@@ -6385,6 +6440,8 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-14c',d:'12月14日',t:'「あとで聞く」をつくりました',s:'聞いていて気になった文を、ためておいて、あとでまとめて聞けます。ドライブモードの「☆ あとで聞く」を押すと、いま流れている文が入ります（もう一度押すと外します）。ドライブモードで英語の語を押したとき、イヤホンの「前へ」（「もう一度」はそのまま）、同じ語を3回調べたときにも入ります。入れると短い音で知らせます。ホームの「今日やること」から、あとで聞くだけをまとめて流せます。「覚えた」を押した文は、自動でリストから外れます。一覧の「Gemini 用にコピー」で、文をまとめてコピーできます。',w:'ドライブモード・ホーム ＞ 今日やること',go:'act:ltopen'},
+{v:'2026-12-14c',d:'12月14日',t:'単語の意味を、1枚で全部',s:'英語の単語を押したときの意味の箱を作り直しました。意味（全部）・熟語と言い回し・似た語と反対の語・例文・この語が出てくる教材を、1枚で全部見られます。上の札を押すと、その段へ飛びます。「staff meeting」のような2語以上のかたまりも引けます。箱の中で別の語を引いたら、「←」で前の語に戻れます。ふだんの画面では、箱を開いているあいだ再生を止め、閉じると続きから流れます。教材の種類を押すと、その文から流します。英和辞書は、アプリの「更新する」のときにいっしょに保存されるようになりました（約6MB・通信は約2.7MB）。まだの端末では、ホームで1日1回たずねます。',w:'英語の単語を押す',go:'tab:home'},
 {v:'2026-12-14a',d:'12月14日',t:'バッジを約10倍に増やしました',s:'バッジを32個から約300個に増やしました。再生回数・累計時間・連続日数などの節目を細かく、そしてずっと先（再生10万回・1000時間・連続1000日など）まで足しました。新しい種類も足しています。1日・1週間・1か月でいちばん長く聞いた時間、聞いたもの（種類の数）、毎日聞いた週・月、目標を達成した日、英語の筋力、「覚えた」「わかった」「もう一度」を押した回数、セット練習、座学、教材ごとのコンプリート（10%〜全部）などです。ドライブモードで聞いた時間、朝（4時〜8時）・夜（20時から）の英語、単語を調べた回数は、この版から数えます。バッジはブロンズ・シルバー・ゴールド・プラチナ・ダイヤの5段階で、上ほど遠い目標です。バッジの画面では、もうすぐもらえるバッジと、種類ごとの次の目標まであとどれだけかが見られます。これまでの記録で届いているバッジは、更新したときにまとめてもらえます。',w:'記録 ＞ バッジ',go:'act:gobadge'},
 {v:'2026-12-12d',d:'12月12日',t:'単語を押すと、意味・品詞・発音記号',s:'英語の単語を押すと、品詞（名詞・動詞など）と意味、発音記号、その語の音声が出るようになりました。再生のボード・ドライブモード・例文などはタップ、一覧の行や会話の台本（押すと再生するところ）は長押しです。went → go、stopped → stop のような形の変化や、it’s などの短縮形も、もとの語で引きます。アプリの単語・熟語の教材にある語なら、例文と「この語が出てくる文」も出ます。意味は英和辞書（約4万語）から出し、辞書ははじめて使うときに一度だけ保存します（あとは通信なし）。設定の「単語を押して、意味・品詞・発音記号を出す」で止められます。',w:'すべての画面',go:'tab:home'},
 {v:'2026-12-12c',d:'12月12日',t:'自分専用の教材も、更新のときにいっしょに保存',s:'自分専用を開いている端末では、新しい版に更新するときに、自分専用の新しい教材（暗号化したファイル）もいっしょに端末に保存するようになりました。更新の確認に「＋自分専用の教材 約○MB」と出ます。これまでは自分専用の画面を開いたときに読み込んでいましたが、これからは使うときには通信しません。',w:'自分専用',go:'tab:me'},
@@ -8856,7 +8913,7 @@ $('#cxDlg').addEventListener('click',e=>{
   else if(a==='say')playOne({key:t.dataset.arg,lang:'en'},{btn:t});
   else if(a==='go'){
     if(PL.prog===CX&&CX.pid===d.dataset.pid&&CX.units.length){if(PL.playing)pauseUser();else resumePL();cxMark();return;}
-    const p=mixUnitP(d.dataset.pid);if(!p)return;const r=cxFind(p);if(!r.length)return;
+    const p=mixUnitP(d.dataset.pid)||(WD.synth&&WD.synth[d.dataset.pid]);if(!p)return;const r=cxFind(p);if(!r.length)return;
     CX.word=p.en;CX.pid=p.id;CX.units=r.map(s=>Object.assign({kind:'cx'},s));CX.unitIdx=0;startProg(CX);cxMark();
   }
 });
@@ -10327,15 +10384,15 @@ Object.assign(ACT,{
    辞書：EJDict-hand（https://github.com/kujirahand/EJDict 、パブリックドメイン）を dev/tools/dictgen.py で1行1語にしたファイル DICTF
    （見出し語<TAB>発音記号<TAB>品詞ごとの意味<TAB>もとの書き方）。一度だけ保存（音声と同じ Cache Storage）、あとは通信なし。
    英語を隠しているとき（考える間のぼかし・台本の「英語をかくす」）は出さない。設定「単語をタップして意味を出す」で止められる */
-const DICTF={"file":"dict-ej-e45d8e91.txt","size":3967461,"sha":"e45d8e91aff08076a5c39b10a0d207e1be1c1459e51e31e2359f54454b90725b"};   // 英和辞書のファイル：{file,size,sha}（dev/tools/dictgen.py が作る）
+const DICTF={"file": "dict-ej-7443fb01.txt", "size": 6478999, "sha": "7443fb01ddd768243431a4c451e6d1da17226e47772de5f15db1120f5e5623ac"};   // 英和辞書のファイル：{file,size,sha}（dev/tools/dictgen.py が作る）
 store.dict=Object.assign({saved:''},store.dict||{});
-const WD={map:null,loading:null,got:0,cur:'',dl:false};
+const WD={map:null,loading:null,got:0,cur:'',dl:false,hist:[],R:null,resume:false,ctx:null};
 const WDPOS={n:'名詞',v:'動詞',a:'形容詞',d:'副詞',p:'前置詞',c:'接続詞',r:'代名詞',i:'間投詞',x:'助動詞',t:'冠詞',k:'短縮形',f:'接頭辞',s:'接尾辞',q:'固有名詞',o:'そのほか'};
 const WDTAG={'自':'自動詞','他':'他動詞','C':'数えられる','U':'数えられない','米':'アメリカ','英':'イギリス','話':'話し言葉','俗':'俗語','文':'書き言葉','古':'古い言い方','まれ':'まれ'};
 const WDSL={gimme:'give me',lemme:'let me',dunno:"don't know",wanna:'want to',gotta:'got to',kinda:'kind of',sorta:'sort of',outta:'out of',gotcha:'got you',whatcha:'what are you',didja:'did you',couldja:'could you',dontcha:"don't you",ya:'you',yeah:'yes',yep:'yes',nope:'no',cause:'because',cuz:'because',ain:"am not"};   // 会話のくだけた言い方
 const WDC={"'s":'is / has（「〜の」のときも）',"'re":'are',"'ve":'have',"'ll":'will',"'d":'would / had',"'m":'am',"n't":'not'};
 const wdOn=()=>store.settings.wdtap!==false;
-const wdMB=()=>`約${mbOf(DICTF.size)}MB（通信は約${Math.max(1,Math.round(DICTF.size*0.4/1e6*10)/10)}MB）`;
+const wdMB=()=>`約${mbOf(DICTF.size)}MB（通信は約${Math.max(1,Math.round(DICTF.size*0.42/1e6*10)/10)}MB）`;
 async function wdCache(){return A.cache||('caches' in window?await caches.open('geneng-v1-'+AUDIO.build):null);}
 async function wdCached(){try{const c=await wdCache();return !!(c&&await packCached(DICTF,c));}catch(e){return false;}}
 /* 辞書を読む（force：保存していなければ通信して保存する。しないときは、保存してあるときだけ読む） */
@@ -10355,7 +10412,8 @@ async function wdLoad(force){
 }
 function wdEntry(k){
   const l=WD.map&&WD.map.get(k);if(!l)return null;const f=l.split('\t');
-  return {k,ipa:f[1]||'',hw:f[3]||k,g:(f[2]||'').split('\x1e').filter(Boolean).map(x=>({p:x[0],s:x.slice(1).split('\x1f')}))};
+  return {k,ipa:f[1]||'',hw:f[3]||k,g:(f[2]||'').split('\x1e').filter(Boolean).map(x=>({p:x[0],s:x.slice(1).split('\x1f')})),
+    syn:(f[4]||'').split(',').filter(Boolean),ant:(f[5]||'').split(',').filter(Boolean)};
 }
 /* 語の形（went・stopped・it's など）から、辞書の見出し語をさがす。has：見出し語があるか */
 function wdStem(w,has){
@@ -10381,45 +10439,116 @@ const wdNorm=t=>String(t||'').replace(/[’‘ʼ]/g,"'").replace(/^[^A-Za-z]+/,'
 /* アプリの単語・熟語 */
 let WDAPP=null;
 function wdAppIdx(){
-  if(WDAPP)return WDAPP;const W=new Map(),I=new Map();
-  for(const p of DS.word.phrases){const k=p.en.toLowerCase();if(!W.has(k))W.set(k,[]);W.get(k).push(p);}
-  for(const p of DS.idiom.phrases){const k=p.en.toLowerCase().split(/\s+/)[0];if(!I.has(k))I.set(k,[]);if(!I.get(k).some(x=>x.en===p.en))I.get(k).push(p);}
-  return WDAPP={W,I};
+  if(WDAPP)return WDAPP;const W=new Map(),I=new Map(),T=new Map(),E=new Map(),push=(m,k,v)=>{let a=m.get(k);if(!a)m.set(k,a=[]);a.push(v);};
+  for(const p of DS.word.phrases){push(W,p.en.toLowerCase(),p);}
+  for(const p of DS.idiom.phrases){const lo=p.en.toLowerCase();if(!E.has(lo))E.set(lo,p);const k=lo.split(/\s+/)[0];if(!(I.get(k)||[]).some(x=>x.en===p.en))push(I,k,p);
+    for(const t of new Set(cxTok(p.en)))if(!CXPH.has(t))push(T,t,p);}
+  return WDAPP={W,I,T,E};
+}
+/* 12/14c：空白のある見出し（熟語・かたまり）を、ふくむ語から引く */
+function wdMW(){
+  if(WD.mw||!WD.map)return WD.mw||null;const m=new Map();
+  for(const k of WD.map.keys()){if(k.indexOf(' ')<0)continue;for(const t of new Set(k.split(' '))){let a=m.get(t);if(!a)m.set(t,a=[]);a.push(k);}}
+  return WD.mw=m;
 }
 const wdIpa=ipa=>ipa?`<span class="ipa">${('/'+ipa+'/').split(' ').map(w=>'<span class="iw">'+esc(w).replace(/(.)́(ːr|ər|ː|[iuʊ])?/g,(m,a,b)=>'<b class="a1">'+a+'</b>'+(b?'<b>'+b+'</b>':'')).replace(/(.)̀/g,'<span class="a2">$1</span>')+'</span>').join(' ')}</span>`:'';
 const wdSense=s=>esc(s).replace(/〔([^〕]+)〕/g,(m,x)=>`<span class="wdt">${esc(WDTAG[x]||x)}</span>`);
-const wdGroups=(e,max)=>e.g.map(g=>`<div class="wdg"><span class="wdp">${WDPOS[g.p]||''}</span><ol>${g.s.slice(0,max||9).map(s=>`<li>${wdSense(s)}</li>`).join('')}</ol></div>`).join('');
+const wdGroups=(e,max)=>e.g.map(g=>`<div class="wdg"><span class="wdp">${WDPOS[g.p]||''}</span><ol>${g.s.slice(0,max||99).map(s=>`<li>${wdSense(s)}</li>`).join('')}</ol></div>`).join('');
 const WDSPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+/* 12/14c：押した語のまわりの「かたまり」（staff meeting・put up with など）。辞書・アプリの単語・熟語にあるもの（長いものから） */
+function wdChunk(ctx,lw){
+  if(!ctx||!ctx.text)return null;
+  const toks=[],re=/[A-Za-z]+(?:['’][A-Za-z]+)*(?:-[A-Za-z]+)*/g;let m;
+  while((m=re.exec(ctx.text)))toks.push({w:m[0].toLowerCase().replace(/’/g,"'"),s:m.index,e:m.index+m[0].length});
+  let i=ctx.pos>=0?toks.findIndex(t=>ctx.pos>=t.s&&ctx.pos<=t.e):-1;if(i<0)i=toks.findIndex(t=>t.w===lw);if(i<0)return null;
+  const X=wdAppIdx(),has=k=>(WD.map&&WD.map.has(k))||X.W.has(k)||X.E.has(k),has1=k=>(WD.map?WD.map.has(k):X.W.has(k));
+  for(let n=4;n>=2;n--)for(let a=Math.max(0,i-n+1);a<=i&&a+n<=toks.length;a++){
+    const ws=toks.slice(a,a+n).map(t=>t.w),k=ws.join(' ');if(has(k))return k;
+    const st=wdStem(ws[n-1],has1);if(st&&st.k!==ws[n-1]){const k2=ws.slice(0,-1).concat(st.k).join(' ');if(has(k2))return k2;}   // staff meetings → staff meeting
+  }
+  return null;
+}
+function wdShort(k){
+  const e=wdEntry(k);if(e&&e.g[0])return e.g[0].s[0].replace(/〔[^〕]*〕/g,'');
+  const X=wdAppIdx(),p=(X.W.get(k)||[])[0]||X.E.get(k);return p?p.ja:'';
+}
+/* 「この語が出てくる文」を集めるときの語（アプリの単語があればそれ、なければその場で作る） */
+function wdSentP(k,W){
+  if(W&&W[0])return W[0];const id='wd:'+k;WD.synth=WD.synth||{};
+  return WD.synth[id]||(WD.synth[id]={id,en:k,lv:3,pos:''});
+}
+/* 教材の種類ごとに分ける（自分専用は、開いている端末だけ） */
+function wdMats(p,k){
+  const G=new Map(),push=(g,s)=>{let a=G.get(g);if(!a)G.set(g,a=[]);a.push(s);};
+  for(const s of cxFind(p))push(s.src.split('｜')[0],s);
+  try{if(typeof ME!=='undefined'&&ME.state==='ready'){const fs=cxForms(k.split(' ')[0],'');
+    for(const u of ME.units){if(u.ls||!u.en||!AUDIO.index[voiceKeyFor(u.id)])continue;const t=cxTok(u.en);
+      if(k.includes(' ')?(' '+t.join(' ')+' ').includes(' '+k+' '):t.some(w=>fs.has(w)))push('自分専用',{k:u.id,en:u.en,ja:u.ja,src:'自分専用',lv:u.lv||3});}}}catch(e){}
+  return G;
+}
+const wdLtBtn=it=>{if(!it)return '';const on=ltHas(it.id);
+  return `<button type="button" class="wdlt${on?' on':''}" data-wact="lt" aria-pressed="${on}"><span aria-hidden="true">${on?'★':'☆'}</span>${on?'「あとで聞く」に入っています':'あとで聞く'}<small>${esc(it.en.length>36?it.en.slice(0,34)+'…':it.en)}</small></button>`;};
 function wdRender(word){
-  const b=$('#wdBody');if(!b)return;
-  const lw=word.toLowerCase(),X=wdAppIdx(),has=k=>WD.map?WD.map.has(k):X.W.has(k)||X.I.has(k);
+  const b=$('#wdBody');if(!b)return;if(WD.noteW!==word){WD.note='';WD.noteW=word;}
+  const lw=word.toLowerCase(),X=wdAppIdx(),has=k=>WD.map?WD.map.has(k):X.W.has(k)||X.I.has(k)||X.E.has(k);
   const st=wdStem(lw==='i'?'i':lw,has)||{k:lw},e=WD.map?wdEntry(st.k):null;
   // went・children など、辞書に「go の過去」とある語は、もとの語の意味も出す
   let base=null;if(e){const s0=(e.g[0]&&e.g[0].s[0])||'',bm=/^(?:〔[^〕]*〕)*([A-Za-z]+)\s*の(過去|複数|三人称|比較|最上|現在分詞|過去分詞)/.exec(s0);
     if(bm&&bm[1].toLowerCase()!==st.k){const be=wdEntry(bm[1].toLowerCase());if(be)base=be;}}
   const key=k=>{const ws=X.W.get(k);return ws&&ws[0]&&AUDIO.index[voiceKeyFor(ws[0].id)]?voiceKeyFor(ws[0].id):'';};
-  const k0=(base&&base.k)||st.k,W=X.W.get(st.k)||X.W.get(k0)||[],I=X.I.get(st.k)||X.I.get(k0)||[],sk=key(lw)||key(st.k)||'';
-  const same=e&&e.k===(lw==='i'?'i':lw);   // 形がちがう語（stopped → stop など）は、発音記号を見出し語の横に出す
-  let h=`<div class="wdhead"><div><b class="wdw" lang="en">${esc(word)}</b>${same&&e.ipa?wdIpa(e.ipa):e&&!same?`<span class="wdto"><span lang="en">→ ${esc(e.hw)}</span>${e.ipa?wdIpa(e.ipa):''}</span>`:''}</div>
+  const k0=(base&&base.k)||st.k,W=X.W.get(st.k)||X.W.get(k0)||[],sk=key(lw)||key(st.k)||'';
+  const same=e&&e.k===(lw==='i'?'i':lw);
+  const R=WD.R={k:k0,ex:[],mk:[]};
+  const sec=(id,t,body)=>`<section class="wdsec" id="${id}"><h3 class="wdh">${t}</h3>${body}</section>`;
+  // 見出し
+  let h=WD.hist.length?`<button type="button" class="link wdback" data-wact="back">← <span lang="en">${esc(WD.hist[WD.hist.length-1])}</span></button>`:'';
+  h+=`<div class="wdhead"><div><b class="wdw" lang="en">${esc(word)}</b>${same&&e.ipa?wdIpa(e.ipa):e&&!same?`<span class="wdto"><span lang="en">→ ${esc(e.hw)}</span>${e.ipa?wdIpa(e.ipa):''}</span>`:''}</div>
     <button type="button" class="wdsay" data-wact="say" data-key="${esc(sk)}" data-w="${esc(sk?st.k:word)}" aria-label="発音を聞く">${WDSPK}</button><button type="button" class="link" data-wact="close">閉じる</button></div>`;
-  if(st.note)h+=`<p class="wdnote">${esc(st.note)}</p>`;
-  const parts=!e&&WD.map&&lw.includes('-')?lw.split('-').filter(Boolean).slice(0,3).map(x=>{const r=wdStem(x,has);return r&&wdEntry(r.k);}).filter(Boolean):[];
-  if(e)h+=wdGroups(e);
-  else if(parts.length)h+=`<p class="wdnote">${esc(lw)} ＝ ${parts.map(x=>esc(x.hw)).join(' ＋ ')}</p>`+parts.map(x=>`<section class="wdbase"><p class="label"><button type="button" class="link" data-wact="look" data-w="${esc(x.hw)}" lang="en">${esc(x.hw)}</button></p>${wdGroups(x,2)}</section>`).join('');
-  else if(WD.map)h+=`<p class="wdnote">この語は、英和辞書にありませんでした（人や場所の名前など）。</p>`;
-  if(base)h+=`<section class="wdbase"><p class="label"><button type="button" class="link" data-wact="look" data-w="${esc(base.hw)}" lang="en">${esc(base.hw)}</button> の意味</p>${wdGroups(base,2)}</section>`;
-  if(W.length||I.length){
-    h+=`<section class="wdapp">`;
-    if(W.length)h+=`<p class="label">アプリの単語</p>`+W.slice(0,3).map(p=>{const xk=voiceKeyFor(p.id+'x');return `<div class="wdai"><p><span class="wdp">${esc(p.pos||'単語')}</span>${esc(p.ja)}${p.lv?` <small class="wdlv">${esc(LVNAME[p.lv]||'')}</small>`:''}</p>
-      ${p.xe?`<div class="wdx">${AUDIO.index[xk]?`<button type="button" class="wdxs" data-wact="say" data-key="${esc(xk)}" data-w="${esc(p.xe)}" aria-label="例文を聞く">${ICON.play(14)}</button>`:''}<p><span lang="en">${esc(p.xe)}</span><small>${esc(p.xj||'')}</small></p></div>`:''}
-      <button type="button" class="ghost inline" data-wact="cx" data-arg="${esc(p.id)}">この語が出てくる文</button></div>`;}).join('');
-    if(I.length)h+=`<p class="label">この語ではじまる熟語</p><ul class="wdil">${I.slice(0,5).map(p=>`<li><button type="button" data-wact="cx" data-arg="${esc(p.id)}"><b lang="en">${esc(p.en)}</b><span>${esc(p.ja)}</span></button></li>`).join('')}</ul>`;
-    h+=`</section>`;
+  h+=wdLtBtn(ltItemFor(word));
+  const ch=wdChunk(WD.ctx,lw);
+  if(ch&&ch!==lw)h+=`<button type="button" class="wdchunk" data-wact="look" data-w="${esc(ch)}"><small>かたまりで</small><b lang="en">${esc(ch)}</b><span>${esc(wdShort(ch))}</span></button>`;
+  // 熟語・言い回し（アプリの熟語＋辞書のかたまり）
+  const fs=cxForms(k0.split(' ')[0],''),seen=new Set([lw,st.k]),idi=[];
+  if(!k0.includes(' ')){
+    for(const f of fs)for(const p of X.T.get(f)||[]){const lo=p.en.toLowerCase();if(seen.has(lo))continue;seen.add(lo);idi.push({en:p.en,ja:p.ja,s:lo.startsWith(k0)?0:1});}
+    const M=wdMW();if(M)for(const f of fs)for(const kk of M.get(f)||[]){if(seen.has(kk))continue;seen.add(kk);idi.push({en:(wdEntry(kk)||{}).hw||kk,ja:wdShort(kk),s:kk.startsWith(k0+' ')?0:2});}
   }
-  if(!WD.map)h+=WD.dl?`<section class="wddl"><p>英和辞書を保存しています…</p><div class="loadbar"><i id="wdBar" style="width:${Math.round(WD.got/DICTF.size*100)}%"></i></div></section>`
-    :`<section class="wddl"><p>英和辞書を保存すると、品詞・意味・発音記号が出ます（${wdMB()}・一度だけ）。保存したあとは、通信なしで使えます。</p><p class="hint">${esc(netHint())}</p><button type="button" class="primary inline" data-wact="dl">英和辞書を保存する</button></section>`;
+  idi.sort((a,b)=>a.s-b.s||a.en.length-b.en.length);
+  // 似た語・反対の語
+  const se=e&&(e.syn.length||e.ant.length)?e:base;
+  // 例文と教材
+  const P=wdSentP(k0,W),G=wdMats(P,k0);
+  for(const p of W)if(p.xe&&AUDIO.index[voiceKeyFor(p.id+'x')])R.ex.push({k:p.id+'x',en:p.xe,ja:p.xj||'',src:'単語の例文｜'+p.en});
+  for(const s of cxFind(P)){if(R.ex.length>=3)break;if(!R.ex.some(x=>x.k===s.k))R.ex.push(s);}
+  const nav=[['wdsM','意味'],idi.length&&['wdsI','熟語'],se&&['wdsS','似た語'],R.ex.length&&['wdsE','例文'],G.size&&['wdsK','教材']].filter(Boolean);
+  if(nav.length>1)h+=`<nav class="wdnav" aria-label="この箱の中">${nav.map(([id,t])=>`<button type="button" data-wact="jump" data-to="${id}">${t}</button>`).join('')}</nav>`;
+  // 意味
+  let m='';
+  if(st.note)m+=`<p class="wdnote">${esc(st.note)}</p>`;
+  const parts=!e&&WD.map&&lw.includes('-')?lw.split('-').filter(Boolean).slice(0,3).map(x=>{const r=wdStem(x,has);return r&&wdEntry(r.k);}).filter(Boolean):[];
+  if(e)m+=wdGroups(e);
+  else if(parts.length)m+=`<p class="wdnote">${esc(lw)} ＝ ${parts.map(x=>esc(x.hw)).join(' ＋ ')}</p>`+parts.map(x=>`<section class="wdbase"><p class="label"><button type="button" class="link" data-wact="look" data-w="${esc(x.hw)}" lang="en">${esc(x.hw)}</button></p>${wdGroups(x,3)}</section>`).join('');
+  else if(WD.map&&!W.length&&!X.E.has(lw))m+=`<p class="wdnote">この語は、英和辞書にありませんでした（人や場所の名前など）。</p>`;
+  if(base)m+=`<section class="wdbase"><p class="label"><button type="button" class="link" data-wact="look" data-w="${esc(base.hw)}" lang="en">${esc(base.hw)}</button> の意味</p>${wdGroups(base)}</section>`;
+  if(W.length)m+=`<p class="label wdsub">アプリの単語</p>`+W.slice(0,3).map(p=>`<p class="wdai"><span class="wdp">${esc(p.pos||'単語')}</span>${esc(p.ja)}${p.lv?` <small class="wdlv">${esc(LVNAME[p.lv]||'')}</small>`:''}</p>`).join('');
+  {const ip=X.E.get(lw);if(ip)m+=`<p class="label wdsub">アプリの熟語</p><p class="wdai">${esc(ip.ja)}${ip.lv?` <small class="wdlv">${esc(LVNAME[ip.lv]||'')}</small>`:''}</p>`;}
+  if(!WD.map)m+=WD.dl?`<div class="wddl"><p>英和辞書を保存しています…</p><div class="loadbar"><i id="wdBar" style="width:${Math.round(WD.got/DICTF.size*100)}%"></i></div></div>`
+    :`<div class="wddl"><p>英和辞書を保存すると、意味（全部）・熟語・似た語・発音記号が出ます（${wdMB()}・一度だけ）。保存したあとは、通信なしで使えます。</p><p class="hint">${esc(netHint())}</p><button type="button" class="primary" data-wact="dl">英和辞書を保存する</button></div>`;
+  h+=sec('wdsM','意味',m);
+  if(idi.length)h+=sec('wdsI','熟語・言い回し',`<ul class="wdil">${idi.slice(0,12).map(x=>`<li><button type="button" data-wact="look" data-w="${esc(x.en)}"><b lang="en">${esc(x.en)}</b><span>${esc(x.ja)}</span></button></li>`).join('')}</ul>`);
+  if(se){const chip=w=>`<button type="button" class="wdchip" data-wact="look" data-w="${esc(w)}" lang="en">${esc(w)}</button>`;
+    h+=sec('wdsS','似た語・反対の語',(se!==e?`<p class="wdnote">${esc(se.hw)} の</p>`:'')+(se.syn.length?`<div class="wdchips">${se.syn.map(chip).join('')}</div>`:'')+(se.ant.length?`<p class="label wdsub">反対の語</p><div class="wdchips">${se.ant.map(chip).join('')}</div>`:''));}
+  if(R.ex.length)h+=sec('wdsE','例文',R.ex.map((s,i)=>`<div class="wdx"><button type="button" class="wdxs" data-wact="ex" data-i="${i}" aria-label="例文を聞く">${ICON.play(14)}</button><p><span lang="en" class="kgt">${cxHL(s.en,P)}</span><small>${esc(s.ja)}</small></p><button type="button" class="wdxl${ltHas(s.k)?' on':''}" data-wact="ltx" data-i="${i}" aria-label="あとで聞く">${ltHas(s.k)?'★':'☆'}</button></div>`).join(''));
+  if(G.size){
+    const ord=['フレーズ','会話','自然な会話','長めのリスニング','型で覚える','単語の例文','熟語の例文','自分専用'],gs=[...G.keys()].sort((a,b)=>(ord.indexOf(a)+99)%99-(ord.indexOf(b)+99)%99);
+    gs.forEach(g=>R.mk.push({g,list:G.get(g)}));
+    const n=[...G.values()].reduce((a,x)=>a+x.length,0);
+    h+=sec('wdsK',`この語が出てくる教材 <small>${n}${n>=40?'+':''}文</small>`,`<p class="hint${WD.note?' wdok':''}">${WD.note?esc(WD.note):DV.on?'押すと、その文が「あとで聞く」に入ります（10文まで）。':'押すと、その文から流します。'}</p>
+      <div class="wdmk">${R.mk.map((x,i)=>`<button type="button" data-wact="mk" data-i="${i}"><span>${esc(x.g)}</span><b>${x.list.length}</b></button>`).join('')}</div>
+      <button type="button" class="ghost inline wdall" data-wact="all">全部の文を見る</button>`);
+  }
   if(WD.ctx&&WD.ctx.rc)h+=`<div class="btnline"><button type="button" class="ghost" data-wact="rc">この文の音の変化を見る</button></div>`;   // 音の変化の印がある文（前はボードの英語を押すと開いた）
-  h+=`<p class="wdsrc">英和辞書：EJDict-hand（パブリックドメイン）。一覧の行・会話の台本は、単語を長押しすると出ます。</p>`;
+  h+=`<p class="wdsrc">英和辞書：EJDict-hand（パブリックドメイン）。似た語・反対の語：Open English WordNet（CC BY 4.0）・Princeton WordNet。一覧の行・会話の台本は、単語を長押しすると出ます。</p>`;
   b.innerHTML=h;
 }
 function wdProg(){const i=document.getElementById('wdBar');if(i)i.style.width=Math.round(WD.got/DICTF.size*100)+'%';const s=document.getElementById('dictStat');if(s&&WD.dl)s.textContent='英和辞書を保存しています（'+mbOf(WD.got)+'MB ／ '+mbOf(DICTF.size)+'MB）';}
@@ -10429,14 +10558,34 @@ async function wdDownload(){
   catch(e){toast('英和辞書を保存できませんでした（'+(e&&e.message||e)+'）。電波のよいところで、もう一度お試しください');}
   finally{WD.dl=false;const d=$('#wdDlg');if(WD.cur&&d&&d.open)wdRender(WD.cur);wdStat();}
 }
-async function wdShow(raw,ctx){
+async function wdShow(raw,ctx,nav){
   const w=wdNorm(raw);if(!w||!/[A-Za-z]/.test(w))return;
-  WD.cur=w;WD.ctx=ctx||null;const d=$('#wdDlg');
+  const d=$('#wdDlg'),fresh=!d.open;
+  // 12/14c：箱の中で次の語を引いたら、もとの語に「←」で戻れる
+  if(nav==='push'){if(WD.cur&&WD.cur.toLowerCase()!==w.toLowerCase())WD.hist.push(WD.cur);}
+  else if(nav!=='back'){WD.hist=[];WD.ctx=ctx||null;}
+  WD.cur=w;
   if(!WD.map&&!WD.dl){try{await wdLoad(false);}catch(e){}}
+  if(nav!=='back'){const H=store.habit;H.wdN=(Number(H.wdN)||0)+1;setTimeout(()=>checkBadges(),600);}
+  if(!nav){
+    // ドライブモードで英語の語を押したら、その文を「あとで聞く」へ（設定で止められる）
+    if(DV.on&&WD.ctx&&WD.ctx.drive&&WD.ctx.sent&&store.later.auto){const r=ltAdd(WD.ctx.sent,{w,src:'word'});if(r==='add')ltBeep('add');}
+    wdCount(w);
+  }
+  save();
   wdRender(w);
-  {const H=store.habit;H.wdN=(Number(H.wdN)||0)+1;save();setTimeout(()=>checkBadges(),600);}
-  if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+  if(fresh){
+    // ふだんの画面では、開いているあいだ再生を止めて、閉じたら続きから（ドライブモードでは止めない）
+    if(!DV.on&&PL.playing&&PL.prog&&PL.prog.name!=='one'){WD.resume=true;try{pauseUser();}catch(e){}}
+    if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');
+  }else{const sh=d.querySelector('.sheet');if(sh)sh.scrollTop=0;d.scrollTop=0;}
   if(!WD.map&&!WD.dl&&netQuiet()&&navigator.onLine!==false)wdDownload();   // 設定「たずねずに読み込む」のとき
+}
+/* 同じ語を3回調べたら、その文（なければアプリの単語）を「あとで聞く」へ */
+function wdCount(w){
+  const D=store.dict,c=D.cnt||(D.cnt={}),k=w.toLowerCase();c[k]=(c[k]||0)+1;
+  const ks=Object.keys(c);if(ks.length>600)for(const x of ks.slice(0,ks.length-500))delete c[x];
+  if(c[k]===3){const it=ltItemFor(w);if(it&&ltAdd(it,{w,src:'3回'})==='add')toast(`「${w}」を3回調べたので、「あとで聞く」に入れました`);}
 }
 async function wdSay(key,word){
   if(key&&AUDIO.index[key]){try{const d=await clipPCM(key),ac=rhyCtx();if(d&&ac){const bf=ac.createBuffer(1,d.length,SR);bf.getChannelData(0).set(d);const s=ac.createBufferSource();s.buffer=bf;s.connect(ac.destination);s.start();return;}}catch(e){}}
@@ -10472,7 +10621,7 @@ document.addEventListener('pointerdown',e=>{
   if(!wdOn()||(e.button||0)>0)return;const t=e.target,box=wdBoxOf(t);if(!box||!t.closest(WDACT)||t.closest('#wdDlg'))return;
   WDLP.x=e.clientX;WDLP.y=e.clientY;
   WDLP.t=setTimeout(()=>{WDLP.t=0;if(wdHidden(box))return;const w=wdAt(WDLP.x,WDLP.y,t,box);if(!w)return;
-    WDLP.fired=true;try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}wdShow(w);},520);
+    WDLP.fired=true;try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}wdShow(w,wdCtxOf(box,t,WDLP.x,WDLP.y));},520);
 },true);
 document.addEventListener('pointermove',e=>{if(WDLP.t&&Math.hypot(e.clientX-WDLP.x,e.clientY-WDLP.y)>10){clearTimeout(WDLP.t);WDLP.t=0;}},true);
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(WDLP.t);WDLP.t=0;},true));
@@ -10483,19 +10632,48 @@ document.addEventListener('click',e=>{
   try{if(String(getSelection()||'').length>1)return;}catch(x){}
   if(wdHidden(box))return;
   const w=wdAt(e.clientX,e.clientY,t,box);if(!w||t.closest('.rj,.rw'))return;   // 音の変化の印を押したときは、これまでどおり「この文の音の変化」
-  e.wdDone=true;const bd=box.closest('.board-en');
-  wdShow(w,bd&&typeof rcOn==='function'&&rcOn()&&bd.querySelector('.rj,.rw')?{rc:bd.textContent}:null);
+  e.wdDone=true;const bd=box.closest('.board-en'),cx=wdCtxOf(box,t,e.clientX,e.clientY);
+  if(bd&&typeof rcOn==='function'&&rcOn()&&bd.querySelector('.rj,.rw'))cx.rc=bd.textContent;
+  // 再生のボード・ドライブモードの英語なら、いま流れている文（「あとで聞く」に入れる文）
+  if(box.closest('.board,#drive')){cx.sent=ltCur();cx.drive=!!box.closest('#drive');}
+  wdShow(w,cx);
 },true);
 $('#wdDlg').addEventListener('click',e=>{
   const d=$('#wdDlg');if(e.target===d){d.close();return;}
-  const t=e.target.closest('[data-wact]');if(!t)return;const a=t.dataset.wact;
+  const t=e.target.closest('[data-wact]');if(!t)return;const a=t.dataset.wact,R=WD.R||{};
   if(a==='close')d.close();
   else if(a==='say')wdSay(t.dataset.key,t.dataset.w);
-  else if(a==='look')wdShow(t.dataset.w);
+  else if(a==='look')wdShow(t.dataset.w,null,'push');
+  else if(a==='back'){const p=WD.hist.pop();if(p)wdShow(p,null,'back');}
+  else if(a==='jump'){const x=document.getElementById(t.dataset.to);if(x)x.scrollIntoView({block:'start',behavior:'smooth'});}
   else if(a==='dl')wdDownload();
-  else if(a==='cx'){const p=BYID[t.dataset.arg];if(p){d.close();cxOpen(p);}}
+  else if(a==='cx'){const p=BYID[t.dataset.arg];if(p){WD.resume=false;d.close();cxOpen(p);}}
   else if(a==='rc'&&WD.ctx&&WD.ctx.rc){d.close();rcOpen(WD.ctx.rc);}
+  else if(a==='lt'){const it=ltItemFor(WD.cur);if(!it)return;if(ltHas(it.id)){ltDel(it.id);ltBeep('del');}else{ltAdd(it,{w:WD.cur,src:'sheet'});ltBeep('add');}wdRender(WD.cur);}
+  else if(a==='ex'){const s=(R.ex||[])[+t.dataset.i];if(s){WD.resume=false;playOne({key:cxKey(s.k),lang:'en'},{btn:t});}}
+  else if(a==='ltx'){const s=(R.ex||[])[+t.dataset.i];if(!s)return;const it=ltFromCx(s);if(ltHas(it.id)){ltDel(it.id);ltBeep('del');}else{ltAdd(it,{w:WD.cur,src:'sheet'});ltBeep('add');}wdRender(WD.cur);}
+  else if(a==='mk'){
+    const x=(R.mk||[])[+t.dataset.i];if(!x||!x.list.length)return;
+    if(DV.on){let n=0;for(const s of x.list.slice(0,10))if(ltAdd(ltFromCx(s),{w:WD.cur,src:'word'})==='add')n++;ltBeep(n?'add':'has');WD.note=n?`${x.g}の${n}文を「あとで聞く」に入れました。`:'もう「あとで聞く」に入っています。';wdRender(WD.cur);return;}
+    // ふだんの画面：その種類の文を、最初から流す（いま流れていたものは止める）
+    const P=wdSentP(R.k,(wdAppIdx().W.get(R.k)||[]));CX.word=R.k;CX.pid=P.id;CX.units=x.list.map(s=>Object.assign({kind:'cx'},s));CX.unitIdx=0;
+    WD.resume=false;d.close();startProg(CX);
+  }
+  else if(a==='all'){const P=wdSentP(R.k,(wdAppIdx().W.get(R.k)||[]));WD.resume=false;d.close();cxOpen(P);}
 });
+$('#wdDlg').addEventListener('close',()=>{WD.hist=[];if(WD.resume){WD.resume=false;try{resumePL();}catch(e){}}});
+/* 押したところの英文と、その中の位置（かたまりを探すため） */
+function wdCtxOf(box,t,x,y){
+  const text=box.textContent||'';
+  try{
+    let node=null,off=0;const sp=t&&t.closest&&t.closest('span[data-i]');
+    if(sp&&sp!==box&&box.contains(sp)){node=sp;off=0;}
+    else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset;}}
+    else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){node=p.offsetNode;off=p.offset;}}
+    if(!node||!box.contains(node))return {text,pos:-1};
+    const r=document.createRange();r.setStart(box,0);r.setEnd(node,off);return {text,pos:r.toString().length};
+  }catch(e){return {text,pos:-1};}
+}
 /* 設定：英和辞書の状態 */
 async function wdStat(){
   const s=document.getElementById('dictStat'),btn=document.getElementById('dictNow');if(!s)return;
@@ -10507,7 +10685,175 @@ async function wdStat(){
 $('#dictNow').addEventListener('click',()=>wdDownload());
 /* 12/12d：更新のとき、英和辞書を保存してある端末では、新しい辞書もいっしょに保存する */
 const dictFileOf=html=>{try{const m=/const DICTF=(\{[^;]*\});/.exec(String(html));return m?JSON.parse(m[1]):null;}catch(e){return null;}};
-async function dictUpdNeed(nd){try{if(!nd||!store.dict.saved||nd.file===store.dict.saved||!/^dict-ej-[0-9a-f]{8}\.txt$/.test(nd.file))return null;const c=await wdCache();return c&&!(await packCached(nd,c))?nd:null;}catch(e){return null;}}
+async function dictUpdNeed(nd){try{if(!nd||!wdOn()||nd.file===store.dict.saved||!/^dict-ej-[0-9a-f]{8}\.txt$/.test(nd.file))return null;const c=await wdCache();return c&&!(await packCached(nd,c))?nd:null;}catch(e){return null;}}
+
+/* ===================== 12/14c：あとで聞く =====================
+   運転中や、聞いていて気になった文を、ワンタップでためておいて、あとでまとめて聞く。
+   入れ方：ドライブモードの「☆ あとで聞く」（いま流れている文。もう一度押すと外す）・ドライブモードで英語の語を押す（設定で止められる）・
+   イヤホンの「前へ」（「もう一度」のまま、いっしょに入れる。設定で止められる）・単語の意味の箱・同じ語を3回調べたとき。
+   「覚えた」を押した文は、自動でリストから外れる（卒業）。項目：{id, en, ja, who, ek（英語の声）, jk（日本語の声）, w（調べた語）, wk, wj, at, src} */
+store.later=Object.assign({items:[],auto:true,ear:true},store.later||{});
+if(!Array.isArray(store.later.items))store.later.items=[];
+const ltHas=id=>!!id&&store.later.items.some(x=>x.id===id);
+function ltWord(w){
+  const r={w};try{const lw=String(w).toLowerCase(),p=(wdAppIdx().W.get(lw)||[])[0];
+    if(p){const k=voiceKeyFor(p.id);if(AUDIO.index[k]){r.wk=k;r.wen=p.en;r.wja=p.ja;if(AUDIO.index['j:'+p.id])r.wj='j:'+p.id;}}}catch(e){}
+  return r;
+}
+function ltAdd(it,o={}){
+  if(!it||!it.id||!it.ek)return '';const L=store.later.items,ex=L.find(x=>x.id===it.id);
+  if(ex){if(o.w&&!ex.w){Object.assign(ex,ltWord(o.w));save();}return 'has';}
+  const x={id:it.id,en:it.en||'',ja:it.ja||'',who:it.who||'',ek:it.ek,jk:it.jk||'',at:dayKey(),src:o.src||''};
+  if(o.w&&String(o.w).toLowerCase()!==String(x.en).toLowerCase())Object.assign(x,ltWord(o.w));
+  L.unshift(x);if(L.length>300)L.length=300;save();ltChanged();return 'add';
+}
+function ltDel(id){const L=store.later.items,i=L.findIndex(x=>x.id===id);if(i<0)return null;const x=L.splice(i,1)[0];save();ltChanged();return x;}
+function ltChanged(){
+  DV.ltSig='';try{dvLtBtn();}catch(e){}
+  const d=document.getElementById('ltDlg');if(d&&d.open)ltRender();
+  const n=document.getElementById('ltHomeN');if(n)n.textContent=store.later.items.length;
+}
+/* 「この語が出てくる文」などの1文 → 項目 */
+const ltFromCx=s=>({id:s.k,en:s.en,ja:s.ja,who:s.src||'',ek:cxKey(s.k),jk:AUDIO.index['j:'+s.k]?'j:'+s.k:''});
+/* 単語の意味の箱の「あとで聞く」：押した文があればその文、なければアプリの単語 */
+function ltItemFor(w){
+  if(WD.ctx&&WD.ctx.sent)return WD.ctx.sent;
+  const lw=String(w||'').toLowerCase(),X=wdAppIdx(),p=(X.W.get(lw)||[])[0]||X.E.get(lw);
+  if(!p)return null;const k=voiceKeyFor(p.id);if(!AUDIO.index[k])return null;
+  return {id:p.id,en:p.en,ja:p.ja,who:catName(dsOf(p.id),p.cat),ek:k,jk:AUDIO.index['j:'+p.id]?'j:'+p.id:''};
+}
+/* いま流れている文（ドライブモード・イヤホン・ボードで使う） */
+function ltCur(){
+  const ok=st=>st&&st.key&&!st.key.startsWith('s:')&&!st.cue&&!/^[a-z]:c-/.test(st.key)&&!/^j:(withja|again|me-cue)/.test(st.key);
+  if(PL.prog&&PL.prog.name!=='one'&&PL.segs&&PL.segs.length){
+    let j=Math.min(PL.segs.length-1,Math.max(0,PL.segIdx));while(j>0&&!ok(PL.segs[j].st))j--;
+    const st=PL.segs[j]&&PL.segs[j].st;
+    if(ok(st)){
+      const info=st.dv||textOfKey(st.key);
+      if(info&&info.en){
+        const txt=g=>g.st.dv?g.st.dv.en:(textOfKey(g.st.key)||{}).en,same=g=>g.st&&g.st.key&&ok(g.st)&&txt(g)===info.en;
+        let ek=st.lang==='en'&&AUDIO.index[st.key]?st.key:'';
+        if(!ek){const g=PL.segs.find(g=>same(g)&&g.st.lang==='en'&&AUDIO.index[g.st.key]);if(g)ek=g.st.key;}
+        if(ek){
+          let jk='';const gj=PL.segs.find(g=>same(g)&&g.st.lang==='ja'&&AUDIO.index[g.st.key]);if(gj)jk=gj.st.key;
+          if(!jk&&AUDIO.index['j:'+ek.slice(2)])jk='j:'+ek.slice(2);
+          return {id:ek.slice(2),en:info.en,ja:info.ja||(textOfKey(jk||'')||{}).ja||'',who:info.who||'',ek,jk};
+        }
+      }
+    }
+  }
+  // 止まっているとき：いまの画面の項目
+  try{const P=driveProg(),u=P&&P.units[P.unitIdx],id=u&&(u.id||(u.p&&u.p.id));
+    if(id&&BYID[id]){const p=BYID[id],k=voiceKeyFor(id);if(AUDIO.index[k])return {id,en:p.en,ja:p.ja,who:catName(dsOf(id),p.cat),ek:k,jk:AUDIO.index['j:'+id]?'j:'+id:''};}}catch(e){}
+  return null;
+}
+/* 入れた・外した・もう入っている、を短い音で（運転中は画面を見なくてよいように） */
+function ltBeep(kind){
+  try{const ac=rhyCtx();if(!ac)return;const t0=ac.currentTime+0.02,F=kind==='add'?[880,1320]:kind==='del'?[700,440]:[760];
+    F.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*0.13;o.type='sine';o.frequency.value=hz;
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.14);});}catch(e){}
+}
+function ltToggleCur(src){
+  const c=ltCur();if(!c){toast('いま流れている文がありません');return;}
+  if(ltHas(c.id)){ltDel(c.id);ltBeep('del');toast('「あとで聞く」から外しました');}
+  else{ltAdd(c,{src});ltBeep('add');toast('「あとで聞く」に入れました');}
+}
+/* イヤホンの「前へ」：いまの文を入れる（「もう一度」はそのまま） */
+function ltEar(){if(store.later.ear===false)return;const c=ltCur();if(!c)return;const r=ltAdd(c,{src:'ear'});ltBeep(r==='add'?'add':'has');}
+/* 「覚えた」を押したら卒業 */
+function ltGrad(id){
+  const x=ltDel(id);if(!x)return null;
+  toast('「あとで聞く」から卒業：'+(x.en.length>24?x.en.slice(0,22)+'…':x.en));return x;
+}
+/* ドライブモードのボタン */
+function dvLtBtn(){
+  const b=document.getElementById('dvLater');if(!b)return;
+  const c=DV.on?ltCur():null,sig=(c?c.id:'')+'|'+store.later.items.length;if(sig===DV.ltSig)return;DV.ltSig=sig;
+  const on=!!c&&ltHas(c.id),n=store.later.items.length;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.disabled=false;
+  b.innerHTML=`<span class="ic" aria-hidden="true">${on?'★':'☆'}</span><span class="tx">${on?'あとで聞くに入っています':'あとで聞く'}</span>${n?`<span class="n">${n}</span>`:''}`;
+}
+/* あとで聞くだけを流す */
+const LATER={name:'LATER',kind:'later',pfx:'ltp',label:'あとで聞く',units:[],unitIdx:0,loop:false,steps:[],phase:'',cur:null,noLast:true};
+function ltUnits(){return store.later.items.filter(x=>AUDIO.index[x.ek]).map(x=>Object.assign({},x,{kind:'later',lid:x.id,id:BYID[x.id]?x.id:undefined}));}
+LATER.rebuild=()=>{if(!LATER.units.length)LATER.units=ltUnits();};
+LATER.unitText=u=>({who:'あとで聞く'+(u.w?'｜'+u.w:''),en:u.en,ja:u.ja});
+LATER.build=u=>{
+  const who='あとで聞く'+(u.who?'｜'+u.who:''),dv={who,en:u.en,ja:''},dj={who,en:u.en,ja:u.ja},a=[];
+  if(u.wk&&AUDIO.index[u.wk]){const wv={who:'あとで聞く｜調べた語',en:u.wen||u.w,ja:''};
+    a.push({key:u.wk,lang:'en',phase:'調べた語',dv:wv,meta:{title:u.wen||u.w,artist:u.wja||'',album:'あとで聞く'}});
+    if(u.wj&&AUDIO.index[u.wj])a.push(S(300),{key:u.wj,lang:'ja',phase:'語の意味',dv:Object.assign({},wv,{ja:u.wja||''})});a.push(S(700));}
+  a.push({key:u.ek,lang:'en',phase:'英語',dv,meta:{title:u.en,artist:u.ja,album:'あとで聞く'}},S(500));
+  if(u.jk&&AUDIO.index[u.jk])a.push({key:u.jk,lang:'ja',phase:'日本語',dv:dj},S(600));
+  a.push({key:u.ek,lang:'en',phase:'もう一度',dv:dj},S(900));
+  return a;
+};
+LATER.onUnit=()=>{LATER.phase='';ltMark();};
+LATER.onStep=st=>{if(st.phase!==undefined)LATER.phase=st.phase;LATER.cur=st;ltMark();};
+LATER.onEnd=()=>ltMark();
+PROGS.LATER=LATER;
+function ltPlay(from){
+  const us=ltUnits();if(!us.length){toast(store.later.items.length?'いまは流せる音声がありません（自分専用の文は、自分専用を開くと流せます）':'「あとで聞く」は、まだありません');return;}
+  LATER.units=us;LATER.unitIdx=Math.max(0,us.findIndex(u=>u.lid===from));
+  const d=document.getElementById('ltDlg');if(d&&d.open)d.close();startProg(LATER);
+}
+function ltMark(){
+  const d=document.getElementById('ltDlg');if(!d||!d.open)return;const on=PL.prog===LATER&&LATER.units.length,u=on&&LATER.units[LATER.unitIdx];
+  d.querySelectorAll('.ltlist li').forEach(li=>li.classList.toggle('cur',!!u&&li.dataset.id===u.lid));
+}
+function ltRender(){
+  const b=document.getElementById('ltBody');if(!b)return;const L=store.later.items;
+  const md=k=>String(k||'').replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1/$2');
+  b.innerHTML=`<div class="sheet-head"><h2>あとで聞く <small>${L.length}件</small></h2><button class="link" data-lact="close">閉じる</button></div>
+    ${L.length?`<div class="ltbtns"><button type="button" class="primary" data-lact="play" data-need-audio>${ICON.play(18)}<span>ここだけ流す</span></button><button type="button" class="ghost" data-lact="copy">Gemini 用にコピー</button></div>`:''}
+    <p class="hint">「覚えた」を押すと、自動でこのリストから外れます（卒業）。外すときは ✕ を押します。英語の語を押すと、意味が出ます。</p>
+    ${L.length?`<ul class="ltlist">${L.map(x=>`<li data-id="${esc(x.id)}"><button type="button" class="cxsay" data-lact="say" data-id="${esc(x.id)}" aria-label="英語を聞く" data-need-audio>${ICON.play(16)}</button>
+      <div><p lang="en" class="kgt">${esc(x.en)}</p><p class="ja">${esc(x.ja)}</p><small>${x.w?`調べた語：<span lang="en">${esc(x.w)}</span>・`:''}${esc(md(x.at))}${x.src==='ear'?'・イヤホン':x.src==='3回'?'・3回調べた':''}${!AUDIO.index[x.ek]?'・いまは音声なし':''}</small></div>
+      <button type="button" class="ltdel" data-lact="del" data-id="${esc(x.id)}" aria-label="リストから外す">✕</button></li>`).join('')}</ul>`
+      :'<p class="hint">まだありません。ドライブモードの「☆ あとで聞く」、ドライブモードで英語の語を押す、イヤホンの「前へ」、単語の意味の箱から入れられます。</p>'}
+    <div class="ltset"><label class="switch"><input type="checkbox" data-lset="auto"${store.later.auto!==false?' checked':''}>ドライブモードで英語の語を押したら、その文も入れる</label>
+    <label class="switch"><input type="checkbox" data-lset="ear"${store.later.ear!==false?' checked':''}>イヤホンの「前へ」で、いまの文も入れる（「もう一度」はそのまま）</label></div>`;
+  ltMark();
+}
+function ltOpen(){const d=document.getElementById('ltDlg');ltRender();if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}updLoad();}
+async function ltCopy(){
+  const L=store.later.items;if(!L.length)return;
+  const t='今日の英会話で、次の表現を使って練習したいです。\n'+L.slice(0,40).map(x=>`- ${x.en}（${x.ja}）${x.w?`　※ ${x.w}`:''}`).join('\n');
+  let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true;}}catch(e){}
+  if(!ok)try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(e){}
+  toast(ok?'コピーしました。Gemini の入力欄に貼りつけてください':'コピーできませんでした');
+}
+document.getElementById('ltDlg').addEventListener('click',e=>{
+  const d=document.getElementById('ltDlg');if(e.target===d){d.close();return;}
+  const t=e.target.closest('[data-lact]');if(!t||t.disabled)return;const a=t.dataset.lact;
+  if(a==='close')d.close();
+  else if(a==='play')ltPlay();
+  else if(a==='copy')ltCopy();
+  else if(a==='say'){const x=store.later.items.find(y=>y.id===t.dataset.id);if(x&&AUDIO.index[x.ek])playOne({key:x.ek,lang:'en'},{btn:t});}
+  else if(a==='del'){ltDel(t.dataset.id);}
+});
+document.getElementById('ltDlg').addEventListener('change',e=>{const k=e.target.dataset.lset;if(!k)return;store.later[k]=e.target.checked;save();try{syncLearnSet();}catch(x){}});
+document.getElementById('dvLater').addEventListener('click',()=>{ltToggleCur('drive');DV.ltSig='';dvLtBtn();});
+
+/* 12/14c：英和辞書。保存してあれば起動のあと裏で読みこむ（はじめて押したときに待たない）。
+   まだなら：Wi-Fi とわかるとき（Android など）や「たずねずに読み込む」のときは、だまって保存。iPhone は回線がわからないので、ホームで1日1回たずねる */
+function dictBoot(n){setTimeout(async()=>{try{
+  if(!wdOn()||WD.map||WD.dl)return;
+  if(typeof A!=='undefined'&&(A.saving||!A.ready)){if((n||0)<12)dictBoot((n||0)+1);return;}   // 音声を保存しているあいだは待つ
+  if(await wdCached()){wdLoad(false).catch(()=>{});return;}
+  if(navigator.onLine===false)return;
+  const c=navigator.connection,wifi=!!c&&(c.type==='wifi'||c.type==='ethernet'),cell=!!c&&c.type==='cellular';
+  if(netQuiet()||wifi){wdDownload();return;}
+  if(cell||store.dict.ask===dayKey())return;
+  if(tab!=='home'||document.querySelector('dialog[open]')||document.querySelector('.update')){if((n||0)<30)dictBoot((n||0)+1);return;}   // ホームで、ほかの箱が開いていないときに
+  store.dict.ask=dayKey();save();
+  const b=document.createElement('div');b.id='dictBar';b.className='update';
+  b.innerHTML=`<span>英和辞書を保存しておきますか？（${esc(wdMB())}）単語を押したときの意味・熟語・似た語が出ます。Wi-Fi のときがおすすめです。</span><button class="primary inline" type="button" data-d="1">保存する</button><button class="ghost inline" type="button" data-d="0">あとで</button>`;
+  b.addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(!t)return;b.remove();if(t.dataset.d==='1')wdDownload();});
+  document.body.appendChild(b);setTimeout(()=>b.remove(),30000);
+}catch(e){}},n?10000:6000);}
+dictBoot(0);
 
 /* ===================== 起動 ===================== */
 [LT,LT2,TK,TK2,LT3,TK3,MY].forEach(P=>P.rebuild(false));
@@ -10603,7 +10949,7 @@ async function doUpdate(){
           await loadPack(f,mc,n=>set(Math.min(0.99,(done+n)/tot),lab(n)));done+=f.size;
         }}}
     if(stop)throw STOP;
-    // 12/12d：英和辞書を保存してある端末では、新しい辞書もいっしょに保存する
+    // 12/12d：英和辞書を保存してある端末では、新しい辞書もいっしょに保存する（12/14c から、保存していない端末も。単語の意味を止めているときは除く）
     {const nd=await dictUpdNeed(dictFileOf(txt));
       if(nd){const mc=await wdCache();set(0,'英和辞書を保存しています…');await loadPack(nd,mc,n=>set(Math.min(0.99,n/nd.size),`英和辞書を保存しています（${mbOf(n)}MB ／ ${mbOf(nd.size)}MB）`));store.dict.saved=nd.file;save();}}
     if(stop)throw STOP;
@@ -10747,6 +11093,7 @@ function todoCardHTML(){
   rows.push(row(gdone,`今日の目標 ${g}${kn?'個（覚えた）':'分'}`,`いま <b>${tv}</b>${kn?'個':'分'}${gdone?'・達成しました':`・あと ${g-tv}${kn?'個':'分'}`}<span class="goalbar${gdone?' done':''}" role="img" aria-label="今日 ${tv}、目標 ${g}"><i style="width:${Math.min(100,Math.round(tv/g*100))}%"></i></span>`));
   try{rows.push(...nmRows(row,sb));}catch(e){}   // 12/06a：寝る前のふり返り（夕方から）・朝の確認（朝）
   try{const r=kbTodoRow(row,sb);if(r)rows.push(r);}catch(e){}   // 12/06b：構文コースの次の構文
+  {const ln=store.later.items.length;if(ln)rows.push(row(false,'あとで聞く',`<b id="ltHomeN">${ln}</b>件。ドライブモードやイヤホンで入れた文を、まとめて聞けます`,sb('ltplay','','流す','primary')+sb('ltopen','','一覧')));}
   const qn=qcDue(),qh=store.qc.hist[0];
   if(qn)rows.push(row(false,'抜き打ち確認（月に1回・約3分）',`覚えたもの（${qn}個）から20個を流して、忘れていないか確かめます`,sb('qcopen','','はじめる','primary')+sb('qclater','','来週にする')));
   else if(qh&&qh.d===k)rows.push(row(true,'抜き打ち確認',`${qh.n}個中 ${qh.n-qh.ng}個 覚えていました`));
