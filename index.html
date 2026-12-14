@@ -1425,6 +1425,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
     <p class="fine" style="margin:4px 0 0">このアプリの版：<b id="appVer"></b></p>
     <button type="button" class="ghost" id="checkVer">最新の版か確認する</button>
     <button type="button" class="ghost" id="reloadAudio">音声データを読み込み直す</button>
+    <button type="button" class="ghost" id="diagCopy">いまの状態をコピー（不具合の報告用）</button>
     <button type="button" class="danger" id="resetAll">学習記録をリセット</button>
     <div class="fine">
       <p><b>教材について</b><br>英文と日本語訳は、日常や仕事でよく使う言い方をもとに作った学習用の例です。補足欄には、使う場面や言い方のこつを書いています。人物の名前（ケン、リサなど）は例です。</p>
@@ -1474,7 +1475,12 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 'use strict';
 console.log('%c一般英会話リスニング © 2026 大國将 (oogunishou-art)\n無断転載・複製・改変・再配布を禁じます。','color:#C62828;font-weight:bold;font-size:14px');
 
-const APPV='2026-12-14c';
+/* 12/15a：不具合を調べるための記録。端末の中だけに置き、設定の「いまの状態をコピー」で写して送ってもらう */
+const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
+function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
+window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
+window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
+const APPV='2026-12-15a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -2168,7 +2174,7 @@ async function loadPack(pk,cache,onBytes){
     if(!pay)throw new Error(`${pk.file}: データが本来の内容と一致しません。お渡ししたファイルをそのままアップロードしてください。`);
   }
   if(cache){
-    try{await cache.put(keyOf(pk.file,'payload'),new Response(pay));}catch(e){}
+    try{await cache.put(keyOf(pk.file,'payload'),new Response(pay));pk._putErr='';}catch(e){pk._putErr=(e&&e.name)||'error';DIAG.put++;DIAG.putErr=(e&&(e.name+' '+(e.message||'')))||String(e);diagNote('保存できない',pk.file+' '+DIAG.putErr);}
     if(total){for(let s2=0;s2<total;s2+=CHUNK){try{await cache.delete(keyOf(pk.file,`part=${s2}&t=${total}`));}catch(e){}}}
   }
   onBytes(pk.size);
@@ -2184,9 +2190,11 @@ function packFetch(i){
   if(A.fetching[i])return A.fetching[i];
   const pk=AUDIO.packs[i];
   return A.fetching[i]=(async()=>{
+    DIAG.wait={file:pk.file,t:Date.now()};
     try{const pay=await loadPack(pk,A.cache,n=>{A.curB=n;updDL();});
-      if(!A.cache)A.pin[i]=pay;if(!A.have.has(i)){A.have.add(i);A.doneB+=pk.size;}updDL();return pay;}
-    finally{delete A.fetching[i];A.curB=0;}
+      if(!A.cache)A.pin[i]=pay;if(!pk._putErr&&!A.have.has(i)){A.have.add(i);A.doneB+=pk.size;}updDL();return pay;}
+    catch(e){diagNote('音声の読み込み',pk.file+' '+(e&&e.message||e));throw e;}
+    finally{delete A.fetching[i];A.curB=0;if(DIAG.wait&&DIAG.wait.file===pk.file)DIAG.wait=null;}
   })();
 }
 async function packBuf(i){
@@ -2287,6 +2295,8 @@ async function netSave(list,why){
         catch(e){A.saveErr='電波が弱いため、少し待ってから続けます';updDL();await sleep(8000*(t+1));A.saveErr='';}
       }
       if(!ok&&!A.saveStop){A.saveErr='電波が弱いため止めました。電波のよいところで「続きを保存する」を押してください';break;}
+      // 12/15a：端末に保存できなかった（保存領域がいっぱいなど）。読み続けても保存できないので止める
+      if(AUDIO.packs[i]._putErr){A.saveErr='端末の保存領域がいっぱいのため、これ以上は保存できませんでした。iPhone の空き容量を増やすと保存できます（保存できた音声は使えます）';break;}
     }
     if(why==='all'&&!A.saveStop&&!A.saveErr){try{await pdfFontBuf(null,true);}catch(e){}}
   }finally{A.saving=false;netSaveDone(A.saveStop);}
@@ -2937,13 +2947,50 @@ async function sxPlayFrom(pr,token,play){
   const cur={uid:++SXUID,list,idx,unit:list[idx],steps:pr.steps||[]};recs.push(cur);
   const plan=sxPlan(pr,recs,sxNext(pr,{list,idx})),ci=plan.recs.indexOf(cur);
   let done=false;const tt=setTimeout(()=>{if(!done&&token===PL.token&&vis())toast('音声をつなげています');},1500);
-  let S_=null;try{S_=await sxMake(pr,plan,()=>token===PL.token);}catch(e){S_=null;}
-  done=true;clearTimeout(tt);
+  DIAG.play={t:Date.now(),prog:pr.name,ok:false};
+  const tw=setTimeout(()=>{if(done||token!==PL.token)return;playStuck(pr);},30000);
+  let S_=null;try{S_=await sxMake(pr,plan,()=>token===PL.token);}catch(e){S_=null;diagNote('つなぐ',e);}
+  done=true;clearTimeout(tt);clearTimeout(tw);if(DIAG.play)DIAG.play.ok=!!S_;
   if(token!==PL.token){if(S_)URL.revokeObjectURL(S_.url);return;}
   const ri=S_?S_.recs.findIndex(r=>r.n>=ci):-1;
   if(ri<0){if(S_)URL.revokeObjectURL(S_.url);PL.cont=false;if(vis())toast(A.ready?'流せる音声がありませんでした':'音声を読み込めませんでした。電波のよいところで、もう一度お試しください');endProg();return;}
   sxSet(S_,S_.recs[ri].start,play&&PL.playing);
   sxEnter(ri);
+}
+/* 30秒たっても音声を用意できない：止めて、理由と次にすることを知らせる（裏の読み込みは続け、読めた音声は保存する） */
+function playStuck(pr){
+  const w=DIAG.wait,miss=AUDIO.packs.length-A.have.size;
+  diagNote('再生','30秒たっても音声を用意できない（'+(pr&&pr.name)+'、待っているファイル '+(w?w.file:'なし')+'、保存 '+A.have.size+'/'+AUDIO.packs.length+'、'+(navigator.onLine===false?'電波なし':'電波あり')+'）');
+  PL.token++;try{endProg();}catch(e){}try{syncUI();}catch(e){}
+  const off=navigator.onLine===false;
+  netAsk({title:'音声を用意できませんでした',
+    html:w?`<p>この音声はまだ端末に保存されていないため、読み込んでいます${off?'が、いまは電波がありません':'が、時間がかかっています'}。電波のよいところで、もう一度 ▶ を押してください。</p>${miss?`<p>保存していない音声が ${miss} ファイルあります。Wi-Fi のところで「設定 ＞ 通信と保存」の「すべての音声を保存する」を押しておくと、電波がなくても流せます。</p>`:''}`
+      :`<p>音声の準備に時間がかかっています。もう一度 ▶ を押してください。</p>`,
+    btns:[['ok','閉じる','primary']],cancel:'ok'}).catch(()=>{});
+}
+/* 設定の「いまの状態をコピー」：不具合を調べるための情報（端末の中のことだけ。学習の記録や自分専用の中身は入れない） */
+async function diagText(){
+  const L=[],add=(k,v)=>L.push(k+'：'+v);
+  add('版',APPV);add('端末',navigator.userAgent);add('ホーム画面から',inStandalone()?'はい':'いいえ');add('電波',navigator.onLine===false?'なし':'あり');
+  add('音声',`ready=${A.ready} loading=${!!A.loading} error=${A.error?(A.error.message||A.error):''} 保存=${A.have.size}/${AUDIO.packs.length} 保存中=${!!A.saving} ${A.saveErr||''}`);
+  try{const c=A.cache||await caches.open('geneng-v1-'+AUDIO.build);const ks=await c.keys();
+    add('保存の中身',`${ks.length}件（音声 ${ks.filter(r=>/ge|geadd/.test(r.url)&&/payload/.test(r.url)).length}・途中 ${ks.filter(r=>/part=/.test(r.url)).length}・自分専用 ${ks.filter(r=>/mypk-/.test(r.url)).length}・辞書 ${ks.filter(r=>/dict-ej-/.test(r.url)).length}）`);}catch(e){add('保存の中身','読めない '+(e&&e.message||e));}
+  try{if(navigator.storage&&navigator.storage.estimate){const q=await navigator.storage.estimate();add('保存領域',`使用 ${Math.round((q.usage||0)/1e6)}MB／上限 ${Math.round((q.quota||0)/1e6)}MB`);}
+    if(navigator.storage&&navigator.storage.persisted)add('保護',(await navigator.storage.persisted())?'あり':'なし');}catch(e){}
+  add('保存できなかった',DIAG.put?`${DIAG.put}回（${DIAG.putErr}）`:'なし');
+  add('通信の設定',`${store.net.ask}/${store.net.want||'-'}`);add('辞書',`${store.dict.saved||'なし'} 読み込み=${!!WD.map} 保存中=${!!WD.dl}`);
+  add('自分専用',String(typeof ME!=='undefined'?ME.state:''));
+  add('再生',`${PL.prog?PL.prog.name:'-'} playing=${PL.playing} ri=${PL.ri} seg=${PL.segIdx} el:paused=${el.paused} t=${Math.round(el.currentTime*10)/10} ready=${el.readyState} net=${el.networkState} err=${el.error?el.error.code:''}`);
+  if(DIAG.play)add('最後の再生',`${new Date(DIAG.play.t).toTimeString().slice(0,8)} ${DIAG.play.prog} ${DIAG.play.ok?'用意できた':'用意できていない'}`);
+  if(DIAG.wait)add('待っているファイル',`${DIAG.wait.file}（${Math.round((Date.now()-DIAG.wait.t)/1000)}秒）`);
+  add('記録',DIAG.err.length?'\n'+DIAG.err.join('\n'):'なし');
+  return L.join('\n');
+}
+async function diagCopy(){
+  const t=await diagText();let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true;}}catch(e){}
+  if(!ok)try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(e){}
+  netAsk({title:ok?'いまの状態をコピーしました':'いまの状態',html:`<p>${ok?'Claude とのチャットに貼りつけて送ってください。':'下の文を長押しして全部選び、コピーして送ってください。'}学習の記録や自分専用の中身は入っていません。</p><textarea readonly style="width:100%;height:220px;font:12px/1.5 var(--font-en)">${esc(t)}</textarea>`,btns:[['ok','閉じる','primary']],cancel:'ok'}).catch(()=>{});
 }
 /* 項目に入る（画面の表示・続きの位置の記録） */
 function sxEnter(ri){
@@ -5331,6 +5378,8 @@ const ACT={
   cxopen(arg,t){const P=progOf(t);const p=P&&P.units[P.unitIdx];if(p)cxOpen(p);},
   qcopen(){qcOpen();},
   ltopen(){ltOpen();},
+  dictsave(){wdDownload().then(()=>{if(tab==='home')render();});},
+  dictlater(){store.dict.ask=dayKey();save();render();},
   ltplay(){ltPlay();},
   qclater(){store.qc.last=shiftDay(dayKey(),-23);save();render();toast('1週間後に、またおすすめします');},
   dxopen(){dxOpen();},
@@ -5476,6 +5525,7 @@ const dlg=$('#settings');
 $('#openSettings').addEventListener('click',()=>{syncLearnSet();syncDataSet();$('#appVer').textContent=APPV;
   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');});
 $('#reloadAudio').addEventListener('click',()=>{dlg.close();netReloadAsk();});
+$('#diagCopy').addEventListener('click',()=>{dlg.close();diagCopy();});
 $('#resetAll').addEventListener('click',()=>{if(!confirm('クイズの正解数と要復習を消去します（お気に入りとフォルダは残ります）。よろしいですか？'))return;store.stats={};store.weak={};save();toast('学習記録を消去しました');render();});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 dlg.addEventListener('close',()=>render());
@@ -6440,6 +6490,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-15a',d:'12月15日',t:'起動したあと音声が流れないことへの対応',s:'12月14日の版で入れた「起動のあとに英和辞書を読みこむ・保存する」処理をやめ、起動のときの動きを前と同じにもどしました。英和辞書は、単語を押したとき・ホームの「今日やること」・設定・更新のときに保存できます。また、▶ を押してから30秒たっても音声を用意できないときは、「読み込み中」のままにせず、止めて理由（端末に保存していない音声を読み込んでいる、電波がないなど）をお知らせします。設定に「いまの状態をコピー（不具合の報告用）」を足しました。音声が流れないときは、これを押してチャットに貼りつけて送ってください（学習の記録や自分専用の中身は入りません）。',w:'設定 ＞ 通信と保存',go:'tab:home'},
 {v:'2026-12-14c',d:'12月14日',t:'「あとで聞く」をつくりました',s:'聞いていて気になった文を、ためておいて、あとでまとめて聞けます。ドライブモードの「☆ あとで聞く」を押すと、いま流れている文が入ります（もう一度押すと外します）。ドライブモードで英語の語を押したとき、イヤホンの「前へ」（「もう一度」はそのまま）、同じ語を3回調べたときにも入ります。入れると短い音で知らせます。ホームの「今日やること」から、あとで聞くだけをまとめて流せます。「覚えた」を押した文は、自動でリストから外れます。一覧の「Gemini 用にコピー」で、文をまとめてコピーできます。',w:'ドライブモード・ホーム ＞ 今日やること',go:'act:ltopen'},
 {v:'2026-12-14c',d:'12月14日',t:'単語の意味を、1枚で全部',s:'英語の単語を押したときの意味の箱を作り直しました。意味（全部）・熟語と言い回し・似た語と反対の語・例文・この語が出てくる教材を、1枚で全部見られます。上の札を押すと、その段へ飛びます。「staff meeting」のような2語以上のかたまりも引けます。箱の中で別の語を引いたら、「←」で前の語に戻れます。ふだんの画面では、箱を開いているあいだ再生を止め、閉じると続きから流れます。教材の種類を押すと、その文から流します。英和辞書は、アプリの「更新する」のときにいっしょに保存されるようになりました（約6MB・通信は約2.7MB）。まだの端末では、ホームで1日1回たずねます。',w:'英語の単語を押す',go:'tab:home'},
 {v:'2026-12-14a',d:'12月14日',t:'バッジを約10倍に増やしました',s:'バッジを32個から約300個に増やしました。再生回数・累計時間・連続日数などの節目を細かく、そしてずっと先（再生10万回・1000時間・連続1000日など）まで足しました。新しい種類も足しています。1日・1週間・1か月でいちばん長く聞いた時間、聞いたもの（種類の数）、毎日聞いた週・月、目標を達成した日、英語の筋力、「覚えた」「わかった」「もう一度」を押した回数、セット練習、座学、教材ごとのコンプリート（10%〜全部）などです。ドライブモードで聞いた時間、朝（4時〜8時）・夜（20時から）の英語、単語を調べた回数は、この版から数えます。バッジはブロンズ・シルバー・ゴールド・プラチナ・ダイヤの5段階で、上ほど遠い目標です。バッジの画面では、もうすぐもらえるバッジと、種類ごとの次の目標まであとどれだけかが見られます。これまでの記録で届いているバッジは、更新したときにまとめてもらえます。',w:'記録 ＞ バッジ',go:'act:gobadge'},
@@ -10554,8 +10605,8 @@ function wdRender(word){
 function wdProg(){const i=document.getElementById('wdBar');if(i)i.style.width=Math.round(WD.got/DICTF.size*100)+'%';const s=document.getElementById('dictStat');if(s&&WD.dl)s.textContent='英和辞書を保存しています（'+mbOf(WD.got)+'MB ／ '+mbOf(DICTF.size)+'MB）';}
 async function wdDownload(){
   if(WD.map||WD.dl)return;WD.dl=true;WD.got=0;if(WD.cur)wdRender(WD.cur);
-  try{await wdLoad(true);toast('英和辞書を保存しました。次からは通信なしで使えます');}
-  catch(e){toast('英和辞書を保存できませんでした（'+(e&&e.message||e)+'）。電波のよいところで、もう一度お試しください');}
+  try{await Promise.race([wdLoad(true),sleep(120000).then(()=>{throw new Error('時間がかかりすぎたので止めました');})]);toast('英和辞書を保存しました。次からは通信なしで使えます');}
+  catch(e){diagNote('辞書',e);toast('英和辞書を保存できませんでした（'+(e&&e.message||e)+'）。電波のよいところで、もう一度お試しください');}
   finally{WD.dl=false;const d=$('#wdDlg');if(WD.cur&&d&&d.open)wdRender(WD.cur);wdStat();}
 }
 async function wdShow(raw,ctx,nav){
@@ -10836,24 +10887,9 @@ document.getElementById('ltDlg').addEventListener('click',e=>{
 document.getElementById('ltDlg').addEventListener('change',e=>{const k=e.target.dataset.lset;if(!k)return;store.later[k]=e.target.checked;save();try{syncLearnSet();}catch(x){}});
 document.getElementById('dvLater').addEventListener('click',()=>{ltToggleCur('drive');DV.ltSig='';dvLtBtn();});
 
-/* 12/14c：英和辞書。保存してあれば起動のあと裏で読みこむ（はじめて押したときに待たない）。
-   まだなら：Wi-Fi とわかるとき（Android など）や「たずねずに読み込む」のときは、だまって保存。iPhone は回線がわからないので、ホームで1日1回たずねる */
-function dictBoot(n){setTimeout(async()=>{try{
-  if(!wdOn()||WD.map||WD.dl)return;
-  if(typeof A!=='undefined'&&(A.saving||!A.ready)){if((n||0)<12)dictBoot((n||0)+1);return;}   // 音声を保存しているあいだは待つ
-  if(await wdCached()){wdLoad(false).catch(()=>{});return;}
-  if(navigator.onLine===false)return;
-  const c=navigator.connection,wifi=!!c&&(c.type==='wifi'||c.type==='ethernet'),cell=!!c&&c.type==='cellular';
-  if(netQuiet()||wifi){wdDownload();return;}
-  if(cell||store.dict.ask===dayKey())return;
-  if(tab!=='home'||document.querySelector('dialog[open]')||document.querySelector('.update')){if((n||0)<30)dictBoot((n||0)+1);return;}   // ホームで、ほかの箱が開いていないときに
-  store.dict.ask=dayKey();save();
-  const b=document.createElement('div');b.id='dictBar';b.className='update';
-  b.innerHTML=`<span>英和辞書を保存しておきますか？（${esc(wdMB())}）単語を押したときの意味・熟語・似た語が出ます。Wi-Fi のときがおすすめです。</span><button class="primary inline" type="button" data-d="1">保存する</button><button class="ghost inline" type="button" data-d="0">あとで</button>`;
-  b.addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(!t)return;b.remove();if(t.dataset.d==='1')wdDownload();});
-  document.body.appendChild(b);setTimeout(()=>b.remove(),30000);
-}catch(e){}},n?10000:6000);}
-dictBoot(0);
+/* 12/15a：起動のときは辞書を読まない（12/14c の「起動のあと裏で読みこむ・だまって保存・下の帯でたずねる」はやめた。
+   iPhone で起動したあと音声が流れなくなったため、起動のときの処理を 12/14b までと同じにもどした）。
+   辞書は、単語を押したとき（保存してあれば）読む。保存は、意味の箱・設定・ホームの「今日やること」・更新のときに */
 
 /* ===================== 起動 ===================== */
 [LT,LT2,TK,TK2,LT3,TK3,MY].forEach(P=>P.rebuild(false));
@@ -10951,7 +10987,9 @@ async function doUpdate(){
     if(stop)throw STOP;
     // 12/12d：英和辞書を保存してある端末では、新しい辞書もいっしょに保存する（12/14c から、保存していない端末も。単語の意味を止めているときは除く）
     {const nd=await dictUpdNeed(dictFileOf(txt));
-      if(nd){const mc=await wdCache();set(0,'英和辞書を保存しています…');await loadPack(nd,mc,n=>set(Math.min(0.99,n/nd.size),`英和辞書を保存しています（${mbOf(n)}MB ／ ${mbOf(nd.size)}MB）`));store.dict.saved=nd.file;save();}}
+      if(nd){try{const mc=await wdCache();set(0,'英和辞書を保存しています…');
+        await Promise.race([loadPack(nd,mc,n=>set(Math.min(0.99,n/nd.size),`英和辞書を保存しています（${mbOf(n)}MB ／ ${mbOf(nd.size)}MB）`)),sleep(90000).then(()=>{throw new Error('時間切れ');})]);
+        if(!nd._putErr){store.dict.saved=nd.file;save();}}catch(e){diagNote('更新の辞書',e);}}}   // 12/15a：辞書でつまずいても更新は続ける
     if(stop)throw STOP;
     set(1,'切りかえています…');
     const c=await caches.open('geshell-v1');await c.put(new URL('./index.html',location.href).href,new Response(txt,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
@@ -11093,6 +11131,7 @@ function todoCardHTML(){
   rows.push(row(gdone,`今日の目標 ${g}${kn?'個（覚えた）':'分'}`,`いま <b>${tv}</b>${kn?'個':'分'}${gdone?'・達成しました':`・あと ${g-tv}${kn?'個':'分'}`}<span class="goalbar${gdone?' done':''}" role="img" aria-label="今日 ${tv}、目標 ${g}"><i style="width:${Math.min(100,Math.round(tv/g*100))}%"></i></span>`));
   try{rows.push(...nmRows(row,sb));}catch(e){}   // 12/06a：寝る前のふり返り（夕方から）・朝の確認（朝）
   try{const r=kbTodoRow(row,sb);if(r)rows.push(r);}catch(e){}   // 12/06b：構文コースの次の構文
+  if(wdOn()&&!store.dict.saved&&!WD.map&&store.dict.ask!==dayKey())rows.push(row(false,'英和辞書',`単語を押したときの意味・熟語・似た語が出ます（${esc(wdMB())}）。Wi-Fi のときに`,sb('dictsave','','保存する','primary')+sb('dictlater','','あとで')));
   {const ln=store.later.items.length;if(ln)rows.push(row(false,'あとで聞く',`<b id="ltHomeN">${ln}</b>件。ドライブモードやイヤホンで入れた文を、まとめて聞けます`,sb('ltplay','','流す','primary')+sb('ltopen','','一覧')));}
   const qn=qcDue(),qh=store.qc.hist[0];
   if(qn)rows.push(row(false,'抜き打ち確認（月に1回・約3分）',`覚えたもの（${qn}個）から20個を流して、忘れていないか確かめます`,sb('qcopen','','はじめる','primary')+sb('qclater','','来週にする')));

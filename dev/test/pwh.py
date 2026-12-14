@@ -42,7 +42,7 @@ async def open_page(b, port, vp=(390, 844), store=None, ready=True, net='all'):
         # 音声は裏で保存する（テストの印があるとき）。前と同じく、全部そろってから始める（読みながら押すと、ヘッドレスのブラウザがメモリ不足で落ちることがある）
         if net:
           for _ in range(1200):
-            if await pg.evaluate('typeof A==="undefined"||(A.ready&&!A.saving&&A.have.size>=AUDIO.packs.length)'): break
+            if await pg.evaluate('typeof A==="undefined"||(A.ready&&!A.saving&&(A.have.size>=AUDIO.packs.length||!!A.saveErr))'): break   # 12/15a：保存できない（保存領域がいっぱい）ときは、そこで止まる
             await asyncio.sleep(0.5)
     return ctx, pg, errs
 def real_errors(errs):

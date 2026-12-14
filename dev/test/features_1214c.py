@@ -8,7 +8,7 @@
 6 イヤホンの「前へ」：いまの文を入れて、「もう一度」もそのまま（設定で止まる）
 7 「覚えた」で卒業・取り消すと戻る。あとで聞くだけを流す（LATER）・「次へ」（覚えた）でアプリの項目でない文も卒業
 8 同じ語を3回調べたら入る・一覧（流す・コピー・✕）・ホームの「今日やること」
-9 起動：辞書を保存してあれば裏で読みこむ。まだなら（回線がわからないとき）ホームで1日1回たずねる
+9 起動：12/15a から、起動のときは辞書を読まない（前は裏で読みこみ・1日1回たずねていた）
 10 お知らせ・360px（意味の箱・一覧・ドライブモード）・横向き・ページのエラー"""
 import asyncio, sys, os, json, re
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -172,28 +172,12 @@ async def features(index):
             await ev("closeDrive()"); await pg.set_viewport_size({'width': 360, 'height': 760}); await asyncio.sleep(0.3)
             chk(not wl['bad'] and not dl['ow'] and dl['SW'] <= 360 and not ww['bad'] and not dw['ow'] and dw['SW'] <= 360 and dv['right'] <= dv['W'] and dv['below'] and lv['col'] and lv['bottom'] <= lv['H'],
                 f"10 360px：一覧 {dl}・{wl['bad'][:2]}／意味の箱 {dw}・{ww['bad'][:2]}／ドライブモード {dv}／横向き {lv}")
-            # ---------- 9 ----------
+            # ---------- 9（12/15a から：起動のときは辞書を読まない。features_1215a で確かめる） ----------
             await pg.reload(); await wait(pg, "typeof A!=='undefined'&&A.ready", 480, 0.5); await ev("A.saveStop=true")
-            pre = await wait(pg, "!!WD.map", 120, 0.25)
-            chk(pre, f"9 保存してあれば、押す前に裏で読みこむ {pre}")
-            await ev("""(async()=>{const c=await wdCache();for(const k of await c.keys())if(/dict-ej-/.test(k.url))await c.delete(k);WD.map=null;store.dict.saved='';save();})()"""); await asyncio.sleep(0.5)
-            await pg.reload(); await wait(pg, "typeof A!=='undefined'&&A.ready", 480, 0.5); await ev("A.saveStop=true")
-            auto = await wait(pg, "!!WD.map&&store.dict.saved===DICTF.file", 160, 0.25)
-            chk(auto, f"9 まだなら：「たずねずに読み込む」のときは、だまって保存 {auto}")
-            # 回線がわからない端末（iPhone など）：ホームで1日1回たずねる（テストの「たずねずに」の印なしで開く）
-            ctx2, pg2, errs2 = await open_page(b, 9384, vp=(360, 760), ready=False, net=None)
-            await wait(pg2, "typeof A!=='undefined'&&A.ready", 480, 0.5)
-            await pg2.evaluate("A.saveStop=true;store.net.ask='ask';document.querySelectorAll('dialog[open]').forEach(d=>d.close('later'));go('home');render()")
-            bar = await wait(pg2, "(document.querySelectorAll('dialog[open]').forEach(d=>d.close('later')),tab!=='home'&&(go('home'),render()),!!document.getElementById('dictBar'))", 160, 0.25)
-            t9 = await pg2.evaluate("(document.getElementById('dictBar')||{}).textContent||''"); ask = await pg2.evaluate("store.dict.ask===dayKey()")
-            if bar: await pg2.evaluate("document.querySelector('#dictBar [data-d=\"0\"]').click()")
-            await pg2.reload(); await wait(pg2, "typeof A!=='undefined'&&A.ready", 480, 0.5)
-            await pg2.evaluate("A.saveStop=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close('later'));go('home');render()")
-            bar2 = await wait(pg2, "(document.querySelectorAll('dialog[open]').forEach(d=>d.close('later')),tab!=='home'&&(go('home'),render()),!!document.getElementById('dictBar'))", 100, 0.25)
-            await ctx2.close()
-            chk(bar and '英和辞書' in t9 and ask and not bar2, f"9 回線がわからないときは、ホームで1日1回たずねる：{bar}・「{t9[:30]}…」・2回目 {bar2}")
+            await asyncio.sleep(8); pre = await ev("!!WD.map")
+            chk(not pre, f"9 起動のときは辞書を読まない（12/15a から） {pre}")
             # ---------- 10 ----------
-            w10 = await ev("WHATSNEW.slice(0,2).map(e=>[e.v,e.t,e.go])")
+            w10 = await ev("WHATSNEW.filter(e=>e.v==='2026-12-14c').map(e=>[e.v,e.t,e.go])")
             await ev("wnGo('act:ltopen')"); await asyncio.sleep(0.3); lo = await ev("$('#ltDlg').open"); await ev("$('#ltDlg').close()")
             chk(w10[0][0] == w10[1][0] and w10[0][2] == 'act:ltopen' and lo, f"10 お知らせ {w10}・開く {lo}")
             e = real_errors(errs); chk(not e, f"10 ページのエラー {e[:3]}")
