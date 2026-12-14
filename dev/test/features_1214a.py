@@ -9,7 +9,7 @@
 7 バッジの画面：まとめ（○ / ○個・5段階の数）・もうすぐもらえる3つ・最近もらった・4つのまとまり・種類ごとのカード（開くと全部の節目）。
   開いたカードは描き直しても開いたまま。badgeName（前の版のidも）・月のふり返り
 8 段階の色（ブロンズ〜ダイヤ）・ダークモード
-9 お知らせ（act:gobadge で記録＞バッジ）・360px ではみ出さない・1文字だけの折り返しなし・ページのエラー"""
+9 お知らせ（12/14a。act:gobadge で記録＞バッジ。あとの版でお知らせがなくても探して確かめる）・360px ではみ出さない・1文字だけの折り返しなし・ページのエラー"""
 import asyncio, sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from pwh import site_for, serve, open_page, real_errors
@@ -137,9 +137,9 @@ async def features(index):
             chk(len(set(r['L'])) == 5 and len(set(r['Dk'])) == 5 and not set(r['L']) & set(r['Dk']), f"8 段階の色 {r}")
             await ev("render()")
             # ---------- 9 ----------
-            r = await ev("""(()=>{const e=WHATSNEW[0];store.rec.sub='grow';go('home');wnGo(e.go);return {v:e.v,go:e.go,t:e.t,tab:store.tab||'',sub:store.rec.sub,h:!!$('#view details.bgp')};})()""")
+            r = await ev("""(()=>{const e=WHATSNEW.find(x=>x.go==='act:gobadge');store.rec.sub='grow';go('home');wnGo(e.go);return {v:e.v,go:e.go,t:e.t,tab:store.tab||'',sub:store.rec.sub,h:!!$('#view details.bgp')};})()""")
             appv = await ev("APPV")
-            chk(r['v'] == appv and r['go'] == 'act:gobadge' and r['sub'] == 'badge' and r['h'], f"9 お知らせ {r}")
+            chk(r['v'] == '2026-12-14a' and appv >= '2026-12-14a' and r['go'] == 'act:gobadge' and r['sub'] == 'badge' and r['h'], f"9 お知らせ {r}")
             await asyncio.sleep(0.3)
             w = await ev(WRAP); chk(not w['bad'] and not w['ow'], f"9 360px：1文字だけの折り返し・はみ出し {w['bad'][:3]} {w['ow']}")
             r = await ev("""(()=>{const vr=$('#view').getBoundingClientRect().right,bad=[];$('#view').querySelectorAll('.bd,.bgp summary,.bnear,.btr').forEach(x=>{if(x.offsetParent&&x.getBoundingClientRect().right>vr+1)bad.push(x.textContent.slice(0,20));});
