@@ -12,6 +12,7 @@
   "cues"：{"me-cue-easy":"やさしく言うと", …}＝言いかえの前に流す日本語（j: だけ。どのファイルにも入る）
   "core": 1（文に）＝自分専用で再生を始めるとき、いつも最初に流す文（12/13a〜。合図 j:me-cue-core は "cues" に）
   "tps"：[{"id":"tp-…","name"}]＝話題（12/12a〜。units[].tp で文に話題をつける）。"patch"：[{"id","tp"}]＝前のファイルの文に足す項目（アプリが同じ id の文に重ねる）
+  "hbs"：[{"id":"hb-…","name","sub"?}]＝クセ（12/15b〜。units[].hb＝["hb-…",…] で文にクセをつける。前のファイルの文には patch で hb を足す）
   "skip_base": true＝もとの文の音声は前のファイルにあるので作らない（文に kana・alts を足して差しかえるとき）。教材.json に "update": true
   作業フォルダに wav/・mp3/・res.json（途中から再開できる）・教材.json（音声のパスは作業フォルダからの相対パス）を書く。
   ipa は say（なければ en）から作る（tts.use_hetero() のあとの ipa_ja.for_text）。
@@ -139,7 +140,7 @@ def main(src, wd):
     open(pack, 'wb').write(buf)
     cands = {k: {'rt': [i[1]], 'x': [i[3]] if i[3] else []} for i in items if i[1] for k in ('e:' + i[0], 'f:' + i[0]) if k in idx}
     wt, wtx, low = wtime.make(cands, {'packs': [{'file': pack}], 'index': idx}); os.remove(pack)
-    F = ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src', 'kana', 'tp', 'core')
+    F = ('id', 'cat', 'lv', 'en', 'ja', 'note', 'ipa', 'src', 'kana', 'tp', 'hb', 'core')
     units = []
     for u in S['units']:
         v = {x: u[x] for x in F if x in u}
@@ -147,7 +148,7 @@ def main(src, wd):
         if u.get('ls'): v.update(t=u['t'], sit=u['sit'], ls=[{x: l[x] for x in ('s', 'en', 'ja', 'kana', 'ipa') if x in l} for l in u['ls']])
         units.append(v)
     M = {'cats': S['cats'], 'units': units, 'clips': clips, 'wt': wt}
-    for x in ('tps', 'patch'):   # 12/12a：話題（tps）と、前のファイルの文に足す項目（patch）
+    for x in ('tps', 'hbs', 'patch'):   # 12/12a：話題（tps）と、前のファイルの文に足す項目（patch）。12/15b：クセ（hbs）
         if S.get(x): M[x] = S[x]
     if skip: M['update'] = True
     json.dump(M, open(wd + '/教材.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

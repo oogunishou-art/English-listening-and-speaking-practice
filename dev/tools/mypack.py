@@ -17,7 +17,7 @@
 ■ 会話（12/11a〜）：units[] に t（題）・sit（場面）・ls＝[{s:'q'|'a',en,ja,kana,ipa}] があるものは会話。音声は e:/f:/j:<id>-<行>・j:<id>t（どれも <id> のもの）。
 ■ 言いかえ（12/09b〜）：units[].alts＝[{id:"me-0001-a1",k,en,ja,kana,note,ipa}]。音声 e:/f:/j:me-0001-a1 は me-0001 と同じファイルに入る。
    me-cue- で始まるキー（言いかえの前に流す日本語）は、どの文のものでもないので、どのファイルにも入れる。
-   "tps"（話題）・"patch"（前のファイルの文に足す項目 [{id,tp}]。アプリは同じ id の文に重ねる）は、1つめのファイルに入る（12/12a〜）。
+   "tps"（話題）・"patch"（前のファイルの文に足す項目 [{id,tp}]。アプリは同じ id の文に重ねる）は、1つめのファイルに入る（12/12a〜）。"hbs"（クセ。12/15b〜）も同じ。
    "update": true の教材.json は、前のファイルにある文の差しかえ（同じ id の文はあとのファイルのものになる）。もとの文の英語の音声がなくてもよい。
 ■ 教材のもと（教材.json と MP3）はリポジトリに入れない（リポジトリは公開）。もとは持ち主の Google ドライブに置き、作り直すときに使う。"""
 import sys, os, re, json, base64, hashlib, struct
@@ -110,7 +110,7 @@ def build(M, outdir, tag, key):
     for n, g in enumerate(groups, 1):
         cl = {kk: v for kk, v in M['clips'].items() if kk[2:].startswith('me-cue-') or any(owns(u, kk) for u in g)}
         cs = sorted({u.get('cat') for u in g if u.get('cat')}); cats = [c for c in M.get('cats', []) if c['id'] in cs]
-        ex = {x: M[x] for x in ('tps', 'patch') if M.get(x)} if n == 1 else {}   # 12/12a：話題と、前の文に足す項目は1つめのファイルに
+        ex = {x: M[x] for x in ('tps', 'hbs', 'patch') if M.get(x)} if n == 1 else {}   # 12/12a：話題と、前の文に足す項目は1つめのファイルに（12/15b：クセ hbs も）
         buf = seal(payload(cats, g, cl, M.get('wt'), ex), k['pub'])
         sha = hashlib.sha256(buf).hexdigest(); fn = f'mypk-{tag}-{n}-{sha[:8]}.bin'
         open(os.path.join(outdir, fn), 'wb').write(buf); out.append({'file': fn, 'size': len(buf), 'sha': sha})

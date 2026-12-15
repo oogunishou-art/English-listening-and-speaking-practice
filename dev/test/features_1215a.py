@@ -90,7 +90,7 @@ async def features(index):
             chk(r4['ok'] and r4['h1'] == r4['h0'] and r4['put'] >= 1 and not r4['pin'] and r4['txt'] and '保存領域がいっぱい' in r4['se'],
                 f"4 保存できなかった音声は保存済みに数えない・メモリに置き続けない・保存を止めて知らせる {r4}")
             # ---------- 6 ----------
-            w = await ev("WHATSNEW[0].v===APPV&&/音声が流れない/.test(WHATSNEW[0].t)")
+            w = await ev("WHATSNEW.some(x=>x.v==='2026-12-15a'&&/音声が流れない/.test(x.t))")   # 12/15b から：先頭ではなく 12/15a のものを探す
             e = e1 + real_errors(errs)
             chk(w and not e, f"6 お知らせ {w}・ページのエラー {e[:3]}")
             await b.close()

@@ -407,6 +407,7 @@ body.driving dialog.wddlg .wdchunk b{font-size:22px}body.driving dialog.wddlg .w
 .metile .mtb{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}.metile .mtb b{display:block;height:100%;background:var(--sky)}
 .metile[aria-pressed="true"]{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);background:var(--chip)}
 .metile:disabled{opacity:.45}
+.metiles .metile.mewide{grid-column:1/-1}
 .metiles .metile.mecore{grid-column:1/-1;border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
 .metiles .metile.mecore .mtn::before{content:'★';color:var(--acc);margin-right:6px}
 .metiles .metile.mecore[aria-pressed="true"]{box-shadow:inset 4px 0 0 var(--acc),inset 0 0 0 1px var(--acc)}
@@ -1480,7 +1481,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-15a';
+const APPV='2026-12-15b';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -10067,8 +10068,8 @@ function kbTodoRow(row,sb){
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
 const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"},{"file":"mypk-20261212b-1-095aebc8.bin","size":680099,"sha":"095aebc810b9c37ac0e1d83b004a7816b551bf32de458a16e57af10f9dc60d93"},{"file":"mypk-20261214b-1-a153db76.bin","size":2743353,"sha":"a153db7615e2aa5b443dc42840dcbb2bea1e7a90316c4f46d49fbc4557ef6335"}];   // 教材のファイル：[{file,size,sha}]
-const ME={priv:null,keyLocal:null,units:[],cats:[],tps:[],patch:{},bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"},{"file":"mypk-20261212b-1-095aebc8.bin","size":680099,"sha":"095aebc810b9c37ac0e1d83b004a7816b551bf32de458a16e57af10f9dc60d93"},{"file":"mypk-20261214b-1-a153db76.bin","size":2743353,"sha":"a153db7615e2aa5b443dc42840dcbb2bea1e7a90316c4f46d49fbc4557ef6335"},{"file":"mypk-20261215b-1-37fd1494.bin","size":4173878,"sha":"37fd1494eb585d1cc17c1a14928d548f74f9222f39f87cc687b84035409c7c4b"}];   // 教材のファイル：[{file,size,sha}]
+const ME={priv:null,keyLocal:null,units:[],cats:[],tps:[],hbs:[],patch:{},bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
 store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on',alt:'123',base:'on',kana:'on'},store.me||{});   // 12/09b：alt＝流す言いかえの難易度（1やさしい・2ふつう・3むずかしい）・base＝元の文・kana＝カタカナの聞こえ方
 /* 12/09b：言いかえ。u.alts＝[{id:'＜文の id＞-a1',k,en,ja,kana,note,ipa}]、k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと。
    音声 e:/f:/j:＋言いかえの id、言いかえの前に j:me-cue-＜k＞（「やさしく言うと」など）。kana＝聞こえ方（つなげて読むかたまりごとに空白で区切ったカタカナ） */
@@ -10127,7 +10128,7 @@ async function meLockNow(){
 }
 function meClear(){
   ME.keys.forEach(k=>delete AUDIO.index[k]);ME.wt.forEach(k=>{try{delete DATA.wt[k];}catch(e){}});
-  ME.keys=[];ME.wt=[];ME.bufs={};ME.units=[];ME.cats=[];ME.tps=[];ME.patch={};ME.done.clear();ME.need=0;ME.err='';
+  ME.keys=[];ME.wt=[];ME.bufs={};ME.units=[];ME.cats=[];ME.tps=[];ME.hbs=[];ME.patch={};ME.done.clear();ME.need=0;ME.err='';
   try{MEP.units=[];MEP._pool=[];MEP.unitIdx=0;}catch(e){}
 }
 /* 教材のファイルを解いて、教材・音声・語ごとの時刻を入れる（同じ id はあとのファイルが優先） */
@@ -10146,6 +10147,7 @@ async function meOpen(f,buf){
   for(const [k,v] of Object.entries(J.wt||{})){if(!/^[a-z]:me-/.test(k))continue;DATA.wt[k]=v;if(!ME.wt.includes(k))ME.wt.push(k);}
   for(const c of J.cats||[]){const i=ME.cats.findIndex(x=>x.id===c.id);if(i>=0)ME.cats[i]=c;else ME.cats.push(c);}
   for(const c of J.tps||[]){const i=ME.tps.findIndex(x=>x.id===c.id);if(i>=0)ME.tps[i]=c;else ME.tps.push(c);}
+  for(const c of J.hbs||[]){const i=ME.hbs.findIndex(x=>x.id===c.id);if(i>=0)ME.hbs[i]=c;else ME.hbs.push(c);}   // 12/15b：クセ（文の hb）
   for(const q of J.patch||[]){if(/^me-/.test(q.id||''))ME.patch[q.id]=Object.assign(ME.patch[q.id]||{},q);}
   for(const u of J.units||[]){if(!/^me-/.test(u.id||''))continue;const i=ME.units.findIndex(x=>x.id===u.id);if(i>=0)ME.units[i]=u;else ME.units.push(u);}
   // 12/12a：patch＝前のファイルの文に、あとのファイルで足す項目（話題 tp など）。文にない項目だけ重ねる（読みこむ順がちがっても同じになる）
@@ -10266,21 +10268,27 @@ function meListHTML(P){
     else{H=hd&&(d!==pd||i===nc)?`<li class="mehd">${esc(meDayName(d))}の分</li>`:(!hd&&nc&&i===nc?'<li class="mehd">選んだ文</li>':'');pd=d;}
     return H+`<li class="row pick ${i===P.unitIdx?'cur':''}" data-idx="${i}">
     <button class="play" data-act="lpick" data-prog="${P.name}" data-arg="${i}" aria-label="ここから再生" data-need-audio>${ICON.play(18)}</button>
-    <div class="txt" data-act="lpick" data-prog="${P.name}" data-arg="${i}"><span class="en" lang="en">${esc(u.en)}</span>${u.kana&&meKanaOn()?`<span class="mekana">聞こえ方 ${esc(u.kana)}</span>`:''}<span class="ja">${esc(u.ja)}</span>${meCatName(u.cat)||u.lv||u.tp?`<span class="meta">${esc([meTpName(u.tp),meCatName(u.cat),u.lv?LVNAME[u.lv]:''].filter(Boolean).join('・'))}</span>`:''}</div>${meAltLines(u)}</li>`;}).join('')
+    <div class="txt" data-act="lpick" data-prog="${P.name}" data-arg="${i}"><span class="en" lang="en">${esc(u.en)}</span>${u.kana&&meKanaOn()?`<span class="mekana">聞こえ方 ${esc(u.kana)}</span>`:''}<span class="ja">${esc(u.ja)}</span>${meCatName(u.cat)||u.lv||u.tp||u.hb?`<span class="meta">${esc([meTpName(u.tp),meCatName(u.cat),...meHb(u).map(meHbName).filter(Boolean).map(x=>'クセ：'+x),u.lv?LVNAME[u.lv]:''].filter(Boolean).join('・'))}</span>`:''}</div>${meAltLines(u)}</li>`;}).join('')
     +(it.length>lim?`<li style="list-style:none"><button class="more" data-act="plmore" data-prog="${P.name}">さらに表示（残り${it.length-lim}）</button></li>`:'');
 }
 const MEP=makeListProg('MEP','me','me','自分専用','me',()=>ME.units,meSteps,updDvBoard,meListHTML);
-/* 12/12a：範囲は すべて・まだ聞いていない・要復習・練習のしかた（cat）・話題（tp:＜id＞）・日付（dt:＜教材の日＞） */
+/* 12/12a：範囲は すべて・まだ聞いていない・要復習・練習のしかた（cat）・話題（tp:＜id＞）・日付（dt:＜教材の日＞）
+   12/15b：クセ（hb:＜id＞、hb:* はクセのついた文ぜんぶ）。文の hb は id の配列（前のファイルの文には patch でつく）。名前は暗号化したデータの hbs から */
 const meDay=u=>String(u.src||'').slice(0,10);
 const meDayName=d=>{const m=/^\d{4}-(\d\d)-(\d\d)$/.exec(d||'');return m?Number(m[1])+'月'+Number(m[2])+'日':(d||'');};
 const meTpName=id=>((ME.tps.find(t=>t.id===id)||{}).name||'');
+const meHb=u=>u&&u.hb?[].concat(u.hb):[];
+const meHbName=id=>((ME.hbs.find(t=>t.id===id)||{}).name||'');
 function meIn(u,sc){
   if(!sc||sc==='all')return true;if(sc==='review')return !!store.weak[u.id];if(sc==='unheard')return unheard(u.id);
-  if(sc.startsWith('tp:'))return u.tp===sc.slice(3);if(sc.startsWith('dt:'))return meDay(u)===sc.slice(3);return u.cat===sc;
+  if(sc.startsWith('tp:'))return u.tp===sc.slice(3);if(sc.startsWith('dt:'))return meDay(u)===sc.slice(3);
+  if(sc.startsWith('hb:')){const h=meHb(u);return sc==='hb:*'?h.some(x=>ME.hbs.some(t=>t.id===x)):h.includes(sc.slice(3));}
+  return u.cat===sc;
 }
 function meScopeName(sc){
   if(!sc||sc==='all')return 'ぜんぶ';if(sc==='review')return '要復習';if(sc==='unheard')return 'まだ聞いていない';
-  if(sc.startsWith('tp:'))return meTpName(sc.slice(3))||'話題';if(sc.startsWith('dt:'))return meDayName(sc.slice(3))+'の分';return meCatName(sc)||'練習のしかた';
+  if(sc.startsWith('tp:'))return meTpName(sc.slice(3))||'話題';if(sc.startsWith('dt:'))return meDayName(sc.slice(3))+'の分';
+  if(sc.startsWith('hb:'))return sc==='hb:*'?'ぜんぶのクセ':(meHbName(sc.slice(3))||'クセ');return meCatName(sc)||'練習のしかた';
 }
 /* 12/13a：core:1 の文（どれにするかは暗号化したデータで決める）。自分専用で再生を始めるとき、いつも最初に流す・えらんで聞くの一番上 */
 const meCore=()=>{try{return ME.units.filter(u=>u.core&&!u.ls&&AUDIO.index['e:'+u.id]);}catch(e){return [];}};
@@ -10311,13 +10319,14 @@ function meTile(id,name,P,sub,cls){
   return `<button class="metile${cls?' '+cls:''}" data-act="mego" data-arg="${esc(id)}" aria-pressed="${cur}"${n?' data-need-audio':' disabled'}><span class="mtn${[...name].length>=9?' lg':''}">${esc(name)}</span><span class="mtc">${[n+'件',bar?'聞いた '+h:'',sub||''].filter(Boolean).map((x,i,a)=>`<i>${esc(x)}${i<a.length-1?'・':''}</i>`).join('')}</span>${bar?`<i class="mtb" aria-hidden="true"><b style="width:${Math.round(h/n*100)}%"></b></i>`:''}</button>`;
 }
 function meMenuHTML(P){
-  const k='m:me',sc=store.me.scope||'all',days=meDays(),last=days[days.length-1],tps=ME.tps.filter(t=>ME.units.some(u=>u.tp===t.id));
+  const k='m:me',sc=store.me.scope||'all',days=meDays(),last=days[days.length-1],tps=ME.tps.filter(t=>ME.units.some(u=>u.tp===t.id)),hbs=ME.hbs.filter(t=>ME.units.some(u=>meHb(u).includes(t.id)));
   const sum=meScopeName(sc)+' '+P.pool(sc).length+'件・'+(store.me.order==='shuffle'?'シャッフル':'順番どおり');
   return `<details class="memenu" data-fold="${k}"${store.fold[k]===0?'':' open'}><summary><span class="spt">えらんで聞く</span><span class="sps">${esc(sum)}</span></summary><div class="memb">
     <p class="mehint">タップすると、そこから流れます</p>
     <div class="meord"><span>順番</span>${segHTML('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],store.me.order==='shuffle'?'shuffle':'seq',`data-prog="${P.name}"`)}</div>
     ${meCoreCat()?`<div class="metiles">${meTile(meCoreCat(),meCatName(meCoreCat())||'最初に流す文',P,'いつも最初に流れます','mecore')}</div>`:''}
     <div class="metiles">${meTile('all','ぜんぶ',P)}${meTile('unheard','まだ聞いていない',P)}${meTile('review','要復習',P)}${last?meTile('dt:'+last,'新しく入った分',P,meDayName(last)):''}</div>
+    ${hbs.length?`<p class="label">クセで選ぶ</p><div class="metiles">${meTile('hb:*','ぜんぶのクセ',P,'まぜて練習','mewide')}${hbs.map(t=>meTile('hb:'+t.id,t.name,P,t.sub||'')).join('')}</div>`:''}
     ${tps.length?`<p class="label">話題で選ぶ</p><div class="metiles">${tps.map(t=>meTile('tp:'+t.id,t.name,P)).join('')}</div>`:''}
     <p class="label">練習のしかたで選ぶ</p><div class="metiles">${meCatsSorted().map(c=>meTile(c.id,c.name,P)).join('')}</div>
     ${days.length>1?`<p class="label">日付で選ぶ</p><div class="metiles me3">${days.map(d=>meTile('dt:'+d,meDayName(d),P)).join('')}</div>`:''}
