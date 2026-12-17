@@ -1481,7 +1481,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-15b';
+const APPV='2026-12-17a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -6491,6 +6491,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-17a',d:'12月17日',t:'セット練習で、同じものがくり返し出ないようにしました',s:'「次のセット」を続けて聞いていると、同じ苦手や「覚えはじめ」の文が毎回入り、長く続けるほど中身が同じになっていました。いまは、その日に一度セットでおさらいした苦手・覚えはじめのものは、その日のうちはもう入りません（時期の来たおさらいは、これまでどおり）。新しいものは、1日の目安をこえても1セットに3つずつ入り、おさらいが残っていないときは多めに入ります。「次のセット」で、まだ聞いていない教材を続けて聞けます。おさらいがたまっているときに余った時間は、たまっているおさらいに回します。',w:'セット練習 ＞ 設定 ＞ 新しいものの量',go:'tab:ws'},
 {v:'2026-12-15a',d:'12月15日',t:'起動したあと音声が流れないことへの対応',s:'12月14日の版で入れた「起動のあとに英和辞書を読みこむ・保存する」処理をやめ、起動のときの動きを前と同じにもどしました。英和辞書は、単語を押したとき・ホームの「今日やること」・設定・更新のときに保存できます。また、▶ を押してから30秒たっても音声を用意できないときは、「読み込み中」のままにせず、止めて理由（端末に保存していない音声を読み込んでいる、電波がないなど）をお知らせします。設定に「いまの状態をコピー（不具合の報告用）」を足しました。音声が流れないときは、これを押してチャットに貼りつけて送ってください（学習の記録や自分専用の中身は入りません）。',w:'設定 ＞ 通信と保存',go:'tab:home'},
 {v:'2026-12-14c',d:'12月14日',t:'「あとで聞く」をつくりました',s:'聞いていて気になった文を、ためておいて、あとでまとめて聞けます。ドライブモードの「☆ あとで聞く」を押すと、いま流れている文が入ります（もう一度押すと外します）。ドライブモードで英語の語を押したとき、イヤホンの「前へ」（「もう一度」はそのまま）、同じ語を3回調べたときにも入ります。入れると短い音で知らせます。ホームの「今日やること」から、あとで聞くだけをまとめて流せます。「覚えた」を押した文は、自動でリストから外れます。一覧の「Gemini 用にコピー」で、文をまとめてコピーできます。',w:'ドライブモード・ホーム ＞ 今日やること',go:'act:ltopen'},
 {v:'2026-12-14c',d:'12月14日',t:'単語の意味を、1枚で全部',s:'英語の単語を押したときの意味の箱を作り直しました。意味（全部）・熟語と言い回し・似た語と反対の語・例文・この語が出てくる教材を、1枚で全部見られます。上の札を押すと、その段へ飛びます。「staff meeting」のような2語以上のかたまりも引けます。箱の中で別の語を引いたら、「←」で前の語に戻れます。ふだんの画面では、箱を開いているあいだ再生を止め、閉じると続きから流れます。教材の種類を押すと、その文から流します。英和辞書は、アプリの「更新する」のときにいっしょに保存されるようになりました（約6MB・通信は約2.7MB）。まだの端末では、ホームで1日1回たずねます。',w:'英語の単語を押す',go:'tab:home'},
@@ -7387,8 +7388,11 @@ setTimeout(()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.st
      おさらい → 新しく覚える → 確認 → 仕上げ（日替わり）→ セット完了（ふり返りの声）
    1. おさらいを先に（wsCompose）：前のセットの新しいもの・復習の時期が来たもの・苦手を先に入れる。新しいものの数は、
       1日の目安（store.wset.amt：少なめ10・ふつう20・多め30。WSAMT）から今日もう聞いた数を引いた残りと、たまっているおさらいで決める
-      （まだのおさらいが15以上なら2つまで、40以上なら入れない）。新しいものを入れるときも、おさらいは使える時間の65%まで。
-      時間が余れば、時期の前の「覚えはじめ（段階1〜3）」を前倒しでおさらいする。
+      （まだのおさらいが15以上なら3つまで、40以上なら2つまで）。新しいものを入れるときも、おさらいは使える時間の65%まで。
+      12/17a：目安をこえても、1セットに WSKEEP（3）つずつ入れる（「次へ」で、まだ聞いていない教材を続けて聞けるように）。
+      時間が余ったら：①まだ入らなかったおさらい（時期の来たもの・苦手）→ ②新しいものを足す（wsTakeNew）→ ③時期の前の「覚えはじめ（段階1〜3）」を前倒し → ④仕上げの種類。
+      12/17a：その日にセットで聞いたもの（store.wset.hd＝{d:日,ids}。wsNoteHeard・wsNoteOk）は、苦手と前倒しには、その日のうちは入れない
+      （前は「次のセット」のたびに同じ苦手・前倒しが入り、長く続けると中身がほとんど同じになっていた）。時期の来たおさらいは、聞けば次の時期にのびる。
    2. 確認（sec:'ck'）：そのセットで新しく聞いたものを、日本語→間→英語で1回ずつ。言えたら「次へ」（その日に初めて聞いたものは、その日は段階2まで：srsUpdate）。
    3. 仕上げ（store.wset.fin・順番 w.fi）：会話・応答・耳トレ（音の変化・聞き分け・数字）・ちょうどいい を1セットに1つずつ順に。
       時間は1セットの2割（45秒〜5分）。入らないときは次の種類にする。
@@ -7414,6 +7418,7 @@ const WSEC={go:['c-ws','セット練習'],nx:['c-wsnx','次のセット'],rv:[AU
   fblk:['c-wsblk','仕上げ：ブロック'],fday:['c-wsfday','仕上げ：今日を話す'],brk:['c-brk','休けい'],night:['c-night','寝る前のふり返り'],morn:['c-morning','朝の確認']};
 const WSFAM=[['base','フレーズ'],['word','単語'],['idiom','熟語']];
 const WSAMT={low:[10,'少なめ'],mid:[20,'ふつう'],high:[30,'多め']};
+const WSKEEP=3;   // 12/17a：1日の目安をこえても、1セットに入れる新しいものの数
 const WSFIN=[['talk','会話','talk'],['rsp','応答','frs'],['ear','耳トレ','fear'],['fit','ちょうどいい','ffit'],['blk','ブロック','fblk'],['day','今日を話す','fday']];
 const WSSECN={rv:'おさらい',nw:'新しく覚える',ck:'確認',fin:'仕上げ',fpre:'先に聞いておく語'};
 const WS={name:'WS',kind:'mix',pfx:'ws',label:'セット練習',units:[],unitIdx:0,loop:false,steps:[],phase:'',line:-1,jaNow:false,qa:'',inEx:false};
@@ -7468,8 +7473,10 @@ function wsSetIds(i){
   return ids;
 }
 /* セットの中の「思い出せた」（考える間の「次へ」・「覚えた」）と、聞き終えた項目（12/01c：セットの記録とふり返りの声に使う） */
-function wsNoteOk(id,ri){const w=store.wset;if(PL.prog!==WS||!w.cs||!id||String(id).startsWith('c:'))return;w.cs.ok[id]=1;}
-function wsNoteHeard(u){const w=store.wset;if(PL.prog!==WS||!w.cs||!u||!u.id||u.kind==='a')return;w.cs.h[(u.sec||'')+':'+u.id]=1;}
+/* 12/17a：その日にセットで聞いた（覚えたを押した）もの。苦手・前倒しのおさらいは、その日のうちはくり返さない */
+function wsHd(){const w=store.wset,k=dayKey();if(!w.hd||w.hd.d!==k)w.hd={d:k,ids:{}};return w.hd.ids;}
+function wsNoteOk(id,ri){const w=store.wset;if(PL.prog!==WS||!id||String(id).startsWith('c:'))return;wsHd()[id]=1;if(!w.cs)return;w.cs.ok[id]=1;}
+function wsNoteHeard(u){const w=store.wset;if(PL.prog!==WS||!u||!u.id||u.kind==='a')return;if(!String(u.id).startsWith('c:'))wsHd()[u.id]=1;if(!w.cs)return;w.cs.h[(u.sec||'')+':'+u.id]=1;}
 /* セット完了：そのセットの半分以上を「聞いた」か「覚えた」にしたら、1セットと数える（「覚えた」はそのセットの中で押したものだけ） */
 function wsClear(i){
   const w=store.wset,it=(w.items||[])[i];if(!it||it.c)return;
@@ -7519,8 +7526,9 @@ function wsCtx(){
   const w=store.wset,isP=id=>!!BYID[id]||!!BLID[id]||!!KBID[id],fresh=id=>!store.srs[id]&&!store.plays[id];
   const byD=(a,b)=>store.srs[a].d<store.srs[b].d?-1:store.srs[a].d>store.srs[b].d?1:srsBox(a)-srsBox(b);
   const due=Object.keys(store.srs).filter(id=>isP(id)&&srsDue(id)).sort(byD);
-  const weak=Object.keys(store.weak).filter(id=>isP(id)&&!srsDue(id));
-  const early=Object.keys(store.srs).filter(id=>isP(id)&&!srsDue(id)&&srsBox(id)>=1&&srsBox(id)<=3&&store.srs[id].d).sort(byD);
+  const hd=wsHd();   // 12/17a：その日にセットで聞いたものは、苦手・前倒しに入れない
+  const weak=Object.keys(store.weak).filter(id=>isP(id)&&!srsDue(id)&&!hd[id]);
+  const early=Object.keys(store.srs).filter(id=>isP(id)&&!srsDue(id)&&srsBox(id)>=1&&srsBox(id)<=3&&store.srs[id].d&&!hd[id]).sort(byD);
   const dOn=w.day!=='off';
   const F={};for(const [f] of WSFAM){let a=DS[f].phrases.filter(p=>fresh(p.id)&&lvOK(p)&&!(dOn&&f==='base'&&p.grp==='day'));if(f==='word')a=convSort(a);F[f]=lvPick(a).map(p=>p.id);}
   if(w.blk!=='off')F.blk=BLI.filter(p=>fresh(p.id)&&lvOK(p)).map(p=>p.id);   // 12/06a：新しく覚えるものに、ブロック（音のかたまり）も
@@ -7574,6 +7582,19 @@ function wsTheme(c,maxN,maxT){
   if(!best)return null;
   c.used.add(best.d.id);return {d:best.d,ids:best.ids.slice(0,maxN)};
 }
+/* 新しく覚えるものを、種類を順にまぜて取る（max：数、goal：ここまで足したら終わり、cap：時間の上限）。足した時間を返す */
+function wsTakeNew(c,nw,max,goal,cap,cost){
+  const w=c.w;let pat=c.F.blk&&c.F.blk.length?(w.blk==='more'?['blk','base','blk','word','blk','idiom']:['base','word','blk','base','word','blk','idiom']):['base','word','base','word','idiom'];let pi=c.no+nw.length,miss=0,nt=0;
+  // 12/10a：一日を話す言い回しをまぜる（入れる＝およそ3つに1つ、多め＝半分）
+  if(c.F.day&&c.F.day.length){const q=[];pat.forEach((x,i)=>{q.push(x);if(w.day==='more'||i%2===1)q.push('day');});pat=q;}
+  while(nt<goal&&nw.length<max&&miss<12){
+    const q=c.F[pat[pi++%pat.length]];if(!q){miss++;continue;}while(q.length&&c.used.has(q[0]))q.shift();
+    const id=q.shift();if(!id){miss++;continue;}
+    const e=cost(id);if(nw.length&&nt+e>cap){miss++;continue;}
+    nw.push({k:'x',id,sec:'nw'});c.used.add(id);nt+=e;
+  }
+  return nt;
+}
 /* 1つのセットを組む（first：最初のセット、cont：前のセットの続き） */
 function wsCompose(c,first){
   const w=c.w,M=Number(c.mins||w.mins)||3,B=M*60,items=[],ann=sec=>({k:'a',sec});
@@ -7582,6 +7603,9 @@ function wsCompose(c,first){
   const info={no:c.no,rv:0,nw:0,fin:'',theme:null,reason:'',target,newToday:c.newToday+c.newPlan};
   let T=B-wsEst(ann(first?'go':'nx'))-wsEst(ann('ok'));
   let allow=Math.max(0,target-c.newToday-c.newPlan);
+  // 12/17a：目安をこえても、1セットに WSKEEP つずつ（まだ聞いていないものが残っているとき）
+  const hasNew=()=>Object.values(c.F).some(q=>q.some(id=>!c.used.has(id))),over=allow<=0;
+  if(over)allow=hasNew()?WSKEEP:0;
   // 仕上げ（テーマのセットなら、その会話）
   // テーマは、おさらいがたまっていないときだけ（このセットに入りそうなおさらいの数を引いても、まだ15以上残るなら入れない）
   const dueAll=c.due.filter(id=>!c.rvd.has(id)).length,thOn=w.theme!=='0'&&K.length&&c.no%(Number(w.theme)||3)===0&&dueAll-T*0.65/12<15;
@@ -7602,27 +7626,28 @@ function wsCompose(c,first){
   if(!rv.length)rt=0;
   const dueLeft=c.due.filter(id=>!c.rvd.has(id)).length;
   if(!th){
-    if(dueLeft>=40){allow=0;info.reason=`おさらいがたまっているので（あと${dueLeft}）、新しいものは入れずにおさらいを進めます`;}
-    else if(dueLeft>=15&&allow>2){allow=2;info.reason=`おさらいがたまっているので（あと${dueLeft}）、新しいものは少なめです`;}
-    else if(allow<=0)info.reason=`今日の新しいものは目安（${target}）に達しました`;
+    if(dueLeft>=40&&allow>2){allow=2;info.reason=`おさらいがたまっているので（あと${dueLeft}）、新しいものは2つにして、おさらいを多めに進めます`;}
+    else if(dueLeft>=15&&allow>3){allow=3;info.reason=`おさらいがたまっているので（あと${dueLeft}）、新しいものは少なめです`;}
+    else if(over&&allow>0)info.reason=`今日の新しいものは目安（${target}）をこえました。このあとも1セットに${WSKEEP}つずつ（おさらいが残っていないときは多め）入れます`;
+    else if(allow<=0)info.reason='まだ聞いていないものは、もうありません';
   }
   // 新しく覚えるもの（＋確認）
   const nw=[],ckO={pattern:'jpe',rep:1,noex:true},cost=id=>wsEst({k:'x',id,sec:'nw'})+wsEst({k:'x',id,sec:'ck',o:ckO});
   let nt=0;const nwB=T-rt-(allow>0?wsEst(ann('nw'))+wsEst(ann('ck')):0);
   if(th){for(const id of th.ids){if(c.used.has(id))continue;const e=cost(id);if(nw.length>=2&&nt+e>nwB)break;nw.push({k:'x',id,sec:'nw'});c.used.add(id);nt+=e;}}
-  else if(allow>0){
-    let pat=c.F.blk&&c.F.blk.length?(w.blk==='more'?['blk','base','blk','word','blk','idiom']:['base','word','blk','base','word','blk','idiom']):['base','word','base','word','idiom'];let pi=c.no,miss=0;
-    // 12/10a：一日を話す言い回しをまぜる（入れる＝およそ3つに1つ、多め＝半分）
-    if(c.F.day&&c.F.day.length){const q=[];pat.forEach((x,i)=>{q.push(x);if(w.day==='more'||i%2===1)q.push('day');});pat=q;}
-    while(nt<nwB*0.95&&nw.length<allow&&miss<12){
-      const q=c.F[pat[pi++%pat.length]];while(q.length&&c.used.has(q[0]))q.shift();
-      const id=q.shift();if(!id){miss++;continue;}
-      const e=cost(id);if(nw.length&&nt+e>nwB){miss++;continue;}
-      nw.push({k:'x',id,sec:'nw'});c.used.add(id);nt+=e;
-    }
-  }
-  // 時間が余ったら：時期の前の「覚えはじめ」を前倒しでおさらい
+  else if(allow>0){const r=wsTakeNew(c,nw,allow,nwB*0.95,nwB,cost);nt+=r;}
+  // 時間が余ったら（12/17a で順番を決め直し）
   let left=T-rt-nt-(nw.length?wsEst(ann('nw'))+wsEst(ann('ck')):0);
+  // ① まだ入らなかったおさらい（時期の来たもの・苦手）。前は、ここで前倒しのものを入れていた（たまっているのに、同じ前倒しのものが毎回入っていた）
+  if(left>20){const rv0=rv.length;if(!rv0)left-=wsEst(ann('rv'));
+    for(const id of rq){if(left<10)break;if(c.used.has(id)||c.rvd.has(id))continue;const it={k:'x',id,sec:'rv',o:wsRvO(id)},e=wsEst(it);if(e>left)continue;rv.push(it);c.used.add(id);c.rvd.add(id);left-=e;}
+    if(!rv0&&!rv.length)left+=wsEst(ann('rv'));}
+  // ② 新しいものを足す（おさらいが残っていないとき。「次へ」で、まだ聞いていない教材を続けて聞けるように）
+  if(left>30&&!th&&rq.every(id=>c.rvd.has(id)||c.used.has(id))&&hasNew()){
+    const n0=nw.length,a0=n0?0:wsEst(ann('nw'))+wsEst(ann('ck'));
+    if(left-a0>30){const r=wsTakeNew(c,nw,n0+12,left-a0-10,left-a0,id=>cost(id));if(nw.length>n0){left-=r+a0;nt+=r;info.more=nw.length-n0;}}
+  }
+  // ③ 時期の前の「覚えはじめ」を前倒しでおさらい（その日にセットで聞いたものは入れない＝wsCtx）
   if(left>20){if(!rv.length)left-=wsEst(ann('rv'));
     for(const id of c.early){if(left<10)break;if(c.used.has(id)||c.rvd.has(id))continue;const it={k:'x',id,sec:'rv',o:wsRvO(id)},e=wsEst(it);if(e>left)continue;rv.push(it);c.used.add(id);c.rvd.add(id);left-=e;}}
   // まだ時間が余ったら（はじめたばかり・新しいものが目安に達したとき）：仕上げの種類を続けて足す（会話・応答・耳トレ・ちょうどいい）
@@ -7660,7 +7685,7 @@ function wsBuild(cnt,cont,mins){
 /* 次のセットの見通し（カードに出す。組むのと同じ計算を、記録を変えずに） */
 const WSP={sig:'',v:null};
 function wsPreview(){
-  const w=store.wset,sig=[dayKey(),Object.keys(store.srs).length,(store.okLog||[]).length,Object.keys(store.weak).length,w.n,w.mins,w.amt,w.theme,JSON.stringify(w.fin),w.fi,(w.prev||[]).join(),store.lt.pattern,store.lt.rep,store.lt.col,totalPlays()].join('|');
+  const w=store.wset,sig=[dayKey(),Object.keys(wsHd()).length,Object.keys(store.srs).length,(store.okLog||[]).length,Object.keys(store.weak).length,w.n,w.mins,w.amt,w.theme,JSON.stringify(w.fin),w.fi,(w.prev||[]).join(),store.lt.pattern,store.lt.rep,store.lt.col,totalPlays()].join('|');
   if(WSP.sig===sig&&WSP.v)return WSP.v;
   let v=null;try{v=wsCompose(wsCtx(),true).info;}catch(e){v=null;}
   WSP.sig=sig;WSP.v=v;return v;
@@ -7839,7 +7864,7 @@ function renderWs(v){
   ${setRow('新しいものの量','wsset','amt',Object.entries(WSAMT).map(([k,[n,t]])=>[k,t+n]),WSAMT[w.amt]?w.amt:'mid')}
   ${setRow('通勤コースの時間（分）','csmins','m',[10,15,20,30,45,60].map(n=>[n,String(n)]),store.course.mins||20)}
   <p class="hint">ホームの「通勤コース」は、この時間に入るだけ、セット練習を続けて流します（いまは ${wsTimePlan(store.course.mins||20).len}分×${wsTimePlan(store.course.mins||20).n}セット）。</p>
-  <p class="hint">新しいものの量は、その日にはじめて聞く単語・熟語・フレーズの1日の目安（少なめ10・ふつう20・多め30）です。おさらいがたまっているときは、目安より少なくなります。</p>
+  <p class="hint">新しいものの量は、その日にはじめて聞く単語・熟語・フレーズの1日の目安（少なめ10・ふつう20・多め30）です。目安をこえても、セットごとに${WSKEEP}つずつ入り、おさらいが残っていないときは多めに入ります（「次のセット」で、まだ聞いていない教材を続けて聞けます）。おさらいがたまっているときは少なめ（2〜3つ）になります。その日に一度セットでおさらいした苦手・前倒しのものは、その日のうちはくり返しません。</p>
   ${wsFinRowHTML()}
   ${setRow('テーマのあるセット','wsset','theme',[['3','3セットごと'],['0','入れない']],w.theme==='0'?'0':'3')}
   ${colRowHTML()}

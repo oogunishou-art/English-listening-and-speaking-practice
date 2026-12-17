@@ -56,7 +56,8 @@ async def main():
             r = await ev("""(()=>{const k=dayKey(),ids=DS.base.phrases.slice(0,20).map(p=>p.id);ids.forEach(id=>store.srs[id]={b:1,d:addDays(1),n:1,f:k,t:k});
               store.wset.amt='mid';store.wset.n=0;store.wset.prev=[];store.wset.mins=10;wsBuild(1);const a=store.wset.items.filter(x=>x.sec==='nw').length,v=wsPreview();
               store.wset.amt='high';wsBuild(1);const h=store.wset.items.filter(x=>x.sec==='nw').length;store.wset.amt='mid';ids.forEach(id=>delete store.srs[id]);return [a,h,v&&v.reason];})()""")
-            chk(r[0] == 0 and r[1] >= 5, f'今日の新しいものが目安（ふつう20）に達したら入れない・多め（30）なら入れる（{r[0]}→{r[1]}）')
+            # 12/17a から：目安に達しても新しいものは入りつづける（おさらいがあるときは WSKEEP まで・ないときは余った時間に。くわしくは features_1217a）
+            chk(r[0] >= 1 and r[1] >= 5, f'今日の新しいものが目安（ふつう20）に達しても入りつづける・多め（30）でも入る（{r[0]}→{r[1]}）')
             chk(r[2] and '目安' in r[2], f'理由の文：{r[2]}')
             # 5 その日に初めて聞いたものは段階2まで・思い出す速さ
             r = await ev("""(()=>{const id=DS.word.phrases[50].id;delete store.srs[id];srsUpdate(id,'heard');srsUpdate(id,'know');const a=store.srs[id].b;srsUpdate(id,'know');const b2=store.srs[id].b;
