@@ -1481,7 +1481,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-17a';
+const APPV='2026-12-21a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -10093,7 +10093,7 @@ function kbTodoRow(row,sb){
    ・解いた教材は端末に書かず、メモリにだけ置く（暗号化したままのファイルは、音声と同じく Cache Storage に保存する）。音声は packBuf が ME.bufs から返す。
    ・まだ鍵の情報が版に入っていないとき（作った直後）は、この端末の localStorage（geMe.key）の鍵を使い、画面に「鍵の情報」を出して Claude に送ってもらう。 */
 const MEKEY={"v":1,"t":1796785336938,"pub":"BIcItYc8sbe3XOB4S4a4LuFPnSxfIZlStqBs/ef0bHFPFdvQvdyuUEPbLVVU9ShuFJnmEHuO4moraSTrxdtpUS8=","salt":"X0lUQR1KelR2Tzi92u0/bQ==","it":600000,"iv":"GX5ypPfy40EnwSD/","wpk":"xQURQhIrlL3sV9dgwRad18WYbhX2f4O+YSutXL5JUvJITTaMss8dfmM/ePujUVI7wnRQL5OKglltXGTlGjblhkhVI0oXsHwBE8qHwBOMif4VuDhyuwgJ+h75wi9fdUgHWDjbwG2D0ltGL3bBWqreBjjvOw3ZHnFA/qjOnhNFyw2S8FQBbC1Q1h4sTWvn6he9bp9VIVyEeihQ0A=="};   // 鍵の情報：{v,t,pub,salt,it,iv,wpk}（t は作った時刻、ほかは base64）。持ち主が端末で作り、Claude が入れる
-const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"},{"file":"mypk-20261212b-1-095aebc8.bin","size":680099,"sha":"095aebc810b9c37ac0e1d83b004a7816b551bf32de458a16e57af10f9dc60d93"},{"file":"mypk-20261214b-1-a153db76.bin","size":2743353,"sha":"a153db7615e2aa5b443dc42840dcbb2bea1e7a90316c4f46d49fbc4557ef6335"},{"file":"mypk-20261215b-1-37fd1494.bin","size":4173878,"sha":"37fd1494eb585d1cc17c1a14928d548f74f9222f39f87cc687b84035409c7c4b"}];   // 教材のファイル：[{file,size,sha}]
+const MEFILES=[{"file":"mypk-20261209a-1-3398bcb6.bin","size":1257779,"sha":"3398bcb6551db18aa8f8d0b5f4c4767b070b1c77b2a9ccb2bd73cfe26ccf8d46"},{"file":"mypk-20261209b-1-90832c04.bin","size":3905541,"sha":"90832c04c70a35d67d77c7f1fa417011cd598c8e152f5296e88255b429625ee9"},{"file":"mypk-20261211a-1-f0c2f4c9.bin","size":4520471,"sha":"f0c2f4c9b2bd4583080e37beebb1b46eed196b2a78bf4195d72987c8d520c478"},{"file":"mypk-20261212a-1-c91c42a9.bin","size":3500101,"sha":"c91c42a9e3ba8ca41170baccc71780d65e04f02bf4dd239aaa7d7bc616d48843"},{"file":"mypk-20261212b-1-095aebc8.bin","size":680099,"sha":"095aebc810b9c37ac0e1d83b004a7816b551bf32de458a16e57af10f9dc60d93"},{"file":"mypk-20261214b-1-a153db76.bin","size":2743353,"sha":"a153db7615e2aa5b443dc42840dcbb2bea1e7a90316c4f46d49fbc4557ef6335"},{"file":"mypk-20261215b-1-37fd1494.bin","size":4173878,"sha":"37fd1494eb585d1cc17c1a14928d548f74f9222f39f87cc687b84035409c7c4b"},{"file":"mypk-20261221a-1-fb7fd483.bin","size":3156673,"sha":"fb7fd483034797b0e887f8849c05650fba06d2ad39a1005c760449004e775e70"}];   // 教材のファイル：[{file,size,sha}]
 const ME={priv:null,keyLocal:null,units:[],cats:[],tps:[],hbs:[],patch:{},bufs:{},keys:[],wt:[],done:new Set(),need:0,state:'',err:'',loading:false,busy:'',redo:false};
 store.me=Object.assign({scope:'all',order:'seq',pos:0,pat:'jpe',rep:'2',mim:'on',alt:'123',base:'on',kana:'on'},store.me||{});   // 12/09b：alt＝流す言いかえの難易度（1やさしい・2ふつう・3むずかしい）・base＝元の文・kana＝カタカナの聞こえ方
 /* 12/09b：言いかえ。u.alts＝[{id:'＜文の id＞-a1',k,en,ja,kana,note,ipa}]、k：easy＝やさしく言うと（かんたんな単語）・alt＝ほかの言い方・nat＝こなれた言い方・join＝つなげて言うと。
@@ -10153,7 +10153,7 @@ async function meLockNow(){
 }
 function meClear(){
   ME.keys.forEach(k=>delete AUDIO.index[k]);ME.wt.forEach(k=>{try{delete DATA.wt[k];}catch(e){}});
-  ME.keys=[];ME.wt=[];ME.bufs={};ME.units=[];ME.cats=[];ME.tps=[];ME.hbs=[];ME.patch={};ME.done.clear();ME.need=0;ME.err='';
+  ME.keys=[];ME.wt=[];ME.bufs={};ME.units=[];ME.cats=[];ME.tps=[];ME.hbs=[];ME.hbR={};ME.patch={};ME.done.clear();ME.need=0;ME.err='';
   try{MEP.units=[];MEP._pool=[];MEP.unitIdx=0;}catch(e){}
 }
 /* 教材のファイルを解いて、教材・音声・語ごとの時刻を入れる（同じ id はあとのファイルが優先） */
@@ -10172,11 +10172,19 @@ async function meOpen(f,buf){
   for(const [k,v] of Object.entries(J.wt||{})){if(!/^[a-z]:me-/.test(k))continue;DATA.wt[k]=v;if(!ME.wt.includes(k))ME.wt.push(k);}
   for(const c of J.cats||[]){const i=ME.cats.findIndex(x=>x.id===c.id);if(i>=0)ME.cats[i]=c;else ME.cats.push(c);}
   for(const c of J.tps||[]){const i=ME.tps.findIndex(x=>x.id===c.id);if(i>=0)ME.tps[i]=c;else ME.tps.push(c);}
-  for(const c of J.hbs||[]){const i=ME.hbs.findIndex(x=>x.id===c.id);if(i>=0)ME.hbs[i]=c;else ME.hbs.push(c);}   // 12/15b：クセ（文の hb）
-  for(const q of J.patch||[]){if(/^me-/.test(q.id||''))ME.patch[q.id]=Object.assign(ME.patch[q.id]||{},q);}
+  // 12/15b：クセ（文の hb）。12/21a：同じクセは MEFILES であとのファイルのもの（読みこむ順によらない）。o があればその順（タイルの並び）
+  const rk=MEFILES.findIndex(x=>x.file===f.file);ME.hbR=ME.hbR||{};
+  for(const c of J.hbs||[]){const i=ME.hbs.findIndex(x=>x.id===c.id);if(i>=0){if(rk>=(ME.hbR[c.id]??-1)){ME.hbs[i]=c;ME.hbR[c.id]=rk;}}else{ME.hbs.push(c);ME.hbR[c.id]=rk;}}
+  ME.hbs.sort((a,b)=>(a.o??1e3)-(b.o??1e3));
+  // 12/21a：patch の hbAdd＝文にクセを足す（自分の hb がある文にも。ファイルをまたいで合わせる）
+  for(const q of J.patch||[]){if(!/^me-/.test(q.id||''))continue;const o=ME.patch[q.id]||{},ha=[...new Set([...(o.hbAdd||[]),...(q.hbAdd||[])])];ME.patch[q.id]=Object.assign(o,q);if(ha.length)o.hbAdd=ha;}
   for(const u of J.units||[]){if(!/^me-/.test(u.id||''))continue;const i=ME.units.findIndex(x=>x.id===u.id);if(i>=0)ME.units[i]=u;else ME.units.push(u);}
+  ME.units.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);   // 12/21a：id の順（読みこむ順によらない。id は作った順）
   // 12/12a：patch＝前のファイルの文に、あとのファイルで足す項目（話題 tp など）。文にない項目だけ重ねる（読みこむ順がちがっても同じになる）
-  for(const u of ME.units){const q=ME.patch[u.id];if(q)for(const k in q)if(k!=='id'&&u[k]==null)u[k]=q[k];}
+  // hb は「文のもの（なければ patch の hb）」に hbAdd を足す。読みこむ順がちがっても同じになるように、文のもとの hb を _hb0 に残す
+  for(const u of ME.units){const q=ME.patch[u.id];if(!q)continue;if(!('_hb0' in u))u._hb0=u.hb?[].concat(u.hb):null;
+    for(const k in q)if(k!=='id'&&k!=='hb'&&k!=='hbAdd'&&u[k]==null)u[k]=q[k];
+    if(q.hb||q.hbAdd){const h=[...(u._hb0||(q.hb?[].concat(q.hb):[]))];for(const x of q.hbAdd||[])if(!h.includes(x))h.push(x);u.hb=h;}}
   ME.done.add(f.file);
 }
 /* 端末に保存してある分は、すぐ解く。ない分は通信の量だけ数えておく（force：読み込む） */

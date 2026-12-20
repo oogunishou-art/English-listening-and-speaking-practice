@@ -12,7 +12,7 @@
   "cues"：{"me-cue-easy":"やさしく言うと", …}＝言いかえの前に流す日本語（j: だけ。どのファイルにも入る）
   "core": 1（文に）＝自分専用で再生を始めるとき、いつも最初に流す文（12/13a〜。合図 j:me-cue-core は "cues" に）
   "tps"：[{"id":"tp-…","name"}]＝話題（12/12a〜。units[].tp で文に話題をつける）。"patch"：[{"id","tp"}]＝前のファイルの文に足す項目（アプリが同じ id の文に重ねる）
-  "hbs"：[{"id":"hb-…","name","sub"?}]＝クセ（12/15b〜。units[].hb＝["hb-…",…] で文にクセをつける。前のファイルの文には patch で hb を足す）
+  "hbs"：[{"id":"hb-…","name","sub"?}]＝クセ（12/15b〜。units[].hb＝["hb-…",…] で文にクセをつける。前のファイルの文には patch で hb を足す。12/21a〜 patch の hbAdd＝["hb-…"] は、自分の hb がある文にもクセを足す。hbs[].o＝タイルの並び）
   "skip_base": true＝もとの文の音声は前のファイルにあるので作らない（文に kana・alts を足して差しかえるとき）。教材.json に "update": true
   作業フォルダに wav/・mp3/・res.json（途中から再開できる）・教材.json（音声のパスは作業フォルダからの相対パス）を書く。
   ipa は say（なければ en）から作る（tts.use_hetero() のあとの ipa_ja.for_text）。
