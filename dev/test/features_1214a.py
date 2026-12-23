@@ -1,7 +1,7 @@
 """2026-12-14a（バッジを約10倍に：節目を細かく・ずっと先まで、新しい種類、5段階、画面の作り直し）を、ヘッドレスのブラウザで確かめる
   python3 dev/test/features_1214a.py [index.html]
 1 前の版のバッジ（32個）のidがすべて残っている。全部で280個以上・同じidがない・節目が小さい順
-2 更新したとき：これまでの記録で届くバッジを、まとめて1回だけ知らせる（バッジの声は出さない。ほかの声は数えない）。bVer=2。2回目からはふつうの「バッジ獲得」
+2 更新したとき：これまでの記録で届くバッジを、まとめて1回だけ知らせる（バッジの声は出さない。ほかの声は数えない）。bVer=2。2回目からはふつうの「新しいバッジ」（12/23a から声ではなく小さな表示）
 3 はじめて使う人（bInit なし）は、だまってもらう
 4 新しい種類の値：聞いたもの・1日／1週間／1か月の最長・毎日聞いた週と月（休みの日も数える）・押した回数・英語の筋力・座学・セット練習
 5 この版から数えるもの：ドライブモードの時間・朝／夜（5分以上の日）・単語を調べた回数
@@ -62,9 +62,10 @@ async def features(index):
                 and not st['q'] and st['v'] == 2 and st['b']['plays-100'] == '2026-11-01' and 'plays-1000' not in st['b'],
                 f"2 更新したとき：まとめて {len(got)}個・知らせ {st['t']}・声 {st['q']}・bVer {st['v']}（足りない {[w for w in want if w not in got]}）")
             await ev("window.__t.length=0;const ph=DS.base.phrases;for(let i=0;i<300;i++)store.plays[ph[i].id]=4;")
-            g2 = await ev("checkBadges()"); st2 = await ev("({t:window.__t.slice(),q:window.__q.filter(k=>k===cueKey('badge'))})"); await ev("PL.playing=false")
-            chk('再生 1,000回' in g2 and len(st2['t']) == 1 and st2['t'][0].startswith('バッジ獲得：') and st2['q'] == [await ev("cueKey('badge')")],
-                f"2 2回目から：{g2} {st2}")
+            g2 = await ev("checkBadges()"); st2 = await ev("({t:window.__t.slice(),q:window.__q.filter(k=>k===cueKey('badge')),p:[...document.querySelectorAll('#pop .pp-badge')].map(e=>e.textContent)})"); await ev("PL.playing=false")
+            # 12/23a から：2回目からは声ではなく、画面の上の小さな表示（#pop）。toast も声も出さない
+            chk('再生 1,000回' in g2 and not st2['t'] and not st2['q'] and len(st2['p']) == 1 and '新しいバッジ' in st2['p'][0],
+                f"2 2回目から（小さな表示）：{g2} {st2}")
             # ---------- 3 ----------
             await ev("window.__t.length=0;window.__q.length=0")
             await ev(f"({SEED})({json.dumps({'log': [[-1, 4000]], 'met': 120, 'h': {'bInit': False, 'bVer': 0}})})")

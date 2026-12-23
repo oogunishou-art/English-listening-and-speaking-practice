@@ -80,11 +80,11 @@ async def main():
             # いろいろな人の声
             k = await ev("(()=>{store.settings.voice='many';const p=DS.base.phrases.find(x=>AUDIO.index['v:'+x.id]);if(!p)return 'no v:';return phraseSteps(p,'t',{rep:3,pattern:'e'}).filter(s=>s.lang==='en').map(s=>s.key.slice(0,2)).join(',');})()")
             chk(k != 'no v:', 'いろいろな人の声：' + str(k)); await ev("store.settings.voice='ryan'")
-            # 進み具合の声
-            c = await ev("progCueNames(LT)")
-            chk(len(c) > 0, '進み具合の声：つなげる音声に入れる名前 ' + ','.join(c[:4]))
-            have = await ev("progCueNames(LT).filter(n=>AUDIO.index['j:c-'+n]).length")
-            chk(have > 0 or not await ev("!!AUDIO.index['j:c-pm10']"), '進み具合の声：音声がある（%s）' % have)
+            # 進み具合の声（12/23a から：10分ごとの声はやめて小さな表示に。つなげる音声に入れるのはセット練習の終わりの声だけ）
+            c = await ev("progCueNames(LT)"); cw = await ev("progCueNames(WS)")
+            chk(len(c) == 0 and len(cw) > 0, '進み具合の声：ふつうの番組はなし・セット練習は ' + ','.join(cw[:4]))
+            have = await ev("progCueNames(WS).filter(n=>AUDIO.index['j:c-'+n]||AUDIO.index['e:c-'+n]).length")
+            chk(have > 0, '進み具合の声（セットの終わり）：音声がある（%s）' % have)
             # 日本語から引く・組み合わせ
             chk(await ev("DS.base.cats.some(c=>c.grp==='jp')") or not await ev("DS.base.phrases.some(p=>p.grp==='jp')"), '日本語から引く：分類')
             cc = await ev("DS.word.phrases.filter(p=>p.col).length"); print('  組み合わせのある単語', cc)

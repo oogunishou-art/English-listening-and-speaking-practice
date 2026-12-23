@@ -187,6 +187,17 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:#000;color:#fff;padding:10px 16px;border-radius:999px;font:700 13px var(--font-ja);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
+/* 12/23a：小さな知らせ（バッジ・目標・自己ベスト・英語の筋力・今日の学習10分ごと）。声は出さない。ドライブモード・座学の上にも */
+#pop{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:150;width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#pop .pp{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:100%;padding:7px 14px 7px 8px;border-radius:999px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);font:700 13px/1.3 var(--font-ja);text-align:left;cursor:pointer;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+#pop .pp.on{opacity:1;transform:none}
+#pop .pi{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bb,#E8F1FB);border:1.5px solid var(--bc,#2F6FB0);color:var(--bt,#2F6FB0)}
+#pop .pi svg{width:15px;height:15px}
+#pop .pt{min-width:0}#pop .pt b{display:block;overflow-wrap:anywhere}#pop .pt small{display:block;font-weight:500;font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}
+#pop .pp-goal .pi,#pop .pp-week .pi{--bb:#E3F5E8;--bc:#2E9B52;--bt:#1E7A3E}
+#pop .pp-time .pi{--bb:#EEF0F3;--bc:#7A8694;--bt:#4A5562}
+body.driving #pop .pp{background:#1C2026;color:#fff;border-color:#3A4048}body.driving #pop .pt small{color:#B8C0CA}
+@media (prefers-reduced-motion: reduce){#pop .pp{transition:none}}
 
 .loadbox{margin:10px 0 4px}
 .board .loadbox{margin:12px 0 0}
@@ -1469,6 +1480,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 <dialog id="netPDlg" class="netdlg" aria-label="更新"><div class="sheet" id="netPBody"></div></dialog>
 <dialog id="slpDlg" class="sheetdlg" aria-label="おやすみタイマー"><div class="sheet" id="slpBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="pop" aria-live="polite"></div>
 
 <script src="ge-data-f8e9d2e2.js"></script>
 <script src="ge-audio-8fd6a198.js"></script>
@@ -1481,7 +1493,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-21a';
+const APPV='2026-12-23a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -1625,19 +1637,19 @@ function playsTag(P,u,id){
   return n?'｜これまで'+n+'回':'';
 }
 /* 案内の声（目標達成・バッジ）は、今のフレーズ（場面）が終わった区切りで流す */
-/* 進み具合の声：今日の学習が10分きざみになったとき（「今日の学習が、30分になりました」「今日覚えたものは、8個です」）。
-   セット練習の1セットが終わったときは wsClear で「今日の3セット目、完了です」。声は sxMake でつなげた音声の後ろに入れておく（progCueNames） */
+/* 進み具合：今日の学習が10分きざみになったとき。12/23a から声ではなく、画面の上の小さな表示（pop）で（聞いている流れを止めない）。
+   設定「進み具合を表示」（store.habit.ptip。ふだんは表示する）。
+   セット練習の1セットが終わったときの声（wsClear の「今日の3セット目、完了です」・ふり返り）は、設定「セットの終わりを声で」（store.habit.pvoice。progOn）。
+   声は sxMake でつなげた音声の後ろに入れておく（progCueNames） */
 function progOn(){return store.habit.pvoice!==false;}
 function progCheck(pr,t0,t1,k){
-  if(!progOn()||!pr||pr.name==='one')return;
-  const a=Math.floor(t0/600),b=Math.floor(t1/600);if(b<=a||b<1||b>30)return;
-  queueCue(cueKey('pm'+b*10));const c=Math.min(150,okCount(k));if(c>0)queueCue(cueKey('pk'+c));
+  if(store.habit.ptip===false||!pr||pr.name==='one')return;
+  const a=Math.floor(t0/600),b=Math.floor(t1/600);if(b<=a||b<1)return;
+  const m=b*10,c=okCount(k);pop({k:'time',t:'今日の学習 '+(m<60?m+'分':Math.floor(m/60)+'時間'+(m%60?m%60+'分':'')),s:c>0?`今日覚えたもの ${c}個`:''});
 }
 function progCueNames(pr){
   if(!progOn()||!pr||pr.name==='one')return [];
-  const k=dayKey(),m=Math.floor((store.log[k]||0)/600),c=okCount(k),out=[];
-  for(let j=1;j<=3;j++)if(m+j<=30)out.push('pm'+(m+j)*10);
-  for(let n=Math.max(1,c);n<=Math.min(150,c+12);n++)out.push('pk'+n);
+  const k=dayKey(),out=[];
   if(pr.name==='WS'){const s=(store.wset.log||{})[k]||0;for(let j=1;j<=2;j++)if(s+j<=20)out.push('pset'+(s+j));}
   // 12/01c：セットのふり返り（新しく◯個・おさらい◯個・思い出せたのは◯個）と、1日の目標の声
   if(pr.name==='WS'){const it=store.wset.items||[];let n={nw:0,rv:0,ck:0};const fl=()=>{if(n.nw)out.push('wsrn'+Math.min(60,n.nw));if(n.rv)out.push('wsrr'+Math.min(80,n.rv));for(let j=1;j<=Math.min(80,n.rv+n.ck+n.nw);j++)if(!out.includes('wsrk'+j))out.push('wsrk'+j);for(let j=1;j<=Math.min(60,n.rv+n.ck);j++)if(!out.includes('wskn'+j))out.push('wskn'+j);n={nw:0,rv:0,ck:0};};
@@ -1650,8 +1662,7 @@ function cueOnly(pr){return !!(pr&&pr.steps&&pr.steps.length&&pr.steps.every(s=>
 function goalCheck(k){
   const H=store.habit;if(H.goalDays[k]||!goalMet(k))return;
   H.goalDays[k]=1;save();HB.tb='';
-  toast('今日の目標（'+(H.goalType==='known'?'覚えた'+(H.goalKnown||10)+'個':(H.goal||20)+'分')+'）を達成しました');
-  if(H.voice&&PL.playing)queueCue(cueKey('goal'));
+  pop({k:'goal',t:'今日の目標を達成しました',s:H.goalType==='known'?'覚えた'+(H.goalKnown||10)+'個':(H.goal||20)+'分'});   // 12/23a：声はなし
   updTodayBar();setTimeout(()=>checkBadges(),2700);
 }
 /* バッジ（12/14：種類と節目を大きく増やした。前の版でもらったバッジのidはそのまま使う） */
@@ -1744,17 +1755,17 @@ function badgeDefs(){
   return D;
 }
 function checkBadges(mode){
-  const H=store.habit,today=dayKey(),got=[],quiet=mode==='init'&&!H.bInit,mig=!quiet&&(H.bVer||0)<2;
+  const H=store.habit,today=dayKey(),got=[],quiet=mode==='init'&&!H.bInit,mig=!quiet&&(H.bVer||0)<2;let tier=0;
   if(mode==='init')H.bInit=true;
   for(const b of badgeDefs()){let v=null;
     for(const th of b.th){const id=bId(b,th);if(H.badges[id])continue;if(v===null)v=b.val();
-      if(v>=th){H.badges[id]=today;got.push(badgeLabel(b,th));}else break;}}
+      if(v>=th){H.badges[id]=today;got.push(badgeLabel(b,th));tier=Math.max(tier,bTier(b,b.th.indexOf(th)));}else break;}}
   if((H.bVer||0)<2){H.bVer=2;save();}
   if(got.length||quiet)save();
   if(!got.length||quiet)return got;
   if(mig){toast(`バッジが増えました。これまでの記録で ${got.length}個もらいました`);return got;}
-  toast('バッジ獲得：'+got.slice(0,2).join('・')+(got.length>2?' ほか':''));
-  if(mode!=='init'&&H.voice&&PL.playing)queueCue(cueKey('badge'));
+  // 12/23a：声ではなく、画面の上の小さな表示（押すと 記録 ＞ バッジ）
+  pop({k:'badge',t:got.length>1?`新しいバッジ ${got.length}個`:'新しいバッジ',s:got.slice(0,2).join('・')+(got.length>2?' ほか':''),tier,go:()=>ACT.gobadge()});
   return got;
 }
 /* 画面上部のバー（ドライブモードにも） */
@@ -1969,6 +1980,22 @@ function poolFor(ds,scope){
   if(scope==='unheard')return ds.phrases.filter(p=>lvOK(p)&&unheard(p.id));
   if(String(scope).startsWith('grp:'))return ds.phrases.filter(p=>p.grp===scope.slice(4)&&lvOK(p));
   return ds.phrases.filter(p=>p.cat===scope&&lvOK(p));
+}
+/* 12/23a：小さな知らせ。o＝{k:'badge'|'goal'|'week'|'pr'|'rank'|'time', t:見出し, s:小さい文字, tier:バッジの段階, go:押したとき（ドライブモード・座学のときは閉じるだけ）}。4.5秒で消える。3つまで */
+const POPI={badge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
+  goal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg>'};
+function pop(o){
+  const box=$('#pop');if(!box||!o||!o.t)return null;
+  const el=document.createElement('button');el.type='button';el.className='pp pp-'+o.k;
+  const ic=POPI[o.k]||(o.k==='week'?POPI.goal:POPI.up);
+  el.innerHTML=`<span class="pi${o.tier!=null?' bt'+o.tier:''}" aria-hidden="true">${ic}</span><span class="pt"><b>${esc(o.t)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}</span>`;
+  let done=false;const close=()=>{if(done)return;done=true;el.classList.remove('on');setTimeout(()=>el.remove(),260);};
+  el.addEventListener('click',()=>{close();if(o.go&&!document.body.classList.contains('driving')&&!document.body.classList.contains('studying'))o.go();});
+  while(box.children.length>=3)box.firstElementChild.remove();
+  box.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+  setTimeout(close,o.ms||4500);return el;
 }
 let toastT;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2400);}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2848,7 +2875,7 @@ function sxRates(recs){
 }
 /* 1本の音声を作る */
 async function sxMake(pr,plan,alive){
-  const one=pr.name==='one',need=new Map(),CUEN=['ok','again','goal','badge','pr','rank','week',...progCueNames(pr),...(pr.name==='HVP'?['hvok','hvng']:[])];
+  const one=pr.name==='one',need=new Map(),CUEN=['ok','again',...progCueNames(pr),...(pr.name==='HVP'?['hvok','hvng']:[])];
   for(const r of plan.recs)for(const st of r.steps)if(!st.key.startsWith('s:')&&AUDIO.index[st.key])need.set(st.key,null);
   if(!one)CUEN.forEach(n=>{const k=cueKey(n);if(AUDIO.index[k])need.set(k,null);});
   const byP=new Map();
@@ -3857,11 +3884,11 @@ function recordsHTML(){
   <div class="goalbar${done?' done':''}" role="img" aria-label="今日 ${tv}${kn?'個':'分'}、目標 ${g}${kn?'個':'分'}"><i style="width:${Math.min(100,Math.round(tv/g*100))}%"></i></div>
   <p class="label">目標の種類</p>${segHTML('目標の種類','hgtype','t',[['min','学習時間'],['known','今日覚えた数']],kn?'known':'min')}
   ${kn?`<p class="label">1日に覚える数</p>${segHTML('1日に覚える数','hgknown','n',[5,10,15,20,30].map(n=>[n,n+'個']),g)}<p class="hint">「今日覚えた数」は、イヤホンの「覚えた」（Shokzなら2回押し）を押した数です。まちがえて押したときは「苦手」の画面で取り消せます。</p>`:`<p class="label">1日の目標</p>${segHTML('1日の目標','hgoal','goal',[10,15,20,30,45,60].map(m=>[m,m+'分']),H.goal||20)}`}
-  ${setRow('達成したら声で','hvoice','voice',[['on','知らせる'],['off','知らせない']],H.voice?'on':'off')}
-  ${setRow('進み具合を声で','hpvoice','v',[['on','知らせる'],['off','知らせない']],progOn()?'on':'off')}
-  <p class="hint">「進み具合を声で」：聞いている途中、今日の学習が10分きざみになるたびに「今日の学習が、30分になりました」「今日覚えたものは、8個です」と、次の区切りで知らせます。セット練習では1セット終わるごとに「今日の3セット目、完了です」。英語で知らせる設定なら英語の声です。</p>
+  ${setRow('進み具合を表示','hptip','v',[['on','表示する'],['off','表示しない']],H.ptip!==false?'on':'off')}
+  ${setRow('セットの終わりを声で','hpvoice','v',[['on','知らせる'],['off','知らせない']],progOn()?'on':'off')}
+  <p class="hint">「進み具合を表示」：聞いている途中、今日の学習が10分きざみになるたびに、画面の上に「今日の学習 30分・今日覚えたもの 8個」と小さく出します（音は出しません。ドライブモードでも出ます）。目標の達成・バッジ・自己ベストも、声ではなく同じ小さな表示で知らせます。「セットの終わりを声で」：セット練習で1セット終わるごとに「今日の3セット目、完了です」と、そのセットのふり返りを声で知らせます（英語で知らせる設定なら英語の声）。</p>
   <button class="primary" type="button" data-act="mini3" data-need-audio>3分だけ聞く（セット練習を1つ）</button>
-  <p class="hint">目標に届くと、画面上のバーが緑になり、聞いている途中なら次の区切りで「今日の目標を達成しました」と声で知らせます。忙しい日は「3分だけ」でも続けることが大切です。</p>
+  <p class="hint">目標に届くと、画面上のバーが緑になり、画面の上に「今日の目標を達成しました」と小さく出します（音は出しません）。忙しい日は「3分だけ」でも続けることが大切です。</p>
   </section>
   ${allTimeHTML()}
   <section class="rec">
@@ -4010,7 +4037,7 @@ function badgesHTML(){
   <div class="btiers">${tierH}</div>
   ${nearH?`<p class="label">もうすぐもらえる</p><ul class="bnears">${nearH}</ul>`:''}
   ${recH?`<p class="label">最近もらった</p><div class="badges">${recH}</div>`:''}
-  <p class="hint">節目に届くとバッジがもらえます。ブロンズ → シルバー → ゴールド → プラチナ → ダイヤの順に、上のバッジほど遠い目標です。聞いている途中なら「新しいバッジを獲得しました」と声でも知らせます。</p></section>
+  <p class="hint">節目に届くとバッジがもらえます。ブロンズ → シルバー → ゴールド → プラチナ → ダイヤの順に、上のバッジほど遠い目標です。もらったときは、画面の上に小さく出します（音は出しません。押すとこの画面）。</p></section>
   ${BSEC.filter(([s])=>secs[s]).map(([s,nm])=>`<section class="rec"><h3 class="h3">${nm}<span class="n">${secs[s].on} / ${secs[s].all}</span></h3>${secs[s].h.join('')}</section>`).join('')}`;
 }
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('bgp'))(HB.bOpen=HB.bOpen||{})[d.dataset.g]=d.open;},true);
@@ -5374,7 +5401,7 @@ const ACT={
   rcmore(){HB.recLim=(HB.recLim||100)+100;render();},
   rcdays(){HB.dayLim=(HB.dayLim||3)+3;render();},
   hgoal(arg){const H=store.habit,k=dayKey();H.goal=Number(arg)||20;if(!goalMet(k))delete H.goalDays[k];HB.tb='';save();goalCheck(k);updTodayBar();render();},
-  hvoice(arg){store.habit.voice=arg==='on';save();render();},
+  hptip(arg){store.habit.ptip=arg==='on';save();render();},
   bkhome(){backupExport();},
   cxopen(arg,t){const P=progOf(t);const p=P&&P.units[P.unitIdx];if(p)cxOpen(p);},
   qcopen(){qcOpen();},
@@ -6491,6 +6518,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-23a',d:'12月23日',t:'バッジや10分ごとの知らせを、声ではなく小さな表示にしました',s:'聞いている途中に流れていた「新しいバッジを獲得しました」「今日の学習が30分になりました」などの声をやめました。リスニングが途切れないように、画面の上に小さく出すだけにしています（音は出しません。ドライブモードでも出ます）。目標の達成・自己ベスト・英語の筋力・今週の目標も同じです。バッジの表示を押すと、記録のバッジの画面が開きます。10分ごとの表示は「進み具合を表示」で消せます。セット練習の1セットが終わったときの声は、これまでどおりです（「セットの終わりを声で」で消せます）。',w:'記録 ＞ まとめ ＞ 今日の目標',go:'tab:rec'},
 {v:'2026-12-17a',d:'12月17日',t:'セット練習で、同じものがくり返し出ないようにしました',s:'「次のセット」を続けて聞いていると、同じ苦手や「覚えはじめ」の文が毎回入り、長く続けるほど中身が同じになっていました。いまは、その日に一度セットでおさらいした苦手・覚えはじめのものは、その日のうちはもう入りません（時期の来たおさらいは、これまでどおり）。新しいものは、1日の目安をこえても1セットに3つずつ入り、おさらいが残っていないときは多めに入ります。「次のセット」で、まだ聞いていない教材を続けて聞けます。おさらいがたまっているときに余った時間は、たまっているおさらいに回します。',w:'セット練習 ＞ 設定 ＞ 新しいものの量',go:'tab:ws'},
 {v:'2026-12-15a',d:'12月15日',t:'起動したあと音声が流れないことへの対応',s:'12月14日の版で入れた「起動のあとに英和辞書を読みこむ・保存する」処理をやめ、起動のときの動きを前と同じにもどしました。英和辞書は、単語を押したとき・ホームの「今日やること」・設定・更新のときに保存できます。また、▶ を押してから30秒たっても音声を用意できないときは、「読み込み中」のままにせず、止めて理由（端末に保存していない音声を読み込んでいる、電波がないなど）をお知らせします。設定に「いまの状態をコピー（不具合の報告用）」を足しました。音声が流れないときは、これを押してチャットに貼りつけて送ってください（学習の記録や自分専用の中身は入りません）。',w:'設定 ＞ 通信と保存',go:'tab:home'},
 {v:'2026-12-14c',d:'12月14日',t:'「あとで聞く」をつくりました',s:'聞いていて気になった文を、ためておいて、あとでまとめて聞けます。ドライブモードの「☆ あとで聞く」を押すと、いま流れている文が入ります（もう一度押すと外します）。ドライブモードで英語の語を押したとき、イヤホンの「前へ」（「もう一度」はそのまま）、同じ語を3回調べたときにも入ります。入れると短い音で知らせます。ホームの「今日やること」から、あとで聞くだけをまとめて流せます。「覚えた」を押した文は、自動でリストから外れます。一覧の「Gemini 用にコピー」で、文をまとめてコピーできます。',w:'ドライブモード・ホーム ＞ 今日やること',go:'act:ltopen'},
@@ -6954,8 +6982,7 @@ function rankCheck(){
   const H=store.habit,R=rankInfo();if(typeof monKg==='function')monKg(R.kg);
   if(H.rank==null||H.rankV!==3){H.rank=R.kg;H.rankV=3;save();return;}
   if(R.kg>H.rank+1e-9){const a=H.rank;H.rank=R.kg;save();
-    if(Math.floor(R.kg+1e-9)>Math.floor(a+1e-9)){toast(`英語の筋力 ${kgF(R.kg)}kg（ベンチプレス換算）${R.gain?'・今日 +'+R.gain.toFixed(1)+'kg':''}`);
-      if(H.voice&&PL.playing&&Math.floor(R.kg/5+1e-9)>Math.floor(a/5+1e-9))queueCue(cueKey('rank'));}}
+    if(Math.floor(R.kg+1e-9)>Math.floor(a+1e-9))pop({k:'rank',t:`英語の筋力 ${kgF(R.kg)}kg`,s:'ベンチプレス換算'+(R.gain?'・今日 +'+R.gain.toFixed(1)+'kg':'')});}
   else if(R.kg<H.rank-1e-9){H.rank=R.kg;save();}
 }
 /* ---------- 自己ベスト ---------- */
@@ -6995,14 +7022,13 @@ function prCheck(){
   for(const s of prState()){
     if(s.def.streak){
       if(H.prStk==null){H.prStk=s.best;save();continue;}
-      if(s.cur>H.prStk){H.prStk=s.cur;save();if(s.cur>=s.def.min){toast(`自己ベスト更新！ 連続 ${s.cur}日`);if(H.voice&&PL.playing)queueCue(cueKey('pr'));return;}}
+      if(s.cur>H.prStk){H.prStk=s.cur;save();if(s.cur>=s.def.min){pop({k:'pr',t:'自己ベスト更新',s:`連続 ${s.cur}日`});return;}}
       continue;
     }
     const tag=s.def.week?wk:today;
     if(s.prev.v>=s.def.min&&s.cur>s.prev.v&&H.prAnn[s.def.id]!==tag){
       H.prAnn[s.def.id]=tag;save();
-      toast(`自己ベスト更新！ ${s.def.name} ${s.def.fmt(s.cur)}（これまで ${s.def.fmt(s.prev.v)}）`);
-      if(H.voice&&PL.playing)queueCue(cueKey('pr'));return;
+      pop({k:'pr',t:'自己ベスト更新',s:`${s.def.name} ${s.def.fmt(s.cur)}（これまで ${s.def.fmt(s.prev.v)}）`});return;
     }
   }
 }
@@ -7028,7 +7054,7 @@ function wkTarget(){
 const wkMinutes=()=>Math.floor(weekMin(weekKeyOf()));
 function weekCheck(){
   const H=store.habit,T=wkTarget(),m=wkMinutes();
-  if(m>=T.t&&H.wkDone!==T.wk){H.wkDone=T.wk;save();toast(`今週の目標（${T.t}分）を達成しました`);if(H.voice&&PL.playing)queueCue(cueKey('week'));}
+  if(m>=T.t&&H.wkDone!==T.wk){H.wkDone=T.wk;save();pop({k:'week',t:'今週の目標を達成しました',s:`${T.t}分`});}
 }
 function growCheck(){try{prCheck();rankCheck();weekCheck();}catch(e){console.warn(e);}}
 /* ---------- 部位別バランス ---------- */
@@ -7159,7 +7185,7 @@ function prListHTML(){
   const L=prState(),few=Object.keys(store.log).filter(k=>activeDay(k)).length<3;
   return `<div class="prl">${L.map(s=>{const b=s.def.streak?{v:s.best,d:''}:(s.cur>s.prev.v?{v:s.cur,d:s.def.week?weekKeyOf():dayKey()}:s.prev);const upd=!s.def.streak&&s.prev.v>=s.def.min&&s.cur>s.prev.v||(s.def.streak&&s.cur>=s.best&&s.cur>=s.def.min);
     return `<div class="pr${upd?' up':''}"><span class="prn">${s.def.name}</span><b>${s.def.fmt(b.v)}</b><small>${b.d?(s.def.week?md(b.d)+'の週':md(b.d)):''}${upd?'<em>更新中</em>':''}</small><span class="prc">${s.def.now} ${s.def.fmt(s.cur)}</span></div>`;}).join('')}</div>
-    <p class="hint">${few?'記録が3日分たまると、自己ベストを更新したときに画面と声で知らせます。':'自己ベストを更新すると、画面と声（聞いている途中なら）で知らせます。'}</p>`;
+    <p class="hint">${few?'記録が3日分たまると、自己ベストを更新したときに画面の上に小さく出して知らせます（音は出しません）。':'自己ベストを更新すると、画面の上に小さく出して知らせます（音は出しません）。'}</p>`;
 }
 function balHTML(){
   const W=balWeek(),wk=W.tot>=600,src=wk?W.t:balAll(),F=balPick(),keys=[...GKINDS.map(x=>x[0]),'other'],tot=keys.reduce((a,k)=>a+(src[k]||0),0),mx=Math.max(...keys.map(k=>src[k]||0),1);
