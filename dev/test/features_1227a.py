@@ -115,7 +115,7 @@ async def features(index):
             os.makedirs('/tmp/shots', exist_ok=True); await pg.screenshot(path='/tmp/shots/1227a_set.png')
             # ---------- 7 ----------
             await ev("store.rec.sub='sum';go('rec');render()"); await asyncio.sleep(0.4)
-            r7 = await ev("WHATSNEW[0].v==='2026-12-27a'&&/自動で進む/.test(WHATSNEW[0].t)&&APPV==='2026-12-27a'&&/進み具合を表示/.test(view.textContent)&&!/セットの終わりを声で/.test(view.textContent)")
+            r7 = await ev("(w=>!!w&&/自動で進む/.test(w.t))(WHATSNEW.find(x=>x.v==='2026-12-27a'))&&APPV>='2026-12-27a'&&/進み具合を表示/.test(view.textContent)&&!/セットの終わりを声で/.test(view.textContent)")
             e = real_errors(errs)
             chk(r7 and not e, f"7 お知らせ {r7}・ページのエラー {e[:3]}")
             await b.close()

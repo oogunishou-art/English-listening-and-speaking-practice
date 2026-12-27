@@ -22,7 +22,8 @@ VOICES = {'ryan': f'{T}/voices/en-us-ryan-high.onnx', 'libritts': f'{T}/voices/e
 LANG = {'ryan': 'en-us', 'libritts': 'en-us', 'britf': 'en-gb-x-rp'}
 # espeak-ng が文の中でまちがえる読みを、音素の段階で直す
 FIX = [(re.compile(r'([ɛɪ])kskjˈuːs(?= m)'), r'\1kskjˈuːz'),          # Excuse me の excuse は z の音
-       (re.compile(r'(?:^|(?<=\s))jˈuːzd t(?=[əʊuː])'), 'jˈuːst t')]   # 「〜したものだ」の used to は s の音
+       (re.compile(r'(?:^|(?<=\s))jˈuːzd t(?=[əʊuː])'), 'jˈuːst t'),   # 「〜したものだ」の used to は s の音
+       (re.compile(r'ʃˈɔːɹtkʌt'), 'ʃˈɔːɹtkˌʌt')]                        # shortcut の cut にも強勢（ないと short cat と聞こえる。12/28a）
 ABBR = re.compile(r'\b(Mr|Mrs|Ms|Dr|St|No)\.$')
 _S = {}
 
