@@ -3,7 +3,7 @@
 1 聞いている途中に新しいバッジ：声（queueCue）を出さず、小さな表示（#pop .pp-badge・段階の色 bt0〜4・名前）。押すと 記録 ＞ バッジ
 2 今日の目標の達成・今週の目標・自己ベスト・英語の筋力：声を出さず、小さな表示
 3 今日の学習が10分きざみ：声を出さず「今日の学習 10分」（60分は「1時間」・70分は「1時間10分」）。「進み具合を表示」をしないにすると出ない
-4 音声につなげる合図：ふつうの番組は空、セット練習は「セットの終わりを声で」のときだけ（pset など）
+4 音声につなげる合図：ふつうの番組もセット練習も空（12/27a から、セットの終わりの声もなし）
 5 ドライブモードの上にも見える（いちばん上の要素）・押しても画面は変えない（閉じるだけ）
 6 3つまで・4.5秒で消える・360px ではみ出さない
 7 設定の行・説明・お知らせ・ページのエラー"""
@@ -65,7 +65,7 @@ async def features(index):
             # ---------- 4 ----------
             r4 = await ev("""(()=>{const a=progCueNames(PROGS.MIX||PROGS.AUTO||{name:'MIX'});store.habit.pvoice=true;const b=progCueNames(WS);store.habit.pvoice=false;const c=progCueNames(WS);store.habit.pvoice=true;
               return {a,b:b.filter(x=>/^pset|^wsgoal/.test(x)).length,bp:b.some(x=>/^pm|^pk/.test(x)),c:c.length};})()""")
-            chk(r4['a'] == [] and r4['b'] >= 2 and not r4['bp'] and r4['c'] == 0, f"4 合図：ふつうの番組 {r4['a']}・セット練習 {r4['b']}・10分の声なし・声を切ると {r4['c']}")
+            chk(r4['a'] == [] and r4['b'] == 0 and not r4['bp'] and r4['c'] == 0, f"4 合図：ふつうの番組 {r4['a']}・セット練習 {r4['b']}（12/27a から声なし）・10分の声なし")
             # ---------- 5 ----------
             await ev(clear)
             await ev("store.driveOK=true;save();go('home');render();openDrive()"); await asyncio.sleep(0.6)
@@ -93,7 +93,7 @@ async def features(index):
             r7 = await ev("""({rows:[...view.querySelectorAll('.setrow,.row,label,p.label')].map(e=>e.textContent).filter(t=>/進み具合を表示|セットの終わりを声で|達成したら声で|進み具合を声で/.test(t)).map(t=>t.slice(0,12)),
               hint:/進み具合を表示」：/.test(view.textContent)&&!/と声で知らせます/.test(view.textContent),w:WHATSNEW.some(x=>x.v==='2026-12-23a'&&/声ではなく小さな表示/.test(x.t))})""")
             e = real_errors(errs)
-            chk(any('進み具合を表示' in x for x in r7['rows']) and any('セットの終わりを声で' in x for x in r7['rows']) and not any('達成したら声で' in x or '進み具合を声で' in x for x in r7['rows'])
+            chk(any('進み具合を表示' in x for x in r7['rows']) and not any('セットの終わりを声で' in x for x in r7['rows']) and not any('達成したら声で' in x or '進み具合を声で' in x for x in r7['rows'])
                 and r7['hint'] and r7['w'] and not e, f"7 設定の行 {r7['rows']}・説明 {r7['hint']}・お知らせ {r7['w']}・ページのエラー {e[:3]}")
             await b.close()
     finally:

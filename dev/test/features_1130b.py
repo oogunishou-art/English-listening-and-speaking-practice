@@ -17,7 +17,8 @@ async def main():
             b = await p.chromium.launch()
             ctx, pg, errs = await open_page(b, 9316, vp=(390, 844))
             ev = pg.evaluate
-            await ev("store.wset.study=false;store.wset.mins=3;go('ws')"); await asyncio.sleep(0.3)
+            # 12/27a から、ふだんは自動で次のセットへ進む。終わったあとの「次へ」は、設定「セットのあと：止まる」のときの動き
+            await ev("store.wset.study=false;store.wset.mins=3;store.wset.auto='off';go('ws')"); await asyncio.sleep(0.3)
             await ev("ACT.wsgo(1)")
             await pg.wait_for_function("PL.prog===WS&&PL.playing&&PL.ri>=0", timeout=60000)
             it = await ev("store.wset.items.map(x=>x.k==='a'?x.sec:'x')")

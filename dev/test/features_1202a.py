@@ -2,7 +2,7 @@
   python3 dev/test/features_1202a.py [index.html]            … 1〜6（index はひとつのファイルの形でも、公開する形でもよい）
   python3 dev/test/features_1202a.py --update 公開する形のフォルダ  … 7（前の版 12/01c からの更新・コードだけの更新・教材データが変わる更新）
 1 公開する形：ページ（コード）と教材データ（ge-data）・音声の目次（ge-audio）が別のファイルで、ふつうに開ける
-2 セットのふり返りの声：知らせる声の言語（英語・日本語）で。「覚えた」（段階4）になった数の声
+2 セットのふり返りの声：12/27a からなし（英語・日本語とも）。「覚えた」（段階4）になった数は記録に
 3 セットの記録・画面に「覚えた◯」。週ごとの集計（思い出せた率・覚えた数）とグラフ。前の版の記録（2週間）から集計を作る
 4 ちょうどいい：会話の前に、知らないかもしれない語を2〜5つ（セット練習の仕上げ・会話の画面のちょうどいい）
 5 通勤コース・今日のおまかせ・3分だけ＝時間に合わせたセット練習。前の版の「続きから」（通勤コース・おまかせ）はセット練習へ。
@@ -44,15 +44,14 @@ async def features(index):
             chk(await ev("DATA.phrases.length>2500&&AUDIO.packs.length>100&&typeof render==='function'"), f'1 ページが開き、教材データと音声の目次が読める（ge のファイル {n}）')
             # 2・3 ふり返りの声（英語・日本語）・覚えた・週ごと
             r = await ev(f"({FLOW})('en',1)")
-            want = [f"e:c-wsrn{r['nwN']}", f"e:c-wsrr{r['rvN']}", 'e:c-wsrk2', 'e:c-wskn1', 'e:c-wsgoal']
-            chk(all(x in r['cues'] for x in want), f"2 ふり返りの声（英語）{r['cues']}")
-            chk(r['names'] >= 1, f"2「覚えた」の声も、つないだ音声に入れておく（{r['names']}）")
+            # 12/27a から、セットのふり返りの声はなし（そのまま次のセットへ）
+            chk(not r['cues'], f"2 ふり返りの声はなし（12/27a）{r['cues']}")
+            chk(r['names'] == 0, f"2「覚えた」の声も、つないだ音声に入れない（{r['names']}）")
             chk('覚えた 1' in r['sum'], f"3 セットのふり返りに「覚えた」：{r['sum']}")
             wk = r['wk'] or {}
             chk(wk.get('s') == 1 and wk.get('kn') == 1 and wk.get('ok') == 2 and wk.get('q', 0) >= r['rvN'], f'3 週ごとの集計 {wk}')
             r2 = await ev(f"({FLOW})('ja',0)")
-            want = [f"j:c-wsrn{r2['nwN']}", f"j:c-wsrr{r2['rvN']}", 'j:c-wsrk2', 'j:c-wsgoal']
-            chk(all(x in r2['cues'] for x in want) and not any('wskn' in x for x in r2['cues']), f"2 日本語にすると日本語の声・覚えたがなければその声なし {r2['cues']}")
+            chk(not r2['cues'], f"2 日本語にしても、ふり返りの声はなし（12/27a） {r2['cues']}")
             await ev("store.settings.cueLang='en';save()")
             chk(await ev("['j:c-wsffit2','j:c-ftpre','e:c-wskn60','j:c-wskn60','e:c-wsrr80','e:c-wsrk80','e:c-wsrn60','e:c-wsgoal'].filter(k=>!AUDIO.index[k]).length===0")
                 and await ev("!!DATA.annEn['c-wskn3']&&!!DATA.ann['c-wskn3']"), '2 声と表示の文がそろっている')
@@ -62,10 +61,11 @@ async def features(index):
             # 5 時間に合わせたセット練習
             r = await ev("""(()=>{const w=store.wset;w.mins=3;const a=wsTimePlan(20);w.mins=18;const b2=wsTimePlan(10),c=wsTimePlan(45),d=wsTimePlan(15);w.mins=10;const e=wsTimePlan(30);w.mins=3;return [a,b2,c,d,e].map(x=>x.len+'x'+x.n);})()""")
             chk(r == ['3x6', '10x1', '18x2', '10x1', '10x3'], f'5 時間に入るセットの長さと数 {r}')
+            # 12/27a：流しはじめると、頼んだセットのあとに自動で次のセットが足される。頼んだ分（w.cnt）の長さでくらべる
             r = await ev("""(()=>{const w=store.wset;w.mins=10;store.course.mins=20;ACT.hgo('course');const n=w.items.filter(x=>x.k==='a'&&(x.sec==='go'||x.sec==='nx')).length;
-              let t=0;for(const x of w.items)t+=wsEst(x);const r=[tab,PL.prog&&PL.prog.name,n,w.cnt,Math.round(t)];pausePL();return r;})()""")
-            chk(r[0] == 'ws' and r[1] == 'WS' and r[2] == 2 and r[3] == 2 and 900 <= r[4] <= 1400, f'5 通勤コース（20分・1セット10分）＝セット練習を2つ続けて {r}')
-            r = await ev("""(()=>{const w=store.wset;w.mins=3;ACT.auto(10);const n=w.items.filter(x=>x.k==='a'&&(x.sec==='go'||x.sec==='nx')).length;pausePL();
+              let t=0,s=0;for(const x of w.items){if(x.k==='a'&&(x.sec==='go'||x.sec==='nx')&&++s>w.cnt)break;t+=wsEst(x);}const r=[tab,PL.prog&&PL.prog.name,n,w.cnt,Math.round(t)];pausePL();return r;})()""")
+            chk(r[0] == 'ws' and r[1] == 'WS' and r[2] >= 2 and r[3] == 2 and 900 <= r[4] <= 1400, f'5 通勤コース（20分・1セット10分）＝セット練習を2つ続けて（そのあとも自動で） {r}')
+            r = await ev("""(()=>{const w=store.wset;w.mins=3;ACT.auto(10);const n=w.cnt,n0=w.items.filter(x=>x.k==='a'&&(x.sec==='go'||x.sec==='nx')).length;pausePL();
               w.mins=18;ACT.mini3();const m=w.items[0].m,n2=w.items.filter(x=>x.k==='a'&&(x.sec==='go'||x.sec==='nx')).length,u0=WS.units[0].m;pausePL();
               const o=WS.units.findIndex(u=>u.kind==='a'&&u.sec==='ok'),h=wsRecord(o);w.hist.shift();w.mins=3;return [n,m,n2,u0,h.mins];})()""")
             chk(r == [3, 3, 1, 3, 3], f'5 今日のおまかせ（10分・3分のセット×3）・3分だけ（18分の設定でも3分のセット1つ、記録は3分）{r}')
@@ -94,7 +94,8 @@ async def features(index):
               return {sec:it[i].sec,n:pre.length,words:pre.every(x=>DS.word.phrases.some(p=>p.id===x.id)),pat:pre.every(x=>x.o&&x.o.pattern==='ej'&&x.o.noex),kind:m&&mixUnit(m.id).kind,
                 ann:WS.units.find(u=>u.kind==='a'&&u.sec==='ffitp').key};})()""")
             print('  セット練習の仕上げ：', r)
-            chk(r and r['sec'] == 'ffitp' and 2 <= r['n'] <= 5 and r['words'] and r['pat'] and r['kind'] in ('d', 'nt', 'lg') and r['ann'] == 'j:c-wsffit2',
+            chk(r and r['sec'] == 'ffitp' and 2 <= r['n'] <= 5 and r['words'] and r['pat'] and r['kind'] in ('d', 'nt', 'lg') and r['ann'] in ('j:c-wsffit2', 'j:c-wsffit3'),   # 12/27a から短い「仕上げは、ちょうどいい会話です。」
+
                 '4 セット練習の仕上げ「ちょうどいい」：先に知らないかもしれない語（2〜5・英語→日本語）、そのあと会話')
             r = await ev("""(()=>{const pk=fitPick(fitItems()),U=fitUnits(pk),f0=U.filter(u=>u.fi===0),s=FIT.build(f0[0]);
               ACT.fitone(1);const c=FIT.units[FIT.unitIdx];const r={n:pk.length,pre:f0.filter(u=>u.pre).length,last:!f0[f0.length-1].pre,first:s[0].key,one:[c.fi,c.pre||0]};pausePL();return r;})()""")

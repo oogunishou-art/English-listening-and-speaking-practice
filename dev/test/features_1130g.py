@@ -112,8 +112,9 @@ async def main():
             chk('わかった・言えた' in t, '月のふり返りに「わかった・言えた」')
             # セット練習のおさらい
             r = await ev(f"""(()=>{{store.srs['{wid}']={{b:2,n:2,d:'2000-01-01'}};const a=srsBox('{wid}')<=2?'epj':'jpe';
-              const it=wsStage?1:0;return [a,!!AUDIO.index['j:c-wsrv2'],WSEC.rv[0],(DATA.ann||{{}})['c-wsrv2']||''];}})()""")
-            chk(r[1] and r[2] == 'c-wsrv2' and '次へ' in r[3], f'セット練習のおさらいの案内（新しい音声） {r[2]}')
+              const it=wsStage?1:0;return [a,!!AUDIO.index['j:'+WSEC.rv[0]],WSEC.rv[0],(DATA.ann||{{}})[WSEC.rv[0]]||''];}})()""")
+            # 12/27a から、短い「おさらいです。」
+            chk(r[1] and r[2] == 'c-wsrv3' and r[3] == 'おさらいです。', f'セット練習のおさらいの案内（短い声） {r[2]} {r[3]}')
             # 5 ちょうどいい
             await ev("go('talk')"); await asyncio.sleep(0.3); await ev("ACT.tksub('fit')"); await asyncio.sleep(0.8)
             t = await ev("document.getElementById('view').innerText")

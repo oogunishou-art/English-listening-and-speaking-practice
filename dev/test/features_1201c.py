@@ -80,11 +80,14 @@ async def main():
             h = r['h'] or {}
             chk(h.get('rv') == r['rvN'] and h.get('nw') == r['nwN'] and h.get('ok') == 2 and h.get('ng') == r['rvN'] + r['ckN'] - 2, f"セットの記録（おさらい {h.get('rv')}・新しく {h.get('nw')}・思い出せた {h.get('ok')}・思い出せなかった {h.get('ng')}）")
             want = [f"c-wsrn{r['nwN']}", f"c-wsrr{r['rvN']}", 'c-wsrk2', 'c-wsgoal']   # 12/02a から、知らせる声の言語（e: か j:）
-            chk(all(('e:' + x) in r['cues'] or ('j:' + x) in r['cues'] for x in want), f"ふり返りの声・目標の声 {r['cues']}")
-            chk(r['names'] >= 4, f"ふり返りの声を、つないだ音声に入れておく（{r['names']}）")
+            # 12/27a から、ふり返りの声・目標の声はなし（そのまま次のセットへ）
+            chk(not r['cues'], f"ふり返りの声・目標の声はなし（12/27a） {r['cues']}")
+            chk(r['names'] == 0, f"ふり返りの声を、つないだ音声に入れない（{r['names']}）")
             chk('wsrep' in r['html'] and 'wsrepng' in r['html'] and r['log'] == 1, 'セットの記録に「もう一度」「思い出せなかった」')
-            r = await ev("""(()=>{const w=store.wset;const ng=w.hist[0].ng;wsReplay(0,true);const a=w.items.filter(x=>x.k==='x').map(x=>x.id);const s0=w.items[1].sec;pausePL();
-              wsReplay(0,false);const b2=w.items.filter(x=>x.k==='x').length;pausePL();return [JSON.stringify(a)===JSON.stringify(ng),s0,b2];})()""")
+            # 12/27a：流しはじめると、自動で次のセットが後ろに足されるので、はじめのセット（最初の「セット完了」まで）でくらべる
+            r = await ev("""(()=>{const w=store.wset;const ng=w.hist[0].ng;const one=()=>{const o=w.items.findIndex(x=>x.k==='a'&&x.sec==='ok');return w.items.slice(0,o<0?w.items.length:o);};
+              wsReplay(0,true);const a=one().filter(x=>x.k==='x').map(x=>x.id);const s0=w.items[1].sec;pausePL();
+              wsReplay(0,false);const b2=one().filter(x=>x.k==='x').length;pausePL();return [JSON.stringify(a)===JSON.stringify(ng),s0,b2];})()""")
             chk(r[0] and r[1] == 'ng' and r[2] >= 3, f'記録から流す：思い出せなかったものだけ・もう一度 {r}')
             await ev("pausePL()"); await asyncio.sleep(0.3)
             # 7 ホーム・下のメニュー・会話の語・単語の並び

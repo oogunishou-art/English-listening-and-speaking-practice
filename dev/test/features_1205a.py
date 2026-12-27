@@ -54,14 +54,15 @@ async def features(index):
               const ms=k=>AUDIO.index[k][3],e1=ms('e:'+id),f1=ms('e:'+id+'~1');
               const s0=phraseSteps(p,'x',{});return {id,en:p.en,bk:BKS[id],k:k.filter(x=>!x.startsWith('s:')),g,e1,f1,plain:s0.filter(x=>x.mim).length};})()""")
             print('   ', r['en'], r['bk'], r['k'], r['g'])
-            chk(r['k'][:2] == ['j:' + r['id'], 'e:' + r['id']] and 'j:c-wsbk' in r['k'] and r['k'].index('e:' + r['id'] + '~1') < r['k'].index('e:' + r['id'] + '~2') < len(r['k']) - 1,
+            chk(r['k'][:2] == ['j:' + r['id'], 'e:' + r['id']] and ('j:c-wsbk2' in r['k'] or 'j:c-wsbk' in r['k']) and r['k'].index('e:' + r['id'] + '~1') < r['k'].index('e:' + r['id'] + '~2') < len(r['k']) - 1,
                 '2 6語以上のフレーズ：英語 → 「後ろから少しずつ」→ 後ろの部分（短い → 長い）→ 文全体')
             chk(len(r['g']) == 4 and r['g'][0] >= r['e1'] * 1.25 and r['g'][1] < r['g'][0] and r['plain'] == 0, f"2 まねする間は英語の長さに合わせる（{r['g']}・英語 {r['e1']}ms）。ふだんの聞き流しは今までどおり")
             r = await ev("""(()=>{const w=store.wset;w.mins=3;w.n=0;w.amt='mid';w.theme='0';w.mim='on';wsBuild(1);WS.rebuild();const U=WS.units;
               const a=U.find(u=>u.kind==='a'&&u.sec==='nw'),n=U.find(u=>u.kind!=='a'&&u.sec==='nw');if(!a||!n)return null;
               const g0=store.lt.gap;store.lt.gap=0;const sa=WS.build(a).map(x=>x.key),sn=WS.build(n),e1=wsEst({k:'x',id:n.id,sec:'nw'});w.mim='off';const sn2=WS.build(n),e2=wsEst({k:'x',id:n.id,sec:'nw'});w.mim='on';store.lt.gap=g0;
               return [sa,sn.filter(x=>x.mim).length,sn2.filter(x=>x.mim).length,e1,e2];})()""")
-            chk(r and 'j:c-wsrep' in r[0] and r[1] >= 1 and r[2] == 0 and r[3] > r[4], f'2 セット練習：「声に出して、まねして言ってみましょう」→ まねする間（なしにもできる・時間の見積もりに入る） {r and r[1:]}・案内 {r and r[0]}')
+            # 12/27a から、「声に出して、まねして言ってみましょう」の案内はなし（説明を短く）。まねする間はそのまま
+            chk(r and 'j:c-wsrep' not in r[0] and r[1] >= 1 and r[2] == 0 and r[3] > r[4], f'2 セット練習：まねする間（なしにもできる・時間の見積もりに入る・案内の声なし） {r and r[1:]}・案内 {r and r[0]}')
             r = await ev("""(()=>{go('listen');store.ls.sub='phrase';render();const b=document.querySelector('[data-act=ltset][data-key=gap][data-arg=auto]');if(!b)return null;b.click();
               const g0=store.lt.gap,p=DS.base.phrases[5];store.lt.pattern='je';store.lt.rep=2;const s=phraseSteps(p,'x',{});const g=s.filter(x=>x.mim).length;
               document.querySelector('[data-act=ltset][data-key=gap][data-arg="2"]').click();return [g0,g,store.lt.gap];})()""")
