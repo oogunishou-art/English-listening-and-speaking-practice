@@ -1373,7 +1373,6 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 .unlist .nt{font-size:12px;color:var(--sub)}
 .unmore{display:block;font:700 12px var(--font-ja);color:var(--sky);margin-top:2px}
 .unlist li>div{flex:1;min-width:0}
-.unmic{flex:none;align-self:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0}
 .pncard{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:grid;gap:8px}
 .pnen{font:700 22px/1.35 var(--font-en,system-ui);margin:0;overflow-wrap:anywhere}
 .pnja{margin:0;color:var(--sub)}.pnnote{margin:0;font-size:13px;color:var(--sub)}.pnhist{margin:0;font-size:12px;color:var(--sub)}
@@ -1402,7 +1401,19 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 .pnheard,.pnkey{margin:0;font-size:12px;color:var(--sub)}
 .pnnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pnnav span{flex-basis:100%;order:-1;text-align:center;font-size:13px;color:var(--sub)}.pnnav .chip{flex:1}
 .trnav .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.pnnokey{border-radius:12px;padding:10px 12px;background:#fff4e5;font-size:14px;line-height:1.6}
+.pnnokey{border-radius:12px;padding:10px 12px;background:#fff4e5;color:#4a3000;font-size:14px;line-height:1.6;margin-bottom:10px}
+.shcard{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:grid;gap:8px;margin:12px 0 6px}
+.shtop{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub)}.shtop span:first-child{min-width:0;overflow-wrap:anywhere}.shtop span:last-child{white-space:nowrap}
+.shtext{display:grid;gap:8px}.shline{display:grid;gap:2px}.shline .who{font:700 11px var(--font-ja);color:var(--sub)}
+.pnen.sm{font-size:18px}.shhide{margin:0;font-size:14px;color:var(--sub);border:1px dashed var(--line);border-radius:10px;padding:10px}
+.shphase{margin:0;min-height:1.4em;font:700 14px var(--font-ja);color:var(--sky,#1F5FA8)}
+.shgo{min-height:54px;border:0;border-radius:27px;background:#1F5FA8;color:#fff;font:700 18px var(--font-ja);white-space:nowrap}
+.shgo.on{background:#d33;animation:pnpulse 1.1s infinite}
+.shsub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.shsub .chip{justify-content:center;white-space:nowrap;margin:0}
+.shpace{margin:0;font-size:13px;line-height:1.6}.shpace small{color:var(--sub);margin-left:4px}
+.shday{margin:2px 0 10px}
+.pnph[hidden]{display:none}
+.setp .chips[aria-label="シャドーイングの教材"]{flex-wrap:wrap;overflow:visible;margin:0 0 6px;padding:2px 0}
 .pnkeyrow{display:grid;gap:6px}.pnkeyrow input{font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
 .pnhow{margin:0;padding-left:1.4em;font-size:13px;line-height:1.65}
 </style>
@@ -1523,7 +1534,6 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 <dialog id="srchDlg" class="sheetdlg" aria-label="ぜんぶから探す"><div class="sheet" id="srchBody"></div></dialog>
 <dialog id="cxDlg" class="sheetdlg" aria-label="この語が出てくる文"><div class="sheet" id="cxBody"></div></dialog>
 <dialog id="unDlg" class="sheetdlg" aria-label="中身を見る"><div class="sheet" id="unBody"></div></dialog>
-<dialog id="pnDlg" class="sheetdlg" aria-label="発音チェック"><div class="sheet" id="pnBody"></div></dialog>
 <dialog id="wdDlg" class="sheetdlg wddlg" aria-label="単語の意味"><div class="sheet" id="wdBody"></div></dialog>
 <dialog id="ltDlg" class="sheetdlg" aria-label="あとで聞く"><div class="sheet" id="ltBody"></div></dialog>
 <dialog id="qcDlg" class="sheetdlg" aria-label="抜き打ち確認"><div class="sheet" id="qcBody"></div></dialog>
@@ -1545,7 +1555,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-28e';
+const APPV='2026-12-29a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -5199,6 +5209,7 @@ function go(t){tab=t;render();window.scrollTo(0,0);}
 function renderNav(){const ts=navTabs(),inNav=ts.some(t=>t.id===tab);$('#nav').style.gridTemplateColumns='repeat('+ts.length+',1fr)';$('#nav').innerHTML=ts.map(t=>`<button data-tab="${t.id}" ${tab===t.id||(!inNav&&t.id==='more')?'aria-current="page"':''}>${t.icon}<span>${t.nav||t.label}</span></button>`).join('');}   // 12/28a：nav＝下のメニューに出す短い名前
 function render(){
   if(!TABS.some(t=>t.id===tab))tab='home';
+  try{if(typeof SH!=='undefined'&&SH&&(SH.on||SH.running)&&!(tab==='me'&&store.mesub==='sh'))shStop();}catch(e){}   // 12/29a
   renderNav();
   ({intro:()=>renderIntro(view),mot:()=>renderMot(view),home:()=>renderHome(view),more:()=>renderMore(view),practice:()=>{if(!STP.units.length)STP.rebuild(false);renderPractice(view);},listen:()=>renderListen(view),talk:()=>renderTalkTab(view),word:()=>renderWord(view),gram:()=>renderGram(view),jba:()=>renderJBA(view),blk:()=>renderBlk(view),kb:()=>renderKb(view),yt:()=>renderYT(view),my:()=>renderMy(view),me:()=>renderMe(view),quiz:()=>renderQuiz(view),rec:()=>renderRecTab(view),lvlist:()=>renderLvList(view),ws:()=>renderWs(view),pdf:()=>renderPdf(view)})[tab]();
   updLoad();syncUI();updPcAll();
@@ -6330,10 +6341,9 @@ function renderEar(v,head){
 }
 /* ---------- 練習タブ ---------- */
 function renderPractice(v){
-  const sub=['pa','rp','gw','dy','pn'].includes(store.tr.sub)?store.tr.sub:'st',P=trProg();
+  const sub=['pa','rp','gw','dy'].includes(store.tr.sub)?store.tr.sub:'st',P=trProg();
   if(!P.units.length)P.rebuild(false);
-  const head=`<div class="subnav trnav">${segHTML('表示','trsub','sub',[['st','<span class="nb">積み上げ</span> '+STK.length],['pa','<span class="nb">言いかえ</span> '+PAR.length],['rp','応答 '+RPS.length],['gw','<span class="nb">1文を</span><span class="nb">広げる</span> '+GROW.length],['dy','<span class="nb">今日を</span><span class="nb">話す</span> '+DTS.length],['pn','<span class="nb">発音</span><span class="nb">チェック</span>']],sub)}</div>`;
-  if(sub==='pn'){v.innerHTML=head+pnPageHTML();return;}   // 12/28d
+  const head=`<div class="subnav trnav">${segHTML('表示','trsub','sub',[['st','<span class="nb">積み上げ</span> '+STK.length],['pa','<span class="nb">言いかえ</span> '+PAR.length],['rp','応答 '+RPS.length],['gw','<span class="nb">1文を</span><span class="nb">広げる</span> '+GROW.length],['dy','<span class="nb">今日を</span><span class="nb">話す</span> '+DTS.length]],sub)}</div>`;
   if(sub==='dy'){v.innerHTML=head+`<p class="lead">一日の出来事を、朝 → 仕事 → 帰ってから → 気持ち・これから の順に、英語で話す練習です（全${DTS.length}話）。相手の「今日どうだった？」などの質問に、日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う の順で答え、最後に会話を通して聞きます。セット練習の仕上げにも入ります。使う言い回し（時系列のつなぎ・仕事でしたこと・気持ち など${DTPH().length}）は、聞き流しのフレーズの「一日を話す」にあり、セット練習の「新しく覚える」にもまざります。</p>`
     +listBoardHTML(P)+setBox(P,dtSettingsHTML(P))+pickListSection(P);updDvBoard(P);return;}
   if(sub==='gw'){v.innerHTML=head+`<p class="lead">1つの短い文を、理由・so でつなぐ・これからのこと・自分の考え へと、少しずつ長くしていく練習です（全${GROW.length}話題・5段ずつ）。日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う の順に流れ、最後に5つの文を英語で通して聞きます。自分のことを英語で話す力（ジャーナリング）の土台になります。</p>`
@@ -6819,6 +6829,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-29a',d:'12月29日',t:'シャドーイング（自分専用）：お手本に重ねて言うと、発音を判定',s:'練習のタブの「発音チェック」を、自分専用の中の「シャドーイング」に移して作り直しました。お手本を聞く → お手本に重ねて言う（またはあとについて言う）→ マイクロソフトの発音評価で、語ごと・音（発音記号）ごとの点数と、速さ・遅れの目安が出ます。教材はアプリ全体から（単語・熟語・かたまり・文・2〜5文の文章）。英語の速さ・聞く回数・言う回数・判定のしかた（最後にひとりで言う、がいちばん正確）・合格ライン・自動で次へ なども細かく選べます。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-28e',d:'12月28日',t:'セット練習の設定を、画面のいちばん上に',s:'セット練習の設定（1セットの長さ・セットのあと・新しいものの量 など）を、画面のいちばん上の「設定」の箱にまとめました（押すと開きます）。「いまのセット」の一覧と「セットの記録」は開閉式にして、長い英文の一覧をスクロールしなくても設定に届くようにしました。モチベーション・自然な会話・長めのリスニングも、設定をスクリプト（全文）より上に移しました。',w:'セット練習',go:'tab:ws'},
 {v:'2026-12-28d',d:'12月28日',t:'発音チェック：マイクで言うと、語ごと・音ごとに点数が出ます',s:'練習のタブに「発音チェック」を加えました。お手本を聞いて、マイクで言うと、マイクロソフトの発音評価で、語ごと（緑・黄・赤）と、発音記号の音ごとに点数が出ます。単語 → かたまり → 文 の順に練習でき、苦手な語もたまります。一覧の「中身を見る」の文の右のマイクからも使えます。判定にはマイクロソフトの音声サービスの鍵（無料の Free F0）が要ります。作り方は「鍵と通信の設定」に。鍵はこの端末にだけ保存し、送る前に通信の確認を出します。',w:'練習',go:'act:pngo'},
 {v:'2026-12-28c',d:'12月28日',t:'BGM をハードロックに入れかえました（闘志・突撃・鋼鉄・勝利）',s:'モチベーションの BGM を、闘志が燃え上がるハードロックのオリジナル曲4つにしました。闘志（王道のハードロック・138）、突撃（ギャロップで突き進むスピード曲・168）、鋼鉄（重いリフのヘビー曲・104、重いセット向け）、勝利（ギターのメロディが歌うアンセム・150、最後に転調）。歪んだギター2本の重ね・ベース・ドラム・リードギターのソロとハモりも入っています。曲を選ぶ・シャッフル・大きさのバランスは今までどおりです。前の4曲の音声は「すべて保存」の対象から外しました。',w:'モチベーション',go:'tab:mot'},
@@ -10785,7 +10796,7 @@ const mePassHTML=(two,ac)=>`<label class="label" for="meP1">パスワード</lab
   <label class="meshow"><input type="checkbox" data-act="meshow"> 文字を表示する</label>
   <p class="memsg" id="meMsg" role="status">${esc(ME.busy)}</p>`;
 function renderMe(v){
-  const k=meKeyInfo(),lead=`<p class="lead">パスワードを入れた端末でだけ使える、自分だけの教材の場所です。教材は暗号化して置いてあり、パスワードがないと中身は読めません。</p>`;
+  const k=meKeyInfo(),sub=store.mesub==='sh'?'sh':'me',lead=`<p class="lead">パスワードを入れた端末でだけ使える、自分だけの教材と、シャドーイング（発音の判定）の場所です。教材は暗号化して置いてあり、パスワードがないと中身は読めません。</p>`;
   let h=lead;
   if(!meCan())h+=`<div class="mecard"><p>この端末（ブラウザ）では使えません。新しいブラウザでお試しください。</p></div>`;
   else if(!ME.state)h+=`<div class="mecard"><p>確かめています…</p></div>`;
@@ -10805,16 +10816,20 @@ function renderMe(v){
       <p class="hint" style="margin-top:4px">送るのは鍵の情報だけです。パスワードは送りません（鍵の情報だけでは、中身は開けません）。</p>
       <textarea class="in mekey" id="meKey" rows="4" readonly>${esc(meKeyText())}</textarea>
       <button class="primary" data-act="mekeycopy">鍵の情報をコピーする</button></div>`;
-    if(ME.loading)h+=`<div class="mecard"><p>${esc(ME.busy||'教材を開いています…')}</p></div>`;
+    h+=`<div class="subnav mesub">${segHTML('表示','mesub','sub',[['me','自分専用の教材'],['sh','シャドーイング']],sub)}</div>`;   // 12/29a
+    if(sub==='sh')h+=shPageHTML();
+    else if(ME.loading)h+=`<div class="mecard"><p>${esc(ME.busy||'教材を開いています…')}</p></div>`;
     else if(ME.err)h+=`<div class="mecard"><p>教材を開けませんでした：${esc(ME.err)}</p><button class="ghost" data-act="meload">もう一度</button></div>`;
     else if(ME.need>0)h+=`<div class="mecard"><p>${ME.units.length?'新しい自分専用の教材があります。':'自分専用の教材を、この端末に読み込みます。'}暗号化したまま端末に保存し、開くのはこの端末の中だけです。一度保存すれば、通信なしで使えます。</p><p class="hint" style="margin-top:4px">次からは、新しい版に更新するときに、自分専用の教材もいっしょに保存します（使うときには通信しません）。</p><p class="hint" style="margin-top:4px">${esc(netHint())}</p><button class="primary" data-act="meload">教材を読み込む（約${mbOf(ME.need)}MB）</button></div>`;
-    if(!MEFILES.length)h+=`<div class="mecard"><p>まだ教材はありません。Gemini での英会話の記録を分析して、得意・不得意に合わせた教材をここに入れていきます。</p></div>`;
+    if(sub==='sh'){}
+    else if(!MEFILES.length)h+=`<div class="mecard"><p>まだ教材はありません。Gemini での英会話の記録を分析して、得意・不得意に合わせた教材をここに入れていきます。</p></div>`;
     else if(ME.units.length&&!ME.loading){if(!MEP.units.length)MEP.rebuild(false);h+=listBoardHTML(MEP)+meMenuHTML(MEP)+setBox(MEP,meSettingsHTML(MEP))+pickListSection(MEP);}
     h+=`<button class="ghost melock" data-act="melock">この端末をロックする</button>`;
   }
   v.innerHTML=h;
   const i1=$('#meP1');if(i1)i1.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT[(!k||ME.redo)?'mecreate':'meunlock']();}});
-  if(ME.priv&&ME.units.length&&!ME.loading)updDvBoard(MEP);
+  if(sub==='sh'&&ME.priv)shBtns();
+  else if(ME.priv&&ME.units.length&&!ME.loading)updDvBoard(MEP);
 }
 function meRelist(){const l=document.getElementById(MEP.pfx+'List');if(l){l.innerHTML=pickListHTML(MEP);try{updLoad();}catch(e){}}if(tab==='me'&&ME.units.length)updDvBoard(MEP);}
 function meBusy(msg){ME.busy=msg||'';const m=$('#meMsg');if(m)m.textContent=ME.busy;document.querySelectorAll('[data-act="mecreate"],[data-act="meunlock"]').forEach(b=>b.disabled=!!msg);}
@@ -11956,7 +11971,7 @@ function unOpen(P,i){
   const d=$('#unDlg'),b=$('#unBody');d.dataset.prog=P.name;d.dataset.uid=u.id||'';d.dataset.idx=i;
   UN.items=[];UN.title=r.t;
   const li=x=>{const n=UN.items.length;x.ek=x.ek||'e:'+x.k;x.jk='j:'+x.k;UN.items.push(x);
-    return `<li data-xact="say" data-i="${n}" data-ek="${esc(x.ek)}" data-jk="${esc(x.jk)}" role="button" tabindex="0"><span class="cxsay" aria-hidden="true">${ICON.play(16)}</span><div>${x.who?`<span class="who">${esc(x.who)}</span>`:''}<p lang="en">${esc(x.en)}</p>${sIpaH(x.en)}<p class="${x.nt?'nt':'ja'}">${esc(x.ja)}</p></div><button class="unmic" data-xact="pn" data-i="${n}" aria-label="この文の発音チェック">${MICSVG(18)}</button></li>`;};
+    return `<li data-xact="say" data-i="${n}" data-ek="${esc(x.ek)}" data-jk="${esc(x.jk)}" role="button" tabindex="0"><span class="cxsay" aria-hidden="true">${ICON.play(16)}</span><div>${x.who?`<span class="who">${esc(x.who)}</span>`:''}<p lang="en">${esc(x.en)}</p>${sIpaH(x.en)}<p class="${x.nt?'nt':'ja'}">${esc(x.ja)}</p></div></li>`;};
   const body=r.parts.filter(p=>p.items.length).map(p=>`<p class="unsec">${esc(p.h)}（${p.items.length}）</p><ul class="cxlist unlist">${p.items.map(li).join('')}</ul>`).join('');
   b.innerHTML=`<div class="sheet-head"><h2>${esc(r.t)}</h2><button class="link" data-xact="close">閉じる</button></div>
     <p class="hint">${esc(r.s||'')}</p>
@@ -11983,7 +11998,6 @@ $('#unDlg').addEventListener('click',e=>{
   const t=e.target.closest('[data-xact]');if(!t||t.disabled)return;const a=t.dataset.xact;
   if(a==='close'){d.close();return;}
   const o=unProg();if(!o)return;const {P,i}=o;
-  if(a==='pn'){const x=UN.items[Number(t.dataset.i)];if(x)pnOpen({k:'u:'+x.ek,en:x.en,ja:x.nt?'':x.ja,au:x.ek,ipa:sIpa(x.en)||'',note:x.nt?x.ja:''});return;}
   if(a==='say'){
     const x=UN.items[Number(t.dataset.i)];if(!x)return;
     if(!AUDIO.index[x.ek]){toast('この文の音声はありません');return;}
@@ -11996,81 +12010,179 @@ $('#unDlg').addEventListener('click',e=>{
   }
 });
 $('#unDlg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.unlist li')){e.preventDefault();e.target.click();}});
-/* ===================== 12/28d：発音チェック（マイクロソフトの音声サービスの「発音評価」） =====================
-   流れ：お手本を聞く → マイクで言う（話し終わると自動で止まる）→ 声を 16kHz・モノラルの PCM にして、Speech SDK
-   （同じ場所の speech-sdk-1.53.0.min.js。使うときだけ読む）でマイクロソフトに送る → 語ごと・音ごとの点数を色で出す。
-   鍵（キー）と場所（リージョン）はこの端末にだけ保存（localStorage 'ge-azkey'。store・書き出しには入れない）。
-   無料の枠（月5時間）を見られるよう、送った秒数を月ごとに数える。単語 → かたまり → 文 の3段階。 */
-const PNSDK='speech-sdk-1.53.0.min.js',PNKEY='ge-azkey',PNMAX=15,PNFREE=300;
-var PN={rec:null,pcm:null,wav:null,url:null,dur:0,busy:false,item:null,res:null,ok:false,sdkP:null,au:null,list:null};
-store.pn=Object.assign({step:'w',lv:0,ord:'seq',i:{w:0,b:0,s:0},rg:'japaneast',ask:'once',hist:{},weak:{},mon:'',sec:0,n:0},store.pn||{});
+/* ===================== 12/29a：シャドーイング（自分専用の中。マイクロソフトの音声サービスの「発音評価」） =====================
+   12/28d の「発音チェック」（練習のタブ）を、自分専用の中の「シャドーイング」に移して作り直した。
+   1つの教材の流れ：お手本を聞く（0〜3回）→ お手本に重ねて言う（シャドーイング）か、あとについて言う（リピート）を1〜3回
+   → 判定（最後の1回・毎回・最後にひとりで言う）→ 語ごと・音（発音記号）ごとの点数と、速さ・遅れの目安
+   → 合格ラインに届かなければもう一度 → 自動で次へ。教材はアプリ全体から（単語・熟語・かたまり・文・文章）。
+   お手本の声は、マイクと同じ AudioContext で流す（録音とお手本の時刻がそろうので、遅れが測れる。ほかの再生とはまざらない）。
+   判定は Speech SDK の連続認識（文章でも、途中の間で切れない）。お手本の文と聞き取った語を並べて、ぬけ・言えた割合を出す。
+   鍵（キー）と場所（リージョン）はこの端末だけ（localStorage 'ge-azkey'。store・書き出しには入れない）。 */
+const PNSDK='speech-sdk-1.53.0.min.js',PNKEY='ge-azkey',PNFREE=300;
+var PN={sdkP:null,ok:false};
+store.pn=Object.assign({rg:'japaneast',ask:'once',hist:{},weak:{},mon:'',sec:0,n:0},store.pn||{});
+['step','lv','ord','i'].forEach(k=>{delete store.pn[k];});
+store.sh=Object.assign({unit:'s',len:3,src:{base:1,dlg:1,nat:1,long:1,mot:1},lv:0,sp:0.9,slow:'off',listen:1,mode:'ov',reps:2,judge:'last',line:80,retry:1,auto:'on',ord:'seq',en:'show',ipa:'on',ja:'on',vol:'mid',ns:'on',i:{},day:{d:'',n:0}},store.sh||{});
+if(store.mesub!=='sh')store.mesub='me';
+var SH={gen:0,running:false,askRes:null,on:false,tok:0,ac:null,st:null,src:null,sp:null,out:null,cur:null,cap:null,phase:'',msg:'',kind:'',busy:false,item:null,tmp:null,res:null,last:null,url:null,au:null,pool:null,seq:{},shown:false,tries:0};
 const MICSVG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>`;
 function pnKey(){try{return localStorage.getItem(PNKEY)||'';}catch(e){return '';}}
 function pnRegion(){return String(store.pn.rg||'japaneast').trim().toLowerCase().replace(/[\s_]+/g,'');}
 function pnIpaH(ipa){if(!ipa)return '';const s=store.settings.ipa;store.settings.ipa='on';try{return ipaHTML({ipa},false);}finally{store.settings.ipa=s;}}
-const PNSTEP=[['w','単語'],['b','かたまり'],['s','文']];
-const PNSTEPD={w:'まずは1語ずつ。発音記号どおりに、1つ1つの音を正しく。',b:'2〜3語のかたまりを、ひと息でつなげて（I’m gonna など）。',s:'文を、かたまりごとに流れるように。'};
-/* 教材：単語（単語の一覧）・かたまり（つなげて聞くのかたまり）・文（フレーズ） */
-function pnAll(step){
-  PN.list=PN.list||{};if(PN.list[step])return PN.list[step];
-  let L=[];
+function pnRef(t){return String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[〜～~…]/g,' ').replace(/\s+/g,' ').trim();}
+const shWait=(ms,tok)=>new Promise(r=>setTimeout(()=>r(tok==null||tok===SH.tok),ms));
+const shLive=tok=>SH.on&&tok===SH.tok;
+/* ---------- 教材（アプリ全体） ---------- */
+const SHUNIT=[['w','単語'],['i','熟語'],['b','かたまり'],['s','文'],['p','文章']];
+const SHUNITD={w:'1語ずつ。発音記号どおりに、1つ1つの音を正しく。',i:'2〜4語の熟語を、ひと息で。',b:'音がつながるかたまり（I’m gonna・pick it up など）を、つなげて。',s:'1つの文を、かたまりごとに流れるように。',p:'ひと続きの文章（会話・長めのリスニングなど）を、止まらずに。シャドーイングの本番です。'};
+const SHSRC=[['base','フレーズ'],['dlg','会話'],['nat','自然な会話'],['long','長めのリスニング'],['mot','モチベーション'],['grow','1文を広げる'],['gram','文法の例文'],['wx','単語の例文'],['ix','熟語の例文'],['jba','型で覚える'],['me','自分専用']];
+const SHPSRC=['dlg','nat','long','mot','grow'];   // 文章にできる（ひと続きの文がある）
+function shAu(k,ph){if(ph){const v=voiceKeyFor(k);if(AUDIO.index[v])return v;}return AUDIO.index['e:'+k]?'e:'+k:'';}
+function shPart(k,en,ja,ipa,who,ph){const key=shAu(k,ph);en=String(en||'').trim();if(!key||!en)return null;return {key,en,ja:ja||'',ipa:ipa||sIpa(en)||'',who:who||''};}
+/* ひと続きの文のまとまり（題・難易度・文の並び）。フレーズなど1文ずつのものは、まとまり1つに1文 */
+function shSeqs(src){
+  const mk=src==='me'?'me:'+((typeof ME!=='undefined'&&ME.units)||[]).length:src;
+  if(SH.seq[mk])return SH.seq[mk];
+  const out=[],G=(t,lv,ps)=>{ps=ps.filter(Boolean);if(ps.length)out.push({t,lv:Number(lv)||3,ps});};
   try{
-    if(step==='w')L=(DATA.phrases4||[]).map(w=>({k:'w:'+w.id,en:w.en,ja:w.ja,ipa:w.ipa,au:'e:'+w.id,lv:w.lv||3,note:w.pos||''}));
-    else if(step==='b')L=((DATA.blk||{}).items||[]).map(b=>({k:'b:'+b.id,en:b.en,ja:b.ja,ipa:b.ipa,au:'e:'+b.id,lv:b.lv||2,note:[b.kana?'聞こえ方：'+b.kana:'',b.note||''].filter(Boolean).join('　')}));
-    else L=(DATA.phrases||[]).map(p=>({k:'s:'+p.id,en:p.en,ja:p.ja,ipa:p.ipa,au:'e:'+p.id,lv:p.lv||2,note:''}));
-  }catch(e){L=[];}
-  return PN.list[step]=L.filter(x=>x.en);
+    if(src==='base')DS.base.phrases.forEach(p=>G('フレーズ｜'+catName(DS.base,p.cat),p.lv,[shPart(p.id,p.en,p.ja,p.ipa,'',1)]));
+    else if(src==='jba')DS.jba.phrases.forEach(p=>G('型で覚える',p.lv,[shPart(p.id,p.en,p.ja,p.ipa,'',1)]));
+    else if(src==='dlg')DS.base.dialogs.forEach(d=>G('会話｜'+d.title,d.lv,d.lines.map((l,i)=>shPart(d.id+'-'+i,l.en,l.ja,l.ipa,l.sp==='you'?'あなた':ROLE[l.sp]||l.sp||''))));
+    else if(src==='nat')NATS.forEach(c=>G('自然な会話｜'+c.title,c.lv,c.lines.map(l=>shPart(l.k,l.en,l.ja,l.ipa,SPN[l.sp]||l.sp||''))));
+    else if(src==='long')LONGS.forEach(x=>G('長めのリスニング｜'+x.title,x.lv,x.ss.map(s=>shPart(s.k,s.en,s.ja,s.ipa))));
+    else if(src==='mot')MOTS.forEach(x=>G('モチベーション｜'+x.tj,x.lv,x.ss.map(s=>shPart(s.k,s.en,s.ja,s.ipa))));
+    else if(src==='grow')GROW.forEach(u=>G('1文を広げる｜'+u.topic,u.lv,u.ss.map((x,i)=>shPart(u.id+'-'+i,x.en,x.ja,x.ipa))));
+    else if(src==='gram')GRAM.forEach(g=>(g.ex||[]).forEach(x=>G('文法｜'+g.title,g.lv,[shPart(x.k,x.en,x.ja,'','',1)])));
+    else if(src==='wx')DS.word.phrases.forEach(p=>{if(p.xe)G('単語の例文｜'+p.en,p.lv,[shPart(p.id+'x',p.xe,p.xj,p.xi)]);});
+    else if(src==='ix')DS.idiom.phrases.forEach(p=>{if(p.xe)G('熟語の例文｜'+p.en,p.lv,[shPart(p.id+'x',p.xe,p.xj,p.xi)]);});
+    else if(src==='me'&&typeof ME!=='undefined'&&ME.state==='ready')ME.units.forEach(u=>{if(!u.ls&&u.en)G('自分専用',u.lv,[shPart(u.id,u.en,u.ja,u.ipa,'',1)]);});
+  }catch(e){}
+  return SH.seq[mk]=out;
 }
-function pnPool(){const lv=Number(store.pn.lv)||0,A=pnAll(store.pn.step);return lv?A.filter(x=>x.lv===lv):A;}
-function pnCur(){const P=pnPool();if(!P.length)return null;const s=store.pn.step;let i=Number(store.pn.i[s])||0;if(i<0||i>=P.length)i=0;store.pn.i[s]=i;return P[i];}
-function pnWordItem(w){
-  const lw=String(w).toLowerCase().replace(/[’']/g,"'");
-  const x=pnAll('w').find(it=>it.en.toLowerCase().replace(/[’']/g,"'")===lw);
-  return x||{k:'x:'+lw,en:w,ja:'',ipa:'',au:'',lv:0,note:''};
+function shSrcOn(){const S=store.sh,L=(S.unit==='p'?SHPSRC:SHSRC.map(x=>x[0])).filter(k=>S.src[k]);return L.length?L:[S.unit==='p'?'long':'base'];}
+function shBuild(){
+  const S=store.sh,u=S.unit,L=[];
+  const it=(k,ps,t,lv,note)=>({k,ps,t,lv:Number(lv)||3,note:note||'',en:ps.map(p=>p.en).join(' ')});
+  try{
+    if(u==='w')DS.word.phrases.forEach(p=>{if(!/^[A-Za-z][A-Za-z' .\-]*$/.test(p.en||''))return;const q=shPart(p.id,p.en,p.ja,p.ipa);if(q)L.push(it(q.key,[q],'単語'+(p.pos?'｜'+p.pos:''),p.lv));});
+    else if(u==='i')DS.idiom.phrases.forEach(p=>{if(!p.en||/[～〜~\/()（）]/.test(p.en))return;const q=shPart(p.id,p.en,p.ja,p.ipa);if(q)L.push(it(q.key,[q],'熟語',p.lv));});
+    else if(u==='b')((DATA.blk||{}).items||[]).forEach(b=>{const q=shPart(b.id,b.en,b.ja,b.ipa);if(q)L.push(it(q.key,[q],'かたまり',b.lv||2,b.kana?'聞こえ方：'+b.kana:''));});
+    else if(u==='s'){for(const s of shSrcOn())for(const g of shSeqs(s))for(const p of g.ps)L.push(it(p.key,[p],g.t,g.lv));}
+    else{const N=Math.max(2,Math.min(6,Number(S.len)||3));
+      for(const s of shSrcOn())for(const g of shSeqs(s)){if(g.ps.length<2)continue;
+        const ch=[];for(let i=0;i<g.ps.length;i+=N)ch.push(g.ps.slice(i,i+N));
+        if(ch.length>1&&ch[ch.length-1].length<2)ch[ch.length-2]=ch[ch.length-2].concat(ch.pop());
+        ch.forEach((ps,j)=>L.push(it('p:'+ps[0].key+'+'+ps.length,ps,g.t+(ch.length>1?`（${j+1}/${ch.length}）`:''),g.lv)));}
+    }
+  }catch(e){}
+  const seen=new Set();return L.filter(x=>!seen.has(x.k)&&seen.add(x.k));
 }
-function pnRef(t){return String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[〜~…]/g,' ').replace(/\s+/g,' ').trim();}
-/* ---------- 録音：マイク → Float32 → 16kHz の Int16（話し終わって 1秒 静かになったら自動で止める） ---------- */
-async function pnRecStart(card){
-  if(PN.rec||PN.busy)return;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){pnMsg(card,'この端末（ブラウザ）では、マイクを使えません。','err');return;}
+function shSig(){const S=store.sh;return [S.unit,S.unit==='p'?S.len:'',S.unit==='s'||S.unit==='p'?shSrcOn().join('.'):'',S.lv].join('|');}
+function shWeakSet(){const W=store.pn.weak;return new Set(Object.keys(W).filter(k=>W[k].n>=2&&W[k].s/W[k].n<75));}
+function shPool(){
+  const S=store.sh,sig=shSig(),meN=(typeof ME!=='undefined'&&ME.units||[]).length,full=sig+'|'+S.ord+'|'+meN;
+  if(SH.pool&&SH.pool.full===full)return SH.pool.list;
+  let L=shBuild();const lv=Number(S.lv)||0;if(lv)L=L.filter(x=>x.lv===lv);
+  const H=store.pn.hist,line=Number(S.line)||80;
+  if(S.ord==='rand')L=shuffle(L);
+  else if(S.ord==='weak'){const W=shWeakSet(),sc=x=>{const h=H[x.k];if(h&&h.b<line)return h.b;if(W.size&&cxTok(x.en).some(w=>W.has(w)))return 150;return h?300+h.b:200;};L=L.map((x,i)=>({x,i,s:sc(x)})).sort((a,b)=>a.s-b.s||a.i-b.i).map(o=>o.x);}
+  else if(S.ord==='new')L=L.map((x,i)=>({x,i,s:H[x.k]?1e13+(H[x.k].t||0):i})).sort((a,b)=>a.s-b.s).map(o=>o.x);
+  SH.pool={full,sig,list:L};return L;
+}
+function shIdx(){const P=shPool(),k=shSig();let i=Number(store.sh.i[k])||0;if(i<0||i>=P.length)i=0;return i;}
+function shCur(){if(SH.tmp)return SH.tmp;const P=shPool();return P.length?P[shIdx()]:null;}
+function shMove(d){
+  SH.tmp=null;const P=shPool();if(!P.length)return;const k=shSig();let i=shIdx();
+  i=d==='rand'?Math.floor(Math.random()*P.length):(i+d+P.length)%P.length;
+  store.sh.i[k]=i;save();SH.res=null;SH.last=null;SH.shown=false;SH.tries=0;
+}
+const SHWMAP=()=>SH.wmap||(SH.wmap=new Map(DS.word.phrases.map(p=>[String(p.en).toLowerCase(),p])));
+function shWordItem(w){
+  const lw=String(w).toLowerCase().replace(/[’]/g,"'"),p=SHWMAP().get(lw);
+  if(p){const q=shPart(p.id,p.en,p.ja,p.ipa);if(q)return {k:q.key,ps:[q],t:'単語（苦手な語）',lv:p.lv||3,note:'',en:q.en};}
+  return {k:'x:'+lw,ps:[{key:'',en:w,ja:'',ipa:''}],t:'語',lv:0,note:'',en:w};
+}
+/* ---------- 音：マイクとお手本を、同じ AudioContext で ---------- */
+const SHVOL={low:0.55,mid:1,high:1.6};
+async function shStart(){
+  if(SH.on)return true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){shSay('この端末（ブラウザ）では、マイクを使えません。','err');return false;}
   try{if(PL.playing)pauseUser();}catch(e){}
-  let st;
-  try{st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
-  catch(e){pnMsg(card,'マイクを使えませんでした。設定で、このアプリ（ブラウザ）にマイクを許可してください。','err');return;}
-  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  const AC=window.AudioContext||window.webkitAudioContext;let ac=null,st=null;
+  try{ac=new AC();await ac.resume();}catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
+  const ns=store.sh.ns!=='off';
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:ns,autoGainControl:true}});}
+  catch(e){try{ac&&ac.close();}catch(x){}try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(x){}
+    shSay('マイクを使えませんでした。設定で、このアプリ（ブラウザ）にマイクを許可してください。','err');return false;}
+  if(!ac){try{st.getTracks().forEach(t=>t.stop());}catch(e){}shSay('この端末（ブラウザ）では、音を扱えません。','err');return false;}
   try{await ac.resume();}catch(e){}
-  const src=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(4096,1,1),R={st,ac,src,sp,bufs:[],sr:ac.sampleRate,t0:Date.now(),voice:0,quiet:0,card};
-  sp.onaudioprocess=e=>{
-    const d=e.inputBuffer.getChannelData(0);R.bufs.push(new Float32Array(d));
-    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/4)),sec=d.length/R.sr;
-    if(rms>0.02){R.voice+=sec;R.quiet=0;}else if(R.voice>0.25)R.quiet+=sec;
-    if((R.voice>0.25&&R.quiet>1.0)||(Date.now()-R.t0)/1000>PNMAX)setTimeout(()=>pnRecStop(),0);
-  };
-  src.connect(sp);sp.connect(ac.destination);
-  PN.rec=R;pnBtns(card);pnMsg(card,'どうぞ、言ってください（話し終わると自動で止まります）。','rec');
+  const src=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(2048,1,1),out=ac.createGain(),mute=ac.createGain();
+  out.gain.value=SHVOL[store.sh.vol]||1;out.connect(ac.destination);mute.gain.value=0;mute.connect(ac.destination);
+  sp.onaudioprocess=shOnAudio;src.connect(sp);sp.connect(mute);
+  Object.assign(SH,{on:true,ac,st,src,sp,out,mute,tok:SH.tok+1});
+  return true;
 }
-function pnRecStop(){
-  const R=PN.rec;if(!R)return;PN.rec=null;
-  try{R.sp.disconnect();R.src.disconnect();}catch(e){}
-  try{R.st.getTracks().forEach(t=>t.stop());}catch(e){}
-  try{R.ac.close();}catch(e){}
-  let n=0;for(const b of R.bufs)n+=b.length;const f=new Float32Array(n);let o=0;for(const b of R.bufs){f.set(b,o);o+=b.length;}
-  pnFinish(f,R.sr,R.card);
+function shStop(msg){
+  SH.tok++;SH.gen++;SH.running=false;const was=SH.on;SH.on=false;SH.busy=false;
+  if(SH.askRes){const f=SH.askRes;SH.askRes=null;try{f(false);}catch(e){}}if(SH.kind==='ask')shSay('');
+  if(SH.cur){try{SH.cur.stop();}catch(e){}SH.cur=null;}
+  if(SH.cap){const c=SH.cap;SH.cap=null;try{c.done(null);}catch(e){}}
+  try{SH.sp&&SH.sp.disconnect();SH.src&&SH.src.disconnect();}catch(e){}
+  try{SH.st&&SH.st.getTracks().forEach(t=>t.stop());}catch(e){}
+  try{SH.ac&&SH.ac.close();}catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(e){}
+  Object.assign(SH,{ac:null,st:null,src:null,sp:null,out:null,mute:null});
+  if(was){SH.phase=msg||'';shUpd();}else shBtns();
 }
-/* 録った声（Float32・sr）を 16kHz の Int16 にして、前後の無音を切り、判定へ */
-function pnFinish(f,sr,card){
+function shOnAudio(e){
+  const c=SH.cap;if(!c)return;
+  const d=e.inputBuffer.getChannelData(0),sr=e.inputBuffer.sampleRate,len=d.length/sr;
+  if(c.t0==null){c.t0=(typeof e.playbackTime==='number'?e.playbackTime:SH.ac.currentTime)-len;c.sr=sr;}
+  c.bufs.push(new Float32Array(d));c.sec+=len;
+  let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/4)),end=c.t0+c.sec;
+  if(c.until!=null){   // 重ねて言う：お手本が終わってから、静かになるまで（最長3秒）
+    if(end<c.until)return;
+    if(rms>0.02)c.quiet=0;else c.quiet+=len;
+    if(c.quiet>0.6||end>c.until+3)shCapEnd();
+  }else{               // あとについて・ひとりで：話し終わって 1秒 静かなら止める
+    if(rms>0.02){c.voice+=len;c.quiet=0;}else if(c.voice>0.25)c.quiet+=len;
+    if((c.voice>0.25&&c.quiet>1.0)||c.sec>c.max||(c.voice<0.1&&c.sec>7))shCapEnd();
+  }
+}
+function shCapEnd(){const c=SH.cap;if(!c)return;SH.cap=null;clearTimeout(c.to);setTimeout(()=>c.done(c),0);}
+function shCap(opt){return new Promise(res=>{const c=Object.assign({bufs:[],t0:null,sec:0,voice:0,quiet:0,max:30,until:null,done:res},opt||{});
+  c.to=setTimeout(()=>{if(SH.cap===c)shCapEnd();},(c.max+8)*1000);SH.cap=c;});}
+function shF32(c){let n=0;for(const b of c.bufs)n+=b.length;const f=new Float32Array(n);let o=0;for(const b of c.bufs){f.set(b,o);o+=b.length;}return f;}
+/* お手本（文の音声を速さに合わせてつなぐ）。lead・tail＝前後の無音（秒） */
+async function shModel(it,rate){
+  const bufs=[];for(const p of it.ps){if(!p.key)return null;const d=await clipAt(p.key,rate);if(!d)return null;bufs.push(d);}
+  const gap=Math.round(SR*0.45),n=bufs.reduce((a,b)=>a+b.length,0)+gap*(bufs.length-1),pcm=new Float32Array(n);let o=0;
+  bufs.forEach((b,i)=>{if(i)o+=gap;pcm.set(b,o);o+=b.length;});
+  const th=0.02;let a=0,z=n-1;while(a<n&&Math.abs(pcm[a])<th)a++;while(z>a&&Math.abs(pcm[z])<th)z--;
+  return {pcm,sr:SR,dur:n/SR,lead:a/SR,tail:(n-1-z)/SR};
+}
+function shPlayS(m,tok){
+  if(!shLive(tok)||!m)return null;
+  const ac=SH.ac,b=ac.createBuffer(1,m.pcm.length,m.sr);b.getChannelData(0).set(m.pcm);
+  const s=ac.createBufferSource();s.buffer=b;s.connect(SH.out);const t0=ac.currentTime+0.12;
+  const done=new Promise(res=>{s.onended=()=>{if(SH.cur===s)SH.cur=null;res(t0);};});SH.cur=s;s.start(t0);
+  return {t0,done};
+}
+function shPlay(m,tok){const p=shPlayS(m,tok);return p?p.done:Promise.resolve(null);}
+function shBeep(tok){return new Promise(res=>{if(!shLive(tok)){res();return;}
+  const ac=SH.ac,o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+0.05;o.frequency.value=880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.18,t+0.01);g.gain.linearRampToValueAtTime(0,t+0.13);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.15);o.onended=()=>res();});}
+/* 録った声（Float32・sr）→ 16kHz の Int16。前後の無音を切る（前後 0.25 秒は残す）。lead＝前で切った秒 */
+function pnTo16(f,sr){
   const ratio=sr/16000,n=Math.floor(f.length/ratio),out=new Int16Array(n);
   for(let i=0;i<n;i++){const a=Math.floor(i*ratio),b=Math.max(a+1,Math.floor((i+1)*ratio));let s=0;for(let j=a;j<b&&j<f.length;j++)s+=f[j];const v=s/(b-a);out[i]=Math.max(-32768,Math.min(32767,Math.round(v*32767)));}
-  // 前後の無音（20ms ごとに見て、小さいところ）を切る。前後 0.25 秒は残す
   const W=320,th=600;let a=0,b=Math.floor(n/W);
   const lv=k=>{let m=0;for(let i=k*W;i<(k+1)*W&&i<n;i++){const v=Math.abs(out[i]);if(v>m)m=v;}return m;};
   while(a<b&&lv(a)<th)a++;while(b>a&&lv(b-1)<th)b--;
-  if(b<=a){PN.pcm=null;pnBtns(card);pnMsg(card,'声が聞こえませんでした。マイクに近づいて、もう一度どうぞ。','err');return;}
-  const s0=Math.max(0,(a-12)*W),s1=Math.min(n,(b+12)*W),pcm=out.slice(s0,s1);
-  PN.pcm=pcm;PN.dur=pcm.length/16000;
-  if(PN.url){try{URL.revokeObjectURL(PN.url);}catch(e){}}
-  PN.wav=pnWav(pcm);PN.url=URL.createObjectURL(PN.wav);
-  pnBtns(card);pnSend(card);
+  if(b<=a)return null;
+  const s0=Math.max(0,(a-12)*W),s1=Math.min(n,(b+12)*W);
+  return {pcm:out.slice(s0,s1),lead:s0/16000};
 }
 function pnWav(pcm){
   const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
@@ -12078,19 +12190,7 @@ function pnWav(pcm){
   v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
   new Int16Array(b,44).set(pcm);return new Blob([b],{type:'audio/wav'});
 }
-/* ---------- 送る前の確認（通信のこと）→ 判定 ---------- */
-function pnSend(card){
-  if(!PN.pcm)return;
-  if(!pnKey()){pnMsg(card,'判定には、マイクロソフトの音声サービスの鍵が要ります。「練習 › 発音チェック」の「鍵と通信の設定」で入れてください。自分の声は「自分の声」で聞けます。','err');return;}
-  if(store.pn.ask!=='never'&&!PN.ok){
-    const kb=Math.round(PN.pcm.length*2/1024),first=!window.SpeechSDK;
-    const cell=navigator.connection&&navigator.connection.type==='cellular';
-    pnMsg(card,`<b>通信の確認</b>：判定のために、いま録った声（約${kb}KB）をマイクロソフトに送ります${first?'（はじめてのときだけ、判定の部品 約0.6MB も読みこみます）':''}。${cell?'<b>いまはモバイル通信のようです。</b>':''}Wi‑Fi のときがおすすめです。
-      <span class="pnaskb"><button class="chip" data-pn="go">送って判定する</button><button class="chip" data-pn="never">今後は聞かずに送る</button><button class="chip" data-pn="cancel">やめる</button></span>`,'ask');
-    return;
-  }
-  pnAssess(card);
-}
+/* ---------- 判定（Speech SDK・連続認識） ---------- */
 function pnSdk(){
   if(window.SpeechSDK)return Promise.resolve(window.SpeechSDK);
   if(PN.sdkP)return PN.sdkP;
@@ -12103,129 +12203,217 @@ function pnSdk(){
   });
   return PN.sdkP;
 }
-function pnCall(ref,pcm){
+/* 声（16kHz Int16）を送り、区切りごとの結果（JSON）を集める。区切り＝話の途中の長めの間 */
+function shCall(ref,pcm){
   const S=window.SpeechSDK;
   return new Promise((ok,ng)=>{
-    let rz=null;
+    let rz=null,fin=false;const segs=[];
     try{
       const cfg=S.SpeechConfig.fromSubscription(pnKey(),pnRegion());cfg.speechRecognitionLanguage='en-US';
       try{cfg.outputFormat=S.OutputFormat.Detailed;}catch(e){}
+      try{cfg.setProperty(S.PropertyId.Speech_SegmentationSilenceTimeoutMs,'1200');}catch(e){}
       const ps=S.AudioInputStream.createPushStream(S.AudioStreamFormat.getWaveFormatPCM(16000,16,1));
       ps.write(pcm.buffer.slice(pcm.byteOffset,pcm.byteOffset+pcm.byteLength));ps.close();
       rz=new S.SpeechRecognizer(cfg,S.AudioConfig.fromStreamInput(ps));
-      const pa=new S.PronunciationAssessmentConfig(ref,S.PronunciationAssessmentGradingSystem.HundredMark,S.PronunciationAssessmentGranularity.Phoneme,true);
+      const pa=new S.PronunciationAssessmentConfig(ref,S.PronunciationAssessmentGradingSystem.HundredMark,S.PronunciationAssessmentGranularity.Phoneme,false);
       try{pa.phonemeAlphabet='IPA';pa.nbestPhonemeCount=3;}catch(e){}
       pa.applyTo(rz);
     }catch(e){ng({pn:'cfg',msg:String(e&&e.message||e)});return;}
-    const end=()=>{try{rz.close();}catch(e){}};
-    const to=setTimeout(()=>{end();ng({pn:'timeout'});},30000);
-    rz.recognizeOnceAsync(r=>{
-      clearTimeout(to);
-      try{
-        if(r.reason===S.ResultReason.RecognizedSpeech){ok(pnParse(JSON.parse(r.properties.getProperty(S.PropertyId.SpeechServiceResponse_JsonResult)||'{}')));}
-        else if(r.reason===S.ResultReason.NoMatch)ng({pn:'nomatch'});
-        else if(r.reason===S.ResultReason.Canceled){const c=S.CancellationDetails.fromResult(r);ng({pn:'cancel',code:c.ErrorCode,msg:String(c.errorDetails||'')});}
-        else ng({pn:'other'});
-      }catch(e){ng({pn:'parse',msg:String(e&&e.message||e)});}
-      end();
-    },err=>{clearTimeout(to);end();ng({pn:'cancel',msg:String(err)});});
+    const end=(err)=>{if(fin)return;fin=true;clearTimeout(to);
+      const close=()=>{try{rz.close();}catch(e){}};
+      try{rz.stopContinuousRecognitionAsync(close,close);}catch(e){close();}
+      if(err)ng(err);else if(!segs.length)ng({pn:'nomatch'});else ok(segs);};
+    const to=setTimeout(()=>end({pn:'timeout'}),Math.max(30000,pcm.length/16000*1000+25000));
+    rz.recognized=(s,e)=>{try{const r=e.result;if(r&&r.reason===S.ResultReason.RecognizedSpeech){const j=JSON.parse(r.properties.getProperty(S.PropertyId.SpeechServiceResponse_JsonResult)||'{}');if(j&&j.NBest&&j.NBest.length)segs.push(j);}}catch(x){}};
+    rz.canceled=(s,e)=>{try{if(e&&e.reason===S.CancellationReason.Error)end({pn:'cancel',code:e.errorCode,msg:String(e.errorDetails||'')});else end(null);}catch(x){end(null);}};
+    rz.sessionStopped=()=>end(null);
+    try{rz.startContinuousRecognitionAsync(()=>{},err=>end({pn:'cancel',msg:String(err)}));}catch(e){end({pn:'cancel',msg:String(e&&e.message||e)});}
   });
 }
-/* 結果の JSON（SDK の形は PronunciationAssessment の中、REST の形はそのまま）を、語・音の点数に */
-function pnParse(j){
-  const nb=(j&&j.NBest&&j.NBest[0])||{},A=x=>(x&&x.PronunciationAssessment)||x||{};
-  const top=A(nb),num=v=>typeof v==='number'?v:null;
-  const words=(nb.Words||[]).map(w=>{const a=A(w);return {w:w.Word||'',s:num(a.AccuracyScore),e:a.ErrorType||'None',
-    ph:(w.Phonemes||[]).map(p=>{const q=A(p);return {p:p.Phoneme||'',s:num(q.AccuracyScore),nb:(q.NBestPhonemes||[]).map(x=>({p:x.Phoneme,s:x.Score}))};})};});
-  return {pron:num(top.PronScore),acc:num(top.AccuracyScore),flu:num(top.FluencyScore),comp:num(top.CompletenessScore),heard:nb.Display||j.DisplayText||'',words};
+const shNorm=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,'').replace(/^'+|'+$/g,'');
+/* 区切りの結果を1つに：お手本の語の並びと、聞き取った語を並べる（LCS）。ぬけ＝並ばなかったお手本の語 */
+function shAgg(ref,segs){
+  const A=x=>(x&&x.PronunciationAssessment)||x||{},num=v=>typeof v==='number'?v:null;
+  const rec=[];let fw=0,fd=0;const heard=[];
+  for(const j of segs){const nb=j.NBest[0]||{},t=A(nb),f=num(t.FluencyScore),d=Number(j.Duration)||Number(nb.Duration)||0;
+    if(f!=null){fw+=f*(d||1);fd+=(d||1);}heard.push(nb.Display||j.DisplayText||'');
+    for(const w of nb.Words||[]){const a=A(w);if(a.ErrorType==='Insertion')continue;rec.push({w:w.Word||'',n:shNorm(w.Word||''),s:num(a.AccuracyScore),off:Number(w.Offset)||0,dur:Number(w.Duration)||0,
+      ph:(w.Phonemes||[]).map(p=>{const q=A(p);return {p:p.Phoneme||'',s:num(q.AccuracyScore),nb:(q.NBestPhonemes||[]).map(x=>({p:x.Phoneme,s:x.Score}))};})});}}
+  const R=pnRef(ref).split(' ').map(t=>({d:t.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,''),n:shNorm(t)})).filter(t=>t.n);
+  const n=R.length,m=rec.length,L=Array.from({length:n+1},()=>new Int16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let k=m-1;k>=0;k--)L[i][k]=R[i].n===rec[k].n?L[i+1][k+1]+1:Math.max(L[i+1][k],L[i][k+1]);
+  const words=[];let i=0,k=0,ins=0;
+  while(i<n&&k<m){if(R[i].n===rec[k].n){const x=rec[k];words.push({w:R[i].d,s:x.s,e:x.s!=null&&x.s<60?'Mispronunciation':'None',ph:x.ph,off:x.off,dur:x.dur});i++;k++;}
+    else if(L[i+1][k]>=L[i][k+1]){words.push({w:R[i].d,s:null,e:'Omission',ph:[]});i++;}else{ins++;k++;}}
+  while(i<n){words.push({w:R[i].d,s:null,e:'Omission',ph:[]});i++;}ins+=m-k;
+  const M=words.filter(w=>w.e!=='Omission');if(!M.length)throw {pn:'nomatch'};
+  const acc=M.reduce((a,w)=>a+(w.s||0),0)/M.length,comp=n?M.length/n*100:0,flu=fd?fw/fd:acc;
+  const first=Math.min(...M.map(w=>w.off)),last=Math.max(...M.map(w=>w.off+w.dur));
+  return {pron:Math.round(acc*0.6+flu*0.2+comp*0.2),acc,flu,comp,ins,heard:heard.filter(Boolean).join(' '),words,first:first/1e7,last:last/1e7};
 }
 function pnErrText(e){
   const m=String(e&&(e.msg||e.message)||'');
-  if(e&&e.pn==='nomatch')return '声を英語として聞き取れませんでした。お手本を聞いてから、はっきり、もう一度どうぞ。';
+  if(e&&e.pn==='nomatch')return '声を英語として聞き取れませんでした。お手本をよく聞いて、はっきり、もう一度どうぞ。';
   if(e&&e.pn==='sdk')return '判定の部品を読みこめませんでした。電波のよいところで、もう一度どうぞ。';
   if(e&&e.pn==='timeout')return '判定に時間がかかりすぎました。電波を確かめて、もう一度どうぞ。';
-  if(/401|unauthori|authenticat|invalid subscription|forbidden|403/i.test(m))return '鍵か場所（リージョン）がちがうようです。「鍵と通信の設定」を確かめてください。';
+  if(/401|unauthori|authenticat|invalid subscription|forbidden|403/i.test(m))return '鍵か場所（リージョン）がちがうようです。下の「鍵と通信の設定」を確かめてください。';
   if(/429|quota|too many|throttl/i.test(m))return '無料の枠を使い切ったか、続けて送りすぎました。少し待つか、来月までお待ちください（Free F0 なら料金はかかりません）。';
   if(/1006|websocket|network|connection|unable to contact/i.test(m))return '通信できませんでした。電波を確かめて、もう一度どうぞ。';
   return '判定できませんでした。'+(m?'（'+m.slice(0,120)+'）':'');
 }
-async function pnAssess(card){
-  if(!PN.pcm||PN.busy)return;
-  const it=PN.item;PN.busy=true;pnBtns(card);pnMsg(card,'判定しています…','wait');
-  try{
-    await pnSdk();
-    const r=await pnCall(pnRef(it.en),PN.pcm);
-    PN.res=r;pnRecord(it,r);
-    const box=card.querySelector('.pnres');if(box)box.innerHTML=pnResHTML(r,it);
-    pnMsg(card,'');
-    if(card.dataset.ctx==='pg'){const u=document.getElementById('pnUse');if(u)u.innerHTML=pnUseHTML();const wk=document.getElementById('pnWeak');if(wk)wk.innerHTML=pnWeakHTML();}
-  }catch(e){pnMsg(card,esc(pnErrText(e)),'err');}
-  finally{PN.busy=false;pnBtns(card);}
+/* 送る前の確認（起動ごとに1回・毎回）。はい → true */
+function shAsk(kb,tok){
+  if(store.pn.ask==='never'||PN.ok)return Promise.resolve(true);
+  return new Promise(res=>{
+    SH.askRes=v=>{SH.askRes=null;res(v&&shLive(tok));};
+    const first=!window.SpeechSDK,cell=navigator.connection&&navigator.connection.type==='cellular';
+    shSay(`<b>通信の確認</b>：判定のために、いま録った声（約${kb}KB）をマイクロソフトに送ります${first?'（はじめてのときだけ、判定の部品 約0.6MB も読みこみます）':''}。${cell?'<b>いまはモバイル通信のようです。</b>':''}Wi‑Fi のときがおすすめです。
+      <span class="pnaskb"><button class="chip" data-sh="ago">送って判定する</button><button class="chip" data-sh="anever">今後は聞かずに送る</button><button class="chip" data-sh="ano">送らない</button></span>`,'ask');
+  });
 }
-function pnRecord(it,r){
-  const P=store.pn,m=new Date().toISOString().slice(0,7);
-  if(P.mon!==m){P.mon=m;P.sec=0;P.n=0;}
-  P.sec=Math.round((P.sec+PN.dur)*10)/10;P.n++;
-  const sc=Math.round(r.pron!=null?r.pron:(r.acc||0)),h=P.hist[it.k]||{b:0,l:0,n:0};
-  h.l=sc;h.b=Math.max(h.b,sc);h.n++;h.t=Date.now();P.hist[it.k]=h;
-  for(const w of r.words){
-    if(w.e==='Insertion'||!w.w)continue;const k=w.w.toLowerCase(),x=P.weak[k]||{n:0,s:0};
-    x.n++;x.s+=w.e==='Omission'?0:(w.s||0);x.t=Date.now();P.weak[k]=x;
-  }
-  const ks=Object.keys(P.weak);
-  if(ks.length>800)ks.sort((a,b)=>(P.weak[a].t||0)-(P.weak[b].t||0)).slice(0,ks.length-800).forEach(k=>delete P.weak[k]);
+/* 録った声を判定（鍵がなければ、録るだけ） */
+async function shJudge(it,c,ctx,tok){
+  const f=shF32(c),cv=pnTo16(f,c.sr);
+  SH.last={f,sr:c.sr,mode:ctx.mode};if(SH.url){try{URL.revokeObjectURL(SH.url);}catch(e){}SH.url=null;}
+  if(!cv){shSay('声が聞こえませんでした。マイクに近づいて、もう一度どうぞ。','err');return null;}
+  SH.url=URL.createObjectURL(pnWav(cv.pcm));shBtns();
+  if(!pnKey()){shSay('鍵がないので、判定はしていません（録った声は「自分の声」で聞けます）。下の「鍵と通信の設定」で鍵を入れると、点数が出ます。','err');return null;}
+  if(!(await shAsk(Math.round(cv.pcm.length*2/1024),tok))){if(shLive(tok))shSay('送りませんでした。「自分の声」で聞きくらべはできます。');return null;}
+  if(store.pn.ask==='once')PN.ok=true;
+  shPh('判定しています…');SH.busy=true;shBtns();
+  try{
+    await pnSdk();const segs=await shCall(pnRef(it.en),cv.pcm);
+    const r=shAgg(it.en,segs),m=ctx.m;r.mode=ctx.mode;
+    if(m){const ms=Math.max(0.2,m.dur-m.lead-m.tail),us=Math.max(0,r.last-r.first);r.pace=us/ms;r.ms=ms;r.us=us;
+      if(ctx.mode==='ov'&&ctx.t0!=null){const u0=c.t0+cv.lead+r.first;r.lag=u0-(ctx.t0+m.lead+(ctx.lat||0));}}
+    shRecord(it,r,cv.pcm.length/16000);SH.res=r;SH.shown=true;shSay('');return r;
+  }catch(e){shSay(esc(pnErrText(e)),'err');return null;}
+  finally{SH.busy=false;shBtns();}
+}
+function shRecord(it,r,sec){
+  const P=store.pn,m=new Date().toISOString().slice(0,7),d=dayKey();
+  if(P.mon!==m){P.mon=m;P.sec=0;P.n=0;}P.sec=Math.round((P.sec+sec)*10)/10;P.n++;
+  const D=store.sh.day;if(D.d!==d){D.d=d;D.n=0;}D.n++;
+  const h=P.hist[it.k]||{b:0,l:0,n:0};h.l=r.pron;h.b=Math.max(h.b,r.pron);h.n++;h.t=Date.now();P.hist[it.k]=h;
+  for(const w of r.words){if(!w.w)continue;const k=w.w.toLowerCase(),x=P.weak[k]||{n:0,s:0};x.n++;x.s+=w.e==='Omission'?0:(w.s||0);x.t=Date.now();P.weak[k]=x;}
+  const ks=Object.keys(P.weak);if(ks.length>800)ks.sort((a,b)=>(P.weak[a].t||0)-(P.weak[b].t||0)).slice(0,ks.length-800).forEach(k=>delete P.weak[k]);
+  const hs=Object.keys(P.hist);if(hs.length>5000)hs.sort((a,b)=>(P.hist[a].t||0)-(P.hist[b].t||0)).slice(0,hs.length-5000).forEach(k=>delete P.hist[k]);
   save();
+}
+/* ---------- 流れ（1つの教材） ---------- */
+async function shItem(it,tok){
+  const S=store.sh,rate=Math.max(0.5,Math.min(1.3,Number(S.sp)||0.9)),mode=S.mode==='rp'?'rp':'ov',reps=Math.max(1,Number(S.reps)||1),judge=S.judge;
+  if(!SH.tries){SH.res=null;SH.shown=false;}shUpd();
+  shPh('お手本を用意しています…');
+  let m=null,ms=null;try{m=await shModel(it,rate);if(m&&S.slow==='on')ms=await shModel(it,Math.max(0.5,rate*0.8));}catch(e){m=null;}
+  if(!shLive(tok))return null;
+  if(!m){shSay('この教材のお手本の音声を読めませんでした（通信を確かめるか、次へ進んでください）。','err');return null;}
+  let r=null;
+  const L=SH.tries?Math.min(1,Number(S.listen)||0):Math.max(0,Number(S.listen)||0);
+  for(let i=0;i<L;i++){shPh(`お手本を聞く ${i+1}/${L}${i===0&&ms?'（ゆっくり）':''}`);await shPlay(i===0&&ms?ms:m,tok);if(!(await shWait(450,tok)))return null;}
+  for(let p=0;p<reps;p++){
+    const ask=judge==='each'||(judge==='last'&&p===reps-1),lab=(mode==='ov'?'重ねて言う':'あとについて言う')+(reps>1?` ${p+1}/${reps}`:'');
+    let c,t0=null;
+    if(mode==='ov'){shPh(lab+'（お手本といっしょに）');const cp=shCap({max:m.dur+6,until:Infinity}),pl=shPlayS(m,tok);if(!pl){shCapEnd();return null;}
+      t0=pl.t0;if(SH.cap)SH.cap.until=t0+m.dur;await pl.done;c=await cp;}
+    else{shPh(lab+'（まずお手本）');if(!(await shPlay(m,tok)))return null;await shBeep(tok);shPh(lab+'（ピッのあと、どうぞ）');c=await shCap({max:Math.min(90,m.dur*2.5+4)});}
+    if(!shLive(tok)||!c)return null;
+    if(ask){const x=await shJudge(it,c,{mode,m,t0,lat:SH.ac?(SH.ac.outputLatency||SH.ac.baseLatency||0):0},tok);if(x)r=x;if(!shLive(tok))return r;shUpd();}
+    else{const f=shF32(c);SH.last={f,sr:c.sr,mode};shBtns();}
+    if(!(await shWait(500,tok)))return r;
+  }
+  if(judge==='solo'){await shBeep(tok);shPh('ひとりで言う（お手本なし・判定）');const c=await shCap({max:Math.min(90,m.dur*2.5+4)});if(!shLive(tok)||!c)return r;
+    const x=await shJudge(it,c,{mode:'solo',m,t0:null},tok);if(x)r=x;shUpd();}
+  return r;
+}
+async function shLoop(){
+  const tok=SH.tok;
+  while(shLive(tok)){
+    const it=shCur();if(!it){shSay('この範囲には教材がありません。設定の「単位」「教材」「難易度」を変えてください。','err');break;}
+    SH.item=it;const r=await shItem(it,tok);if(!shLive(tok))return;
+    const line=Number(store.sh.line)||80,pass=!!r&&r.pron>=line,more=!!r&&!pass&&SH.tries<(Number(store.sh.retry)||0);
+    if(more){SH.tries++;shPh(`合格ライン（${line}点）まで、もう一度（${SH.tries}回目）`);if(!(await shWait(2500,tok)))return;continue;}
+    if(store.sh.auto!=='off'&&(r||!pnKey())){shPh(pass?'合格。次へ進みます':'次へ進みます');if(!(await shWait(r?3500:1500,tok)))return;shMove(SH.tmp?0:shNext());shUpd();continue;}
+    shPh(r?(pass?'合格です。「次 ›」か「もう一度」をどうぞ':'「もう一度」か「次 ›」をどうぞ'):'「もう一度」か「次 ›」をどうぞ');break;
+  }
+}
+function shNext(){return store.sh.ord==='rand'?'rand':1;}
+async function shGo(){
+  if(SH.running)return;
+  const my=++SH.gen;SH.running=true;shBtns();
+  const ok=await shStart();
+  if(!ok){if(SH.gen===my){SH.running=false;shBtns();}return;}
+  if(SH.gen!==my){if(SH.on&&!SH.running)shStop();return;}   // マイクの許可を待つあいだに止めた・ほかへ移った
+  try{await shLoop();}
+  finally{if(SH.gen===my){SH.running=false;if(SH.on)shStop(SH.phase);else shBtns();}}   // 終わったらマイクを閉じる
 }
 /* ---------- 表示 ---------- */
 const pnCls=s=>s==null?'pn-n':s>=80?'pn-g':s>=60?'pn-y':'pn-r';
 function pnBar(l,v){const x=v==null?0:Math.round(v);return `<div class="pnb"><span>${l}</span><i><b class="${pnCls(v)}" style="width:${x}%"></b></i><em>${v==null?'—':x}</em></div>`;}
-function pnResHTML(r,it){
-  const p=r.pron!=null?r.pron:r.acc,bad=r.words.filter(w=>w.e!=='Insertion'&&(w.e==='Omission'||(w.s!=null&&w.s<60)));
-  const msg=p==null?'':p>=90?'とてもいい発音です。この調子で次へ。':p>=75?'よくできています。黄・赤の語を押して、音を確かめてからもう一度。':'お手本をもう一度聞いて、赤の語から1つずつ。語を押すと、どの音がずれたかが出ます。';
+function shPaceHTML(r){
+  const o=[];
+  if(r.pace){const p=Math.round(r.pace*100),v=p<88?'速め':p>118?'ゆっくりめ':'ちょうどいい';o.push(`速さ：お手本 ${r.ms.toFixed(1)}秒・あなた ${r.us.toFixed(1)}秒（${p}%・${v}）`);}
+  if(r.lag!=null){const l=Math.max(0,r.lag),v=l<0.3?'ぴったり':l<0.8?'少しおくれ（シャドーイングではふつう）':'おくれぎみ';o.push(`遅れ：お手本の ${l.toFixed(1)}秒あと（${v}）`);}
+  return o.length?`<p class="shpace">${o.join('<br>')}<small>（目安）</small></p>`:'';
+}
+function shResHTML(r){
+  const p=r.pron,line=Number(store.sh.line)||80,bad=r.words.filter(w=>w.e==='Omission'||(w.s!=null&&w.s<60));
+  const msg=p>=Math.max(90,line)?'とてもいい発音です。':p>=line?'合格です。黄・赤の語を押して、音を確かめるともっとよくなります。':'お手本をよく聞いて、赤の語から。語を押すと、どの音がずれたかが出ます。';
   return `<div class="pnscore">${pnBar('総合',r.pron)}${pnBar('正確さ',r.acc)}${pnBar('流暢さ',r.flu)}${pnBar('言えた割合',r.comp)}</div>
-    <p class="pnmsg">${msg}${bad.length?` 気をつける語：${bad.slice(0,6).map(w=>'<b>'+esc(w.w)+'</b>').join('・')}`:''}</p>
-    <div class="pnwords">${r.words.map((w,i)=>`<button class="pnw ${w.e==='Omission'?'pn-o':w.e==='Insertion'?'pn-i':pnCls(w.s)}" data-pn="word" data-i="${i}" lang="en">${esc(w.w)}<small>${w.e==='Omission'?'ぬけ':w.e==='Insertion'?'よけい':w.s==null?'':Math.round(w.s)}</small></button>`).join('')}</div>
-    <div class="pnph" hidden></div>
+    ${shPaceHTML(r)}
+    <p class="pnmsg">${r.mode==='solo'?'（ひとりで言った声の判定）':r.mode==='ov'?'（重ねて言った声の判定）':'（あとについて言った声の判定）'}${msg}${bad.length?` 気をつける語：${bad.slice(0,6).map(w=>'<b>'+esc(w.w)+'</b>').join('・')}`:''}</p>
+    <div class="pnwords">${r.words.map((w,i)=>`<button class="pnw ${w.e==='Omission'?'pn-o':pnCls(w.s)}" data-sh="word" data-i="${i}" lang="en">${esc(w.w)}<small>${w.e==='Omission'?'ぬけ':w.s==null?'':Math.round(w.s)}</small></button>`).join('')}</div>
+    <div class="pnph" id="shPh" hidden></div>
     ${r.heard?`<p class="pnheard">聞き取られた英語：<span lang="en">${esc(r.heard)}</span></p>`:''}
-    <p class="pnkey">緑＝正確（80点以上）・黄＝おしい（60〜79）・赤＝ちがう（60点未満）・灰＝ぬけ。語を押すと、音ごとの点数が出ます。</p>`;
+    <p class="pnkey">緑＝正確（80点以上）・黄＝おしい（60〜79）・赤＝ちがう（60点未満）・灰＝ぬけ。語を押すと、音（発音記号）ごとの点数が出ます。</p>`;
 }
 function pnPhHTML(w){
-  const it=pnWordItem(w.w);
-  const ph=w.ph.length?w.ph.map(p=>{const top=p.nb&&p.nb[0],alt=top&&top.p&&top.p!==p.p&&p.s!=null&&p.s<60?`<small>→ /${esc(top.p)}/ に近い</small>`:'';
-    return `<span class="pnp ${pnCls(p.s)}"><b>/${esc(p.p)}/</b>${p.s==null?'':Math.round(p.s)}${alt}</span>`;}).join(''):'<span class="hint">この語の音ごとの点数はありません。</span>';
-  return `<p class="pnphh"><b lang="en">${esc(w.w)}</b> ${it.ipa?pnIpaH(it.ipa):''} ${it.ja?esc(it.ja):''}</p><div class="pnps">${ph}</div>
-    <p class="pnphb">${it.au&&AUDIO.index[it.au]?`<button class="chip" data-pn="wmodel" data-w="${esc(w.w)}" data-need-audio>${ICON.play(14)}この語のお手本</button>`:''}<button class="chip" data-pn="wtry" data-w="${esc(w.w)}">${MICSVG(14)}この語だけ練習</button></p>`;
+  const it=shWordItem(w.w),p0=it.ps[0];
+  const ph=w.ph&&w.ph.length?w.ph.map(p=>{const top=p.nb&&p.nb[0],alt=top&&top.p&&top.p!==p.p&&p.s!=null&&p.s<60?`<small>→ /${esc(top.p)}/ に近い</small>`:'';
+    return `<span class="pnp ${pnCls(p.s)}"><b>/${esc(p.p)}/</b>${p.s==null?'':Math.round(p.s)}${alt}</span>`;}).join(''):`<span class="hint">${w.e==='Omission'?'この語は聞き取られませんでした（ぬけ）。':'この語の音ごとの点数はありません。'}</span>`;
+  return `<p class="pnphh"><b lang="en">${esc(w.w)}</b> ${p0.ipa?pnIpaH(p0.ipa):''} ${p0.ja?esc(p0.ja):''}</p><div class="pnps">${ph}</div>
+    <p class="pnphb">${p0.key?`<button class="chip" data-sh="wmodel" data-w="${esc(w.w)}">${ICON.play(14)}この語のお手本</button><button class="chip" data-sh="wtry" data-w="${esc(w.w)}">${MICSVG(14)}この語だけ練習</button>`:''}</p>`;
 }
-function pnCardHTML(it,ctx){
-  if(!it)return '<p class="hint">この範囲には教材がありません。</p>';
-  const h=store.pn.hist[it.k],au=it.au&&AUDIO.index[it.au];
-  return `<div class="pncard" data-ctx="${ctx}">
-    <p class="pnen" lang="en">${esc(it.en)}</p>${it.ipa?`<div class="pnipa">${pnIpaH(it.ipa)}</div>`:''}
-    ${it.ja?`<p class="pnja">${esc(it.ja)}</p>`:''}${it.note?`<p class="pnnote">${esc(it.note)}</p>`:''}
+function shTextHTML(it){
+  const S=store.sh,hide=S.en==='after'&&!SH.shown;
+  if(hide)return `<p class="shhide">英語はかくしています（耳だけで）。判定のあとに出ます。</p>${S.ja==='on'?`<p class="pnja">${esc(it.ps.map(p=>p.ja).join(' '))}</p>`:''}`;
+  return it.ps.map(p=>`<div class="shline">${p.who&&it.ps.length>1?`<span class="who">${esc(p.who)}</span>`:''}<p class="pnen${it.ps.length>1?' sm':''}" lang="en">${esc(p.en)}</p>${S.ipa==='on'&&p.ipa?`<div class="pnipa">${pnIpaH(p.ipa)}</div>`:''}${S.ja==='on'&&p.ja?`<p class="pnja">${esc(p.ja)}</p>`:''}</div>`).join('')
+    +(it.note?`<p class="pnnote">${esc(it.note)}</p>`:'');
+}
+function shCardHTML(){
+  const it=shCur(),P=shPool();
+  if(!it)return '<p class="hint">この範囲には教材がありません。設定の「単位」「教材」「難易度」を変えてください。</p>';
+  if(SH.item!==it&&!SH.running){SH.item=it;SH.res=null;SH.last=null;SH.shown=false;SH.tries=0;SH.phase='';SH.msg='';SH.kind='';}
+  const h=store.pn.hist[it.k],i=shIdx();
+  return `<div class="shtop"><span>${esc(it.t)}${it.lv?'・Lv'+it.lv:''}</span><span>${SH.tmp?'苦手な語':`${P.length?i+1:0} / ${P.length}`}</span></div>
+    <div class="shtext">${shTextHTML(it)}</div>
     ${h?`<p class="pnhist">これまで：最高 ${h.b}点・前回 ${h.l}点・${h.n}回</p>`:''}
-    <div class="pnbtns">
-      ${au?`<button class="chip" data-pn="model" data-need-audio>${ICON.play(14)}お手本</button>`:''}
-      <button class="pnmic" data-pn="rec" aria-pressed="false">${MICSVG(20)}<span>言ってみる</span></button>
-      <button class="chip" data-pn="mine" ${PN.url&&PN.item===it?'':'disabled'}>${ICON.play(14)}自分の声</button>
+    <p class="shphase" id="shPhase" aria-live="polite">${esc(SH.phase||'')}</p>
+    <button class="shgo${SH.running?' on':''}" data-sh="go">${SH.running?'■ 止める':'▶ 始める'}</button>
+    <div class="shsub">
+      <button class="chip" data-sh="prev">‹ 前</button><button class="chip" data-sh="again">もう一度</button><button class="chip" data-sh="next">次 ›</button>
+      <button class="chip" data-sh="model">${ICON.play(14)}お手本</button><button class="chip" data-sh="mine">${ICON.play(14)}自分の声</button><button class="chip" data-sh="rand">おまかせ</button>
     </div>
-    <div class="pnmsgbox" aria-live="polite"></div>
-    <div class="pnres">${PN.res&&PN.item===it?pnResHTML(PN.res,it):''}</div>
-  </div>`;
+    <div class="pnmsgbox${SH.kind?' pn-'+SH.kind:''}" id="shMsg" aria-live="polite">${SH.msg||''}</div>
+    <div class="pnres" id="shRes">${SH.res&&SH.item===it?shResHTML(SH.res):''}</div>`;
 }
-function pnMsg(card,html,kind){const b=card&&card.querySelector('.pnmsgbox');if(!b)return;b.className='pnmsgbox'+(kind?' pn-'+kind:'');b.innerHTML=html||'';}
-function pnBtns(card){
-  if(!card)return;const m=card.querySelector('[data-pn="rec"]'),mine=card.querySelector('[data-pn="mine"]');
-  if(m){const on=!!PN.rec;m.setAttribute('aria-pressed',String(on));m.classList.toggle('on',on);m.disabled=PN.busy;m.querySelector('span').textContent=on?'止める':PN.busy?'判定中…':'言ってみる';}
-  if(mine)mine.disabled=!PN.url||PN.busy||!!PN.rec;
+function shUpd(){const c=document.getElementById('shCard');if(c){c.innerHTML=shCardHTML();shBtns();}}
+function shPh(t){SH.phase=t||'';const e=document.getElementById('shPhase');if(e)e.textContent=SH.phase;}
+function shSay(html,kind){SH.msg=html||'';SH.kind=html?kind||'':'';const b=document.getElementById('shMsg');if(b){b.className='pnmsgbox'+(SH.kind?' pn-'+SH.kind:'');b.innerHTML=SH.msg;}}
+function shBtns(){
+  const c=document.getElementById('shCard');if(!c)return;const g=c.querySelector('[data-sh="go"]'),mine=c.querySelector('[data-sh="mine"]');
+  if(g){g.classList.toggle('on',!!SH.running);g.textContent=SH.running?'■ 止める':'▶ 始める';}
+  if(mine)mine.disabled=!SH.last||!!SH.running;const md=c.querySelector('[data-sh="model"]');if(md)md.disabled=!!SH.running;
+  c.querySelectorAll('[data-sh="prev"],[data-sh="next"],[data-sh="rand"],[data-sh="again"]').forEach(b=>b.disabled=SH.busy);
 }
 function pnUseHTML(){
   const P=store.pn,m=new Date().toISOString().slice(0,7),sec=P.mon===m?P.sec:0,n=P.mon===m?P.n:0,min=Math.round(sec/6)/10;
   return `今月送った声：<b>${n}回・約${min}分</b>（無料の枠は月${PNFREE}分。Free F0 なら枠を超えても料金はかからず、その月の判定が止まります）`;
 }
 function pnWeakHTML(){
-  const W=store.pn.weak,L=Object.keys(W).filter(k=>W[k].n>=2).map(k=>({k,a:W[k].s/W[k].n,n:W[k].n})).filter(x=>x.a<75).sort((a,b)=>a.a-b.a).slice(0,16);
+  const W=store.pn.weak,L=Object.keys(W).filter(k=>W[k].n>=2).map(k=>({k,a:W[k].s/W[k].n,n:W[k].n})).filter(x=>x.a<75).sort((a,b)=>a.a-b.a).slice(0,20);
   if(!L.length)return '<p class="hint">2回以上言った語のうち、平均75点未満の語がここに出ます。</p>';
-  return `<div class="pnwk">${L.map(x=>`<button class="pnw ${pnCls(x.a)}" data-pn="wtry" data-w="${esc(x.k)}" lang="en">${esc(x.k)}<small>${Math.round(x.a)}・${x.n}回</small></button>`).join('')}</div>`;
+  return `<div class="pnwk">${L.map(x=>`<button class="pnw ${pnCls(x.a)}" data-sh="wtry" data-w="${esc(x.k)}" lang="en">${esc(x.k)}<small>${Math.round(x.a)}・${x.n}回</small></button>`).join('')}</div>`;
 }
 function pnSetHTML(){
   const k=pnKey();
@@ -12240,72 +12428,85 @@ function pnSetHTML(){
       <li>「Speech サービス（音声）」を作ります。価格レベルは <b>Free F0</b>（無料）、地域は <b>Japan East</b> を選びます。</li>
       <li>できたものの「キーとエンドポイント」を開き、「キー1」と「場所／地域」（japaneast）を写します。</li>
       <li>この画面の上の欄に貼って「保存」。</li></ol>
-    <p class="hint">判定のときだけ、録った声をマイクロソフトに送ります（1回 約0.1MB）。iPhone は Wi‑Fi かどうかをアプリから見分けられないので、送る前に確認を出します。</p>
+    <p class="hint">判定のときだけ、録った声をマイクロソフトに送ります（1文 約0.1MB）。iPhone は Wi‑Fi かどうかをアプリから見分けられないので、送る前に確認を出します。</p>
     <div class="pnbtns"><button class="chip" data-act="pnclear">練習の記録を消す</button></div>`;
 }
-function pnPageHTML(){
-  const s=store.pn.step,P=pnPool(),it=pnCur(),i=Number(store.pn.i[s])||0;
-  if(PN.item!==it){PN.item=it;PN.res=null;PN.pcm=null;}
-  const done=P.filter(x=>store.pn.hist[x.k]).length;
-  return `<p class="lead">お手本を聞いて、マイクで言うと、マイクロソフトの発音評価で <b>語ごと・音（発音記号）ごと</b> に点数が出ます。単語 → かたまり → 文 の順に進むのがおすすめです。運転中は使わないでください。</p>
-    ${pnKey()?'':`<div class="pnnokey"><b>はじめに鍵を入れてください。</b>判定には、マイクロソフトの音声サービスの鍵（無料の Free F0 で使えます）が要ります。下の「鍵と通信の設定」に作り方があります。鍵がなくても、お手本と自分の声の聞きくらべはできます。</div>`}
-    ${setRow('段階','pnset','step',PNSTEP,s)}
-    ${setRow('難易度','pnset','lv',[[0,'すべて'],[1,'Lv1'],[2,'Lv2'],[3,'Lv3'],[4,'Lv4'],[5,'Lv5']],Number(store.pn.lv)||0)}
-    <p class="hint">${PNSTEPD[s]}</p>
-    <div class="pnnav"><button class="chip" data-pn="prev" aria-label="前へ">‹ 前</button><span>${P.length?i+1:0} / ${P.length}（言ったもの ${done}）</span><button class="chip" data-pn="rand">おまかせ</button><button class="chip" data-pn="next" aria-label="次へ">次 ›</button></div>
-    <div id="pnCardW">${pnCardHTML(it,'pg')}</div>
-    <p class="label">苦手な語（押すと、その語を練習）</p><div id="pnWeak">${pnWeakHTML()}</div>
+function shSetHTML(){
+  const S=store.sh,u=S.unit,srcs=u==='p'?SHSRC.filter(x=>SHPSRC.includes(x[0])):SHSRC,on=new Set(shSrcOn());
+  const meOk=typeof ME!=='undefined'&&ME.state==='ready'&&ME.units.length;
+  return `${setRow('単位','shset','unit',SHUNIT,u)}<p class="hint">${SHUNITD[u]}</p>
+    ${u==='p'?setRow('文章の長さ','shset','len',[[2,'2文'],[3,'3文'],[4,'4文'],[5,'5文']],Number(S.len)||3):''}
+    ${u==='s'||u==='p'?`<p class="label">教材（いくつでも）</p><div class="chips" role="group" aria-label="シャドーイングの教材">${srcs.filter(x=>x[0]!=='me'||meOk).map(([k,n])=>`<button class="chip" data-act="shsrc" data-arg="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('')}</div>`:''}
+    ${setRow('難易度','shset','lv',[[0,'すべて'],[1,'Lv1'],[2,'Lv2'],[3,'Lv3'],[4,'Lv4'],[5,'Lv5']],Number(S.lv)||0)}
+    ${setRow('順番','shset','ord',[['seq','順番'],['rand','おまかせ'],['weak','苦手から'],['new','まだのものから']],S.ord)}
+    ${setRow('英語の速さ','shset','sp',[[0.6,'0.6'],[0.7,'0.7'],[0.8,'0.8'],[0.9,'0.9'],[1,'1.0'],[1.1,'1.1'],[1.2,'1.2']],Number(S.sp)||0.9)}
+    ${setRow('1回目はゆっくり','shset','slow',[['off','なし'],['on','あり（0.8倍）']],S.slow)}
+    ${setRow('お手本を聞く回数','shset','listen',[[0,'0'],[1,'1回'],[2,'2回'],[3,'3回']],Number(S.listen)||0)}
+    ${setRow('言い方','shset','mode',[['ov','重ねて言う'],['rp','あとについて言う']],S.mode)}
+    ${setRow('言う回数','shset','reps',[[1,'1回'],[2,'2回'],[3,'3回']],Number(S.reps)||1)}
+    ${setRow('判定','shset','judge',[['last','最後の1回'],['each','毎回'],['solo','<span class="nb">最後に</span><span class="nb">ひとりで</span>']],S.judge)}
+    <p class="hint">「重ねて言う」＝お手本が流れているあいだに、すぐあとを追いかけて言う（シャドーイング）。「あとについて言う」＝お手本のあと、ピッの合図で言う（リピート）。「最後にひとりで」＝重ねて練習したあと、お手本なしで言った声を判定します。お手本の音がまざらないので、いちばん正確です。重ねて言うときは、イヤホンを使うと、お手本の音がマイクに入りにくく、判定が正確になります。</p>
+    ${setRow('合格ライン','shset','line',[[60,'60点'],[70,'70点'],[80,'80点'],[90,'90点']],Number(S.line)||80)}
+    ${setRow('とどかないとき','shset','retry',[[0,'次へ'],[1,'もう一度'],[2,'2回まで']],Number(S.retry)||0)}
+    ${setRow('判定のあと','shset','auto',[['on','自動で次へ'],['off','止まる']],S.auto)}
+    ${setRow('英語の文字','shset','en',[['show','見せる'],['after','<span class="nb">判定の</span><span class="nb">あとに</span>']],S.en)}
+    ${setRow('発音記号','shset','ipa',[['on','見せる'],['off','見せない']],S.ipa)}
+    ${setRow('訳','shset','ja',[['on','見せる'],['off','見せない']],S.ja)}
+    ${setRow('お手本の大きさ','shset','vol',[['low','小さめ'],['mid','ふつう'],['high','大きめ']],S.vol)}
+    ${setRow('雑音おさえ','shset','ns',[['on','あり'],['off','なし']],S.ns)}
+    <p class="hint">「雑音おさえ」はマイクの機能です。静かな部屋なら「なし」にすると、声がそのまま届き、音ごとの判定が正確になりやすいです。「順番：苦手から」は、合格ラインに届かなかったもの・苦手な語が入っているものから出します。</p>`;
+}
+function shPageHTML(){
+  const D=store.sh.day,today=D.d===dayKey()?D.n:0;
+  return `<p class="lead">お手本の英語に重ねて言う（シャドーイング）と、マイクロソフトの発音評価で、<b>語ごと・音（発音記号）ごと</b>に点数が出ます。速さ・遅れの目安も出ます。教材はアプリ全体から選べます。運転中は使わないでください。</p>
+    ${pnKey()?'':`<div class="pnnokey"><b>はじめに鍵を入れてください。</b>判定には、マイクロソフトの音声サービスの鍵（無料の Free F0 で使えます）が要ります。下の「鍵と通信の設定」に作り方があります。鍵がなくても、お手本に合わせて言う練習と、自分の声の聞きくらべはできます。</div>`}
+    ${setBox('SH',shSetHTML(),'シャドーイングの設定')}
+    <div class="shcard" id="shCard">${shCardHTML()}</div>
+    <p class="hint shday">今日 ${today}回判定・${pnUseHTML()}</p>
+    <details class="listp" data-fold="l:shweak"${foldOpen('l:shweak')}><summary><span class="spt">苦手な語</span><span class="sps">押すと、その語を練習</span></summary><div class="listb" id="shWeak">${pnWeakHTML()}</div></details>
     ${setBox('PN',pnSetHTML(),'鍵と通信の設定')}`;
 }
-/* 一覧の中身などから開く：1つの文だけの発音チェック */
-function pnOpen(it){
-  if(PN.rec)pnRecStop();
-  PN.item=it;PN.res=null;PN.pcm=null;
-  const d=$('#pnDlg'),b=$('#pnBody');
-  b.innerHTML=`<div class="sheet-head"><h2>発音チェック</h2><button class="link" data-pn="close">閉じる</button></div>${pnCardHTML(it,'dlg')}
-    ${pnKey()?'':'<p class="hint">判定には鍵が要ります（「練習 › 発音チェック」の「鍵と通信の設定」）。</p>'}`;
-  if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
-}
-function pnSetItem(it,card){
-  if(PN.rec)pnRecStop();
-  if(card&&card.dataset.ctx==='dlg'){pnOpen(it);return;}
-  PN.item=it;PN.res=null;PN.pcm=null;const w=document.getElementById('pnCardW');if(w)w.innerHTML=pnCardHTML(it,'pg');
-}
+/* ---------- 操作 ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-pn]');if(!t||t.disabled)return;
-  const a=t.dataset.pn,card=t.closest('.pncard')||document.querySelector('#pnDlg[open] .pncard')||document.querySelector('#pnCardW .pncard');
-  if(a==='close'){if(PN.rec)pnRecStop();$('#pnDlg').close();return;}
-  if(a==='prev'||a==='next'||a==='rand'){
-    const P=pnPool(),s=store.pn.step;if(!P.length)return;let i=Number(store.pn.i[s])||0;
-    i=a==='rand'?Math.floor(Math.random()*P.length):(i+(a==='next'?1:-1)+P.length)%P.length;
-    store.pn.i[s]=i;save();if(PN.rec)pnRecStop();render();return;
+  const t=e.target.closest('[data-sh]');if(!t||t.disabled)return;
+  const a=t.dataset.sh;
+  if(a==='ago'||a==='anever'||a==='ano'){if(a==='anever'){store.pn.ask='never';save();}if(a==='ago'&&store.pn.ask==='once')PN.ok=true;const f=SH.askRes;shSay('');if(f)f(a!=='ano');return;}
+  if(a==='go'){if(SH.running)shStop('止めました');else shGo();return;}
+  if(a==='prev'||a==='next'||a==='rand'||a==='again'){
+    const run=SH.running;if(run||SH.on)shStop();
+    if(a!=='again')shMove(a==='rand'?'rand':a==='next'?1:-1);else{SH.res=null;SH.shown=false;SH.tries=0;}
+    SH.phase='';shSay('');shUpd();if(run||a==='again')shGo();return;
   }
-  const it=PN.item;if(!it&&!['wtry'].includes(a))return;
-  if(a==='model'){if(it.au&&AUDIO.index[it.au])playOne([{key:it.au,lang:'en',dv:{who:'発音チェック',en:it.en,ja:it.ja}}],{btn:t});return;}
-  if(a==='rec'){PN.rec?pnRecStop():pnRecStart(card);return;}
-  if(a==='mine'){if(!PN.url)return;try{if(PL.playing)pauseUser();}catch(x){}PN.au=PN.au||new Audio();PN.au.src=PN.url;const p=PN.au.play();if(p&&p.catch)p.catch(()=>{});return;}
-  if(a==='go'){PN.ok=store.pn.ask!=='every';pnAssess(card);if(store.pn.ask==='every')PN.ok=false;return;}
-  if(a==='never'){store.pn.ask='never';save();PN.ok=true;pnAssess(card);return;}
-  if(a==='cancel'){pnMsg(card,'送りませんでした。「自分の声」で聞きくらべはできます。');return;}
-  if(a==='word'){
-    const w=PN.res&&PN.res.words[Number(t.dataset.i)],box=card&&card.querySelector('.pnph');if(!w||!box)return;
-    card.querySelectorAll('.pnw.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');
-    box.hidden=false;box.innerHTML=pnPhHTML(w);return;
-  }
-  if(a==='wmodel'){const x=pnWordItem(t.dataset.w);if(x.au&&AUDIO.index[x.au])playOne([{key:x.au,lang:'en',dv:{who:'発音チェック',en:x.en,ja:x.ja}}],{btn:t});return;}
-  if(a==='wtry'){const x=pnWordItem(t.dataset.w);pnSetItem(x,card&&card.dataset.ctx==='dlg'?card:null);const w=document.getElementById('pnCardW');if(w&&!(card&&card.dataset.ctx==='dlg'))w.scrollIntoView({block:'start',behavior:'smooth'});return;}
+  const it=shCur();
+  if(a==='model'){if(!it||SH.running)return;const sp=Number(store.sh.sp)||0.9;
+    playOne(it.ps.filter(p=>p.key).map(p=>({key:p.key,lang:'en',rate:sp,dv:{who:'シャドーイング',en:p.en,ja:p.ja}})),{btn:t});return;}
+  if(a==='mine'){const L=SH.last;if(!L||SH.running)return;
+    if(!SH.url){const cv=pnTo16(L.f,L.sr);if(!cv){toast('声が聞こえませんでした');return;}SH.url=URL.createObjectURL(pnWav(cv.pcm));}try{if(PL.playing)pauseUser();}catch(x){}SH.au=SH.au||new Audio();SH.au.src=SH.url;const p=SH.au.play();if(p&&p.catch)p.catch(()=>{});return;}
+  if(a==='word'){const w=SH.res&&SH.res.words[Number(t.dataset.i)],box=document.getElementById('shPh');if(!w||!box)return;
+    document.querySelectorAll('#shRes .pnw.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');box.hidden=false;box.innerHTML=pnPhHTML(w);return;}
+  if(a==='wmodel'){const x=shWordItem(t.dataset.w);if(x.ps[0].key)playOne([{key:x.ps[0].key,lang:'en',dv:{who:'シャドーイング',en:x.en,ja:x.ps[0].ja}}],{btn:t});return;}
+  if(a==='wtry'){const x=shWordItem(t.dataset.w);if(!x.ps[0].key){toast('この語のお手本の音声はありません');return;}
+    if(SH.running||SH.on)shStop();SH.tmp=x;SH.res=null;SH.shown=false;SH.tries=0;SH.phase='';shSay('');shUpd();
+    const c=document.getElementById('shCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});return;}
 });
-$('#pnDlg').addEventListener('click',e=>{if(e.target===$('#pnDlg')){if(PN.rec)pnRecStop();$('#pnDlg').close();}});
-$('#pnDlg').addEventListener('close',()=>{if(PN.rec)pnRecStop();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&(SH.on||SH.running))shStop('画面が消えたので止めました');});
 Object.assign(ACT,{
-  pnset(arg,t){const k=t.dataset.key;if(k==='lv')store.pn.lv=Number(arg)||0;else store.pn[k]=arg;if(k==='ask')PN.ok=false;save();if(PN.rec)pnRecStop();render();},
+  mesub(arg){store.mesub=arg==='sh'?'sh':'me';save();if((SH.on||SH.running)&&store.mesub!=='sh')shStop();render();window.scrollTo(0,0);},
+  shset(arg,t){const k=t.dataset.key,N=['len','lv','sp','listen','reps','line','retry'];store.sh[k]=N.includes(k)?Number(arg):arg;
+    if(['unit','len','lv','ord'].includes(k)){SH.pool=null;SH.tmp=null;}
+    if(k==='vol'&&SH.out)SH.out.gain.value=SHVOL[arg]||1;
+    if((SH.on||SH.running)&&!['en','ipa','ja','vol','line','auto'].includes(k))shStop();
+    save();render();},
+  shsrc(arg){const S=store.sh;S.src[arg]=S.src[arg]?0:1;if(!shSrcOn().some(k=>S.src[k]))S.src[arg]=1;SH.pool=null;SH.tmp=null;if(SH.on||SH.running)shStop();save();render();},
+  pnset(arg,t){const k=t.dataset.key;store.pn[k]=arg;if(k==='ask')PN.ok=false;save();render();},
   pnkey(){const k=($('#pnKeyIn')||{}).value||'',rg=($('#pnRgIn')||{}).value||'';
     if(rg.trim())store.pn.rg=rg.trim().toLowerCase().replace(/[\s_]+/g,'');
     if(k.trim()){try{localStorage.setItem(PNKEY,k.trim());}catch(e){}}
     save();toast(pnKey()?'鍵を保存しました（この端末だけ）':'鍵が入っていません');render();},
   pnkeydel(){try{localStorage.removeItem(PNKEY);}catch(e){}toast('この端末から鍵を消しました');render();},
-  pnclear(){store.pn.hist={};store.pn.weak={};save();toast('発音チェックの記録を消しました');render();},
-  pngo(){store.tr.sub='pn';save();go('practice');window.scrollTo(0,0);},   // お知らせから
+  pnclear(){store.pn.hist={};store.pn.weak={};save();SH.pool=null;toast('シャドーイングの記録を消しました');render();},
+  shgo(){store.mesub='sh';save();go('me');window.scrollTo(0,0);},   // お知らせから
+  pngo(){ACT.shgo();},   // 12/28d のお知らせ（発音チェック）から → シャドーイングへ
 });
 render();
 loadAudio(false);
