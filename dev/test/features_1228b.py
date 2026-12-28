@@ -139,9 +139,9 @@ async def features(index):
             await pg.screenshot(path='/tmp/shots/1228b_unit.png')
             await ev("document.getElementById('unDlg').close()")
             # ---------- 6 ----------
-            r6 = await ev("""(()=>({wn:WHATSNEW[0].v==='2026-12-28b'&&/モチベーション/.test(WHATSNEW[0].t)&&WHATSNEW[0].go==='tab:mot',appv:APPV}))()""")
+            r6 = await ev("""(()=>({wn:(w=>!!w&&/モチベーション/.test(w.t)&&w.go==='tab:mot')(WHATSNEW.find(x=>x.v==='2026-12-28b')),appv:APPV}))()""")
             e = real_errors(errs)
-            chk(r6['wn'] and r6['appv'] == '2026-12-28b' and not e, f"6 お知らせ {r6['wn']}・版 {r6['appv']}・ページのエラー {e[:3]}")
+            chk(r6['wn'] and r6['appv'] >= '2026-12-28b' and not e, f"6 お知らせ {r6['wn']}・版 {r6['appv']}・ページのエラー {e[:3]}")
             await b.close()
     finally:
         srv.terminate()

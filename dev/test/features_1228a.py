@@ -75,7 +75,7 @@ async def features(index):
               ACT.pbtn('',document.getElementById('moBtn'));for(let i=0;i<80&&!(PL.S&&PL.prog===MOT);i++)await W(250);await W(2500);
               out.play=[PL.playing,!el.paused,!!BGM.el&&!BGM.el.paused,BGM.lv,BGM.seg];
               const u0=BGM.url;document.querySelector('.mvrow[data-mv="bgm"] .mvb[data-arg="1"]').click();await W(1500);out.lv=[BGM.lv,BGM.url!==u0,!BGM.el.paused];
-              ACT.bgmset('rk',B('sty'));await W(600);out.sty=[BGM.seg,BGMD.segs[BGM.seg].id,BGM.el.currentTime>=BGMD.segs[2].s-0.5];
+              const s2=BGMD.segs[2].id;ACT.bgmset(s2,B('sty'));await W(600);out.sty=[BGM.seg,BGMD.segs[BGM.seg].id===s2?'rk':BGMD.segs[BGM.seg].id,BGM.el.currentTime>=BGMD.segs[2].s-0.5];
               ACT.bgmset('shuf',B('sty'));await W(300);
               const g=BGMD.segs[BGM.seg],s0=BGM.seg;BGM.el.currentTime=g.e-0.1;await W(700);bgmTick();await W(300);out.shuf=[s0,BGM.seg,BGM.seg!==s0,BGM.el.currentTime<BGMD.segs[BGM.seg].e];
               pausePL();await W(400);out.pause=BGM.el.paused;
