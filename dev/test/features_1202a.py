@@ -57,7 +57,7 @@ async def features(index):
                 and await ev("!!DATA.annEn['c-wskn3']&&!!DATA.ann['c-wskn3']"), '2 声と表示の文がそろっている')
             await ev("go('ws')"); await asyncio.sleep(0.6)
             chk(await ev("!!document.querySelector('#wsChart svg[data-ch=wsRate]')&&!!document.querySelector('#wsChart svg[data-ch=wsKn]')"), '3 セット練習の画面に、週ごとの思い出せた率・覚えた数のグラフ')
-            chk('覚えた' in await ev("document.getElementById('wsHist').innerText"), '3 セットの記録に「覚えた」')
+            chk('覚えた' in await ev("(()=>{const h=document.getElementById('wsHist'),d=h.closest('details');if(d)d.open=true;return h.innerText;})()"), '3 セットの記録に「覚えた」')   # 12/28e：記録は開閉式に
             # 5 時間に合わせたセット練習
             r = await ev("""(()=>{const w=store.wset;w.mins=3;const a=wsTimePlan(20);w.mins=18;const b2=wsTimePlan(10),c=wsTimePlan(45),d=wsTimePlan(15);w.mins=10;const e=wsTimePlan(30);w.mins=3;return [a,b2,c,d,e].map(x=>x.len+'x'+x.n);})()""")
             chk(r == ['3x6', '10x1', '18x2', '10x1', '10x3'], f'5 時間に入るセットの長さと数 {r}')

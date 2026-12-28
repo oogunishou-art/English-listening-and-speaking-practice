@@ -160,9 +160,9 @@ async def features(index):
             chk(r10.get('load') and ('Phoneme' in r10.get('json', '') or r10.get('json') == '') and r10.get('res') in ('cancel', 'timeout') and r10.get('ms', 99999) < 35000 and r10.get('txt'),
                 f"10 本物の部品 読みこみ {r10.get('load')}・設定 {r10.get('json', '')[:60]}・送れないとき {r10.get('res')}（{round(r10.get('ms', 0) / 1000, 1)}秒）{(r10.get('txt') or '')[:30]}・{r10.get('err', '')}")
             # ---------- 11 ----------
-            r11 = await ev("""(()=>({wn:WHATSNEW[0].v==='2026-12-28d'&&/発音チェック/.test(WHATSNEW[0].t)&&WHATSNEW[0].go==='act:pngo',appv:APPV}))()""")
+            r11 = await ev("""(()=>{const w=WHATSNEW.find(x=>x.v==='2026-12-28d');return {wn:!!w&&/発音チェック/.test(w.t)&&w.go==='act:pngo',appv:APPV};})()""")
             e = [x for x in real_errors(errs) if 'speech' not in x.lower() and 'websocket' not in x.lower()]
-            chk(r11['wn'] and r11['appv'] == '2026-12-28d' and not e, f"11 お知らせ {r11['wn']}・版 {r11['appv']}・ページのエラー {e[:3]}")
+            chk(r11['wn'] and r11['appv'] >= '2026-12-28d' and not e, f"11 お知らせ {r11['wn']}・版 {r11['appv']}・ページのエラー {e[:3]}")
             await b.close()
     finally:
         srv.terminate()

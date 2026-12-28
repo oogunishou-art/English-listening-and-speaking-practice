@@ -996,7 +996,7 @@ button{text-wrap:balance}   /* 2行になるときは、だいたい同じ長さ
 .wsstg{font-size:12px;color:var(--sub);margin:2px 0 0}
 .wsst{margin-top:8px}
 .wsr{display:grid;grid-template-columns:4em 6.4em 1fr 2.8em;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}
-.wsr>span{color:var(--sub)}
+.wsr>span{color:var(--sub);white-space:nowrap}
 .wsr>b{font-size:12.5px}
 .wsr>em{font:700 13px/1 var(--font-cond);font-style:normal;text-align:right}
 .wsr .goalbar{margin:0}
@@ -1030,7 +1030,7 @@ button{text-wrap:balance}   /* 2行になるときは、だいたい同じ長さ
 #wsList .wsrow .tag{margin:0 6px 0 0}
 #wsList .wssec{list-style:none;font:700 13px/1.4 var(--font-ja);padding:12px 2px 4px;border-bottom:1px solid var(--line)}
 #wsList .wssub{list-style:none;font:700 12px/1.4 var(--font-ja);color:var(--sub);padding:10px 2px 2px}
-@media (max-width:360px){.wsr{grid-template-columns:3.6em 5.6em 1fr 2.6em;gap:6px}.wsb{padding:10px 8px}}
+@media (max-width:360px){.wsr{grid-template-columns:4.2em 5.6em 1fr 2.6em;gap:6px}.wsb{padding:10px 8px}}
 .pdfkinds{display:flex;flex-wrap:wrap;gap:8px}
 .pdfkinds .chip{padding:8px 12px}
 .pdflv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -1545,7 +1545,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-28d';
+const APPV='2026-12-28e';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -4733,9 +4733,9 @@ function renderMot(v){
   const sets=MOTSETS.map(t=>{const it=MOTS.filter(u=>u.set===t.id),ch=it.filter(u=>!u.call).length,cl=it.filter(u=>u.call).length;return `<li><b>${esc(t.name)}</b><span>${ch?'コーチの言葉 '+ch+'章':''}${cl?'・声出しのフレーズ':''}</span></li>`;}).join('');
   v.innerHTML=`<p class="lead">筋トレ・ランニング・ボクササイズ、そして仕事にも。やる気が上がる英語を入れていくチャンネルです。章ごとに、英語だけで通して聞く → 訳といっしょに1文ずつ → 大事な表現（意味と例の文） → もう一度通して、の順に流れます。声出しのフレーズは、聞いたあとにまねして声に出します。速さは、ほかの教材と同じ設定です。</p>
   <ul class="motsets">${sets}</ul>`
-    +listBoardHTML(P)+bgmBoxHTML()+scrHTML(P)+setBox(P,motSettingsHTML(P)
+    +listBoardHTML(P)+setBox(P,motSettingsHTML(P)
     +`<p class="hint">「シャドーイング」をありにすると、1文ずつ「聞く → もう一度流れるのに合わせて、すぐあとを追いかけて言う」をくり返します。運転中は、声に出すだけで大丈夫です。</p>`)
-    +pickListSection(P);
+    +bgmBoxHTML()+scrHTML(P)+pickListSection(P);   // 12/28e：設定をボードのすぐ下に（スクリプトの上）
   updDvBoard(P);renderScr(P);
   if(PL.prog===P&&PL.segs.length){const st=PL.segs[Math.max(0,PL.segIdx)].st;HB.scrK='';scrMark(P,st);}
 }
@@ -6383,8 +6383,9 @@ function renderTalkTab(v){
   v.innerHTML=head+(sub==='nat'
     ?`<p class="lead">友だちや同僚どうしの、自然な速さの会話${NATS.length}本です。um・uh などの言いよどみ、yeah・mm-hmm などの相づち、相手の話に重なるひとことも入っています。まず通しで聞き（重なりもそのまま）、次に1文ずつ訳といっしょに聞いて、最後にもう一度通しで聞きます。通しの音声は、速さの設定にかかわらず元の速さで流れます。</p>`
     :`<p class="lead">1〜2分ほどのアナウンス・留守電・お話・体験談${LONGS.length}本です。質問を3つ先に聞いてから、英語だけで通して聞き、答え合わせ（質問 → 考える間 → 答え）をします。そのあと訳といっしょに1文ずつ聞き、最後にもう一度通して聞きます。</p>`)
-    +listBoardHTML(P)+scrHTML(P)+setBox(P,lgSettingsHTML(P,sub==='nat'?store.nt:store.lg,sub==='nat'?'nt':'lg',sub==='nat'?[]:LCATS)
+    +listBoardHTML(P)+setBox(P,lgSettingsHTML(P,sub==='nat'?store.nt:store.lg,sub==='nat'?'nt':'lg',sub==='nat'?[]:LCATS)
     +`<p class="hint">「シャドーイング」をありにすると、1文ずつ「聞く → もう一度流れるのに合わせて、すぐあとを追いかけて言う」をくり返します。運転中は、声に出すだけで大丈夫です。</p>`)
+    +scrHTML(P)   // 12/28e：設定をボードのすぐ下に（スクリプトの上）
     +`<p class="hint">「スクリプト（全文）」を開くと、いま流れている文に色がつきます。文を押すと、その文だけを聞けます。先に見ずに聞きたいときは、閉じておいてください（閉じた・開いたは覚えておきます）。</p>`+pickListSection(P);
   updDvBoard(P);renderScr(P);
   if(PL.prog===P&&PL.segs.length){const st=PL.segs[Math.max(0,PL.segIdx)].st;HB.scrK='';scrMark(P,st);}
@@ -6818,6 +6819,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-28e',d:'12月28日',t:'セット練習の設定を、画面のいちばん上に',s:'セット練習の設定（1セットの長さ・セットのあと・新しいものの量 など）を、画面のいちばん上の「設定」の箱にまとめました（押すと開きます）。「いまのセット」の一覧と「セットの記録」は開閉式にして、長い英文の一覧をスクロールしなくても設定に届くようにしました。モチベーション・自然な会話・長めのリスニングも、設定をスクリプト（全文）より上に移しました。',w:'セット練習',go:'tab:ws'},
 {v:'2026-12-28d',d:'12月28日',t:'発音チェック：マイクで言うと、語ごと・音ごとに点数が出ます',s:'練習のタブに「発音チェック」を加えました。お手本を聞いて、マイクで言うと、マイクロソフトの発音評価で、語ごと（緑・黄・赤）と、発音記号の音ごとに点数が出ます。単語 → かたまり → 文 の順に練習でき、苦手な語もたまります。一覧の「中身を見る」の文の右のマイクからも使えます。判定にはマイクロソフトの音声サービスの鍵（無料の Free F0）が要ります。作り方は「鍵と通信の設定」に。鍵はこの端末にだけ保存し、送る前に通信の確認を出します。',w:'練習',go:'act:pngo'},
 {v:'2026-12-28c',d:'12月28日',t:'BGM をハードロックに入れかえました（闘志・突撃・鋼鉄・勝利）',s:'モチベーションの BGM を、闘志が燃え上がるハードロックのオリジナル曲4つにしました。闘志（王道のハードロック・138）、突撃（ギャロップで突き進むスピード曲・168）、鋼鉄（重いリフのヘビー曲・104、重いセット向け）、勝利（ギターのメロディが歌うアンセム・150、最後に転調）。歪んだギター2本の重ね・ベース・ドラム・リードギターのソロとハモりも入っています。曲を選ぶ・シャッフル・大きさのバランスは今までどおりです。前の4曲の音声は「すべて保存」の対象から外しました。',w:'モチベーション',go:'tab:mot'},
 {v:'2026-12-28b',d:'12月28日',t:'モチベーション：コーチの言葉を16章ふやしました。中身を一覧から開ける・声とBGMの大きさを別々に',s:'筋トレ編に、コーチの言葉16章（気分より規律・脚の日・最後のセット・言い訳を捨てろ・走り抜けろ・食事・休む・仕事でも強く など。128文と大事な表現64）と、セット中の声出し20フレーズを加えました（全部で27章と声出し2本）。どの段でも、ドライブモードに日本語訳が出るようにし、全部の文に発音記号をつけました。BGM の箱で、BGM・英語の声・日本語の声の大きさを別々に変えられます。一覧で章や会話の文のところを押すと、中身（全部の文）が開き、文を押すとその文だけを聞けます（長めのリスニング・自然な会話・文法・1文を広げる も同じ）。ドライブモードで止めて再生すると、ほかの教材に移ってしまうことがあったのを直しました。',w:'モチベーション',go:'tab:mot'},
@@ -8236,18 +8238,7 @@ function renderWs(v){
   let tot=0;const E=wsShowEnd();for(let i=0;i<E;i++)tot+=estSec(WS.build(WS.units[i]));
   v.innerHTML=`<h2 class="h">セット練習</h2>
   <p class="lead">毎日の学習の中心です。ボタンを1回押すと、いまの進み具合に合わせた「1セット」（3・5・10・18・30分）を流します。1セットは、<b>おさらい</b>（復習の時期が来たもの・前のセットで覚えたもの）→ <b>新しく覚える</b> → <b>確認</b>（いま覚えたものを日本語→英語で）→ <b>仕上げ</b>（会話・応答・耳トレ・ちょうどいい・ブロック を日替わりで）。3セットごとに、最後に聞く会話の言葉を先に覚える「テーマのあるセット」になります。おさらいがたまっているときは、新しいものを少なくして、おさらいを先に進めます。セットが終わると、区切りの声なしで、そのまま次のセットへ自動で進みます（設定「セットのあと」で止めることもできます）。</p>
-  ${wsCardHTML(false)}
-  <div class="board" style="margin-top:12px">
-    <div class="board-top"><span class="led" id="wsNo"></span><span class="of" id="wsOf"></span><span class="pc" id="wsPc" hidden></span><span class="phase" id="wsPhase"></span></div>
-    <p class="board-cat" id="wsCat"></p><p class="board-who" id="wsWho"></p>
-    <p class="board-en" lang="en" id="wsEn"></p><p class="board-ipa" id="wsIpa"></p><p class="board-ja" id="wsJa"></p><p class="board-note" id="wsNote"></p>
-    ${boardCtrl(WS)}</div>
-  <h3 class="h3">${w.done?'前に流したセット':'いまのセット'}${WS.units.length?`<span class="n">約${Math.max(1,Math.round(tot/60))}分</span>`:''}</h3>
-  <ul class="plist" id="wsList">${wsListHTML()}</ul>
-  <h3 class="h3">セットの記録<span class="n">2週間</span></h3>
-  <ul class="plist" id="wsHist">${wsHistHTML()}</ul>
-  <div id="wsChart">${wsChartHTML()}</div>
-  <p class="label">設定</p>
+  ${setBox('WS',`
   ${setRow('1セットの長さ','wsset','mins',WSMINS.map(n=>[n,n+'分']),Number(w.mins)||3)}
   ${setRow('セットのあと','wsset','auto',[['on','自動で次へ'],['off','止まる']],w.auto==='off'?'off':'on')}
   <p class="hint">「セットのあと」：「自動で次へ」なら、セットが終わると、区切りの声なしで、そのまま次のセットを組んで続けます（止めるときは一時停止）。「今日の長さで選ぶ」と「3分だけ」は、その長さで止まります。</p>
@@ -8264,7 +8255,16 @@ function renderWs(v){
    ${setRow('まねして言う','wsset','mim',[['on','あり'],['off','なし']],store.wset.mim==='off'?'off':'on')}
    ${setRow('まねする間','wsset','mimg',[['short','短め'],['mid','ふつう'],['long','長め']],store.wset.mimg||'mid')}
    <p class="hint">「まねして言う」：新しく覚えるとき、英語のあとに、その文の長さに合わせた間をあけます。声に出してまねしてみましょう。6語以上の長いフレーズは、後ろから少しずつ（the station → from the station → 文全体）言えるようにします。運転中は、声に出すだけで大丈夫です。</p>
-  <p class="hint">新しく覚えるものは、まだ聞いていないものを、教材ごとの「いまの段階」から選びます（単語は、アプリの会話によく出る順）。読み上げの回数・速さ・声は、聞き流しの設定と同じです。おさらいは「英→間→日」（まだ覚えはじめのもの）か「日→間→英」、確認は「日→間→英」で流れます。間のうちに意味や英語を思い出して、思い出せたら「次へ」を押してください。すぐ思い出せたものは次のおさらいが先に、時間がかかったものは早めになります。設定を変えたら、次に組むセットから変わります。</p>`;
+  <p class="hint">新しく覚えるものは、まだ聞いていないものを、教材ごとの「いまの段階」から選びます（単語は、アプリの会話によく出る順）。読み上げの回数・速さ・声は、聞き流しの設定と同じです。おさらいは「英→間→日」（まだ覚えはじめのもの）か「日→間→英」、確認は「日→間→英」で流れます。間のうちに意味や英語を思い出して、思い出せたら「次へ」を押してください。すぐ思い出せたものは次のおさらいが先に、時間がかかったものは早めになります。設定を変えたら、次に組むセットから変わります。</p>
+  `,'設定')}
+  ${wsCardHTML(false)}
+  <div class="board" style="margin-top:12px">
+    <div class="board-top"><span class="led" id="wsNo"></span><span class="of" id="wsOf"></span><span class="pc" id="wsPc" hidden></span><span class="phase" id="wsPhase"></span></div>
+    <p class="board-cat" id="wsCat"></p><p class="board-who" id="wsWho"></p>
+    <p class="board-en" lang="en" id="wsEn"></p><p class="board-ipa" id="wsIpa"></p><p class="board-ja" id="wsJa"></p><p class="board-note" id="wsNote"></p>
+    ${boardCtrl(WS)}</div>
+  ${listBox('ws',WS.units.length?`${WS.units.filter(u=>u.kind!=='a').length}こ・約${Math.max(1,Math.round(tot/60))}分`:'まだ組んでいません',`<ul class="plist" id="wsList">${wsListHTML()}</ul>`,w.done?'前に流したセット':'いまのセット')}
+  <details class="listp" data-fold="l:wsrec"${foldOpen('l:wsrec')}><summary><span class="spt">セットの記録</span><span class="sps">2週間・毎日のセット数</span></summary><div class="listb"><ul class="plist" id="wsHist">${wsHistHTML()}</ul><div id="wsChart">${wsChartHTML()}</div></div></details>`;
   updWsBoard();wsMark();
 }
 function updWsBoard(){
