@@ -1372,6 +1372,39 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 .unlist .who{font:700 11px var(--font-ja);color:var(--sub)}
 .unlist .nt{font-size:12px;color:var(--sub)}
 .unmore{display:block;font:700 12px var(--font-ja);color:var(--sky);margin-top:2px}
+.unlist li>div{flex:1;min-width:0}
+.unmic{flex:none;align-self:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0}
+.pncard{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:grid;gap:8px}
+.pnen{font:700 22px/1.35 var(--font-en,system-ui);margin:0;overflow-wrap:anywhere}
+.pnja{margin:0;color:var(--sub)}.pnnote{margin:0;font-size:13px;color:var(--sub)}.pnhist{margin:0;font-size:12px;color:var(--sub)}
+.pnipa .ipa{font-size:16px}
+.pnbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pnmic{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:24px;border:0;background:#1F5FA8;color:#fff;font:700 16px var(--font-ja);white-space:nowrap}
+.pnmic.on{background:#d33;animation:pnpulse 1.1s infinite}.pnmic:disabled{opacity:.6}
+@keyframes pnpulse{50%{box-shadow:0 0 0 8px rgba(221,51,51,.18)}}
+.pnmsgbox:empty{display:none}.pnmsgbox{font-size:14px;line-height:1.6;border-radius:10px;padding:8px 10px;background:var(--bg)}
+.pnmsgbox.pn-err{background:#fdecea;color:#8a1c12}.pnmsgbox.pn-rec{background:#fff4e5}.pnmsgbox.pn-ask{background:#eef5ff}
+.pnaskb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pnscore{display:grid;gap:5px}
+.pnb{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.4em;align-items:center;gap:8px;font-size:13px}
+.pnb i{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:block}.pnb i b{display:block;height:100%}.pnb em{font-style:normal;font-weight:700;text-align:right}
+.pn-g{background:#2e9e5b;color:#fff}.pn-y{background:#e9b31d;color:#222}.pn-r{background:#d64541;color:#fff}.pn-n{background:#bbb;color:#222}
+.pnb i b.pn-g,.pnb i b.pn-y,.pnb i b.pn-r{color:transparent}
+.pnmsg{margin:0;font-size:14px}
+.pnwords,.pnwk{display:flex;flex-wrap:wrap;gap:6px}
+.pnw{border:0;border-radius:10px;padding:6px 10px;font:700 16px var(--font-en,system-ui);display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;min-width:44px}
+.pnw small{font:400 11px var(--font-ja)}.pnw.sel{outline:3px solid var(--ink);outline-offset:1px}
+.pnw.pn-o{background:#ddd;color:#666;text-decoration:line-through}.pnw.pn-i{background:#eee;color:#777;font-style:italic}
+.pnph{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px}
+.pnphh{margin:0}.pnps{display:flex;flex-wrap:wrap;gap:6px}
+.pnp{border-radius:8px;padding:4px 8px;font-size:13px;display:inline-flex;flex-direction:column;align-items:center}.pnp b{font:600 15px var(--font-ipa,system-ui)}.pnp small{font-size:11px}
+.pnphb{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.pnheard,.pnkey{margin:0;font-size:12px;color:var(--sub)}
+.pnnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pnnav span{flex-basis:100%;order:-1;text-align:center;font-size:13px;color:var(--sub)}.pnnav .chip{flex:1}
+.trnav .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pnnokey{border-radius:12px;padding:10px 12px;background:#fff4e5;font-size:14px;line-height:1.6}
+.pnkeyrow{display:grid;gap:6px}.pnkeyrow input{font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.pnhow{margin:0;padding-left:1.4em;font-size:13px;line-height:1.65}
 </style>
 </head>
 <body>
@@ -1490,6 +1523,7 @@ body.veilen .board-en,body.veilen .board-ipa,body.veilen #dvEn,body.veilen #dvIp
 <dialog id="srchDlg" class="sheetdlg" aria-label="ぜんぶから探す"><div class="sheet" id="srchBody"></div></dialog>
 <dialog id="cxDlg" class="sheetdlg" aria-label="この語が出てくる文"><div class="sheet" id="cxBody"></div></dialog>
 <dialog id="unDlg" class="sheetdlg" aria-label="中身を見る"><div class="sheet" id="unBody"></div></dialog>
+<dialog id="pnDlg" class="sheetdlg" aria-label="発音チェック"><div class="sheet" id="pnBody"></div></dialog>
 <dialog id="wdDlg" class="sheetdlg wddlg" aria-label="単語の意味"><div class="sheet" id="wdBody"></div></dialog>
 <dialog id="ltDlg" class="sheetdlg" aria-label="あとで聞く"><div class="sheet" id="ltBody"></div></dialog>
 <dialog id="qcDlg" class="sheetdlg" aria-label="抜き打ち確認"><div class="sheet" id="qcBody"></div></dialog>
@@ -1511,7 +1545,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-28c';
+const APPV='2026-12-28d';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -6296,9 +6330,10 @@ function renderEar(v,head){
 }
 /* ---------- 練習タブ ---------- */
 function renderPractice(v){
-  const sub=['pa','rp','gw','dy'].includes(store.tr.sub)?store.tr.sub:'st',P=trProg();
+  const sub=['pa','rp','gw','dy','pn'].includes(store.tr.sub)?store.tr.sub:'st',P=trProg();
   if(!P.units.length)P.rebuild(false);
-  const head=`<div class="subnav">${segHTML('表示','trsub','sub',[['st','積み上げ '+STK.length],['pa','言いかえ '+PAR.length],['rp','応答 '+RPS.length],['gw','<span class="nb">1文を</span><span class="nb">広げる</span> '+GROW.length],['dy','<span class="nb">今日を</span><span class="nb">話す</span> '+DTS.length]],sub)}</div>`;
+  const head=`<div class="subnav trnav">${segHTML('表示','trsub','sub',[['st','<span class="nb">積み上げ</span> '+STK.length],['pa','<span class="nb">言いかえ</span> '+PAR.length],['rp','応答 '+RPS.length],['gw','<span class="nb">1文を</span><span class="nb">広げる</span> '+GROW.length],['dy','<span class="nb">今日を</span><span class="nb">話す</span> '+DTS.length],['pn','<span class="nb">発音</span><span class="nb">チェック</span>']],sub)}</div>`;
+  if(sub==='pn'){v.innerHTML=head+pnPageHTML();return;}   // 12/28d
   if(sub==='dy'){v.innerHTML=head+`<p class="lead">一日の出来事を、朝 → 仕事 → 帰ってから → 気持ち・これから の順に、英語で話す練習です（全${DTS.length}話）。相手の「今日どうだった？」などの質問に、日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う の順で答え、最後に会話を通して聞きます。セット練習の仕上げにも入ります。使う言い回し（時系列のつなぎ・仕事でしたこと・気持ち など${DTPH().length}）は、聞き流しのフレーズの「一日を話す」にあり、セット練習の「新しく覚える」にもまざります。</p>`
     +listBoardHTML(P)+setBox(P,dtSettingsHTML(P))+pickListSection(P);updDvBoard(P);return;}
   if(sub==='gw'){v.innerHTML=head+`<p class="lead">1つの短い文を、理由・so でつなぐ・これからのこと・自分の考え へと、少しずつ長くしていく練習です（全${GROW.length}話題・5段ずつ）。日本語 → 考える間（英語で言ってみる）→ お手本 → まねして言う の順に流れ、最後に5つの文を英語で通して聞きます。自分のことを英語で話す力（ジャーナリング）の土台になります。</p>`
@@ -6783,6 +6818,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-28d',d:'12月28日',t:'発音チェック：マイクで言うと、語ごと・音ごとに点数が出ます',s:'練習のタブに「発音チェック」を加えました。お手本を聞いて、マイクで言うと、マイクロソフトの発音評価で、語ごと（緑・黄・赤）と、発音記号の音ごとに点数が出ます。単語 → かたまり → 文 の順に練習でき、苦手な語もたまります。一覧の「中身を見る」の文の右のマイクからも使えます。判定にはマイクロソフトの音声サービスの鍵（無料の Free F0）が要ります。作り方は「鍵と通信の設定」に。鍵はこの端末にだけ保存し、送る前に通信の確認を出します。',w:'練習',go:'act:pngo'},
 {v:'2026-12-28c',d:'12月28日',t:'BGM をハードロックに入れかえました（闘志・突撃・鋼鉄・勝利）',s:'モチベーションの BGM を、闘志が燃え上がるハードロックのオリジナル曲4つにしました。闘志（王道のハードロック・138）、突撃（ギャロップで突き進むスピード曲・168）、鋼鉄（重いリフのヘビー曲・104、重いセット向け）、勝利（ギターのメロディが歌うアンセム・150、最後に転調）。歪んだギター2本の重ね・ベース・ドラム・リードギターのソロとハモりも入っています。曲を選ぶ・シャッフル・大きさのバランスは今までどおりです。前の4曲の音声は「すべて保存」の対象から外しました。',w:'モチベーション',go:'tab:mot'},
 {v:'2026-12-28b',d:'12月28日',t:'モチベーション：コーチの言葉を16章ふやしました。中身を一覧から開ける・声とBGMの大きさを別々に',s:'筋トレ編に、コーチの言葉16章（気分より規律・脚の日・最後のセット・言い訳を捨てろ・走り抜けろ・食事・休む・仕事でも強く など。128文と大事な表現64）と、セット中の声出し20フレーズを加えました（全部で27章と声出し2本）。どの段でも、ドライブモードに日本語訳が出るようにし、全部の文に発音記号をつけました。BGM の箱で、BGM・英語の声・日本語の声の大きさを別々に変えられます。一覧で章や会話の文のところを押すと、中身（全部の文）が開き、文を押すとその文だけを聞けます（長めのリスニング・自然な会話・文法・1文を広げる も同じ）。ドライブモードで止めて再生すると、ほかの教材に移ってしまうことがあったのを直しました。',w:'モチベーション',go:'tab:mot'},
 {v:'2026-12-28a',d:'12月28日',t:'新しいタブ「モチベーション」：第1弾は筋トレ「限界を超えろ」。BGM つき',s:'筋トレ・ランニング・ボクササイズ・仕事など、やる気が上がる英語を入れていくタブを作りました（下のメニューの「もっと」から開けます。下のメニューに出すこともできます）。第1弾は筋トレ編：コーチの言葉11章（67文と大事な表現48）と、声出しの15フレーズ。英語だけで通して聞く → 訳といっしょに1文ずつ → 大事な表現（意味と例の文） → もう一度通して、の順に流れます。声出しは、聞いたあとにまねして声に出します。速さはほかの教材と同じ設定です。トレーニング向けのオリジナル曲4つ（パワー・ビート・ロック・ラン）を、BGM としてうっすら流せます（曲を選ぶ・シャッフル・大きさ4段階・試し聴き）。',w:'モチベーション',go:'tab:mot'},
@@ -11920,12 +11956,12 @@ function unOpen(P,i){
   const d=$('#unDlg'),b=$('#unBody');d.dataset.prog=P.name;d.dataset.uid=u.id||'';d.dataset.idx=i;
   UN.items=[];UN.title=r.t;
   const li=x=>{const n=UN.items.length;x.ek=x.ek||'e:'+x.k;x.jk='j:'+x.k;UN.items.push(x);
-    return `<li data-xact="say" data-i="${n}" data-ek="${esc(x.ek)}" data-jk="${esc(x.jk)}" role="button" tabindex="0"><span class="cxsay" aria-hidden="true">${ICON.play(16)}</span><div>${x.who?`<span class="who">${esc(x.who)}</span>`:''}<p lang="en">${esc(x.en)}</p>${sIpaH(x.en)}<p class="${x.nt?'nt':'ja'}">${esc(x.ja)}</p></div></li>`;};
+    return `<li data-xact="say" data-i="${n}" data-ek="${esc(x.ek)}" data-jk="${esc(x.jk)}" role="button" tabindex="0"><span class="cxsay" aria-hidden="true">${ICON.play(16)}</span><div>${x.who?`<span class="who">${esc(x.who)}</span>`:''}<p lang="en">${esc(x.en)}</p>${sIpaH(x.en)}<p class="${x.nt?'nt':'ja'}">${esc(x.ja)}</p></div><button class="unmic" data-xact="pn" data-i="${n}" aria-label="この文の発音チェック">${MICSVG(18)}</button></li>`;};
   const body=r.parts.filter(p=>p.items.length).map(p=>`<p class="unsec">${esc(p.h)}（${p.items.length}）</p><ul class="cxlist unlist">${p.items.map(li).join('')}</ul>`).join('');
   b.innerHTML=`<div class="sheet-head"><h2>${esc(r.t)}</h2><button class="link" data-xact="close">閉じる</button></div>
     <p class="hint">${esc(r.s||'')}</p>
     <div class="cxnow"><button class="cxgo" id="unGo" data-xact="go" aria-label="最初から流す" data-need-audio>${ICON.play(22)}</button><div><b>最初から流す</b><small id="unPhase"></small></div></div>
-    <p class="hint">文を押すと、その文だけを聞けます（英語 → 日本語）。「最初から流す」は、いつもの順番で流します（この画面を閉じても流れます）。</p>${body}`;
+    <p class="hint">文を押すと、その文だけを聞けます（英語 → 日本語）。右のマイクで、その文の発音チェック。「最初から流す」は、いつもの順番で流します（この画面を閉じても流れます）。</p>${body}`;
   if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
   b.scrollTop=0;d.scrollTop=0;unMark();updLoad();
 }
@@ -11947,6 +11983,7 @@ $('#unDlg').addEventListener('click',e=>{
   const t=e.target.closest('[data-xact]');if(!t||t.disabled)return;const a=t.dataset.xact;
   if(a==='close'){d.close();return;}
   const o=unProg();if(!o)return;const {P,i}=o;
+  if(a==='pn'){const x=UN.items[Number(t.dataset.i)];if(x)pnOpen({k:'u:'+x.ek,en:x.en,ja:x.nt?'':x.ja,au:x.ek,ipa:sIpa(x.en)||'',note:x.nt?x.ja:''});return;}
   if(a==='say'){
     const x=UN.items[Number(t.dataset.i)];if(!x)return;
     if(!AUDIO.index[x.ek]){toast('この文の音声はありません');return;}
@@ -11959,6 +11996,317 @@ $('#unDlg').addEventListener('click',e=>{
   }
 });
 $('#unDlg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.unlist li')){e.preventDefault();e.target.click();}});
+/* ===================== 12/28d：発音チェック（マイクロソフトの音声サービスの「発音評価」） =====================
+   流れ：お手本を聞く → マイクで言う（話し終わると自動で止まる）→ 声を 16kHz・モノラルの PCM にして、Speech SDK
+   （同じ場所の speech-sdk-1.53.0.min.js。使うときだけ読む）でマイクロソフトに送る → 語ごと・音ごとの点数を色で出す。
+   鍵（キー）と場所（リージョン）はこの端末にだけ保存（localStorage 'ge-azkey'。store・書き出しには入れない）。
+   無料の枠（月5時間）を見られるよう、送った秒数を月ごとに数える。単語 → かたまり → 文 の3段階。 */
+const PNSDK='speech-sdk-1.53.0.min.js',PNKEY='ge-azkey',PNMAX=15,PNFREE=300;
+var PN={rec:null,pcm:null,wav:null,url:null,dur:0,busy:false,item:null,res:null,ok:false,sdkP:null,au:null,list:null};
+store.pn=Object.assign({step:'w',lv:0,ord:'seq',i:{w:0,b:0,s:0},rg:'japaneast',ask:'once',hist:{},weak:{},mon:'',sec:0,n:0},store.pn||{});
+const MICSVG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>`;
+function pnKey(){try{return localStorage.getItem(PNKEY)||'';}catch(e){return '';}}
+function pnRegion(){return String(store.pn.rg||'japaneast').trim().toLowerCase().replace(/[\s_]+/g,'');}
+function pnIpaH(ipa){if(!ipa)return '';const s=store.settings.ipa;store.settings.ipa='on';try{return ipaHTML({ipa},false);}finally{store.settings.ipa=s;}}
+const PNSTEP=[['w','単語'],['b','かたまり'],['s','文']];
+const PNSTEPD={w:'まずは1語ずつ。発音記号どおりに、1つ1つの音を正しく。',b:'2〜3語のかたまりを、ひと息でつなげて（I’m gonna など）。',s:'文を、かたまりごとに流れるように。'};
+/* 教材：単語（単語の一覧）・かたまり（つなげて聞くのかたまり）・文（フレーズ） */
+function pnAll(step){
+  PN.list=PN.list||{};if(PN.list[step])return PN.list[step];
+  let L=[];
+  try{
+    if(step==='w')L=(DATA.phrases4||[]).map(w=>({k:'w:'+w.id,en:w.en,ja:w.ja,ipa:w.ipa,au:'e:'+w.id,lv:w.lv||3,note:w.pos||''}));
+    else if(step==='b')L=((DATA.blk||{}).items||[]).map(b=>({k:'b:'+b.id,en:b.en,ja:b.ja,ipa:b.ipa,au:'e:'+b.id,lv:b.lv||2,note:[b.kana?'聞こえ方：'+b.kana:'',b.note||''].filter(Boolean).join('　')}));
+    else L=(DATA.phrases||[]).map(p=>({k:'s:'+p.id,en:p.en,ja:p.ja,ipa:p.ipa,au:'e:'+p.id,lv:p.lv||2,note:''}));
+  }catch(e){L=[];}
+  return PN.list[step]=L.filter(x=>x.en);
+}
+function pnPool(){const lv=Number(store.pn.lv)||0,A=pnAll(store.pn.step);return lv?A.filter(x=>x.lv===lv):A;}
+function pnCur(){const P=pnPool();if(!P.length)return null;const s=store.pn.step;let i=Number(store.pn.i[s])||0;if(i<0||i>=P.length)i=0;store.pn.i[s]=i;return P[i];}
+function pnWordItem(w){
+  const lw=String(w).toLowerCase().replace(/[’']/g,"'");
+  const x=pnAll('w').find(it=>it.en.toLowerCase().replace(/[’']/g,"'")===lw);
+  return x||{k:'x:'+lw,en:w,ja:'',ipa:'',au:'',lv:0,note:''};
+}
+function pnRef(t){return String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[〜~…]/g,' ').replace(/\s+/g,' ').trim();}
+/* ---------- 録音：マイク → Float32 → 16kHz の Int16（話し終わって 1秒 静かになったら自動で止める） ---------- */
+async function pnRecStart(card){
+  if(PN.rec||PN.busy)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){pnMsg(card,'この端末（ブラウザ）では、マイクを使えません。','err');return;}
+  try{if(PL.playing)pauseUser();}catch(e){}
+  let st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
+  catch(e){pnMsg(card,'マイクを使えませんでした。設定で、このアプリ（ブラウザ）にマイクを許可してください。','err');return;}
+  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  try{await ac.resume();}catch(e){}
+  const src=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(4096,1,1),R={st,ac,src,sp,bufs:[],sr:ac.sampleRate,t0:Date.now(),voice:0,quiet:0,card};
+  sp.onaudioprocess=e=>{
+    const d=e.inputBuffer.getChannelData(0);R.bufs.push(new Float32Array(d));
+    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/4)),sec=d.length/R.sr;
+    if(rms>0.02){R.voice+=sec;R.quiet=0;}else if(R.voice>0.25)R.quiet+=sec;
+    if((R.voice>0.25&&R.quiet>1.0)||(Date.now()-R.t0)/1000>PNMAX)setTimeout(()=>pnRecStop(),0);
+  };
+  src.connect(sp);sp.connect(ac.destination);
+  PN.rec=R;pnBtns(card);pnMsg(card,'どうぞ、言ってください（話し終わると自動で止まります）。','rec');
+}
+function pnRecStop(){
+  const R=PN.rec;if(!R)return;PN.rec=null;
+  try{R.sp.disconnect();R.src.disconnect();}catch(e){}
+  try{R.st.getTracks().forEach(t=>t.stop());}catch(e){}
+  try{R.ac.close();}catch(e){}
+  let n=0;for(const b of R.bufs)n+=b.length;const f=new Float32Array(n);let o=0;for(const b of R.bufs){f.set(b,o);o+=b.length;}
+  pnFinish(f,R.sr,R.card);
+}
+/* 録った声（Float32・sr）を 16kHz の Int16 にして、前後の無音を切り、判定へ */
+function pnFinish(f,sr,card){
+  const ratio=sr/16000,n=Math.floor(f.length/ratio),out=new Int16Array(n);
+  for(let i=0;i<n;i++){const a=Math.floor(i*ratio),b=Math.max(a+1,Math.floor((i+1)*ratio));let s=0;for(let j=a;j<b&&j<f.length;j++)s+=f[j];const v=s/(b-a);out[i]=Math.max(-32768,Math.min(32767,Math.round(v*32767)));}
+  // 前後の無音（20ms ごとに見て、小さいところ）を切る。前後 0.25 秒は残す
+  const W=320,th=600;let a=0,b=Math.floor(n/W);
+  const lv=k=>{let m=0;for(let i=k*W;i<(k+1)*W&&i<n;i++){const v=Math.abs(out[i]);if(v>m)m=v;}return m;};
+  while(a<b&&lv(a)<th)a++;while(b>a&&lv(b-1)<th)b--;
+  if(b<=a){PN.pcm=null;pnBtns(card);pnMsg(card,'声が聞こえませんでした。マイクに近づいて、もう一度どうぞ。','err');return;}
+  const s0=Math.max(0,(a-12)*W),s1=Math.min(n,(b+12)*W),pcm=out.slice(s0,s1);
+  PN.pcm=pcm;PN.dur=pcm.length/16000;
+  if(PN.url){try{URL.revokeObjectURL(PN.url);}catch(e){}}
+  PN.wav=pnWav(pcm);PN.url=URL.createObjectURL(PN.wav);
+  pnBtns(card);pnSend(card);
+}
+function pnWav(pcm){
+  const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+  new Int16Array(b,44).set(pcm);return new Blob([b],{type:'audio/wav'});
+}
+/* ---------- 送る前の確認（通信のこと）→ 判定 ---------- */
+function pnSend(card){
+  if(!PN.pcm)return;
+  if(!pnKey()){pnMsg(card,'判定には、マイクロソフトの音声サービスの鍵が要ります。「練習 › 発音チェック」の「鍵と通信の設定」で入れてください。自分の声は「自分の声」で聞けます。','err');return;}
+  if(store.pn.ask!=='never'&&!PN.ok){
+    const kb=Math.round(PN.pcm.length*2/1024),first=!window.SpeechSDK;
+    const cell=navigator.connection&&navigator.connection.type==='cellular';
+    pnMsg(card,`<b>通信の確認</b>：判定のために、いま録った声（約${kb}KB）をマイクロソフトに送ります${first?'（はじめてのときだけ、判定の部品 約0.6MB も読みこみます）':''}。${cell?'<b>いまはモバイル通信のようです。</b>':''}Wi‑Fi のときがおすすめです。
+      <span class="pnaskb"><button class="chip" data-pn="go">送って判定する</button><button class="chip" data-pn="never">今後は聞かずに送る</button><button class="chip" data-pn="cancel">やめる</button></span>`,'ask');
+    return;
+  }
+  pnAssess(card);
+}
+function pnSdk(){
+  if(window.SpeechSDK)return Promise.resolve(window.SpeechSDK);
+  if(PN.sdkP)return PN.sdkP;
+  PN.sdkP=new Promise((ok,ng)=>{
+    const s=document.createElement('script');s.src=PNSDK;s.async=true;
+    const to=setTimeout(()=>{PN.sdkP=null;ng({pn:'sdk'});},40000);
+    s.onload=()=>{clearTimeout(to);window.SpeechSDK?ok(window.SpeechSDK):(PN.sdkP=null,ng({pn:'sdk'}));};
+    s.onerror=()=>{clearTimeout(to);PN.sdkP=null;s.remove();ng({pn:'sdk'});};
+    document.head.appendChild(s);
+  });
+  return PN.sdkP;
+}
+function pnCall(ref,pcm){
+  const S=window.SpeechSDK;
+  return new Promise((ok,ng)=>{
+    let rz=null;
+    try{
+      const cfg=S.SpeechConfig.fromSubscription(pnKey(),pnRegion());cfg.speechRecognitionLanguage='en-US';
+      try{cfg.outputFormat=S.OutputFormat.Detailed;}catch(e){}
+      const ps=S.AudioInputStream.createPushStream(S.AudioStreamFormat.getWaveFormatPCM(16000,16,1));
+      ps.write(pcm.buffer.slice(pcm.byteOffset,pcm.byteOffset+pcm.byteLength));ps.close();
+      rz=new S.SpeechRecognizer(cfg,S.AudioConfig.fromStreamInput(ps));
+      const pa=new S.PronunciationAssessmentConfig(ref,S.PronunciationAssessmentGradingSystem.HundredMark,S.PronunciationAssessmentGranularity.Phoneme,true);
+      try{pa.phonemeAlphabet='IPA';pa.nbestPhonemeCount=3;}catch(e){}
+      pa.applyTo(rz);
+    }catch(e){ng({pn:'cfg',msg:String(e&&e.message||e)});return;}
+    const end=()=>{try{rz.close();}catch(e){}};
+    const to=setTimeout(()=>{end();ng({pn:'timeout'});},30000);
+    rz.recognizeOnceAsync(r=>{
+      clearTimeout(to);
+      try{
+        if(r.reason===S.ResultReason.RecognizedSpeech){ok(pnParse(JSON.parse(r.properties.getProperty(S.PropertyId.SpeechServiceResponse_JsonResult)||'{}')));}
+        else if(r.reason===S.ResultReason.NoMatch)ng({pn:'nomatch'});
+        else if(r.reason===S.ResultReason.Canceled){const c=S.CancellationDetails.fromResult(r);ng({pn:'cancel',code:c.ErrorCode,msg:String(c.errorDetails||'')});}
+        else ng({pn:'other'});
+      }catch(e){ng({pn:'parse',msg:String(e&&e.message||e)});}
+      end();
+    },err=>{clearTimeout(to);end();ng({pn:'cancel',msg:String(err)});});
+  });
+}
+/* 結果の JSON（SDK の形は PronunciationAssessment の中、REST の形はそのまま）を、語・音の点数に */
+function pnParse(j){
+  const nb=(j&&j.NBest&&j.NBest[0])||{},A=x=>(x&&x.PronunciationAssessment)||x||{};
+  const top=A(nb),num=v=>typeof v==='number'?v:null;
+  const words=(nb.Words||[]).map(w=>{const a=A(w);return {w:w.Word||'',s:num(a.AccuracyScore),e:a.ErrorType||'None',
+    ph:(w.Phonemes||[]).map(p=>{const q=A(p);return {p:p.Phoneme||'',s:num(q.AccuracyScore),nb:(q.NBestPhonemes||[]).map(x=>({p:x.Phoneme,s:x.Score}))};})};});
+  return {pron:num(top.PronScore),acc:num(top.AccuracyScore),flu:num(top.FluencyScore),comp:num(top.CompletenessScore),heard:nb.Display||j.DisplayText||'',words};
+}
+function pnErrText(e){
+  const m=String(e&&(e.msg||e.message)||'');
+  if(e&&e.pn==='nomatch')return '声を英語として聞き取れませんでした。お手本を聞いてから、はっきり、もう一度どうぞ。';
+  if(e&&e.pn==='sdk')return '判定の部品を読みこめませんでした。電波のよいところで、もう一度どうぞ。';
+  if(e&&e.pn==='timeout')return '判定に時間がかかりすぎました。電波を確かめて、もう一度どうぞ。';
+  if(/401|unauthori|authenticat|invalid subscription|forbidden|403/i.test(m))return '鍵か場所（リージョン）がちがうようです。「鍵と通信の設定」を確かめてください。';
+  if(/429|quota|too many|throttl/i.test(m))return '無料の枠を使い切ったか、続けて送りすぎました。少し待つか、来月までお待ちください（Free F0 なら料金はかかりません）。';
+  if(/1006|websocket|network|connection|unable to contact/i.test(m))return '通信できませんでした。電波を確かめて、もう一度どうぞ。';
+  return '判定できませんでした。'+(m?'（'+m.slice(0,120)+'）':'');
+}
+async function pnAssess(card){
+  if(!PN.pcm||PN.busy)return;
+  const it=PN.item;PN.busy=true;pnBtns(card);pnMsg(card,'判定しています…','wait');
+  try{
+    await pnSdk();
+    const r=await pnCall(pnRef(it.en),PN.pcm);
+    PN.res=r;pnRecord(it,r);
+    const box=card.querySelector('.pnres');if(box)box.innerHTML=pnResHTML(r,it);
+    pnMsg(card,'');
+    if(card.dataset.ctx==='pg'){const u=document.getElementById('pnUse');if(u)u.innerHTML=pnUseHTML();const wk=document.getElementById('pnWeak');if(wk)wk.innerHTML=pnWeakHTML();}
+  }catch(e){pnMsg(card,esc(pnErrText(e)),'err');}
+  finally{PN.busy=false;pnBtns(card);}
+}
+function pnRecord(it,r){
+  const P=store.pn,m=new Date().toISOString().slice(0,7);
+  if(P.mon!==m){P.mon=m;P.sec=0;P.n=0;}
+  P.sec=Math.round((P.sec+PN.dur)*10)/10;P.n++;
+  const sc=Math.round(r.pron!=null?r.pron:(r.acc||0)),h=P.hist[it.k]||{b:0,l:0,n:0};
+  h.l=sc;h.b=Math.max(h.b,sc);h.n++;h.t=Date.now();P.hist[it.k]=h;
+  for(const w of r.words){
+    if(w.e==='Insertion'||!w.w)continue;const k=w.w.toLowerCase(),x=P.weak[k]||{n:0,s:0};
+    x.n++;x.s+=w.e==='Omission'?0:(w.s||0);x.t=Date.now();P.weak[k]=x;
+  }
+  const ks=Object.keys(P.weak);
+  if(ks.length>800)ks.sort((a,b)=>(P.weak[a].t||0)-(P.weak[b].t||0)).slice(0,ks.length-800).forEach(k=>delete P.weak[k]);
+  save();
+}
+/* ---------- 表示 ---------- */
+const pnCls=s=>s==null?'pn-n':s>=80?'pn-g':s>=60?'pn-y':'pn-r';
+function pnBar(l,v){const x=v==null?0:Math.round(v);return `<div class="pnb"><span>${l}</span><i><b class="${pnCls(v)}" style="width:${x}%"></b></i><em>${v==null?'—':x}</em></div>`;}
+function pnResHTML(r,it){
+  const p=r.pron!=null?r.pron:r.acc,bad=r.words.filter(w=>w.e!=='Insertion'&&(w.e==='Omission'||(w.s!=null&&w.s<60)));
+  const msg=p==null?'':p>=90?'とてもいい発音です。この調子で次へ。':p>=75?'よくできています。黄・赤の語を押して、音を確かめてからもう一度。':'お手本をもう一度聞いて、赤の語から1つずつ。語を押すと、どの音がずれたかが出ます。';
+  return `<div class="pnscore">${pnBar('総合',r.pron)}${pnBar('正確さ',r.acc)}${pnBar('流暢さ',r.flu)}${pnBar('言えた割合',r.comp)}</div>
+    <p class="pnmsg">${msg}${bad.length?` 気をつける語：${bad.slice(0,6).map(w=>'<b>'+esc(w.w)+'</b>').join('・')}`:''}</p>
+    <div class="pnwords">${r.words.map((w,i)=>`<button class="pnw ${w.e==='Omission'?'pn-o':w.e==='Insertion'?'pn-i':pnCls(w.s)}" data-pn="word" data-i="${i}" lang="en">${esc(w.w)}<small>${w.e==='Omission'?'ぬけ':w.e==='Insertion'?'よけい':w.s==null?'':Math.round(w.s)}</small></button>`).join('')}</div>
+    <div class="pnph" hidden></div>
+    ${r.heard?`<p class="pnheard">聞き取られた英語：<span lang="en">${esc(r.heard)}</span></p>`:''}
+    <p class="pnkey">緑＝正確（80点以上）・黄＝おしい（60〜79）・赤＝ちがう（60点未満）・灰＝ぬけ。語を押すと、音ごとの点数が出ます。</p>`;
+}
+function pnPhHTML(w){
+  const it=pnWordItem(w.w);
+  const ph=w.ph.length?w.ph.map(p=>{const top=p.nb&&p.nb[0],alt=top&&top.p&&top.p!==p.p&&p.s!=null&&p.s<60?`<small>→ /${esc(top.p)}/ に近い</small>`:'';
+    return `<span class="pnp ${pnCls(p.s)}"><b>/${esc(p.p)}/</b>${p.s==null?'':Math.round(p.s)}${alt}</span>`;}).join(''):'<span class="hint">この語の音ごとの点数はありません。</span>';
+  return `<p class="pnphh"><b lang="en">${esc(w.w)}</b> ${it.ipa?pnIpaH(it.ipa):''} ${it.ja?esc(it.ja):''}</p><div class="pnps">${ph}</div>
+    <p class="pnphb">${it.au&&AUDIO.index[it.au]?`<button class="chip" data-pn="wmodel" data-w="${esc(w.w)}" data-need-audio>${ICON.play(14)}この語のお手本</button>`:''}<button class="chip" data-pn="wtry" data-w="${esc(w.w)}">${MICSVG(14)}この語だけ練習</button></p>`;
+}
+function pnCardHTML(it,ctx){
+  if(!it)return '<p class="hint">この範囲には教材がありません。</p>';
+  const h=store.pn.hist[it.k],au=it.au&&AUDIO.index[it.au];
+  return `<div class="pncard" data-ctx="${ctx}">
+    <p class="pnen" lang="en">${esc(it.en)}</p>${it.ipa?`<div class="pnipa">${pnIpaH(it.ipa)}</div>`:''}
+    ${it.ja?`<p class="pnja">${esc(it.ja)}</p>`:''}${it.note?`<p class="pnnote">${esc(it.note)}</p>`:''}
+    ${h?`<p class="pnhist">これまで：最高 ${h.b}点・前回 ${h.l}点・${h.n}回</p>`:''}
+    <div class="pnbtns">
+      ${au?`<button class="chip" data-pn="model" data-need-audio>${ICON.play(14)}お手本</button>`:''}
+      <button class="pnmic" data-pn="rec" aria-pressed="false">${MICSVG(20)}<span>言ってみる</span></button>
+      <button class="chip" data-pn="mine" ${PN.url&&PN.item===it?'':'disabled'}>${ICON.play(14)}自分の声</button>
+    </div>
+    <div class="pnmsgbox" aria-live="polite"></div>
+    <div class="pnres">${PN.res&&PN.item===it?pnResHTML(PN.res,it):''}</div>
+  </div>`;
+}
+function pnMsg(card,html,kind){const b=card&&card.querySelector('.pnmsgbox');if(!b)return;b.className='pnmsgbox'+(kind?' pn-'+kind:'');b.innerHTML=html||'';}
+function pnBtns(card){
+  if(!card)return;const m=card.querySelector('[data-pn="rec"]'),mine=card.querySelector('[data-pn="mine"]');
+  if(m){const on=!!PN.rec;m.setAttribute('aria-pressed',String(on));m.classList.toggle('on',on);m.disabled=PN.busy;m.querySelector('span').textContent=on?'止める':PN.busy?'判定中…':'言ってみる';}
+  if(mine)mine.disabled=!PN.url||PN.busy||!!PN.rec;
+}
+function pnUseHTML(){
+  const P=store.pn,m=new Date().toISOString().slice(0,7),sec=P.mon===m?P.sec:0,n=P.mon===m?P.n:0,min=Math.round(sec/6)/10;
+  return `今月送った声：<b>${n}回・約${min}分</b>（無料の枠は月${PNFREE}分。Free F0 なら枠を超えても料金はかからず、その月の判定が止まります）`;
+}
+function pnWeakHTML(){
+  const W=store.pn.weak,L=Object.keys(W).filter(k=>W[k].n>=2).map(k=>({k,a:W[k].s/W[k].n,n:W[k].n})).filter(x=>x.a<75).sort((a,b)=>a.a-b.a).slice(0,16);
+  if(!L.length)return '<p class="hint">2回以上言った語のうち、平均75点未満の語がここに出ます。</p>';
+  return `<div class="pnwk">${L.map(x=>`<button class="pnw ${pnCls(x.a)}" data-pn="wtry" data-w="${esc(x.k)}" lang="en">${esc(x.k)}<small>${Math.round(x.a)}・${x.n}回</small></button>`).join('')}</div>`;
+}
+function pnSetHTML(){
+  const k=pnKey();
+  return `<p class="label">マイクロソフトの音声サービスの鍵</p>
+    <div class="pnkeyrow"><input id="pnKeyIn" type="password" autocomplete="off" spellcheck="false" placeholder="キー（キー1 をそのまま貼る）"><input id="pnRgIn" type="text" autocomplete="off" spellcheck="false" placeholder="場所（例：japaneast）" value="${esc(store.pn.rg||'')}"></div>
+    <div class="pnbtns"><button class="chip" data-act="pnkey">保存</button>${k?'<button class="chip" data-act="pnkeydel">この端末から消す</button>':''}</div>
+    <p class="hint">状態：${k?`保存してあります（末尾 ${esc(k.slice(-4))}・場所 ${esc(pnRegion())}）`:'まだありません'}。鍵はこの端末の中だけに保存し、アプリの公開ファイルには入りません。</p>
+    ${setRow('送る前の確認','pnset','ask',[['once','起動ごとに1回'],['every','毎回'],['never','聞かない']],store.pn.ask)}
+    <p class="hint" id="pnUse">${pnUseHTML()}</p>
+    <p class="label">鍵の作り方（はじめに1回）</p>
+    <ol class="pnhow"><li>パソコンかスマホで Azure（マイクロソフトのクラウド）に、マイクロソフトのアカウントで登録します（無料で始められます）。</li>
+      <li>「Speech サービス（音声）」を作ります。価格レベルは <b>Free F0</b>（無料）、地域は <b>Japan East</b> を選びます。</li>
+      <li>できたものの「キーとエンドポイント」を開き、「キー1」と「場所／地域」（japaneast）を写します。</li>
+      <li>この画面の上の欄に貼って「保存」。</li></ol>
+    <p class="hint">判定のときだけ、録った声をマイクロソフトに送ります（1回 約0.1MB）。iPhone は Wi‑Fi かどうかをアプリから見分けられないので、送る前に確認を出します。</p>
+    <div class="pnbtns"><button class="chip" data-act="pnclear">練習の記録を消す</button></div>`;
+}
+function pnPageHTML(){
+  const s=store.pn.step,P=pnPool(),it=pnCur(),i=Number(store.pn.i[s])||0;
+  if(PN.item!==it){PN.item=it;PN.res=null;PN.pcm=null;}
+  const done=P.filter(x=>store.pn.hist[x.k]).length;
+  return `<p class="lead">お手本を聞いて、マイクで言うと、マイクロソフトの発音評価で <b>語ごと・音（発音記号）ごと</b> に点数が出ます。単語 → かたまり → 文 の順に進むのがおすすめです。運転中は使わないでください。</p>
+    ${pnKey()?'':`<div class="pnnokey"><b>はじめに鍵を入れてください。</b>判定には、マイクロソフトの音声サービスの鍵（無料の Free F0 で使えます）が要ります。下の「鍵と通信の設定」に作り方があります。鍵がなくても、お手本と自分の声の聞きくらべはできます。</div>`}
+    ${setRow('段階','pnset','step',PNSTEP,s)}
+    ${setRow('難易度','pnset','lv',[[0,'すべて'],[1,'Lv1'],[2,'Lv2'],[3,'Lv3'],[4,'Lv4'],[5,'Lv5']],Number(store.pn.lv)||0)}
+    <p class="hint">${PNSTEPD[s]}</p>
+    <div class="pnnav"><button class="chip" data-pn="prev" aria-label="前へ">‹ 前</button><span>${P.length?i+1:0} / ${P.length}（言ったもの ${done}）</span><button class="chip" data-pn="rand">おまかせ</button><button class="chip" data-pn="next" aria-label="次へ">次 ›</button></div>
+    <div id="pnCardW">${pnCardHTML(it,'pg')}</div>
+    <p class="label">苦手な語（押すと、その語を練習）</p><div id="pnWeak">${pnWeakHTML()}</div>
+    ${setBox('PN',pnSetHTML(),'鍵と通信の設定')}`;
+}
+/* 一覧の中身などから開く：1つの文だけの発音チェック */
+function pnOpen(it){
+  if(PN.rec)pnRecStop();
+  PN.item=it;PN.res=null;PN.pcm=null;
+  const d=$('#pnDlg'),b=$('#pnBody');
+  b.innerHTML=`<div class="sheet-head"><h2>発音チェック</h2><button class="link" data-pn="close">閉じる</button></div>${pnCardHTML(it,'dlg')}
+    ${pnKey()?'':'<p class="hint">判定には鍵が要ります（「練習 › 発音チェック」の「鍵と通信の設定」）。</p>'}`;
+  if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+}
+function pnSetItem(it,card){
+  if(PN.rec)pnRecStop();
+  if(card&&card.dataset.ctx==='dlg'){pnOpen(it);return;}
+  PN.item=it;PN.res=null;PN.pcm=null;const w=document.getElementById('pnCardW');if(w)w.innerHTML=pnCardHTML(it,'pg');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-pn]');if(!t||t.disabled)return;
+  const a=t.dataset.pn,card=t.closest('.pncard')||document.querySelector('#pnDlg[open] .pncard')||document.querySelector('#pnCardW .pncard');
+  if(a==='close'){if(PN.rec)pnRecStop();$('#pnDlg').close();return;}
+  if(a==='prev'||a==='next'||a==='rand'){
+    const P=pnPool(),s=store.pn.step;if(!P.length)return;let i=Number(store.pn.i[s])||0;
+    i=a==='rand'?Math.floor(Math.random()*P.length):(i+(a==='next'?1:-1)+P.length)%P.length;
+    store.pn.i[s]=i;save();if(PN.rec)pnRecStop();render();return;
+  }
+  const it=PN.item;if(!it&&!['wtry'].includes(a))return;
+  if(a==='model'){if(it.au&&AUDIO.index[it.au])playOne([{key:it.au,lang:'en',dv:{who:'発音チェック',en:it.en,ja:it.ja}}],{btn:t});return;}
+  if(a==='rec'){PN.rec?pnRecStop():pnRecStart(card);return;}
+  if(a==='mine'){if(!PN.url)return;try{if(PL.playing)pauseUser();}catch(x){}PN.au=PN.au||new Audio();PN.au.src=PN.url;const p=PN.au.play();if(p&&p.catch)p.catch(()=>{});return;}
+  if(a==='go'){PN.ok=store.pn.ask!=='every';pnAssess(card);if(store.pn.ask==='every')PN.ok=false;return;}
+  if(a==='never'){store.pn.ask='never';save();PN.ok=true;pnAssess(card);return;}
+  if(a==='cancel'){pnMsg(card,'送りませんでした。「自分の声」で聞きくらべはできます。');return;}
+  if(a==='word'){
+    const w=PN.res&&PN.res.words[Number(t.dataset.i)],box=card&&card.querySelector('.pnph');if(!w||!box)return;
+    card.querySelectorAll('.pnw.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');
+    box.hidden=false;box.innerHTML=pnPhHTML(w);return;
+  }
+  if(a==='wmodel'){const x=pnWordItem(t.dataset.w);if(x.au&&AUDIO.index[x.au])playOne([{key:x.au,lang:'en',dv:{who:'発音チェック',en:x.en,ja:x.ja}}],{btn:t});return;}
+  if(a==='wtry'){const x=pnWordItem(t.dataset.w);pnSetItem(x,card&&card.dataset.ctx==='dlg'?card:null);const w=document.getElementById('pnCardW');if(w&&!(card&&card.dataset.ctx==='dlg'))w.scrollIntoView({block:'start',behavior:'smooth'});return;}
+});
+$('#pnDlg').addEventListener('click',e=>{if(e.target===$('#pnDlg')){if(PN.rec)pnRecStop();$('#pnDlg').close();}});
+$('#pnDlg').addEventListener('close',()=>{if(PN.rec)pnRecStop();});
+Object.assign(ACT,{
+  pnset(arg,t){const k=t.dataset.key;if(k==='lv')store.pn.lv=Number(arg)||0;else store.pn[k]=arg;if(k==='ask')PN.ok=false;save();if(PN.rec)pnRecStop();render();},
+  pnkey(){const k=($('#pnKeyIn')||{}).value||'',rg=($('#pnRgIn')||{}).value||'';
+    if(rg.trim())store.pn.rg=rg.trim().toLowerCase().replace(/[\s_]+/g,'');
+    if(k.trim()){try{localStorage.setItem(PNKEY,k.trim());}catch(e){}}
+    save();toast(pnKey()?'鍵を保存しました（この端末だけ）':'鍵が入っていません');render();},
+  pnkeydel(){try{localStorage.removeItem(PNKEY);}catch(e){}toast('この端末から鍵を消しました');render();},
+  pnclear(){store.pn.hist={};store.pn.weak={};save();toast('発音チェックの記録を消しました');render();},
+  pngo(){store.tr.sub='pn';save();go('practice');window.scrollTo(0,0);},   // お知らせから
+});
 render();
 loadAudio(false);
 </script>

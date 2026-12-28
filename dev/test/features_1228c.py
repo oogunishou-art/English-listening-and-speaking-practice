@@ -49,9 +49,9 @@ async def features(index):
             os.makedirs('/tmp/shots', exist_ok=True)
             await ev("document.getElementById('bgmBox').scrollIntoView({block:'start'})"); await asyncio.sleep(0.3)
             await pg.screenshot(path='/tmp/shots/1228c_bgm.png')
-            r4 = await ev("""(()=>({wn:WHATSNEW[0].v==='2026-12-28c'&&/ハードロック/.test(WHATSNEW[0].t)&&WHATSNEW[0].go==='tab:mot',appv:APPV}))()""")
+            r4 = await ev("""(()=>({wn:(w=>!!w&&/ハードロック/.test(w.t)&&w.go==='tab:mot')(WHATSNEW.find(x=>x.v==='2026-12-28c')),appv:APPV}))()""")
             e = real_errors(errs)
-            chk(r4['wn'] and r4['appv'] == '2026-12-28c' and not e, f"4 お知らせ {r4['wn']}・版 {r4['appv']}・ページのエラー {e[:3]}")
+            chk(r4['wn'] and r4['appv'] >= '2026-12-28c' and not e, f"4 お知らせ {r4['wn']}・版 {r4['appv']}・ページのエラー {e[:3]}")
             await b.close()
     finally:
         srv.terminate()
