@@ -18,7 +18,10 @@ NOSHAPE = {'So what if you miss the last rep?', 'What if?'}
 def say_en(text):
     return straight(text).replace('—', ', ')
 
-ALT = {'Get up. Keep getting up.': 'Get up! Keep getting up!'}
+ALT = {'Get up. Keep getting up.': 'Get up! Keep getting up!',
+       "You don't feel like training? Good. Train anyway.": "You don't feel like training? Good, train anyway.",
+       'You earned it.': 'You urned it.', 'out-train a bad diet': 'out train a bad diet',
+       'Breathe in. Tighten your core. Lift.': 'Breathe in, tighten your core, lift.'}
 
 def line(text, seed, noise, length=None):
     """文ごとに読み（en と同じ 0.2 秒の間）、疑問文の文末を直す"""

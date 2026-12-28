@@ -193,36 +193,58 @@ CALL = dict(n=12, en='Gym Call-Outs', ja='声出しの15フレーズ', desc='筋
    ("Did I do enough today?", '今日、十分やったか？'),
    ("It's up to me.", 'すべては自分次第。'),
   ])
-NUMJA = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一']
-NUMEN = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven']
+from content_v1b import U2, CALL2   # 12/28b：力強いコーチの言葉 16章と、声出し2（content_v1b.py）
+ALL = U + [CALL] + U2 + [CALL2]
+CALLS = (CALL, CALL2)
+def kanji(n):
+    d = '〇一二三四五六七八九'
+    if n < 10: return d[n]
+    t, o = divmod(n, 10)
+    return ('' if t == 1 else d[t]) + '十' + (d[o] if o else '')
+EN = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+def numen(n):
+    if n < 20: return EN[n]
+    t, o = divmod(n, 10); w = {2: 'twenty', 3: 'thirty'}[t]
+    return w + ('-' + EN[o] if o else '')
+NUMJA = [kanji(i) for i in range(40)]
+def chno(u):
+    """章の番号（12本目は声出しなので、13本目からは1つ前の番号）"""
+    return u['n'] if u['n'] < 12 else u['n'] - 1
+NUMEN = [numen(i) for i in range(40)]
 
 def build():
     """アプリの DATA.mot の形にする"""
     items = []
-    for u in U + [CALL]:
-        uid = f"mo1-{u['n']:02d}"; call = u is CALL
+    for u in ALL:
+        uid = f"mo1-{u['n']:02d}"; call = u in CALLS
         it = {'id': uid, 'set': SET['id'], 'cat': 'gym', 'lv': 3 if call else 4, 'no': u['n'], 'title': u['en'], 'tj': u['ja'], 'desc': u['desc'],
               'ss': [{'k': f'{uid}-{i+1}', 'en': e, 'ja': j} for i, (e, j) in enumerate(u['lines'])]}
         if call: it['call'] = 1
         else:
-            it['ch'] = u['n']
+            it['ch'] = chno(u)
             it['ex'] = [{'k': f'{uid}-x{i+1}', 'en': e, 'ja': j, 'ln': ln - 1} for i, (e, j, s, ln) in enumerate(u['ex'])]
         items.append(it)
     return {'sets': [SET], 'cats': CATS, 'items': items}
 
+# 日本語の読みの直し（表示はそのまま、読ませる文だけ）
+JSAY = {'t:mo1-14': '第十三章。居心地のいい場所を、でろ。', 'j:mo1-23-8': 'だから、たて。誰も、代わりには、やってくれない。',
+        'j:mo1-25-x4': '来続けろ、続けて顔をだせ。', 'j:mo1-28-5': '持っている力を全部だせ。何ひとつ残すな。',
+        'j:mo1-21-3': 'ひと晩ななじかん。それもトレーニングの1回だと思え。', 'j:mo1-20-3': '毎食たんぱく質。いちにちじゅう、水。言い訳はなし。'}
+
 def audio_jobs():
     """読ませる文：[(キー, 言語, 読ませる文, 表示の文)]"""
     out = []
-    for u in U + [CALL]:
-        uid = f"mo1-{u['n']:02d}"; call = u is CALL
-        tj = '声出し。トレーニング前の15フレーズ。' if call else f"第{NUMJA[u['n']]}章。{u['ja']}。"
-        te = 'Gym call-outs.' if call else f"Chapter {NUMEN[u['n']]}. {u['en']}."
+    for u in ALL:
+        uid = f"mo1-{u['n']:02d}"; call = u in CALLS
+        if u is CALL: tj, te = '声出し。トレーニング前の15フレーズ。', 'Gym call-outs.'
+        elif u is CALL2: tj, te = '声出し、その2。セット中の20フレーズ。', 'Gym call-outs, part two.'
+        else: tj, te = f"第{NUMJA[chno(u)]}章。{u['ja']}。", f"Chapter {NUMEN[chno(u)]}. {u['en']}."
         out += [(f't:{uid}', 'ja', tj, tj), (f'e:{uid}-t', 'en', te, te)]
         for i, (e, j) in enumerate(u['lines']):
             out += [(f'e:{uid}-{i+1}', 'en', e, e), (f'j:{uid}-{i+1}', 'ja', j, j)]
         for i, (e, j, s, ln) in enumerate(u.get('ex', [])):
             out += [(f'e:{uid}-x{i+1}', 'en', e, e), (f'j:{uid}-x{i+1}', 'ja', s or j, j)]
-    return out
+    return [(k, l, JSAY.get(k, say), d) for k, l, say, d in out]
 
 if __name__ == '__main__':
     import json

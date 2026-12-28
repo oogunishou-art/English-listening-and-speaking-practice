@@ -34,9 +34,9 @@ async def features(index):
               const rows=[...view.querySelectorAll('.setrow')].map(e=>e.querySelector('span').textContent);
               const SW=document.documentElement.scrollWidth,W=document.documentElement.clientWidth;
               const bad=[...view.querySelectorAll('.seg button')].filter(b=>{const r=b.getBoundingClientRect(),lh=parseFloat(getComputedStyle(b).lineHeight)||16;return r.height>lh*2.6;}).map(b=>b.textContent);
-              return {t:t&&t.label,more,sets:view.querySelector('.motsets')&&view.querySelector('.motsets').textContent,board:!!document.getElementById('moBtn'),bgm:!!document.getElementById('bgmBox'),rows,list:view.querySelectorAll('#moList li.row').length,SW,W,bad,desc:TABDESC.mot};})()""")
-            chk(r1['t'] == 'モチベーション' and r1['more'] and '第1弾' in (r1['sets'] or '') and r1['board'] and r1['bgm'] and r1['list'] == 12
-                and all(x in r1['rows'] for x in ('BGM', '曲', 'BGM の大きさ（声とのバランス）', '訳つき', '大事な表現', '最後にもう一度', '順番'))
+              return {t:t&&t.label,more,sets:view.querySelector('.motsets')&&view.querySelector('.motsets').textContent,board:!!document.getElementById('moBtn'),bgm:!!document.getElementById('bgmBox'),rows,list:view.querySelectorAll('#moList li.row').length,mv:view.querySelectorAll('#bgmBox .mvrow').length,SW,W,bad,desc:TABDESC.mot};})()""")
+            chk(r1['t'] == 'モチベーション' and r1['more'] and '第1弾' in (r1['sets'] or '') and r1['board'] and r1['bgm'] and r1['list'] >= 12
+                and all(x in r1['rows'] for x in ('BGM', '曲', '訳つき', '大事な表現', '最後にもう一度', '順番')) and r1['mv'] == 3
                 and r1['SW'] <= r1['W'] and not r1['bad'], f"1 タブ {r1['t']}・もっと {r1['more']}・{r1['sets']}・一覧 {r1['list']}・はみ出し {r1['SW']}/{r1['W']}・折り返し {r1['bad']}")
             os.makedirs('/tmp/shots', exist_ok=True); await pg.screenshot(path='/tmp/shots/1228a_top.png')
             await ev("document.getElementById('bgmBox').scrollIntoView({block:'start'})"); await asyncio.sleep(0.3)
@@ -46,7 +46,7 @@ async def features(index):
               for(const cfg of [{tr:'on',ex:'on',shadow:'on',again:'on'},{tr:'off',ex:'off',shadow:'off',again:'off'}]){Object.assign(o,cfg);for(const u of MOTS)for(const st of motSteps(u))if(!st.key.startsWith('s:')&&!AUDIO.index[st.key])miss.add(st.key);}
               Object.assign(o,JSON.parse(sv));
               return {n:MOTS.length,ch:ch.length,lines:ch.reduce((a,u)=>a+u.ss.length,0),ex:ch.reduce((a,u)=>a+u.ex.length,0),call:cl.length&&cl[0].ss.length,miss:[...miss],bgm:BGMD.lv.map(l=>!!AUDIO.index[l.k]),sets:MOTSETS.map(s=>s.name)};})()""")
-            chk(r2['n'] == 12 and r2['ch'] == 11 and r2['lines'] == 67 and r2['ex'] == 48 and r2['call'] == 15 and not r2['miss'] and all(r2['bgm']),
+            chk(r2['n'] >= 12 and r2['ch'] >= 11 and r2['lines'] >= 67 and r2['ex'] >= 48 and r2['call'] == 15 and not r2['miss'] and all(r2['bgm']),
                 f"2 教材 {r2['ch']}章 {r2['lines']}文・表現 {r2['ex']}・声出し {r2['call']}・足りない音声 {r2['miss'][:5]}・BGM の音声 {r2['bgm']}")
             # ---------- 3 ----------
             r3 = await ev("""(()=>{const o=store.mot,u=MOTS[0],c=MOTS.find(x=>x.call);Object.assign(o,{tr:'on',ex:'on',shadow:'off',again:'on'});
@@ -71,10 +71,10 @@ async def features(index):
             chk(r4['k'] == 'mot' and r4['sk'] == 'mot' and r4['r'] == 0.8 and r4['r2'] == 0.9 and r4['name'] == 'モチベーション' and r4['home'] == 'mot',
                 f"4 速さ：種類 {r4['k']}・種類ごと {r4['r']}・ふだん {r4['r2']}・{r4['name']}")
             # ---------- 5 ----------
-            r5 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),out={},B=k=>{const d=document.createElement('div'),b=document.createElement('button');d.className='seg';b.dataset.key=k;d.appendChild(b);return b;};store.bgm.on=true;store.bgm.lv=2;store.bgm.sty='shuf';go('mot');render();
+            r5 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),out={},B=k=>{const d=document.createElement('div'),b=document.createElement('button');d.className='seg';b.dataset.key=k;d.appendChild(b);return b;};store.bgm.on=true;store.bgm.v=3;store.bgm.sty='shuf';go('mot');render();
               ACT.pbtn('',document.getElementById('moBtn'));for(let i=0;i<80&&!(PL.S&&PL.prog===MOT);i++)await W(250);await W(2500);
               out.play=[PL.playing,!el.paused,!!BGM.el&&!BGM.el.paused,BGM.lv,BGM.seg];
-              const u0=BGM.url;store.bgm.lv=4;ACT.bgmset('4',B('lv'));await W(1500);out.lv=[BGM.lv,BGM.url!==u0,!BGM.el.paused];
+              const u0=BGM.url;document.querySelector('.mvrow[data-mv="bgm"] .mvb[data-arg="1"]').click();await W(1500);out.lv=[BGM.lv,BGM.url!==u0,!BGM.el.paused];
               ACT.bgmset('rk',B('sty'));await W(600);out.sty=[BGM.seg,BGMD.segs[BGM.seg].id,BGM.el.currentTime>=BGMD.segs[2].s-0.5];
               ACT.bgmset('shuf',B('sty'));await W(300);
               const g=BGMD.segs[BGM.seg],s0=BGM.seg;BGM.el.currentTime=g.e-0.1;await W(700);bgmTick();await W(300);out.shuf=[s0,BGM.seg,BGM.seg!==s0,BGM.el.currentTime<BGMD.segs[BGM.seg].e];
@@ -86,8 +86,8 @@ async def features(index):
               go('talk');store.tk.sub='long';render();if(!LG.units.length)LG.rebuild(false);startProg(LG);await W(2500);out.other=[PL.prog===LG,BGM.el.paused];pausePL();
               // 試し聴き
               go('mot');render();await ACT.bgmtry();await W(600);out.tryOn=!BGM.el.paused&&!!BGM.tryT;clearTimeout(BGM.tryTm);BGM.tryT=0;BGM.el.pause();
-              store.bgm.lv=2;store.bgm.sty='shuf';return out;})()""")
-            chk(r5['play'][:3] == [True, True, True] and r5['play'][3] == 2 and r5['play'][4] >= 0, f"5 流すと BGM も鳴る {r5['play']}")
+              store.bgm.v=3;store.bgm.sty='shuf';return out;})()""")
+            chk(r5['play'][:3] == [True, True, True] and r5['play'][3] == 3 and r5['play'][4] >= 0, f"5 流すと BGM も鳴る {r5['play']}")
             chk(r5['lv'] == [4, True, True] and r5['sty'][1] == 'rk' and r5['sty'][2] and r5['shuf'][2] and r5['shuf'][3],
                 f"5 大きさ {r5['lv']}・曲 {r5['sty']}・シャッフル {r5['shuf']}")
             chk(r5['pause'] and r5['resume'] and r5['off'] and r5['on'] and r5['other'] == [True, True] and r5['tryOn'],
@@ -103,9 +103,9 @@ async def features(index):
             chk(r6['before'] == [True, True] and r6['on'] is False and r6['ng'] and r6['bgm'] and r6['main'] and r6['box'] and r6['user'] is True,
                 f"6 同時に流せないとき：BGM を止めて声を続ける {r6}")
             # ---------- 7 ----------
-            r7 = await ev("""(()=>{cxIndex();const n=CXS.filter(x=>x.src.startsWith('モチベーション｜')).length;return {n,wn:WHATSNEW[0].v==='2026-12-28a'&&/モチベーション/.test(WHATSNEW[0].t)&&WHATSNEW[0].go==='tab:mot',appv:APPV};})()""")
+            r7 = await ev("""(()=>{cxIndex();const n=CXS.filter(x=>x.src.startsWith('モチベーション｜')).length;return {n,wn:(w=>!!w&&/モチベーション/.test(w.t)&&w.go==='tab:mot')(WHATSNEW.find(x=>x.v==='2026-12-28a')),appv:APPV};})()""")
             e = real_errors(errs)
-            chk(r7['n'] >= 80 and r7['wn'] and r7['appv'] == '2026-12-28a' and not e, f"7 この語が出てくる教材 {r7['n']}文・お知らせ {r7['wn']}・ページのエラー {e[:3]}")
+            chk(r7['n'] >= 80 and r7['wn'] and r7['appv'] >= '2026-12-28a' and not e, f"7 この語が出てくる教材 {r7['n']}文・お知らせ {r7['wn']}・ページのエラー {e[:3]}")
             await b.close()
     finally:
         srv.terminate()
