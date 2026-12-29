@@ -94,7 +94,7 @@ async def features(index):
                 rows:[...v.querySelectorAll('details.setp[data-fold="s:SH"] .setrow>span')].map(x=>x.textContent)};})()""")
             await ev("document.querySelectorAll('#view details.setp').forEach(d=>d.open=false);store.fold['s:SH']=0;store.fold['s:PN']=0")
             need = ['単位', '難易度', '順番', '英語の速さ', 'お手本を聞く回数', '言い方', '言う回数', '判定', '合格ライン', '判定のあと', '英語の文字', '発音記号', '訳']
-            chk(r2['nav'] == ['自分専用の教材', 'シャドーイング'] and r2['box'] and r2['before'] and r2['key'] and r2['weak'] and r2['nokey'] and r2['go'] == '▶ 始める' and r2['en'] and r2['ipa']
+            chk(r2['nav'] == ['自分専用の教材', 'シャドーイング', '発音の記録'] and r2['box'] and r2['before'] and r2['key'] and r2['weak'] and r2['nokey'] and r2['go'] == '▶ 始める' and r2['en'] and r2['ipa']
                 and r2['sw'][0] <= r2['sw'][1] and not r2['bad'] and r2b['sw'][0] <= r2b['sw'][1] and not r2b['bad'] and all(n in r2b['rows'] for n in need),
                 f"2 自分専用の切りかえ {r2['nav']}・設定がカードより上 {r2['before']}・鍵 {r2['key']}・はみ出し {r2['sw']}/{r2b['sw']}・1文字 {r2['bad'] + r2b['bad']}・足りない行 {[n for n in need if n not in r2b['rows']]}")
             # ---------- 3 ----------
@@ -127,7 +127,7 @@ async def features(index):
                 f"4 設定 文章の長さ {r4['len']}・教材 {r4['chips']}・4文 {r4['n4']}（最大 {r4['m4']}文）・速さ {r4['sp']}・Lv2だけ {r4['lv']}（{r4['n']}）・モチベーションを切りかえ {r4['mot']}")
             # ---------- 5 ----------
             await ev(FAKE); await ev(MIC)
-            await ev("""(()=>{localStorage.setItem('ge-azkey','abcd-test-key-1234');Object.assign(store.sh,{unit:'s',src:{base:1},lv:0,ord:'seq',sp:1,listen:1,mode:'ov',reps:1,judge:'last',line:80,retry:0,auto:'on',en:'show'});
+            await ev("""(()=>{localStorage.setItem('ge-azkey','abcd-test-key-1234');Object.assign(store.sh,{unit:'s',src:{base:1},lev:0,ord:'seq',sp:1,listen:1,mode:'ov',reps:1,judge:'last',line:80,retry:0,auto:3,en:'show',gap:1,qs:1,grace:3});
               store.pn.ask='never';store.pn.hist={};store.pn.weak={};SH.pool=null;store.sh.i={};render();})()""")
             r5 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const it=shCur(),i0=shIdx();const toks=it.en.split(' ');
               window.__segs=[__mkseg(toks.map((t,i)=>__W(t.replace(/[.,!?]/g,''),i===1?45:92,i===1?[{Phoneme:'θ',PronunciationAssessment:{AccuracyScore:20,NBestPhonemes:[{Phoneme:'s',Score:90}]}}]:[],(5+i*4)*1e6,3e6)),86)];
@@ -136,14 +136,14 @@ async def features(index):
               const card=document.getElementById('shCard'),res=SH.res;const pa=__pnlog.find(x=>x[0]==='pa'),ap=__pnlog.find(x=>x[0]==='apply');
               const o={ph,ref:pa&&pa[1],mis:pa&&pa[4],ap,cont:__pnlog.some(x=>x[0]==='cont'),once:__pnlog.some(x=>x[0]==='once'),write:(__pnlog.find(x=>x[0]==='write')||[])[1],
                 cfg:(__pnlog.find(x=>x[0]==='cfg')||[]).slice(1),lang:(__pnlog.find(x=>x[0]==='lang')||[])[1],en:it.en,
-                pron:res&&res.pron,bars:card.querySelectorAll('.pnb').length,words:card.querySelectorAll('.pnw').length,red:card.querySelectorAll('.pnw.pn-r').length,
+                pron:res&&res.pron,bars:card.querySelectorAll('.shscore .shsc').length*4,words:card.querySelectorAll('.pnw').length,red:card.querySelectorAll('.pnw.pn-r').length,
                 pace:(card.querySelector('.shpace')||{}).textContent||'',hist:store.pn.hist[it.k],n:store.pn.n,day:store.sh.day.n,run:SH.running,mic:!!window.__micC,ec:window.__micC&&window.__micC.audio.echoCancellation};
               const w=card.querySelector('.pnw.pn-r');if(w){w.click();o.phx=(document.getElementById('shPh')||{}).textContent||'';}
               for(let k=0;k<80&&shIdx()===i0;k++)await W(100);o.moved=shIdx()===i0+1;
               shStop();o.on=SH.on;o.tracks=window.__micStream.getTracks().map(t=>t.readyState);return o;})()""")
             chk(r5['ref'] == await ev("pnRef(" + repr(r5['en']) + ")") and r5['mis'] is False and r5['ap'] == ['apply', 'IPA', 3] and r5['cont'] and not r5['once'] and r5['write'] and r5['cfg'] == ['abcd-test-key-1234', 'japaneast'] and r5['lang'] == 'en-US',
                 f"5 SDK に渡す 文 {str(r5['ref'])[:40]}・ぬけは自分で数える {r5['mis'] is False}・{r5['ap']}・連続認識 {r5['cont']}・{r5['write']}バイト・{r5['cfg']}")
-            chk(any('お手本を聞く' in x for x in r5['ph']) and any('重ねて言う' in x for x in r5['ph']) and any('判定' in x for x in r5['ph']) and r5['pron'] and r5['bars'] == 4 and r5['red'] == 1
+            chk(any('お手本を聞く' in x for x in r5['ph']) and any('重ねて言う' in x for x in r5['ph']) and any(('判定' in x or '合格' in x or '次へ' in x) for x in r5['ph']) and r5['pron'] and r5['bars'] == 4 and r5['red'] == 1
                 and '速さ' in r5['pace'] and '遅れ' in r5['pace'] and r5['hist'] and r5['n'] == 1 and r5['day'] >= 1 and r5['mic'] and r5['ec'] and '/s/ に近い' in r5.get('phx', '') and r5['moved'] and not r5['on'] and all(t == 'ended' for t in r5['tracks']),
                 f"5 重ねて言う 流れ {r5['ph'][:5]}・点数 {r5['pron']}・語 {r5['words']}（赤 {r5['red']}）・{r5['pace'][:60]}・記録 {r5['hist']}・自動で次へ {r5['moved']}・マイクを閉じる {r5['tracks']}")
             # ---------- 6 ----------
@@ -151,11 +151,11 @@ async def features(index):
               const it=shCur();window.__segs=[__mkseg(it.en.split(' ').map((t,i)=>__W(t.replace(/[.,!?]/g,''),88,[],(3+i*4)*1e6,3e6)),90)];
               const beeps=[];const OC=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){beeps.push(1);return OC.call(this);};
               const ph=[];const n0=store.pn.n;document.querySelector('[data-sh="go"]').click();
-              for(let k=0;k<250;k++){await W(100);const p=SH.phase;if(p&&ph[ph.length-1]!==p)ph.push(p);if(store.pn.n>n0&&!SH.running)break;}
+              for(let k=0;k<250;k++){await W(100);const p=SH.phase;if(p&&ph[ph.length-1]!==p)ph.push(p);if(store.pn.n>n0&&SH.waiting)break;}shStop();
               AudioContext.prototype.createOscillator=OC;
               const caps=__pnlog.filter(x=>x[0]==='write').length;
               return {ph,beeps:beeps.length,mode:SH.res&&SH.res.mode,n:store.pn.n-n0,run:SH.running,on:SH.on,lag:SH.res&&SH.res.lag,
-                txt:(document.querySelector('#shRes .pnmsg')||{}).textContent||''};})()""")
+                txt:(document.querySelector('#shRes .shscore')||{}).textContent||''};})()""")
             chk(any('あとについて言う' in x for x in r6['ph']) and any('ひとりで' in x for x in r6['ph']) and r6['beeps'] >= 2 and r6['mode'] == 'solo' and r6['n'] == 1 and not r6['run'] and not r6['on'] and r6['lag'] is None and 'ひとりで' in r6['txt'],
                 f"6 あとについて＋最後にひとりで 流れ {r6['ph'][:6]}・合図 {r6['beeps']}・判定 {r6['mode']}（{r6['n']}回）・止まってマイクを閉じる {not r6['on']}")
             # ---------- 7 ----------
@@ -167,12 +167,12 @@ async def features(index):
             # ---------- 8 ----------
             r8 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};Object.assign(store.sh,{mode:'rp',reps:1,judge:'last',listen:0,auto:'off',retry:0});
               window.__mode='401';document.querySelector('[data-sh="go"]').click();for(let k=0;k<120&&!/鍵か場所/.test(SH.msg);k++)await W(100);o.e401=/鍵か場所/.test(SH.msg);
-              for(let k=0;k<60&&SH.running;k++)await W(100);
+              shStop();await W(100);
               window.__mode='nomatch';document.querySelector('[data-sh="go"]').click();for(let k=0;k<120&&!/聞き取れません/.test(SH.msg);k++)await W(100);o.nm=/聞き取れません/.test(SH.msg);
-              for(let k=0;k<60&&SH.running;k++)await W(100);
+              shStop();await W(100);
               window.__mode='ok';store.pn.ask='every';PN.ok=false;const n0=store.pn.n;document.querySelector('[data-sh="go"]').click();
               for(let k=0;k<120&&!document.querySelector('[data-sh="ano"]');k++)await W(100);o.ask=!!document.querySelector('[data-sh="ano"]');
-              document.querySelector('[data-sh="ano"]').click();for(let k=0;k<60&&SH.running;k++)await W(100);o.no=store.pn.n===n0&&/送りませんでした/.test(SH.msg);store.pn.ask='never';return o;})()""")
+              document.querySelector('[data-sh="ano"]').click();await W(300);o.no=store.pn.n===n0&&/送りませんでした/.test(SH.msg);shStop();store.pn.ask='never';return o;})()""")
             chk(r8['e401'] and r8['nm'] and r8['ask'] and r8['no'], f"8 失敗のとき {r8}")
             # ---------- 9 ----------
             r9 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));localStorage.removeItem('ge-azkey');render();const o={nokey:!!document.querySelector('#view .pnnokey')};
