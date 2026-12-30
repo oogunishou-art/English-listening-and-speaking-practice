@@ -92,7 +92,7 @@ async def features(index):
               return {log:P.log.length,tot:P.tot,keys:Object.keys(e).sort().join(','),wcol:!!w&&(w.g||0)+(w.y||0)+(w.r||0)+(w.o||0)===w.n,ph:!!P.phs['θ']&&P.phs['θ'].r>0&&!!P.phs['θ'].alt.s,day:(P.days[dayKey()]||[])[0],
                 tiles:v.querySelectorAll('.shtile').length,bars:v.querySelectorAll('.shchart .shbarf').length,dots:v.querySelectorAll('.shchart .shdot').length,
                 tabs:[...v.querySelectorAll('.subnav.shrnav button')].map(b=>b.textContent.trim()),nav:[...v.querySelectorAll('.subnav.mesub button')].map(b=>b.textContent.trim())};})()""")
-            chk(r6['log'] >= 36 and r6['tot'] == r6['log'] and r6['keys'] == 'a,c,f,k,m,s,sp,t,ty,u,w' and r6['wcol'] and r6['ph'] and r6['day'] >= 36 and r6['tiles'] == 5 and r6['bars'] >= 1 and r6['dots'] >= 1
+            chk(r6['log'] >= 36 and r6['tot'] == r6['log'] and r6['keys'] == 'a,c,f,k,m,s,sp,t,ty,u,w' and r6['wcol'] and r6['ph'] and r6['day'] >= 36 and r6['tiles'] == 6 and r6['bars'] >= 1 and r6['dots'] >= 1
                 and r6['tabs'] == ['苦手な語', '苦手な音', 'ファイル', '文の記録', '単元の記録', '履歴'] and r6['nav'] == ['自分専用の教材', 'シャドーイング', '発音の記録'],
                 f"6 記録 log {r6['log']}（{r6['keys']}）・語の色 {r6['wcol']}・音 {r6['ph']}・今日 {r6['day']}回・まとめ {r6['tiles']}・グラフ 棒{r6['bars']} 点{r6['dots']}・タブ {len(r6['tabs'])}")
             # ---------- 7 ----------

@@ -1448,6 +1448,17 @@ html[data-theme="dark"] .shfb.shf-r:not(.on){color:#ff8a80}html[data-theme="dark
 .shmemo summary{cursor:pointer;font-size:13px;color:var(--sub)}.shmemo textarea{width:100%;box-sizing:border-box;margin-top:6px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 .shmm{color:var(--ink)!important}
 .shrnav .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+:root{--pit-m:#257de0;--pit-u:#f47230}html[data-theme="dark"]{--pit-m:#338ced;--pit-u:#e76624}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--pit-m:#338ced;--pit-u:#e76624}}
+.shpit summary{cursor:pointer;font:700 13px var(--font-ja);color:var(--sub)}.shpit[open] summary{margin-bottom:4px}
+.shpm{fill:none;stroke:var(--pit-m);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.shpu{fill:none;stroke:var(--pit-u);stroke-width:2;stroke-dasharray:5 3;stroke-linejoin:round;stroke-linecap:round}
+.shleg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12px}.shleg b{font-size:12px}.shleg small{color:var(--sub)}.shsim{margin:4px 0 0;font-size:13px}.shsim small{display:block;color:var(--sub);font-size:11.5px}
+.shlm::before,.shlu::before{content:'';display:inline-block;width:18px;height:0;border-top:2px solid var(--pit-m);vertical-align:middle;margin-right:4px}.shlu::before{border-top:2px dashed var(--pit-u)}
+.shab{display:grid;gap:4px;border-top:1px dashed var(--line);padding-top:6px}.shabb{display:flex;flex-wrap:wrap;gap:6px}.shabb .chip{margin:0;white-space:nowrap}
+.shtoday{border:1.5px solid var(--sky);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:6px;background:var(--surface)}
+.shtdh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.shtdh b{font:800 16px var(--font-ja)}.shtdh small,.shtdn{font-size:12px;color:var(--sub)}
+.shtdb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shtgo{flex:1;min-height:48px;font-size:16px;min-width:180px}.shtdb .chip{margin:0;white-space:nowrap}.shtgo:disabled{opacity:.5}
+button.shphh{width:100%;text-align:left;background:none;border:0;padding:0;color:var(--ink)}.shspark{width:80px;height:24px;flex:none;margin-left:auto;align-self:center}.shspl{fill:none;stroke:var(--sky);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}.shspd{fill:var(--sky)}.shdl{font-weight:400;color:var(--sub)}
+.shph .pnphb{margin:0}
 .shbar{position:fixed;left:0;right:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.12);padding:8px 16px 10px;display:grid;gap:6px}.shbar[hidden]{display:none}
 .shbph{margin:0;font:700 14px var(--font-ja);color:var(--sky,#1F5FA8);min-height:1.3em;line-height:1.35}
 .shbarb{display:grid;grid-template-columns:1fr;gap:6px}.shbarb.w{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}.shbarb .chip{justify-content:center;white-space:nowrap;margin:0;min-height:48px}
@@ -1596,7 +1607,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-29b';
+const APPV='2026-12-30a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -6870,6 +6881,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-30a',d:'12月30日',t:'シャドーイング：聞きくらべ・苦手な音のミニ練習・抑揚のグラフ・今日のぶん・復習・合図・音の伸び',s:'判定で語を押すと、お手本のその語と自分の声のその語を交互に聞きくらべられます。苦手な音は、think と sink のように1つだけ音がちがう語の組で「ミニ練習」。判定の下に、お手本と自分の声の高さの線を重ねた「抑揚のグラフ」。シャドーイングの上の「今日のシャドーイング」で、復習・届かなかった文・苦手な語・新しい文を決めた分数ぶん自動で組みます。合格ラインに届かなかったものと赤の語は、1日後・3日後・7日後に復習で出ます。判定のあとに合図の音（合格は上がる2音）。発音の記録の「苦手な音」に、週ごとの伸びの線を加えました。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-29b',d:'12月29日',t:'シャドーイング：判定が一目で・「次へ」で進む・間の時間・記録と分析・ファイルとメモ',s:'判定のあとは止まり、「次へ ›」を押すまで待ちます（3〜12秒で自動で次へ、も選べます）。総合点と、英文そのものを語ごとの色（緑・黄・赤）で、カードの上のほうにまとめて出します。語を押すと音（発音記号）ごとの点数が出て、その色のファイルに入れたり、メモを残したりできます。「回と回の間」「黙ったら止める」「重ねたあとの猶予」で、長い文章でも言い終わるまで待つようにできます。自分専用に「発音の記録」を加え、判定した回数・14日のグラフ・苦手な語と音・ファイル・文と単元ごとの記録・履歴を見られます。「単元を選ぶ」で単元をしぼれ、つづきの場所は単元ごとに覚えます。シャドーイングの時間は、ふだんの学習時間に合算します。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-29a',d:'12月29日',t:'シャドーイング（自分専用）：お手本に重ねて言うと、発音を判定',s:'練習のタブの「発音チェック」を、自分専用の中の「シャドーイング」に移して作り直しました。お手本を聞く → お手本に重ねて言う（またはあとについて言う）→ マイクロソフトの発音評価で、語ごと・音（発音記号）ごとの点数と、速さ・遅れの目安が出ます。教材はアプリ全体から（単語・熟語・かたまり・文・2〜5文の文章）。英語の速さ・聞く回数・言う回数・判定のしかた（最後にひとりで言う、がいちばん正確）・合格ライン・自動で次へ なども細かく選べます。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-28e',d:'12月28日',t:'セット練習の設定を、画面のいちばん上に',s:'セット練習の設定（1セットの長さ・セットのあと・新しいものの量 など）を、画面のいちばん上の「設定」の箱にまとめました（押すと開きます）。「いまのセット」の一覧と「セットの記録」は開閉式にして、長い英文の一覧をスクロールしなくても設定に届くようにしました。モチベーション・自然な会話・長めのリスニングも、設定をスクリプト（全文）より上に移しました。',w:'セット練習',go:'tab:ws'},
@@ -12054,7 +12066,7 @@ $('#unDlg').addEventListener('click',e=>{
   }
 });
 $('#unDlg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.unlist li')){e.preventDefault();e.target.click();}});
-/* ===================== 12/29a〜b：シャドーイング（自分専用の中。マイクロソフトの音声サービスの「発音評価」） =====================
+/* ===================== 12/29a〜12/30a：シャドーイング（自分専用の中。マイクロソフトの音声サービスの「発音評価」） =====================
    12/28d の「発音チェック」（練習のタブ）を、自分専用の中の「シャドーイング」に移して作り直した。
    1つの教材の流れ：お手本を聞く（0〜3回）→ お手本に重ねて言う（シャドーイング）か、あとについて言う（リピート）を1〜3回
    → 判定（最後の1回・毎回・最後にひとりで言う）→ 語ごと・音（発音記号）ごとの点数と、速さ・遅れの目安
@@ -12066,7 +12078,7 @@ const PNSDK='speech-sdk-1.53.0.min.js',PNKEY='ge-azkey',PNFREE=300;
 var PN={sdkP:null,ok:false};
 store.pn=Object.assign({rg:'japaneast',ask:'once',hist:{},weak:{},phs:{},days:{},log:[],tot:0,mon:'',sec:0,n:0},store.pn||{});
 ['step','lv','ord','i'].forEach(k=>{delete store.pn[k];});
-store.sh=Object.assign({unit:'s',len:3,src:{base:1,dlg:1,nat:1,long:1,mot:1},lev:0,grp:'',uend:'next',at:{},sp:0.9,slow:'off',listen:1,mode:'ov',reps:2,judge:'last',line:80,retry:0,auto:'off',qs:2,grace:5,gap:2,ord:'seq',en:'show',ipa:'on',ja:'on',vol:'mid',ns:'on',i:{},day:{d:'',n:0}},store.sh||{});
+store.sh=Object.assign({unit:'s',len:3,src:{base:1,dlg:1,nat:1,long:1,mot:1},lev:0,grp:'',uend:'next',at:{},sp:0.9,slow:'off',listen:1,mode:'ov',reps:2,judge:'last',line:80,retry:0,auto:'off',qs:2,grace:5,gap:2,dm:10,cue:'on',ord:'seq',en:'show',ipa:'on',ja:'on',vol:'mid',ns:'on',i:{},day:{d:'',n:0}},store.sh||{});
 if(!['sh','rec'].includes(store.mesub))store.mesub='me';
 /* 難易度は lev（store の読み込みで、lv という名前の欄はすべて 'all' に直されるため。12/29a はそのせいで、開き直すと つづきの場所が消えていた） */
 if(store.sh.lev==null)store.sh.lev=Number(store.sh.lv)||0;delete store.sh.lv;
@@ -12155,6 +12167,7 @@ function shPool(){
   const H=store.pn.hist,line=Number(S.line)||80;
   if(S.ord==='rand')L=shuffle(L.slice());
   else if(S.ord==='weak'){const W=shWeakSet(),sc=x=>{const h=H[x.k];if(h&&h.b<line)return h.b;if(W.size&&cxTok(x.en).some(w=>W.has(w)))return 150;return h?300+h.b:200;};L=L.map((x,i)=>({x,i,s:sc(x)})).sort((a,b)=>a.s-b.s||a.i-b.i).map(o=>o.x);}
+  else if(S.ord==='due'){const RV=store.pn.rv||{},today=dayKey();L=L.map((x,i)=>({x,i,s:RV[x.k]&&RV[x.k].d<=today?0:RV[x.k]?1:2})).sort((a,b)=>a.s-b.s||a.i-b.i).map(o=>o.x);}
   else if(S.ord==='new')L=L.map((x,i)=>({x,i,s:H[x.k]?1e13+(H[x.k].t||0):i})).sort((a,b)=>a.s-b.s).map(o=>o.x);
   const ix=new Map();L.forEach((x,i)=>ix.set(x.k,i));
   SH.pool={full,list:L,ix};return L;
@@ -12172,7 +12185,7 @@ function shReset(){SH.res=null;SH.last=null;SH.shown=false;SH.tries=0;}
 function shMove(d){
   SH.tmp=null;
   if(SH.list){const L=SH.list;let i=d==='rand'?Math.floor(Math.random()*L.items.length):L.i+(d||0);
-    if(i>=L.items.length){SH.list=null;shReset();toast(L.name+'：最後まで終わりました');return 'end';}
+    if(i>=L.items.length){SH.list=null;shReset();if(L.today){store.sh.td=dayKey();save();}toast(L.name+'：最後まで終わりました');return 'end';}
     L.i=Math.max(0,i);shReset();return;}
   const P=shPool();if(!P.length)return;let i=shIdx();
   if(d==='rand')i=Math.floor(Math.random()*P.length);
@@ -12220,7 +12233,7 @@ async function shStart(){
   return true;
 }
 function shStop(msg){
-  SH.tok++;SH.gen++;SH.running=false;const was=SH.on;SH.on=false;SH.busy=false;
+  SH.tok++;SH.gen++;SH.running=false;try{shStopAB();}catch(e){}const was=SH.on;SH.on=false;SH.busy=false;
   if(SH.askRes){const f=SH.askRes;SH.askRes=null;try{f(false);}catch(e){}}if(SH.kind==='ask')shSay('');
   if(SH.waitRes){const f=SH.waitRes;SH.waitRes=null;SH.waiting=false;try{f(null);}catch(e){}}
   if(SH.cur){try{SH.cur.stop();}catch(e){}SH.cur=null;}
@@ -12381,10 +12394,10 @@ async function shJudge(it,c,ctx,tok){
   shPh('判定しています…');SH.busy=true;shBtns();
   try{
     await pnSdk();const segs=await shCall(pnRef(it.en),cv.pcm);
-    const r=shAgg(it.en,segs),m=ctx.m;r.mode=ctx.mode;
+    const r=shAgg(it.en,segs),m=ctx.m;r.mode=ctx.mode;r.rec=cv.pcm;r.mdl=m||null;   // 12/30a：聞きくらべ・抑揚に（記録には入れない）
     if(m){const ms=Math.max(0.2,m.dur-m.lead-m.tail),us=Math.max(0,r.last-r.first);r.pace=us/ms;r.ms=ms;r.us=us;
       if(ctx.mode==='ov'&&ctx.t0!=null){const u0=c.t0+cv.lead+r.first;r.lag=u0-(ctx.t0+m.lead+(ctx.lat||0));}}
-    shRecord(it,r,cv.pcm.length/16000);SH.res=r;SH.shown=true;shSay('');return r;
+    shRecord(it,r,cv.pcm.length/16000);shRvAfter(it,r);save();SH.res=r;SH.shown=true;shSay('');return r;
   }catch(e){shSay(esc(pnErrText(e)),'err');return null;}
   finally{SH.busy=false;shBtns();}
 }
@@ -12403,8 +12416,10 @@ function shRecord(it,r,sec){
     const q=P.weak[k]||{n:0,s:0};q.n++;q.s+=s;q.t=now;q.l=om?-1:s;
     if(om)q.o=(q.o||0)+1;else if(s>=80)q.g=(q.g||0)+1;else if(s>=60)q.y=(q.y||0)+1;else q.r=(q.r||0)+1;
     for(const p of w.ph||[]){if(!p.p||p.s==null)continue;const a=(q.ph=q.ph||{})[p.p]||[0,0];a[0]++;a[1]+=Math.round(p.s);q.ph[p.p]=a;
+      const dd=P.phd||(P.phd={}),od=dd[d]||(dd[d]={}),q2=od[p.p]||[0,0];q2[0]++;q2[1]+=Math.round(p.s);od[p.p]=q2;
       const z=ph[p.p]||{n:0,s:0,r:0};z.n++;z.s+=Math.round(p.s);if(p.s<60){z.r++;const top=p.nb&&p.nb[0];if(top&&top.p&&top.p!==p.p){z.alt=z.alt||{};z.alt[top.p]=(z.alt[top.p]||0)+1;}}ph[p.p]=z;}
     P.weak[k]=q;}
+  if(P.phd){const pk=Object.keys(P.phd);if(pk.length>120)pk.sort().slice(0,pk.length-120).forEach(k=>delete P.phd[k]);}
   const lg=P.log||(P.log=[]);
   lg.push({t:now,k:it.k,ty:it.ty||'',u:it.u||'',s:pr,a:Math.round(r.acc),f:Math.round(r.flu),c:Math.round(r.comp),m:r.mode||'',sp:Number(store.sh.sp)||0.9,
     w:r.words.map(w=>[w.w,w.e==='Omission'?-1:Math.round(w.s||0)])});
@@ -12450,6 +12465,7 @@ function shSumHTML(){
   const tile=(l,v,s)=>`<div class="shtile"><small>${l}</small><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
   return `<div class="shtiles">
     ${tile('判定した回数',tot+'回',`今日 ${today[0]}回・7日で ${wk[0]}回`)}
+    ${tile('復習（今日）',shDue().length+'こ',`予定 ${Object.keys(store.pn.rv||{}).length}こ（1日後・3日後・7日後）`)}
     ${tile('練習した時間（今日）',Math.round(((store.shtm||{})[dayKey()]||0)/60)+'分','ふだんの学習時間に合算しています')}
     ${tile('今月',mo[0]+'回',`練習 ${Math.round(Object.entries(store.shtm||{}).filter(([k])=>k.slice(0,7)===m).reduce((a,[,v])=>a+v,0)/60)}分・送った声 約${Math.round(mo[2]/6)/10}分`)}
     ${tile('最近20回の平均',a1==null?'—':a1+'点',diff==null?'':`その前の20回より ${diff>=0?'+':''}${diff}点`)}
@@ -12508,10 +12524,11 @@ function shPhTabHTML(){
   const L=Object.entries(Z).map(([p,z])=>({p,z,a:z.s/z.n})).filter(o=>o.z.n>=min).sort((a,b)=>a.a-b.a);
   const ex=p=>Object.entries(W).filter(([k,x])=>x.ph&&x.ph[p]&&x.ph[p][1]/x.ph[p][0]<70).sort((a,b)=>a[1].ph[p][1]/a[1].ph[p][0]-b[1].ph[p][1]/b[1].ph[p][0]).slice(0,8);
   const rows=L.slice(0,60).map(o=>{const alt=Object.entries(o.z.alt||{}).sort((a,b)=>b[1]-a[1])[0],E=ex(o.p);
-    return `<li class="shph"><div class="shphh">${shChip(o.a,'/'+esc(o.p)+'/')}<span class="m"><b>平均 ${Math.round(o.a)}点</b><small>${o.z.n}回・60点未満 ${o.z.r}回${alt?`・よく /${esc(alt[0])}/ に聞こえた（${alt[1]}回）`:''}</small></span></div>
+    const W8=shPhWeeks(o.p,8),hw=W8.filter(x=>x.a!=null),dl=hw.length>=2?Math.round(hw[hw.length-1].a-hw[hw.length-2].a):null;
+    return `<li class="shph"><button class="shphh" data-sh="phopen" data-p="${esc(o.p)}">${shChip(o.a,'/'+esc(o.p)+'/')}<span class="m"><b>平均 ${Math.round(o.a)}点${dl!=null?`<small class="shdl">（前の週より ${dl>=0?'+':''}${dl}）</small>`:''}</b><small>${o.z.n}回・60点未満 ${o.z.r}回${alt?`・よく /${esc(alt[0])}/ に聞こえた（${alt[1]}回）`:''}</small></span>${shSparkHTML(W8)}</button><div class="shrd" hidden></div><p class="pnphb">${shDrillBtn(o.p)}</p>
       ${E.length?`<div class="pnwk">${E.map(([k,x])=>`<button class="pnw ${pnCls(x.ph[o.p][1]/x.ph[o.p][0])}" data-sh="wtry" data-w="${esc(k)}" lang="en">${esc(k)}<small>${Math.round(x.ph[o.p][1]/x.ph[o.p][0])}</small></button>`).join('')}</div><button class="chip" data-sh="plist" data-p="${esc(o.p)}">${MICSVG(14)}この音の語を練習</button>`:''}</li>`;}).join('');
   return `${setRow('回数','shrset','pm',[[1,'1回から'],[3,'3回から'],[10,'10回から']],min)}
-    <p class="hint">発音記号の音ごとの平均点です（点の低い順）。マイクロソフトの判定は、アメリカ英語の発音記号で出ます。「よく /s/ に聞こえた」は、その音が別の音に聞こえた回数です。下の語は、その音の点が低い語です。</p>
+    <p class="hint">発音記号の音ごとの平均点です（点の低い順）。右の小さな線は、週ごとの平均点の動きです（音を押すと大きく出ます）。「ミニ練習」は、その音と、よくまちがえる音が1つだけちがう語の組（think と sink など）を言い分けます。マイクロソフトの判定は、アメリカ英語の発音記号で出ます。「よく /s/ に聞こえた」は、その音が別の音に聞こえた回数です。下の語は、その音の点が低い語です。</p>
     ${L.length?`<ul class="shrlist">${rows}</ul>`:'<p class="hint">まだありません。判定をつづけると、ここにたまります。</p>'}`;
 }
 function shSentRows(){
@@ -12623,12 +12640,12 @@ async function shItem(it,tok){
       t0=pl.t0;if(SH.cap)SH.cap.until=t0+m.dur;await pl.done;c=await cp;}
     else{shPh(lab+'（まずお手本）');if(!(await shPlay(m,tok)))return null;await shBeep(tok);shPh(lab+'（ピッのあと、どうぞ）');c=await shCap({max:Math.min(120,m.dur*2.5+4+(Number(store.sh.qs)||2))});}
     if(!shLive(tok)||!c)return null;
-    if(ask){const x=await shJudge(it,c,{mode,m,t0,lat:SH.ac?(SH.ac.outputLatency||SH.ac.baseLatency||0):0},tok);if(x)r=x;if(!shLive(tok))return r;shUpd();if(x)shFocus();}
+    if(ask){const x=await shJudge(it,c,{mode,m,t0,lat:SH.ac?(SH.ac.outputLatency||SH.ac.baseLatency||0):0},tok);if(x)r=x;if(!shLive(tok))return r;shUpd();if(x){shFocus();shCue(x.pron>=(Number(store.sh.line)||80));}}
     else{const f=shF32(c);SH.last={f,sr:c.sr,mode};shBtns();}
     if(p<reps-1||judge==='solo'){shPh(`ひと息（${Math.round(shGap()/100)/10}秒）`);if(!(await shWait(shGap(),tok)))return r;}
   }
   if(judge==='solo'){await shBeep(tok);shPh('ひとりで言う（お手本なし・判定）');const c=await shCap({max:Math.min(120,m.dur*2.5+4+(Number(store.sh.qs)||2))});if(!shLive(tok)||!c)return r;
-    const x=await shJudge(it,c,{mode:'solo',m,t0:null},tok);if(x)r=x;shUpd();if(x)shFocus();}
+    const x=await shJudge(it,c,{mode:'solo',m,t0:null},tok);if(x)r=x;shUpd();if(x){shFocus();shCue(x.pron>=(Number(store.sh.line)||80));}}
   return r;
 }
 async function shLoop(){
@@ -12639,7 +12656,7 @@ async function shLoop(){
     if(!SH.tries)shAddPlay();
     const line=Number(store.sh.line)||80,pass=!!r&&r.pron>=line,more=!!r&&!pass&&SH.tries<(Number(store.sh.retry)||0);
     if(more){SH.tries++;shPh(`合格ライン（${line}点）まで、もう一度（${SH.tries}回目）。判定を見てから「次へ」を押すと始めます`);
-      const a=await shWaitUser(tok);if(a==='next'){shUpd();continue;}if(a==='skip'){if(shMove(SH.tmp?0:shNext())==='end'){shUpd();shPh('苦手な語の練習が、最後まで終わりました');break;}shUpd();continue;}if(a==='again'){SH.tries=0;shReset();shUpd();continue;}break;}
+      const a=await shWaitUser(tok);if(a==='next'){shUpd();continue;}if(a==='skip'){if(shMove(SH.tmp?0:shNext())==='end'){shUpd();shPh('最後まで終わりました。おつかれさまでした');break;}shUpd();continue;}if(a==='again'){SH.tries=0;shReset();shUpd();continue;}break;}
     let a=null;
     if(shAutoSec()&&(r||!pnKey())){
       SH.cd={hold:false,go:false};SH.waiting=true;shBtns();
@@ -12647,7 +12664,7 @@ async function shLoop(){
       if(!shLive(tok))return;a=SH.cd.hold||!shAutoSec()?null:'next';SH.cd=null;SH.waiting=false;
     }
     if(!a){shPh(r?(pass?'合格です。判定を見て「次へ ›」で進みます':`合格ライン（${line}点）まで、もう少し。「もう一度」か「次へ ›」`):'「次へ ›」で進みます');a=await shWaitUser(tok);}
-    if(a==='next'||a==='skip'){if(shMove(SH.tmp?0:shNext())==='end'){shUpd();shPh('苦手な語の練習が、最後まで終わりました');break;}shUpd();continue;}
+    if(a==='next'||a==='skip'){if(shMove(SH.tmp?0:shNext())==='end'){shUpd();shPh('最後まで終わりました。おつかれさまでした');break;}shUpd();continue;}
     if(a==='again'){shReset();shUpd();continue;}
     break;
   }
@@ -12680,6 +12697,7 @@ function shPaceHTML(r){
   if(r.lag!=null){const l=Math.max(0,r.lag),v=l<0.3?'ぴったり':l<0.8?'少しおくれ':'おくれぎみ';o.push(`<span class="nb">遅れ ${l.toFixed(1)}秒（${v}）</span>`);}
   return o.length?`<p class="shpace">${o.join('・')}<small>目安</small></p>`:'';
 }
+function shPitWrapHTML(r){return r&&r.mdl&&r.rec&&r.words.length>=2?`<details class="shpit"${store.fold['l:shpit']===0?'':' open'} data-fold="l:shpit"><summary>抑揚（声の高さ）</summary><div id="shPit"></div></details>`:'';}
 function shResHTML(r){
   const M={solo:'ひとりで言った声',ov:'重ねて言った声',rp:'あとについて言った声'};
   return `<div class="shscore">${shChip(r.pron)}<div><b>総合 ${Math.round(r.pron)}点</b><small><span class="nb">正確さ ${Math.round(r.acc)}</span>・<span class="nb">流暢さ ${Math.round(r.flu)}</span>・<span class="nb">言えた割合 ${Math.round(r.comp)}</span>（${M[r.mode]||''}）</small></div></div>${shPaceHTML(r)}`;
@@ -12695,11 +12713,12 @@ function shSentHTML(it,r){
     return `<div class="shline">${p.who&&it.ps.length>1?`<span class="who">${esc(p.who)}</span>`:''}${line}${S.ipa==='on'&&p.ipa?`<div class="pnipa">${pnIpaH(p.ipa)}</div>`:''}${S.ja==='on'&&p.ja?`<p class="pnja">${esc(p.ja)}</p>`:''}</div>`;}).join('')
     +(it.note?`<p class="pnnote">${esc(it.note)}</p>`:'');
 }
-function pnPhHTML(w){
+function pnPhHTML(w,wi){
   const it=shWordItem(w.w),p0=it.ps[0];
   const ph=w.ph&&w.ph.length?w.ph.map(p=>{const top=p.nb&&p.nb[0],alt=top&&top.p&&top.p!==p.p&&p.s!=null&&p.s<60?`<small>→ /${esc(top.p)}/ に近い</small>`:'';
     return `<span class="pnp ${pnCls(p.s)}"><b>/${esc(p.p)}/</b>${p.s==null?'':Math.round(p.s)}${alt}</span>`;}).join(''):`<span class="hint">${w.e==='Omission'?'この語は聞き取られませんでした（ぬけ）。':'この語の音ごとの点数はありません。'}</span>`;
-  return `<p class="pnphh"><b lang="en">${esc(w.w)}</b> ${p0.ipa?pnIpaH(p0.ipa):''} ${p0.ja?esc(p0.ja):''}</p><div class="pnps">${ph}</div>
+  const lo=(w.ph||[]).filter(p=>p.s!=null&&p.s<60).sort((a,b)=>a.s-b.s)[0];
+  return `<p class="pnphh"><b lang="en">${esc(w.w)}</b> ${p0.ipa?pnIpaH(p0.ipa):''} ${p0.ja?esc(p0.ja):''}</p><div class="pnps">${ph}</div>${wi!=null?shAbHTML(wi):''}${lo?`<p class="pnphb">${shDrillBtn(lo.p)}</p>`:''}
     <p class="pnphb">${shFileBtnHTML('w:'+w.w.toLowerCase(),w.e==='Omission'?null:w.s)}${p0.key?`<button class="chip" data-sh="wmodel" data-w="${esc(w.w)}">${ICON.play(14)}この語のお手本</button><button class="chip" data-sh="wtry" data-w="${esc(w.w)}">${MICSVG(14)}この語だけ練習</button>`:''}</p>${shMemoHTML('w:'+w.w.toLowerCase(),w.e==='Omission'?null:w.s)}`;
 }
 function shTextHTML(it){
@@ -12712,13 +12731,13 @@ function shCardHTML(){
   if(!it)return '<p class="hint">この範囲には教材がありません。設定の「単位」「教材」「難易度」を変えてください。</p>';
   if(SH.item!==it&&!SH.running){SH.item=it;SH.res=null;SH.last=null;SH.shown=false;SH.tries=0;SH.phase='';SH.msg='';SH.kind='';}
   const h=store.pn.hist[it.k],i=shIdx(),g=store.sh.grp,un=g&&shUnits().find(x=>x.u===g);
-  const bar=SH.list?`<div class="shubar"><div><small>練習中</small><b>${esc(SH.list.name)}</b><small>${SH.list.i+1} / ${SH.list.items.length}</small></div><button class="chip" data-sh="lend">やめる</button></div>`
+  const bar=SH.list?`<div class="shubar"><div><small>練習中</small><b>${esc(SH.list.name)}</b><small>${SH.list.i+1} / ${SH.list.items.length}${it.why?'・'+esc(it.why):''}</small></div><button class="chip" data-sh="lend">やめる</button></div>`
     :`<div class="shubar"><div><small>単元</small><b>${un?esc(un.ut.replace(/^(.*?)｜/,'$1・')):'すべての単元'}</b><small>${SH.tmp?'苦手な語の練習':`${P.length?i+1:0} / ${P.length}${un?'':'・いまは '+esc((it.ut||'').replace(/^(.*?)｜/,'$1・'))}`}</small></div><button class="chip" data-sh="upick">単元を選ぶ</button></div>`;
   return `${bar}<div class="shtop"><span>${esc(it.t)}${it.lv?'・Lv'+it.lv:''}</span><span>${SH.tmp?'苦手な語':SH.list?'':`${P.length?i+1:0} / ${P.length}`}</span></div>
     <div class="pnres" id="shRes">${SH.res&&SH.item===it?shResHTML(SH.res):''}</div>
     <div class="shtext">${shTextHTML(it)}</div>
     <div class="pnph" id="shPh" hidden></div>
-    ${SH.res&&SH.item===it?'<p class="pnkey">緑 80点以上・黄 60〜79・赤 60未満・灰 ぬけ。語を押すと、音（発音記号）ごとの点数と、ファイルに入れるボタンが出ます。</p>':''}
+    ${SH.res&&SH.item===it?'<p class="pnkey">緑 80点以上・黄 60〜79・赤 60未満・灰 ぬけ。語を押すと、音（発音記号）ごとの点数と、ファイルに入れるボタンが出ます。</p>'+shPitWrapHTML(SH.res):''}
     ${h?`<p class="pnhist">これまで：最高 ${h.b}点・前回 ${h.l}点・平均 ${h.s!=null&&h.n?Math.round(h.s/h.n):h.l}点・判定 ${h.n}回</p>`:'<p class="pnhist">まだ判定していません</p>'}
     <p class="shphase" id="shPhase" aria-live="polite">${esc(SH.phase||'')}</p>
     <button class="shgo${SH.running?' on':''}" data-sh="go"${SH.running?' hidden':''}>${SH.running?'■ 止める':'▶ 始める'}</button>
@@ -12729,7 +12748,7 @@ function shCardHTML(){
     ${shFileRowHTML(it)}
     <div class="pnmsgbox${SH.kind?' pn-'+SH.kind:''}" id="shMsg" aria-live="polite">${SH.msg||''}</div>`;
 }
-function shUpd(){const c=document.getElementById('shCard');if(c){c.innerHTML=shCardHTML();shBtns();}}
+function shUpd(){const c=document.getElementById('shCard');if(c){c.innerHTML=shCardHTML();shBtns();if(document.getElementById('shPit'))shPitchFill();}}
 /* 判定が出たら、カードの上（単元の帯）を画面の上に合わせる。総合点と色つきの英文と「次へ」が一度に見える */
 function shFocus(){const c=document.getElementById('shRes')&&document.getElementById('shRes').firstElementChild?document.getElementById('shRes'):document.getElementById('shCard');if(!c)return;const tp=document.querySelector('.top'),y=c.getBoundingClientRect().top+window.scrollY-((tp&&tp.offsetHeight)||70)-8;try{window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}catch(e){window.scrollTo(0,Math.max(0,y));}}
 function shPh(t){SH.phase=t||'';const e=document.getElementById('shPhase');if(e)e.textContent=SH.phase;const b=document.getElementById('shBarPh');if(b)b.textContent=SH.phase;}
@@ -12785,7 +12804,7 @@ function shSetHTML(){
     ${u==='p'?setRow('文章の長さ','shset','len',[[2,'2文'],[3,'3文'],[4,'4文'],[5,'5文']],Number(S.len)||3):''}
     ${u==='s'||u==='p'?`<p class="label">教材（いくつでも）</p><div class="chips" role="group" aria-label="シャドーイングの教材">${srcs.filter(x=>x[0]!=='me'||meOk).map(([k,n])=>`<button class="chip" data-act="shsrc" data-arg="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('')}</div>`:''}
     ${setRow('難易度','shset','lev',[[0,'すべて'],[1,'Lv1'],[2,'Lv2'],[3,'Lv3'],[4,'Lv4'],[5,'Lv5']],Number(S.lev)||0)}
-    ${setRow('順番','shset','ord',[['seq','順番'],['rand','おまかせ'],['weak','苦手から'],['new','まだのものから']],S.ord)}
+    ${setRow('順番','shset','ord',[['seq','順番'],['rand','おまかせ'],['weak','苦手から'],['due','復習から'],['new','まだのもの']],S.ord)}
     ${setRow('英語の速さ','shset','sp',[[0.6,'0.6'],[0.7,'0.7'],[0.8,'0.8'],[0.9,'0.9'],[1,'1.0'],[1.1,'1.1'],[1.2,'1.2']],Number(S.sp)||0.9)}
     ${setRow('1回目はゆっくり','shset','slow',[['off','なし'],['on','あり（0.8倍）']],S.slow)}
     ${setRow('お手本を聞く回数','shset','listen',[[0,'0'],[1,'1回'],[2,'2回'],[3,'3回']],Number(S.listen)||0)}
@@ -12799,6 +12818,8 @@ function shSetHTML(){
     <p class="hint">「重ねて言う」＝お手本が流れているあいだに、すぐあとを追いかけて言う（シャドーイング）。「あとについて言う」＝お手本のあと、ピッの合図で言う（リピート）。「最後にひとりで」＝重ねて練習したあと、お手本なしで言った声を判定します。お手本の音がまざらないので、いちばん正確です。重ねて言うときは、イヤホンを使うと、お手本の音がマイクに入りにくく、判定が正確になります。</p>
     ${setRow('合格ライン','shset','line',[[60,'60点'],[70,'70点'],[80,'80点'],[90,'90点']],Number(S.line)||80)}
     ${setRow('とどかないとき','shset','retry',[[0,'そのまま'],[1,'もう一度'],[2,'2回まで']],Number(S.retry)||0)}
+    ${setRow('今日のシャドーイング','shset','dm',[[5,'5分'],[10,'10分'],[15,'15分'],[20,'20分']],Number(S.dm)||10)}
+    ${setRow('判定の合図（音）','shset','cue',[['on','鳴らす'],['off','鳴らさない']],S.cue)}
     ${setRow('単元の終わり','shset','uend',[['next','次の単元へ'],['loop','くり返す']],S.uend)}
     ${setRow('判定のあと','shset','auto',[['off','止まる'],[3,'3秒'],[5,'5秒'],[8,'8秒'],[12,'12秒']],S.auto==='off'?'off':Number(S.auto))}
     <p class="hint">「止まる」は、判定を見てから「次へ ›」を押して進みます。秒数を選ぶと、判定のあとその秒数だけ待って、自動で次へ進みます（待っているあいだに「次へ ›」「ここで止まる」も押せます）。</p>
@@ -12807,18 +12828,178 @@ function shSetHTML(){
     ${setRow('訳','shset','ja',[['on','見せる'],['off','見せない']],S.ja)}
     ${setRow('お手本の大きさ','shset','vol',[['low','小さめ'],['mid','ふつう'],['high','大きめ']],S.vol)}
     ${setRow('雑音おさえ','shset','ns',[['on','あり'],['off','なし']],S.ns)}
-    <p class="hint">「雑音おさえ」はマイクの機能です。静かな部屋なら「なし」にすると、声がそのまま届き、音ごとの判定が正確になりやすいです。「順番：苦手から」は、合格ラインに届かなかったもの・苦手な語が入っているものから出します。「単元の終わり」は、カードの上の「単元を選ぶ」で単元をしぼったとき、最後の文のあとに次の単元へ進むか、同じ単元をくり返すかです。つづきの場所は、単元・設定ごとに覚えます。</p>`;
+    <p class="hint">「雑音おさえ」はマイクの機能です。静かな部屋なら「なし」にすると、声がそのまま届き、音ごとの判定が正確になりやすいです。「順番：苦手から」は、合格ラインに届かなかったもの・苦手な語が入っているものから出します。「復習から」は、復習の日が来たものから出します（合格ラインに届かなかったものと赤の語は、1日後・3日後・7日後にもう一度出ます）。「判定の合図」は、合格なら上がる2つの音、届かないときは低い音を鳴らします。「単元の終わり」は、カードの上の「単元を選ぶ」で単元をしぼったとき、最後の文のあとに次の単元へ進むか、同じ単元をくり返すかです。つづきの場所は、単元・設定ごとに覚えます。</p>`;
 }
 function shPageHTML(){
   const D=store.sh.day,today=D.d===dayKey()?D.n:0;
   return `<p class="lead">お手本の英語に重ねて言う（シャドーイング）と、マイクロソフトの発音評価で、<b>語ごと・音（発音記号）ごと</b>に点数が出ます。速さ・遅れの目安も出ます。教材はアプリ全体から選べます。運転中は使わないでください。</p>
     ${pnKey()?'':`<div class="pnnokey"><b>はじめに鍵を入れてください。</b>判定には、マイクロソフトの音声サービスの鍵（無料の Free F0 で使えます）が要ります。下の「鍵と通信の設定」に作り方があります。鍵がなくても、お手本に合わせて言う練習と、自分の声の聞きくらべはできます。</div>`}
+    ${shTodayHTML()}
     ${setBox('SH',shSetHTML(),'シャドーイングの設定')}
     <div class="shcard" id="shCard">${shCardHTML()}</div>
     <p class="hint shday">今日 ${today}回判定・${pnUseHTML()}</p>
     <details class="listp" data-fold="l:shweak"${foldOpen('l:shweak')}><summary><span class="spt">苦手な語</span><span class="sps">押すと、その語を練習</span></summary><div class="listb" id="shWeak">${pnWeakHTML()}<button class="chip" data-act="mesub" data-arg="rec">くわしい記録と分析を見る</button></div></details>
     ${setBox('PN',pnSetHTML(),'鍵と通信の設定')}
     <div class="shbar" id="shBar" hidden></div>`;
+}
+/* ===================== 12/30a：単語の聞きくらべ・苦手な音のミニ練習・抑揚のグラフ・今日のシャドーイング・忘れたころの復習・判定の合図・音ごとの伸び ===================== */
+store.pn.rv=store.pn.rv||{};store.pn.phd=store.pn.phd||{};
+const shAddDay=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dayKey(d);};
+/* ---------- 音を流す：マイクを開いていれば同じ AudioContext、閉じていれば再生だけの AudioContext ---------- */
+function shPac(){if(SH.on&&SH.ac)return SH.ac;try{if(!SH.pac||SH.pac.state==='closed'){const AC=window.AudioContext||window.webkitAudioContext;SH.pac=new AC();}SH.pac.resume();}catch(e){return null;}return SH.pac;}
+function shPlayPcm(pcm,sr){return new Promise(res=>{const ac=shPac();if(!ac||!pcm||!pcm.length){res();return;}
+  const b=ac.createBuffer(1,pcm.length,sr);b.getChannelData(0).set(pcm);const s=ac.createBufferSource();s.buffer=b;s.connect(ac===SH.ac&&SH.out?SH.out:ac.destination);
+  s.onended=()=>{if(SH.abCur===s)SH.abCur=null;res();};SH.abCur=s;s.start();});}
+function shStopAB(){SH.abTok=(SH.abTok||0)+1;if(SH.abCur){try{SH.abCur.stop();}catch(e){}SH.abCur=null;}}
+const shI16F=a=>{const f=new Float32Array(a.length);for(let i=0;i<a.length;i++)f[i]=a[i]/32768;return f;};
+/* ---------- 1 単語ごとの聞きくらべ：判定の時刻で、自分の声からその語だけを切り出す（前後 0.06 秒） ---------- */
+function shMySeg(r,i){const w=r&&r.words[i];if(!w||w.e==='Omission'||!r.rec||!w.dur)return null;
+  const a=Math.max(0,Math.floor((w.off/1e7-0.06)*16000)),b=Math.min(r.rec.length,Math.ceil(((w.off+w.dur)/1e7+0.06)*16000));return b-a<800?null:shI16F(r.rec.subarray(a,b));}
+async function shAB(i,what){
+  const r=SH.res,w=r&&r.words[i];if(!w)return;shPac();shStopAB();const tok=SH.abTok;if(SH.cur||SH.cap)return;
+  const it=shWordItem(w.w),mine=shMySeg(r,i);let mod=null;
+  if(what!=='u'&&it.ps[0].key){try{mod=await shModel(it,Math.min(1,Number(store.sh.sp)||0.9));}catch(e){}}
+  const P=async x=>{if(tok!==SH.abTok)return false;shAbMark(i,x);if(x==='m')await shPlayPcm(mod.pcm,mod.sr);else await shPlayPcm(mine,16000);await new Promise(z=>setTimeout(z,x==='m'?350:700));return tok===SH.abTok;};
+  if(what==='m'&&!mod){toast('この語だけのお手本の音声はありません');return;}
+  if(what==='u'&&!mine){toast('この語の自分の声を切り出せませんでした');return;}
+  if(what==='x'&&(!mod||!mine)){toast(!mod?'この語だけのお手本の音声はありません':'この語の自分の声を切り出せませんでした');return;}
+  if(what==='x'){for(let k=0;k<2;k++){if(!(await P('m'))||!(await P('u')))break;}}else await P(what);
+  if(tok===SH.abTok)shAbMark(i,'');
+}
+function shAbMark(i,x){const b=document.getElementById('shAbNow');if(b)b.textContent=x==='m'?'いま：お手本':x==='u'?'いま：自分の声':'';}
+function shAbHTML(i){const r=SH.res,w=r&&r.words[i];if(!w||w.e==='Omission')return '';const can=!!shMySeg(r,i),has=!!shWordItem(w.w).ps[0].key;
+  return `<div class="shab"><p class="label">聞きくらべ</p><div class="shabb">${has?`<button class="chip" data-sh="abm" data-i="${i}">${ICON.play(14)}お手本の語</button>`:''}${can?`<button class="chip" data-sh="abu" data-i="${i}">${ICON.play(14)}自分の語</button>`:''}${has&&can?`<button class="chip" data-sh="abx" data-i="${i}">⇄ 交互に2回</button>`:''}</div><small class="hint" id="shAbNow"></small>${!has?'<p class="hint">この語だけのお手本の音声はないので、自分の声だけ聞けます。</p>':''}</div>`;}
+/* ---------- 2 苦手な音のミニ練習：音が1つだけちがう語の組（think と sink など）を、単語の中から集める ---------- */
+const SHPH2=['tʃ','dʒ','eɪ','oʊ','aɪ','aʊ','ɔɪ'];
+function shPhCanon(p){return String(p||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ˈˌː]/g,'').replace(/ɡ/g,'g').replace(/^r$/,'ɹ').replace(/^ʧ$/,'tʃ').replace(/^ʤ$/,'dʒ').replace(/^e$/,'ɛ').replace(/^ɜ$/,'ɝ').replace(/^əʊ$/,'oʊ');}
+function shIpaToks(ipa){
+  let s=String(ipa||'').split(/[／\/,]/)[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ˈˌ.\[\]()\s]/g,'').replace(/ɡ/g,'g').replace(/ʧ/g,'tʃ').replace(/ʤ/g,'dʒ');
+  s=s.replace(/əːr|ɜːr|əː|ɜː/g,'ɝ').replace(/ər/g,'ɚ').replace(/iː/g,'i').replace(/uː/g,'u').replace(/ɔː/g,'ɔ').replace(/ɑː/g,'ɑ').replace(/ː/g,'')
+    .replace(/ei/g,'eɪ').replace(/ou/g,'oʊ').replace(/ai/g,'aɪ').replace(/au/g,'aʊ').replace(/ɔi/g,'ɔɪ').replace(/r/g,'ɹ');
+  const out=[];for(let i=0;i<s.length;){const two=s.slice(i,i+2);if(SHPH2.includes(two)){out.push(two);i+=2;}else{const c=s[i];out.push(c==='e'?'ɛ':c);i++;}}return out;
+}
+const SHDEFC={'θ':['s','f'],'ð':['z','d'],'ɹ':['l'],'l':['ɹ'],'v':['b'],'f':['h'],'æ':['ʌ','ɑ'],'ʌ':['ɑ','æ'],'ɑ':['ʌ'],'ɪ':['i'],'i':['ɪ'],'ʊ':['u'],'u':['ʊ'],'s':['ʃ','θ'],'ʃ':['s'],'z':['dʒ','ð'],'b':['v'],'ŋ':['n'],'n':['ŋ'],'oʊ':['ɔ'],'ɔ':['oʊ'],'ɝ':['ɑ'],'ɚ':['ə'],'w':['v'],'j':['dʒ'],'h':['f'],'d':['ð'],'t':['θ'],'dʒ':['z'],'tʃ':['ʃ'],'ɛ':['æ'],'eɪ':['ɛ'],'ə':['ʌ']};
+function shMpIndex(){if(SH.mp)return SH.mp;const m=new Map(),W=[];
+  for(const p of DS.word.phrases){if(!/^[A-Za-z][a-z]*$/.test(p.en||'')||!p.ipa)continue;if(!AUDIO.index['e:'+p.id])continue;const t=shIpaToks(p.ipa);if(t.length<2||t.length>9)continue;
+    const x={en:p.en,lv:Number(p.lv)||3,t};W.push(x);const k=t.join(' ');if(!m.has(k))m.set(k,[]);m.get(k).push(x);}
+  return SH.mp={m,W};}
+function shContrast(p){const c=shPhCanon(p),z=(store.pn.phs||{})[p],alt=z&&z.alt?Object.entries(z.alt).sort((a,b)=>b[1]-a[1]).map(x=>shPhCanon(x[0])).filter(x=>x&&x!==c):[];
+  return [...new Set(alt.concat(SHDEFC[c]||[]))].slice(0,3);}
+function shPairs(p){
+  const t=shPhCanon(p),{m,W}=shMpIndex(),cs=shContrast(p),out=[],seen=new Set();
+  for(const c of cs)for(const a of W.filter(x=>x.t.includes(t)).sort((x,y)=>x.lv-y.lv||x.t.length-y.t.length)){
+    for(let i=0;i<a.t.length;i++){if(a.t[i]!==t)continue;const b=a.t.slice();b[i]=c;const hit=(m.get(b.join(' '))||[]).find(x=>x.en!==a.en);
+      if(hit&&!seen.has(a.en)&&!seen.has(hit.en)){seen.add(a.en);seen.add(hit.en);out.push({a:a.en,b:hit.en,c});break;}}
+    if(out.length>=8)break;}
+  return out;
+}
+function shDrillStart(p){
+  const t=shPhCanon(p),pr=shPairs(p);let items=[];
+  for(const x of pr){const A=shWordItem(x.a),B=shWordItem(x.b);if(!A.ps[0].key||!B.ps[0].key)continue;
+    items.push(Object.assign({},A,{t:`ミニ練習｜/${t}/ と /${x.c}/`,note:`${x.a}（/${t}/）と ${x.b}（/${x.c}/）を言い分けます`,why:'/'+t+'/ の語'}),Object.assign({},B,{t:`ミニ練習｜/${t}/ と /${x.c}/`,note:`${x.b}（/${x.c}/）と ${x.a}（/${t}/）を言い分けます`,why:'/'+x.c+'/ の語'}));}
+  let name=`苦手な音 /${t}/ のミニ練習`;
+  if(items.length<4){const{W}=shMpIndex();items=W.filter(x=>x.t.includes(t)).sort((x,y)=>x.lv-y.lv||x.t.length-y.t.length).slice(0,12).map(x=>shWordItem(x.en)).filter(x=>x.ps[0].key).map(x=>Object.assign({},x,{t:`ミニ練習｜/${t}/ の入った語`,note:`/${t}/ に気をつけて言います`,why:'/'+t+'/ の語'}));name=`/${t}/ の入った語の練習`;}
+  if(!items.length){toast(`/${t}/ で練習できる語が見つかりませんでした`);return false;}
+  if(SH.running||SH.on)shStop();SH.tmp=null;SH.list={name,items,i:0};shReset();SH.phase='';store.mesub='sh';save();render();window.scrollTo(0,0);return true;
+}
+function shDrillBtn(p){const cs=shContrast(p);return `<button class="chip" data-sh="mdrill" data-p="${esc(p)}">${MICSVG(14)}ミニ練習（/${esc(shPhCanon(p))}/${cs[0]?' と /'+esc(cs[0])+'/':''}）</button>`;}
+/* ---------- 3 抑揚のグラフ：声の高さ（基本周波数）を 20ms ごとに。8kHz に落として自己相関。半音にして、話した長さをそろえて重ねる ---------- */
+function shF0(f,sr){
+  const R=8000,st=sr/R,n=Math.floor(f.length/st),x=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=Math.floor(i*st),b=Math.max(a+1,Math.floor((i+1)*st));let s=0;for(let j=a;j<b&&j<f.length;j++)s+=f[j];x[i]=s/(b-a);}
+  let mx=0;for(let i=0;i<n;i++){const v=Math.abs(x[i]);if(v>mx)mx=v;}
+  const W=320,H=160,L0=20,L1=115,eth=Math.max(0.004,mx*0.06),out=[],cv=new Float32Array(L1+1);
+  for(let s=0;s+W+L1<n;s+=H){let e0=0;for(let i=0;i<W;i++)e0+=x[s+i]*x[s+i];if(Math.sqrt(e0/W)<eth){out.push(null);continue;}
+    let best=0;for(let L=L0;L<=L1;L++){let c=0,e1=0;for(let i=0;i<W;i++){const y=x[s+i+L];c+=x[s+i]*y;e1+=y*y;}const v=c/Math.sqrt(e0*e1+1e-12);cv[L]=v;if(v>best)best=v;}
+    if(best<0.6){out.push(null);continue;}let bl=L0;for(let L=L0;L<=L1;L++)if(cv[L]>=best*0.92&&(L===L1||cv[L]>=cv[L+1])&&(L===L0||cv[L]>=cv[L-1])){bl=L;break;}
+    out.push(R/bl);}
+  return out;   // 20ms ごと（Hz か null）
+}
+function shSemi(hz,a,b){   // a〜b 秒（話している所）を 0〜1 に。中央値からの半音
+  const v=hz.map((h,i)=>({t:i*0.02,h})).filter(o=>o.t>=a&&o.t<=b),hs=v.filter(o=>o.h).map(o=>o.h).sort((x,y)=>x-y);if(hs.length<6)return null;
+  const med=hs[Math.floor(hs.length/2)],L=Math.max(0.2,b-a);
+  const p=v.map(o=>({x:(o.t-a)/L,y:o.h?12*Math.log2(o.h/med):null})).map(o=>o.y!=null&&Math.abs(o.y)>12?{x:o.x,y:null}:o);
+  for(let i=1;i<p.length-1;i++)if(p[i].y!=null&&p[i-1].y!=null&&p[i+1].y!=null){const s=[p[i-1].y,p[i].y,p[i+1].y].sort((x,y)=>x-y);p[i].ys=s[1];}
+  return p.map(o=>({x:o.x,y:o.ys!=null?o.ys:o.y}));
+}
+function shPitch(r){
+  const m=r.mdl;if(!m||!r.rec)return null;
+  const pm=shSemi(shF0(m.pcm,m.sr),m.lead,m.dur-m.tail),pu=shSemi(shF0(shI16F(r.rec),16000),r.first,r.last);if(!pm||!pu)return null;
+  const at=(p,x)=>{let best=null,d=1;for(const o of p){const k=Math.abs(o.x-x);if(k<d&&o.y!=null&&k<0.03){d=k;best=o.y;}}return best;};
+  const A=[],B=[];for(let i=0;i<=40;i++){const x=i/40,a=at(pm,x),b=at(pu,x);if(a!=null&&b!=null){A.push(a);B.push(b);}}
+  let sim=null;if(A.length>=8){const ma=A.reduce((s,v)=>s+v,0)/A.length,mb=B.reduce((s,v)=>s+v,0)/B.length;let c=0,va=0,vb=0;for(let i=0;i<A.length;i++){c+=(A[i]-ma)*(B[i]-mb);va+=(A[i]-ma)**2;vb+=(B[i]-mb)**2;}sim=va&&vb?c/Math.sqrt(va*vb):null;}
+  return {pm,pu,sim};
+}
+function shPitchHTML(p){
+  if(!p)return '<p class="hint">声の高さをうまく測れませんでした（短い語や、声が小さいときは出ないことがあります）。</p>';
+  const W=320,H=110,X=x=>8+x*(W-16),Y=y=>H/2-Math.max(-8,Math.min(8,y))*(H/2-8)/8;
+  const path=P=>{let d='',pen=false;for(const o of P){if(o.y==null){pen=false;continue;}d+=(pen?'L':'M')+X(o.x).toFixed(1)+' '+Y(o.y).toFixed(1);pen=true;}return d;};
+  const v=p.sim==null?'':p.sim>=0.7?'よく似ています':p.sim>=0.4?'だいたい似ています':'ちがいが大きめです';
+  const sv=p.sim==null?null:Math.max(0,Math.round(p.sim*100));
+  return `<div class="shleg"><span class="shlm">お手本</span><span class="shlu">あなた</span></div>${sv!=null?`<p class="shsim"><b>似ぐあい ${sv}</b>（${v}）<small>100に近いほど、お手本と同じ上がり下がりです（目安）</small></p>`:''}
+    <svg class="shchart shpitg" viewBox="0 0 ${W} ${H}" role="img" aria-label="声の高さの動き。お手本と自分の声${sv!=null?'。似ぐあい '+sv:''}">
+      <line x1="8" x2="${W-8}" y1="${H/2}" y2="${H/2}" class="shbase"/><text x="8" y="10" class="shax">高い</text><text x="8" y="${H-3}" class="shax">低い</text>
+      <path d="${path(p.pm)}" class="shpm"><title>お手本の声の高さ</title></path><path d="${path(p.pu)}" class="shpu"><title>自分の声の高さ</title></path></svg>
+    <p class="hint">横は話した長さをそろえた時間、縦は声の高さ（それぞれのふだんの高さからの上がり下がり）。線の形が似ているほど、抑揚がお手本に近いです。</p>`;
+}
+function shPitchFill(){const r=SH.res,box=document.getElementById('shPit');if(!r||!box)return;
+  if(r.pit===undefined){box.innerHTML='<p class="hint">声の高さを測っています…</p>';setTimeout(()=>{if(SH.res!==r)return;try{r.pit=shPitch(r);}catch(e){r.pit=null;}const b=document.getElementById('shPit');if(b&&SH.res===r)b.innerHTML=shPitchHTML(r.pit);},30);}
+  else box.innerHTML=shPitchHTML(r.pit);}
+/* ---------- 5 忘れたころの復習：合格ラインに届かなかったもの・赤の語を、1日後 → 3日後 → 7日後に ---------- */
+const SHRVI=[1,3,7];
+function shRvAfter(it,r){
+  const RV=store.pn.rv,line=Number(store.sh.line)||80,k=it.k,today=dayKey();
+  if(!k||k.startsWith('x:'))return;
+  if(r.pron<line)RV[k]={d:shAddDay(1),st:0,t:Date.now()};
+  else if(RV[k]&&RV[k].d<=today){const st=(RV[k].st||0)+1;if(st>=SHRVI.length)delete RV[k];else RV[k]={d:shAddDay(SHRVI[st]),st,t:Date.now()};}
+  if(it.ty!=='w')for(const w of r.words){if(!(w.e==='Omission'||(w.s!=null&&w.s<60)))continue;const x=shWordItem(w.w);if(x.ps[0].key&&!RV[x.k])RV[x.k]={d:shAddDay(1),st:0,t:Date.now(),w:1};}
+  const ks=Object.keys(RV);if(ks.length>3000)ks.sort((a,b)=>(RV[a].t||0)-(RV[b].t||0)).slice(0,ks.length-3000).forEach(k=>delete RV[k]);
+}
+function shDue(){const RV=store.pn.rv||{},today=dayKey();return Object.entries(RV).filter(([k,v])=>v.d<=today).sort((a,b)=>a[1].d<b[1].d?-1:a[1].d>b[1].d?1:(a[1].w||0)-(b[1].w||0)).map(([k])=>{const x=shFind(k);return x?Object.assign({},x,{why:'復習'}):null;}).filter(Boolean);}
+/* ---------- 4 今日のシャドーイング：復習 → 届かなかった文 → 苦手な語 → 新しい文 を、決めた分数ぶん ---------- */
+function shEst(it){const S=store.sh,sec=it.ps.reduce((a,p)=>a+(((AUDIO.index[p.key]||[])[3])||2000)/1000,0)/(Number(S.sp)||0.9),plays=(Number(S.listen)||0)+(Number(S.reps)||1)+(S.judge==='solo'?1:0);
+  return plays*sec*1.7+(Number(S.gap)||2)*plays+5+(S.auto==='off'?8:(Number(S.auto)||5));}
+function shTodayPlan(){
+  const S=store.sh,budget=(Number(S.dm)||10)*60,line=Number(S.line)||80,H=store.pn.hist,out=[],seen=new Set(),n={due:0,ng:0,w:0,nw:0};let sec=0;
+  const add=(x,why,key)=>{if(!x||seen.has(x.k)||!x.ps[0].key)return 0;const e=shEst(x);if(sec+e>budget&&out.length)return -1;seen.add(x.k);out.push(Object.assign({},x,{why}));sec+=e;n[key]++;return 1;};
+  for(const x of shDue()){if(sec>=budget*0.5)break;add(x,'復習','due');}
+  for(const [k] of Object.entries(H).filter(([k,h])=>h.b<line&&!k.startsWith('x:')).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,30)){if(sec>=budget*0.7||n.ng>=5)break;add(shFind(k),'もう一度','ng');}
+  for(const o of shWordRows().filter(o=>o.a<60&&o.x.n>=2).slice(0,20)){if(sec>=budget*0.85||n.w>=5)break;add(shWordItem(o.k),'苦手な語','w');}
+  const P=shPool(),i0=shIdx();for(let j=0;j<P.length&&sec<budget;j++){const x=P[(i0+j)%P.length];if(H[x.k])continue;if(add(x,'新しい','nw')<0)break;}
+  return {items:out,n,sec};
+}
+function shTodayHTML(){
+  const p=shTodayPlan(),S=store.sh,done=S.td===dayKey(),dn=shDue().length;
+  return `<div class="shtoday"><div class="shtdh"><b>今日のシャドーイング</b><small>約${Number(S.dm)||10}分${done?'・✓ 今日はやりました':''}</small></div>
+    <small class="shtdn">${[p.n.due?'復習 '+p.n.due:'',p.n.ng?'もう一度 '+p.n.ng:'',p.n.w?'苦手な語 '+p.n.w:'',p.n.nw?'新しい '+p.n.nw:''].filter(Boolean).join('・')||'組める教材がありません'}（${p.items.length}こ）</small>
+    <div class="shtdb"><button class="shgo shtgo" data-sh="today"${p.items.length?'':' disabled'}>▶ 今日のぶんを始める</button>${dn?`<button class="chip" data-sh="due">復習だけ（${dn}）</button>`:''}</div></div>`;
+}
+/* ---------- 6 判定の合図：合格は上がる2音、届かないときは低い1音 ---------- */
+function shCue(pass){
+  if(store.sh.cue==='off'||!SH.on||!SH.ac)return;const ac=SH.ac,t=ac.currentTime+0.03,tone=(f,a,d)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(0.16,a+0.015);g.gain.linearRampToValueAtTime(0,a+d);o.connect(g);g.connect(ac.destination);o.start(a);o.stop(a+d+0.02);};
+  if(pass){tone(784,t,0.12);tone(1047,t+0.13,0.18);}else tone(330,t,0.28);
+}
+/* ---------- 8 音ごとの伸び：日ごとの音の点（phd）から、週ごと（月曜はじまり）の平均 ---------- */
+function shWeekKey(dk){const d=new Date(dk+'T12:00:00');const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return dayKey(d);}
+function shPhWeeks(p,nw){
+  const D=store.pn.phd||{},m=new Map();for(const [dk,o] of Object.entries(D)){const a=o[p];if(!a)continue;const w=shWeekKey(dk),x=m.get(w)||[0,0];x[0]+=a[0];x[1]+=a[1];m.set(w,x);}
+  const out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
+  for(let i=nw-1;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-7*i);const k=dayKey(x),v=m.get(k);out.push({w:k,n:v?v[0]:0,a:v?v[1]/v[0]:null});}
+  return out;
+}
+function shSparkHTML(W8){const v=W8.filter(o=>o.a!=null).map(o=>o.a);let lo=Math.min(...v)-4,hi=Math.max(...v)+4;if(hi-lo<20){const c=(hi+lo)/2;lo=c-10;hi=c+10;}
+  const pts=W8.map((o,i)=>o.a==null?null:[4+i*(72/(W8.length-1)),21-(o.a-lo)/(hi-lo)*18]);let d='';pts.filter(Boolean).forEach((p,j)=>{d+=(j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);});
+  const e=pts.filter(Boolean).pop();
+  return `<svg class="shspark" viewBox="0 0 80 24" aria-hidden="true"><path d="${d}" class="shspl"/>${e?`<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="2.5" class="shspd"/>`:''}</svg>`;}
+function shPhTrendHTML(p){
+  const W8=shPhWeeks(p,8),has=W8.filter(o=>o.a!=null);
+  if(has.length<2)return `<p class="hint">週ごとの伸びは、2週以上の記録がたまると線で出ます（12月30日からの記録です）。いまは ${has.length?Math.round(has[0].a)+'点（'+has[0].n+'回）':'まだありません'}。</p>`;
+  const W=320,H=100,X=i=>12+i*(W-24)/7,Y=a=>H-16-(a/100)*(H-28);let d='',pen=false;
+  W8.forEach((o,i)=>{if(o.a==null)return;d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(o.a).toFixed(1);pen=true;});
+  return `<svg class="shchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="/${esc(p)}/ の週ごとの平均点">
+    <line x1="12" x2="${W-12}" y1="${Y(80)}" y2="${Y(80)}" class="shref"/><text x="${W-12}" y="${Y(80)-3}" text-anchor="end" class="shax">80点</text>
+    <path d="${d}" class="shline"/>${W8.map((o,i)=>o.a==null?'':`<g><title>${o.w.slice(5).replace('-','/')}の週：平均${Math.round(o.a)}点・${o.n}回</title><circle cx="${X(i)}" cy="${Y(o.a)}" r="10" fill="transparent"/><circle cx="${X(i)}" cy="${Y(o.a)}" r="4" class="shdot"/></g>`).join('')}
+    <text x="${X(0)}" y="${H-3}" text-anchor="middle" class="shax">${W8[0].w.slice(5).replace('-','/').replace(/^0/,'')}</text><text x="${X(7)}" y="${H-3}" text-anchor="middle" class="shax">今週</text></svg>`;
 }
 /* ---------- 操作 ---------- */
 document.addEventListener('click',e=>{
@@ -12841,6 +13022,12 @@ document.addEventListener('click',e=>{
   if(a==='fopen'){const box=t.parentElement.querySelector('.shrd');if(!box)return;if(box.hidden){box.innerHTML=shFileDetailHTML(t.dataset.id);box.hidden=false;}else box.hidden=true;return;}
   if(a==='flist'){const items=shFileRows().map(o=>o.ty==='w'?shWordItem(o.id.slice(2)):shFind(o.id.slice(2))).filter(x=>x&&x.ps[0].key).slice(0,50);
     if(!items.length){toast('練習できるものがありません');return;}if(SH.running||SH.on)shStop();SH.tmp=null;SH.list={name:'ファイル',items,i:0};shReset();SH.phase='';store.mesub='sh';save();render();window.scrollTo(0,0);return;}
+  if(a==='abm'||a==='abu'||a==='abx'){shAB(Number(t.dataset.i),a==='abm'?'m':a==='abu'?'u':'x');return;}
+  if(a==='mdrill'){shDrillStart(t.dataset.p);return;}
+  if(a==='phopen'){const box=t.parentElement.querySelector('.shrd');if(!box)return;if(box.hidden){box.innerHTML=shPhTrendHTML(t.dataset.p);box.hidden=false;}else box.hidden=true;return;}
+  if(a==='today'||a==='due'){const items=a==='today'?shTodayPlan().items:shDue();if(!items.length){toast('いまは組める教材がありません');return;}
+    if(SH.running||SH.on)shStop();SH.tmp=null;SH.list={name:a==='today'?'今日のシャドーイング':'復習',items,i:0,today:a==='today'};shReset();SH.phase='';save();render();
+    const c=document.getElementById('shCard');if(c)c.scrollIntoView({block:'start'});shGo();return;}
   if(a==='upick'){if(SH.running||SH.on)shStop();shPickOpen();return;}
   if(a==='dclose'){shPickClose();return;}
   if(a==='uall'||a==='uset'){store.sh.grp=a==='uall'?'':t.dataset.u;SH.pool=null;SH.tmp=null;SH.list=null;shReset();save();shPickClose();render();return;}
@@ -12874,7 +13061,7 @@ document.addEventListener('click',e=>{
   if(a==='mine'){const L=SH.last;if(!L||SH.running)return;
     if(!SH.url){const cv=pnTo16(L.f,L.sr);if(!cv){toast('声が聞こえませんでした');return;}SH.url=URL.createObjectURL(pnWav(cv.pcm));}try{if(PL.playing)pauseUser();}catch(x){}SH.au=SH.au||new Audio();SH.au.src=SH.url;const p=SH.au.play();if(p&&p.catch)p.catch(()=>{});return;}
   if(a==='word'){const w=SH.res&&SH.res.words[Number(t.dataset.i)],box=document.getElementById('shPh');if(!w||!box)return;
-    document.querySelectorAll('#shCard .pnw.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');box.hidden=false;box.innerHTML=pnPhHTML(w);return;}
+    document.querySelectorAll('#shCard .pnw.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');box.hidden=false;box.innerHTML=pnPhHTML(w,Number(t.dataset.i));return;}
   if(a==='wmodel'){const x=shWordItem(t.dataset.w);if(x.ps[0].key)playOne([{key:x.ps[0].key,lang:'en',dv:{who:'シャドーイング',en:x.en,ja:x.ps[0].ja}}],{btn:t});return;}
   if(a==='wtry'){const x=shWordItem(t.dataset.w);if(!x.ps[0].key){toast('この語のお手本の音声はありません');return;}
     if(SH.running||SH.on)shStop();SH.list=null;SH.tmp=x;SH.res=null;SH.shown=false;SH.tries=0;SH.phase='';shSay('');
@@ -12886,10 +13073,10 @@ Object.assign(ACT,{
   mesub(arg){store.mesub=['sh','rec'].includes(arg)?arg:'me';save();if((SH.on||SH.running)&&store.mesub!=='sh')shStop();render();window.scrollTo(0,0);},
   shrsub(arg){store.shr.sub=arg;store.shr.lim=100;save();render();},
   shrset(arg,t){const k=t.dataset.key;store.shr[k]=['min','pm'].includes(k)?Number(arg):arg;store.shr.lim=100;save();render();},
-  shset(arg,t){const k=t.dataset.key,N=['len','lev','sp','listen','reps','line','retry','qs','grace','gap'];store.sh[k]=N.includes(k)?Number(arg):k==='auto'?(arg==='off'?'off':Number(arg)):arg;
+  shset(arg,t){const k=t.dataset.key,N=['len','lev','sp','listen','reps','line','retry','qs','grace','gap','dm'];store.sh[k]=N.includes(k)?Number(arg):k==='auto'?(arg==='off'?'off':Number(arg)):arg;
     if(['unit','len','lev','ord'].includes(k)){SH.pool=null;SH.tmp=null;SH.list=null;if(k!=='ord')store.sh.grp='';}
     if(k==='vol'&&SH.out)SH.out.gain.value=SHVOL[arg]||1;
-    if((SH.on||SH.running)&&!['en','ipa','ja','vol','line','auto','gap','qs','grace','uend'].includes(k))shStop();
+    if((SH.on||SH.running)&&!['en','ipa','ja','vol','line','auto','gap','qs','grace','uend','dm','cue'].includes(k))shStop();
     save();render();},
   shsrc(arg){const S=store.sh;S.src[arg]=S.src[arg]?0:1;if(!shSrcOn().some(k=>S.src[k]))S.src[arg]=1;SH.pool=null;SH.tmp=null;SH.list=null;S.grp='';if(SH.on||SH.running)shStop();save();render();},
   pnset(arg,t){const k=t.dataset.key;store.pn[k]=arg;if(k==='ask')PN.ok=false;save();render();},
@@ -12899,7 +13086,7 @@ Object.assign(ACT,{
     save();toast(pnKey()?'鍵を保存しました（この端末だけ）':'鍵が入っていません');render();},
   pnkeydel(){try{localStorage.removeItem(PNKEY);}catch(e){}toast('この端末から鍵を消しました');render();},
   async pnclear(){const r=await netAsk({title:'シャドーイングの記録を消しますか？',html:'<p>判定の記録（点数・回数・苦手な語と音・履歴）をすべて消します。もとに戻せません。鍵・設定・ファイルとメモは残ります。</p>',btns:[['ok','消す','primary'],['no','やめる','ghost']],cancel:'no'});
-    if(r!=='ok')return;Object.assign(store.pn,{hist:{},weak:{},phs:{},days:{},log:[],tot:0});store.sh.day={d:'',n:0};save();SH.pool=null;toast('シャドーイングの記録を消しました');render();},
+    if(r!=='ok')return;Object.assign(store.pn,{hist:{},weak:{},phs:{},days:{},log:[],tot:0,rv:{},phd:{}});store.sh.day={d:'',n:0};save();SH.pool=null;toast('シャドーイングの記録を消しました');render();},
   shgo(){store.mesub='sh';save();go('me');window.scrollTo(0,0);},   // お知らせから
   pngo(){ACT.shgo();},   // 12/28d のお知らせ（発音チェック）から → シャドーイングへ
 });
