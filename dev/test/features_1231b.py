@@ -94,7 +94,7 @@ async def features(index):
             # ---------- 7 ----------
             r7 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));store.sh.auto='off';store.driveOK=false;document.getElementById('openDrive').click();await W(400);const d=document.getElementById('shDv'),o={sh:!!d&&!d.hidden,dv:document.getElementById('drive').hidden};
               o.note=!!d.querySelector('[data-sdv="ok"]');d.querySelector('[data-sdv="ok"]').click();await W(300);o.noteGone=!d.querySelector('[data-sdv="ok"]');""" + SEGS + """
-              d.querySelector('[data-sh="go"]').click();for(let j=0;j<200;j++){await W(100);if(SH.waiting&&SH.res)break;}await W(400);o.score=!!d.querySelector('.sdv-score b');o.words=d.querySelectorAll('.sdv-words .sw').length>0;
+              d.querySelector('[data-sh="go"]').click();for(let j=0;j<200;j++){await W(100);if(SH.waiting&&SH.res)break;}await W(400);o.score=!!d.querySelector('.sdv-score b');o.words=d.querySelectorAll('.sdv-words .sw,.sdv-words .sdw').length>0;
               const k0=SH.item.k;d.querySelector('[data-sh="wnext"]').click();await W(600);o.wnext=SH.item.k!==k0&&SH.running;d.querySelector('[data-sh="go"]').click();await W(300);o.stop=!SH.running;
               const k1=shCur().k;d.querySelector('[data-sh="dvnext"]').click();await W(500);o.dvnext=shCur().k!==k1&&SH.running;shStop();await W(300);
               d.querySelector('[data-sdv="auto"][data-v="5"]').click();await W(300);o.auto=store.sh.auto===5;store.sh.auto='off';return o;})()""")

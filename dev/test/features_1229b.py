@@ -55,7 +55,7 @@ async def features(index):
                 bar:!bar.hidden&&!!bar.querySelector('[data-sh="wnext"]')&&!!bar.querySelector('[data-sh="wagain"]')&&!!bar.querySelector('[data-sh="go"]'),
                 barBottom:Math.round(bar.getBoundingClientRect().bottom),navTop:Math.round(nav),
                 order:!!(res&&txt&&(res.compareDocumentPosition(txt)&Node.DOCUMENT_POSITION_FOLLOWING)),chips:txt.querySelectorAll('.shwd[data-i]').length,toks:pnRef(shCur().en).split(' ').filter(t=>shNorm(t)).length,
-                score:!!res.querySelector('.shscore .shsc'),resTop:Math.round((document.getElementById('shStat')||res).getBoundingClientRect().top),hdr:Math.round(top),
+                score:!!res.querySelector('.shscore .shsc'),resTop:Math.round((document.getElementById('shStat')||res).getBoundingClientRect().top),hdr:Math.round(top),sct:Math.round((res.querySelector('.shscore')||res).getBoundingClientRect().top),
                 log:Math.round(((store.log[k]||0)-l0)*10)/10,sh:Math.round((((store.shtm||{})[k]||0)-s0)*10)/10,play:(store.habit.playLog[k]||0)-p0,idx:shIdx(),k0};
               bar.querySelector('[data-sh="wnext"]').click();for(let j=0;j<30&&shIdx()===i0;j++)await W(100);o.moved=shIdx()===i0+1;o.k1=shCur().k;
               for(let j=0;j<200;j++){await W(100);if(SH.waiting&&SH.res&&SH.item&&SH.item.k===o.k1)break;}
@@ -65,8 +65,8 @@ async def features(index):
             chk(r2['log'] > 0 and abs(r2['log'] - r2['sh']) < 0.05 and r2['play'] == 1, f"1 ふだんの学習に合算 学習時間 +{r2['log']}秒（内わけ +{r2['sh']}秒）・再生 +{r2['play']}")
             chk(r2['waiting'] and r2['running'] and r2['on'] and all(t == 'live' for t in r2['tracks']) and r2['bar'] and abs(r2['barBottom'] - r2['navTop']) <= 2 and r2['moved'] and r2['second'] and r2['again'] and r2['stopped'],
                 f"2 判定のあとは止まる 待つ {r2['waiting']}・マイク {r2['tracks']}・帯 {r2['bar']}（下 {r2['barBottom']}／メニュー {r2['navTop']}）・次へ {r2['moved']}・もう一度 {r2['again']}・止める {r2['stopped']}")
-            chk(r2['order'] and r2['chips'] == r2['toks'] and r2['chips'] > 1 and r2['score'] and r2['hdr'] - 2 <= r2['resTop'] <= r2['hdr'] + 40,
-                f"4 一目で 総合点 → 色つきの英文 {r2['order']}・語 {r2['chips']}/{r2['toks']}・回数の帯（その下に総合点）の位置 {r2['resTop']}（ヘッダーの下 {r2['hdr']}）")
+            chk(r2['order'] and r2['chips'] == r2['toks'] and r2['chips'] > 1 and r2['score'] and (r2['hdr'] - 2 <= r2['resTop'] <= r2['hdr'] + 40 or r2['hdr'] - 2 <= r2['sct'] <= r2['hdr'] + 40),   # 12/31d：抑揚のグラフを入れるため、回数の帯はヘッダーの下へ入ってもよい（総合点は上に残る）
+                f"4 一目で 総合点 → 色つきの英文 {r2['order']}・語 {r2['chips']}/{r2['toks']}・回数の帯の位置 {r2['resTop']}・総合点 {r2['sct']}（ヘッダーの下 {r2['hdr']}）")
             # ---------- 3 ----------
             r3 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));store.sh.auto=3;render();const i0=shIdx();""" + SEGS + """
               document.querySelector('#shCard [data-sh="go"]').click();for(let j=0;j<200;j++){await W(100);if(SH.cd)break;}

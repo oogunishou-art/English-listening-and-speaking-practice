@@ -63,16 +63,16 @@ async def features(index):
               const h=store.pn.hist[k],s=document.getElementById('shStat'),res=document.getElementById('shRes'),txt=document.querySelector('#shCard .shtext');
               const cells=[...s.querySelectorAll('.shs1')].map(c=>[c.querySelector('small').textContent,c.querySelector('b').textContent]);
               const top=document.querySelector('.top').getBoundingClientRect().bottom,st=s.getBoundingClientRect().top;
-              const o={pc:store.pn.pc[k],n:h.n,q:h.q,l:h.l,cells,cmp:s.querySelector('.shcmp').textContent,st:Math.round(st),hdr:Math.round(top),order:!!(s.compareDocumentPosition(res)&4)&&!!(res.compareDocumentPosition(txt)&4),score:!!res.querySelector('.shscore'),
+              const o={pc:store.pn.pc[k],n:h.n,q:h.q,l:h.l,cells,cmp:s.querySelector('.shcmp').textContent,st:Math.round(st),hdr:Math.round(top),sct:Math.round((res.querySelector('.shscore')||res).getBoundingClientRect().top),order:!!(s.compareDocumentPosition(res)&4)&&!!(res.compareDocumentPosition(txt)&4),score:!!res.querySelector('.shscore'),
                 bar:(document.getElementById('shBarUse')||{}).textContent||''};
               const i=SH.res.words.findIndex(w=>w.e!=='Omission');document.querySelector('#shCard .shwd[data-i="'+i+'"]').click();await W(100);
               o.wl=(document.querySelector('#shPh .shwst')||{}).textContent||'';const w=SH.res.words[i].w.toLowerCase();o.wb=store.pn.weak[w].b;o.wq=store.pn.weak[w].q;
               document.querySelector('#shBar [data-sh="wagain"]').click();for(let j=0;j<40&&SH.waiting;j++)await W(100);for(let j=0;j<200;j++){await W(100);if(SH.waiting&&SH.res)break;}await W(300);
               o.pc2=store.pn.pc[k];o.wq2=store.pn.weak[w].q;o.wl2=store.pn.weak[w].l;o.q2=store.pn.hist[k].q;shStop();return o;})()""")
             chk(r2['pc'] == 7 and r2['n'] == 5 and r2['q'] == 66 and r2['cells'][2][0] == '今回' and r2['cells'][0] == ['練習', '7回'] and r2['cells'][1] == ['判定', '5回']
-                and '前の回より' in r2['cmp'] and r2['hdr'] - 2 <= r2['st'] <= r2['hdr'] + 40 and r2['order'] and r2['score'] and '今日' in r2['bar'] and '/10分' in r2['bar'] and '/300分' in r2['bar']
+                and '前の回より' in r2['cmp'] and (r2['hdr'] - 2 <= r2['st'] <= r2['hdr'] + 40 or r2['hdr'] - 2 <= r2['sct'] <= r2['hdr'] + 40) and r2['order'] and r2['score'] and '今日' in r2['bar'] and '/10分' in r2['bar'] and '/300分' in r2['bar']
                 and r2['wl'].startswith('この語：判定 1回') and '今回' in r2['wl'] and r2.get('wb') is not None and r2.get('wq') is None and r2['pc2'] == 8 and r2['wq2'] == r2['wl2'] and r2['q2'] == r2['l'],
-                f"2 判定のあと 練習 {r2['pc']}→{r2['pc2']}・判定 {r2['n']}・前の回 {r2['q']}・帯 {r2['cells']}・{r2['cmp']}・帯の位置 {r2['st']}（ヘッダー {r2['hdr']}）・下の帯「{r2['bar']}」・語「{r2['wl']}」")
+                f"2 判定のあと 練習 {r2['pc']}→{r2['pc2']}・判定 {r2['n']}・前の回 {r2['q']}・帯 {r2['cells']}・{r2['cmp']}・帯の位置 {r2['st']}・総合点 {r2['sct']}（ヘッダー {r2['hdr']}）・下の帯「{r2['bar']}」・語「{r2['wl']}」")
             # ---------- 4 ----------
             r4 = await ev("""(()=>{const P=store.pn,d=dayKey();P.sec=8*60;P.days[d]=[5,400,9.4*60];store.shtm[d]=1200;render();
               const u=document.getElementById('shUse'),o={corner:!!u&&!u.open&&getComputedStyle(u).float==='right',sum:u.querySelector('summary').textContent.replace(/\\s+/g,' ').trim(),bars:u.querySelectorAll('.shum i').length};
