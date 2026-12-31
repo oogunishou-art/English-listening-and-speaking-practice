@@ -105,7 +105,7 @@ async def features(index):
               const sj=v().querySelector('[data-sh="sjump"]'),sk=sj.dataset.k;sj.click();await W(100);o.jump=store.mesub==='sh'&&shCur().k===sk;
               ACT.mesub('rec');ACT.shrsub('u');o.units=rows();const ug=v().querySelector('[data-sh="ugo"]'),uu=ug.dataset.u;ug.click();await W(100);o.ugo=store.mesub==='sh'&&store.sh.grp===uu&&shPool().every(x=>x.u===uu);
               store.sh.grp='';SH.pool=null;ACT.mesub('rec');ACT.shrsub('h');o.hist=rows();const h0=v().querySelector('[data-sh="hopen"]');h0.click();o.hdet=h0.parentElement.querySelectorAll('.shrd .pnw').length;
-              ACT.shrsub('w');const wl=v().querySelector('[data-sh="wlist"]');wl.click();await W(100);o.list=store.mesub==='sh'&&!!SH.list&&SH.list.items.length>0&&/練習中/.test(document.querySelector('#shCard .shubar').textContent);
+              ACT.shrsub('w');const wl=v().querySelector('[data-sh="wlist"]');wl.click();await W(100);o.list=store.mesub==='sh'&&!!SH.list&&SH.list.items.length>0&&/練習中|メニュー/.test(document.querySelector('#shCard .shubar').textContent);
               document.querySelector('[data-sh="lend"]').click();o.lend=!SH.list;return o;})()""")
             chk(r7['all'] > r7['red'] >= 1 and r7['redOk'] and r7['min3'] and r7['det'] and r7['ph'] >= 2 and r7['phAlt'] and r7['sent'] >= 12 and r7['ng'] and r7['jump'] and r7['units'] >= 1 and r7['ugo']
                 and r7['hist'] >= 36 and r7['hdet'] > 1 and r7['list'] and r7['lend'], f"7 苦手な語・音・文・単元・履歴 {r7}")

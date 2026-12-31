@@ -63,7 +63,7 @@ async def features(index):
             chk(r2['kept'] and r2['g'][1] == r2['g'][0] + 1 and r2['keptRec'] and r2['relTab'] and r2['kept2'] and r2['relPlay'] and r2['mk0'] and r2['row'] and r2['hint'],
                 f"2 マイク つないだまま {r2['kept']}・2回目にマイクを聞かない（呼んだ回数 {r2['g']}）・記録の画面でも {r2['keptRec']}・ほかのタブで切る {r2['relTab']}・ほかの音声で切る {r2['relPlay']}・すぐ切る {r2['mk0']}・設定 {r2['row']}")
             # ---------- 3 ----------
-            r3 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const w=shWordItem('think'),s=shCur(),p={ps:[{en:'a b c',key:'x'},{en:'d e',key:'y'}],en:'a b c d e',ty:'p'};
+            r3 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const w=shWordItem('think'),s=shPool().find(x=>shNW(x)>=5&&x.ps.length===1),p={ps:[{en:'a b c',key:'x'},{en:'d e',key:'y'}],en:'a b c d e',ty:'p'};
               o.ty=[shTempo(w).ty,shTempo(s).ty,shTempo(p).ty,shTempo({ps:[{en:'Thank you.'}],en:'Thank you.',ty:'s'}).ty];
               const run=async(it,v)=>{store.sh.tw=v;store.sh.ts=v;SH.tmp=it;shUpd();""" + SEGS.replace("pnRef(shCur().en)", "pnRef((SH.tmp||shCur()).en)") + """
                 document.querySelector('#shCard>[data-sh="go"]').click();for(let j=0;j<300;j++){await W(100);if(SH.waiting&&SH.res)break;}const sec=SH.last?SH.last.f.length/SH.last.sr:0;shStop();return Math.round(sec*10)/10;};
