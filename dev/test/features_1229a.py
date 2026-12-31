@@ -128,7 +128,7 @@ async def features(index):
             # ---------- 5 ----------
             await ev(FAKE); await ev(MIC)
             await ev("""(()=>{localStorage.setItem('ge-azkey','abcd-test-key-1234');Object.assign(store.sh,{unit:'s',src:{base:1},lev:0,ord:'seq',sp:1,listen:1,mode:'ov',reps:1,judge:'last',line:80,retry:0,auto:3,en:'show',gap:1,qs:1,grace:3});
-              store.pn.ask='never';store.pn.hist={};store.pn.weak={};SH.pool=null;store.sh.i={};render();})()""")
+              store.pn.ask='never';store.pn.hist={};store.pn.weak={};SH.pool=null;store.sh.i={};if(typeof shMicRelease==='function')shMicRelease();render();})()""")
             r5 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const it=shCur(),i0=shIdx();const toks=it.en.split(' ');
               window.__segs=[__mkseg(toks.map((t,i)=>__W(t.replace(/[.,!?]/g,''),i===1?45:92,i===1?[{Phoneme:'θ',PronunciationAssessment:{AccuracyScore:20,NBestPhonemes:[{Phoneme:'s',Score:90}]}}]:[],(5+i*4)*1e6,3e6)),86)];
               const ph=[];document.querySelector('[data-sh="go"]').click();
@@ -140,7 +140,7 @@ async def features(index):
                 pace:(card.querySelector('.shpace')||{}).textContent||'',hist:store.pn.hist[it.k],n:store.pn.n,day:store.sh.day.n,run:SH.running,mic:!!window.__micC,ec:window.__micC&&window.__micC.audio.echoCancellation};
               const w=card.querySelector('.pnw.pn-r');if(w){w.click();o.phx=(document.getElementById('shPh')||{}).textContent||'';}
               for(let k=0;k<80&&shIdx()===i0;k++)await W(100);o.moved=shIdx()===i0+1;
-              shStop();o.on=SH.on;o.tracks=window.__micStream.getTracks().map(t=>t.readyState);return o;})()""")
+              shStop();o.on=SH.on;if(typeof shMicRelease==='function')shMicRelease();o.tracks=window.__micStream.getTracks().map(t=>t.readyState);return o;})()""")   # 12/31b から、止めてもしばらくつないだまま。切ったら ended
             chk(r5['ref'] == await ev("pnRef(" + repr(r5['en']) + ")") and r5['mis'] is False and r5['ap'] == ['apply', 'IPA', 3] and r5['cont'] and not r5['once'] and r5['write'] and r5['cfg'] == ['abcd-test-key-1234', 'japaneast'] and r5['lang'] == 'en-US',
                 f"5 SDK に渡す 文 {str(r5['ref'])[:40]}・ぬけは自分で数える {r5['mis'] is False}・{r5['ap']}・連続認識 {r5['cont']}・{r5['write']}バイト・{r5['cfg']}")
             chk(any('お手本を聞く' in x for x in r5['ph']) and any('重ねて言う' in x for x in r5['ph']) and any(('判定' in x or '合格' in x or '次へ' in x) for x in r5['ph']) and r5['pron'] and r5['bars'] == 4 and r5['red'] == 1
@@ -176,7 +176,7 @@ async def features(index):
             chk(r8['e401'] and r8['nm'] and r8['ask'] and r8['no'], f"8 失敗のとき {r8}")
             # ---------- 9 ----------
             r9 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));localStorage.removeItem('ge-azkey');render();const o={nokey:!!document.querySelector('#view .pnnokey')};
-              const n0=__pnlog.filter(x=>x[0]==='cont').length,c0=store.pn.n;window.__micC=null;document.querySelector('[data-sh="go"]').click();
+              const n0=__pnlog.filter(x=>x[0]==='cont').length,c0=store.pn.n;window.__micC=null;if(typeof shMicRelease==='function')shMicRelease();document.querySelector('[data-sh="go"]').click();
               for(let k=0;k<120&&!/鍵がないので/.test(SH.msg);k++)await W(100);o.msg=/鍵がないので/.test(SH.msg);o.mic=!!window.__micC;o.sent=__pnlog.filter(x=>x[0]==='cont').length-n0;o.rec=store.pn.n-c0;
               shStop();return o;})()""")
             chk(r9['nokey'] and r9['msg'] and r9['mic'] and r9['sent'] == 0 and r9['rec'] == 0, f"9 鍵がないとき {r9}")

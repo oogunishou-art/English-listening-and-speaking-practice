@@ -5,7 +5,7 @@
 2 判定のあとは止まる：待っているあいだマイクは開いたまま、下の帯に「もう一度・次へ ›・止める」。次へで次の項目、もう一度で同じ項目
 3 判定のあと 3秒：自動で次へ。「ここで止まる」で止まる
 4 一目で：総合点 → 色つきの英文（語の数だけ）の順。判定が出ると、総合点が画面の上（ヘッダーの下）に来る。帯はメニューの上
-5 間の時間：「回と回の間」の秒数で「ひと息」。「黙ったら止める」を長くすると、間をあけて話しても録音が切れない
+5 間の時間：テンポ（12/31b から長さごと）の秒数で「ひと息」。長くすると、間をあけて話しても録音が切れない
 6 記録：判定1回ずつ（log）・日ごと・語ごとの色の回数・音ごと。記録の画面のまとめ・グラフ・6つのタブ
 7 苦手な語・苦手な音・文・単元・履歴：しぼり込み・並び・押して開く・そこから練習
 8 ファイルとメモ：語を押して「黄のファイルに入れる」→ 色つきで入る。文も。メモを書くと保存（自動でファイルにも）。ファイルのタブから順に練習
@@ -77,12 +77,12 @@ async def features(index):
             chk(r3['hold'] and '秒後に次へ' in r3['ph'] and r3['auto'] and 1500 < r3['ms'] < 5000 and r3['held'], f"3 判定のあと3秒 {r3}")
             # ---------- 5 ----------
             r5 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
-              const run=async(qs)=>{Object.assign(store.sh,{mode:'rp',reps:2,judge:'last',qs,gap:2});render();""" + SEGS + """const ph=[];
+              const run=async(qs)=>{Object.assign(store.sh,{mode:'rp',reps:2,judge:'last',ts:qs,tw:qs,tp:qs});render();""" + SEGS + """const ph=[];
                 document.querySelector('#shCard [data-sh="go"]').click();for(let j=0;j<400;j++){await W(100);const p=SH.phase;if(p&&ph[ph.length-1]!==p)ph.push(p);if(SH.waiting&&SH.res)break;}
                 const sec=SH.last?SH.last.f.length/SH.last.sr:0;shStop();return {ph,sec};};
-              const a=await run(1),b=await run(3);return {breath:a.ph.some(x=>/ひと息（2秒）/.test(x)),s1:Math.round(a.sec*10)/10,s3:Math.round(b.sec*10)/10,rows:[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow>span')].map(x=>x.textContent)};})()""")
-            chk(r5['breath'] and r5['s3'] > r5['s1'] + 1.2 and all(n in r5['rows'] for n in ['回と回の間', '黙ったら止める', '判定のあと']),
-                f"5 間の時間 ひと息 {r5['breath']}・黙ったら止める 1秒→録音 {r5['s1']}秒／3秒→{r5['s3']}秒・設定の行 {[n for n in ['回と回の間','黙ったら止める','判定のあと'] if n in r5['rows']]}")
+              const a=await run(1),b=await run(3);return {breath:a.ph.some(x=>/ひと息（1秒）/.test(x)),s1:Math.round(a.sec*10)/10,s3:Math.round(b.sec*10)/10,rows:[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow>span')].map(x=>x.textContent)};})()""")
+            chk(r5['breath'] and r5['s3'] > r5['s1'] + 1.2 and all(n in r5['rows'] for n in ['単語・熟語', '文', '文章', '判定のあと']),
+                f"5 間の時間 ひと息 {r5['breath']}・黙ったら止める 1秒→録音 {r5['s1']}秒／3秒→{r5['s3']}秒・設定の行 {[n for n in ['単語・熟語','文','文章','判定のあと'] if n in r5['rows']]}")
             # ---------- 6 ----------
             await ev("""(()=>{const P=shPool();const mk=(it,base,om)=>{const ws=pnRef(it.en).split(' ').filter(t=>shNorm(t)).map((t,i)=>{const s=Math.max(20,Math.min(99,base+((i*37)%40)-20));
                 return {w:t.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,''),s:om&&i===1?null:s,e:om&&i===1?'Omission':'None',ph:[{p:'θ',s:s-20,nb:[{p:'s',s:80}]},{p:'æ',s:Math.min(99,s+10),nb:[]}],off:i*4e6,dur:3e6};});

@@ -1471,6 +1471,49 @@ html[data-theme="dark"] .shfb.shf-r:not(.on){color:#ff8a80}html[data-theme="dark
 .shtdw{display:block;color:var(--sub);font-size:12px;line-height:1.45}
 .shexp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:6px;background:var(--surface)}.shexp .hint{margin:0}
 .shxta{width:100%;box-sizing:border-box;font-size:12px;line-height:1.45;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.shtdl .setrow{margin:2px 0 0}.shtdd{display:block;color:var(--sub);font-size:12px;line-height:1.45;margin-top:2px}
+.shdv{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) calc(env(safe-area-inset-right,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 18px)}
+.shdv[hidden]{display:none}
+.sdv-top{display:flex;align-items:center;gap:12px;flex:none}.sdv-no{font:700 24px/1 var(--font-cond);color:var(--led);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sdv-lab{flex:1;min-width:0;font:700 14px/1.3 var(--font-ja);color:#9aa0a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shdv .dv-note{margin-top:0}
+.sdv-phase{flex:none;margin:2px 0 0;font:700 19px/1.35 var(--font-ja);color:var(--led);min-height:1.35em}
+.sdv-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sdv-en{margin:0;font-family:var(--font-en);font-weight:700;line-height:1.25;color:#fff;overflow-wrap:anywhere}
+.sdv-en.l1{font-size:46px}.sdv-en.l2{font-size:38px}.sdv-en.l3{font-size:31px}.sdv-en.l4{font-size:25px}.sdv-en.l5{font-size:20px}
+.sdv-who{font:700 .55em var(--font-ja);color:var(--led)}.sdv-hid{font:700 20px var(--font-ja);color:#9aa0a8}.sdv-msg{font:700 20px var(--font-ja);color:#9aa0a8}
+.sdv-ja{margin:0;font:700 18px/1.5 var(--font-ja);color:#ffd98a}
+.sdv-words .sw.g{color:#62e392}.sdv-words .sw.y{color:#ffd54a}.sdv-words .sw.r{color:#ff8a80;text-decoration:underline;text-underline-offset:4px}.sdv-words .sw.o{color:#8a8f96;text-decoration:line-through}
+.sdv-score{display:flex;align-items:center;gap:14px}.sdv-score b{font:800 64px/1 var(--font-cond);color:#fff}.sdv-score.g b{color:#62e392}.sdv-score.y b{color:#ffd54a}.sdv-score.r b{color:#ff8a80}
+.sdv-score span{display:flex;flex-direction:column;font:700 22px/1.3 var(--font-ja)}.sdv-score small{font:500 15px/1.4 var(--font-ja);color:#c8ccd2}
+.sdv-sub{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sdv-auto{display:flex;gap:6px;flex-wrap:wrap}.sdv-auto button{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid #444;background:#141414;color:#ddd;font:700 14px var(--font-ja);white-space:nowrap}
+.sdv-auto button[aria-pressed="true"]{border-color:var(--led);color:var(--led)}
+.sdv-use{font:500 12.5px var(--font-ja);color:#9aa0a8;white-space:nowrap}
+.sdv-ctrl{flex:none;display:flex;justify-content:space-evenly;align-items:center;gap:10px;padding-top:4px}
+.sdv-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:92px;height:92px;border-radius:50%;border:0;background:#1f1f1f;color:#fff;font:700 13px var(--font-ja);white-space:nowrap}
+.sdv-b svg{width:32px;height:32px}.sdv-b.main{width:120px;height:120px;background:var(--led);color:#000;font-size:15px}.sdv-b.main svg{width:46px;height:46px}.sdv-b.main.on{background:#e5533f;color:#fff}.sdv-b:disabled{opacity:.4}
+@media (orientation:landscape) and (max-height:600px){
+  .shdv{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top top" "note note" "phase ctrl" "body ctrl" "sub ctrl";column-gap:22px;row-gap:4px;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 8px) calc(env(safe-area-inset-left,0px) + 16px)}
+  .sdv-top{grid-area:top}.shdv .dv-note{grid-area:note;padding:6px 10px;font-size:13px}.shdv .dv-note button{height:38px}
+  .sdv-phase{grid-area:phase;font-size:16px;margin:0}.sdv-body{grid-area:body;justify-content:flex-start;gap:6px}.sdv-sub{grid-area:sub}
+  .sdv-ctrl{grid-area:ctrl;flex-direction:column;justify-content:center;gap:8px;padding:0}
+  .sdv-b{width:70px;height:70px;font-size:12px}.sdv-b svg{width:26px;height:26px}.sdv-b.main{width:92px;height:92px}.sdv-b.main svg{width:36px;height:36px}
+  .sdv-en.l1{font-size:36px}.sdv-en.l2{font-size:30px}.sdv-en.l3{font-size:25px}.sdv-en.l4{font-size:20px}.sdv-en.l5{font-size:17px}
+  .sdv-score b{font-size:46px}.sdv-score span{font-size:18px}.sdv-ja{font-size:15px}
+  .shdv .dv-exit{height:42px;min-width:84px;font-size:16px;border-radius:21px}.sdv-no{font-size:20px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  body.shbaron .top{position:static}
+  body.shbaron .nav{display:none}
+  body.shbaron #view{padding-bottom:78px}
+  .shbar{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:2px;padding:6px calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 6px) calc(env(safe-area-inset-left,0px) + 16px)}
+  .shbar .shbtop{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:0}.shbar .shbph{font-size:13px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .shbar .shbarb,.shbar .shbarb.w{grid-column:2;grid-row:1 / span 2;display:flex;gap:8px}
+  .shbar .shbarb .chip,.shbar .shbarb .shgo{min-height:44px;padding:0 16px}.shbar .shbarb .shgo{min-width:130px}
+  .shbar .shhold{grid-column:1;grid-row:2;justify-self:start;min-height:36px}
+}
 .shtoday{border:1.5px solid var(--sky);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:6px;background:var(--surface)}
 .shtdh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.shtdh b{font:800 16px var(--font-ja)}.shtdh small,.shtdn{font-size:12px;color:var(--sub)}
 .shtdb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shtgo{flex:1;min-height:48px;font-size:16px;min-width:180px}.shtdb .chip{margin:0;white-space:nowrap}.shtgo:disabled{opacity:.5}
@@ -1624,7 +1667,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-31a';
+const APPV='2026-12-31b';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -5279,6 +5322,7 @@ function renderNav(){const ts=navTabs(),inNav=ts.some(t=>t.id===tab);$('#nav').s
 function render(){
   if(!TABS.some(t=>t.id===tab))tab='home';
   try{if(typeof SH!=='undefined'&&SH&&(SH.on||SH.running)&&!(tab==='me'&&store.mesub==='sh'))shStop();}catch(e){}   // 12/29a
+  try{if(typeof SH!=='undefined'&&SH&&SH.keep&&tab!=='me')shMicRelease();}catch(e){}   // 12/31b
   renderNav();
   ({intro:()=>renderIntro(view),mot:()=>renderMot(view),home:()=>renderHome(view),more:()=>renderMore(view),practice:()=>{if(!STP.units.length)STP.rebuild(false);renderPractice(view);},listen:()=>renderListen(view),talk:()=>renderTalkTab(view),word:()=>renderWord(view),gram:()=>renderGram(view),jba:()=>renderJBA(view),blk:()=>renderBlk(view),kb:()=>renderKb(view),yt:()=>renderYT(view),my:()=>renderMy(view),me:()=>renderMe(view),quiz:()=>renderQuiz(view),rec:()=>renderRecTab(view),lvlist:()=>renderLvList(view),ws:()=>renderWs(view),pdf:()=>renderPdf(view)})[tab]();
   updLoad();syncUI();updPcAll();
@@ -6077,6 +6121,7 @@ function dvRefit(){if(!DV.on)return;cancelAnimationFrame(DVF.raf);DVF.raf=reques
  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(DV.on)dvRefit();});}catch(e){}}
 async function dvWake(){try{if('wakeLock' in navigator&&DV.on&&!DV.wake){DV.wake=await navigator.wakeLock.request('screen');DV.wake.addEventListener('release',()=>{DV.wake=null;});}}catch(e){}}
 function openDrive(){
+  try{if(typeof SH!=='undefined'&&SH&&(SH.running||(tab==='me'&&store.mesub==='sh'&&document.getElementById('shCard')))){shDvOpen();return;}}catch(e){}   // 12/31b
   DV.on=true;DV.sig='';DV.held=PL.prog&&PL.prog.name!=='one'&&PL.playing?PL.prog:null;
   $('#drive').hidden=false;document.body.classList.add('driving');
   $('#dvNote').hidden=!!store.driveOK;
@@ -6898,6 +6943,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2026-12-31b',d:'12月31日',t:'シャドーイング：止めたあとに固まる不具合を直す・同じ教材をくり返さない・テンポを長さごとに・今日の難しさ・ドライブモード・横画面・マイクの確認を減らす・苦手リストの PDF を見やすく',s:'判定のあと秒読みの途中で止めたり設定を変えたりすると「次へ」「始める」が効かなくなる不具合を直しました。同じ英文（意味のちがう同じ熟語など）は1つにまとめ、続けて出ないようにしました。テンポ（間の秒数）を「単語・熟語」「文」「文章」で別々に決められます。今日のシャドーイングに「難しさ」（やさしめ・ふつう・むずかしめ）をつけ、熟語・文・文章から組んで、単語は少なめにしました。単位が「文」のときは「文の長さ」も選べます。シャドーイングのドライブモード（縦・横）、スマホの横画面、止めたあともマイクをしばらくつないでおく設定、苦手リストの PDF（A4 縦・表の形）も。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-31a',d:'12月31日',t:'シャドーイング：練習と判定の回数・前回・最高・平均と矢印・苦手リストの PDF・苦手だけ・無料枠の目安',s:'カードの上に、その教材の「練習した回数・判定した回数・前回（今回）・最高・平均」を出し、前の回より・それまでの平均より上がったか下がったかを ▲▼ で出します。語を押したときも、その語の回数と点数が出ます。発音の記録の「苦手リストを書き出す」で、苦手な語・熟語・文・会話・音（発音記号）を PDF にしたり、AI に貼るテキストとしてコピーしたりできます。今日のシャドーイングに「苦手だけ」。画面の右上に、判定に送った声の今日の分（目安10分）と今月の分（無料の枠300分）を出します。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-30a',d:'12月30日',t:'シャドーイング：聞きくらべ・苦手な音のミニ練習・抑揚のグラフ・今日のぶん・復習・合図・音の伸び',s:'判定で語を押すと、お手本のその語と自分の声のその語を交互に聞きくらべられます。苦手な音は、think と sink のように1つだけ音がちがう語の組で「ミニ練習」。判定の下に、お手本と自分の声の高さの線を重ねた「抑揚のグラフ」。シャドーイングの上の「今日のシャドーイング」で、復習・届かなかった文・苦手な語・新しい文を決めた分数ぶん自動で組みます。合格ラインに届かなかったものと赤の語は、1日後・3日後・7日後に復習で出ます。判定のあとに合図の音（合格は上がる2音）。発音の記録の「苦手な音」に、週ごとの伸びの線を加えました。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-29b',d:'12月29日',t:'シャドーイング：判定が一目で・「次へ」で進む・間の時間・記録と分析・ファイルとメモ',s:'判定のあとは止まり、「次へ ›」を押すまで待ちます（3〜12秒で自動で次へ、も選べます）。総合点と、英文そのものを語ごとの色（緑・黄・赤）で、カードの上のほうにまとめて出します。語を押すと音（発音記号）ごとの点数が出て、その色のファイルに入れたり、メモを残したりできます。「回と回の間」「黙ったら止める」「重ねたあとの猶予」で、長い文章でも言い終わるまで待つようにできます。自分専用に「発音の記録」を加え、判定した回数・14日のグラフ・苦手な語と音・ファイル・文と単元ごとの記録・履歴を見られます。「単元を選ぶ」で単元をしぼれ、つづきの場所は単元ごとに覚えます。シャドーイングの時間は、ふだんの学習時間に合算します。',w:'自分専用',go:'act:shgo'},
@@ -7777,7 +7823,7 @@ ACT.hgcal=()=>{const i=document.getElementById('remTime');if(i&&/^\d\d:\d\d$/.te
    画面を移ったとき・ドライブモードやシートを開いたときに履歴に印を残し、戻るで閉じる・前の画面に戻る。
    ボタンで閉じたときは、残った印を自分で1つ戻して消す（その間に画面を移ったら、印をつけるのを戻り終わるまで待つ）。 */
 const NAVH={pop:false,last:null,pend:false,q:null};
-function navPush(st){if(NAVH.pend){NAVH.q=st;return;}try{history.pushState(st,'');}catch(e){}}
+function navPush(st){if(NAVH.pend){NAVH.q=st;return;}try{if(typeof SH!=='undefined'&&SH&&(SH.on||SH.keep)&&shIosApp())return;}catch(e){}try{history.pushState(st,'');}catch(e){}}   // 12/31b：iPhone のホーム画面のアプリは、履歴が変わるとマイクの許可が消えることがある
 function navBack(){NAVH.pend=true;try{history.back();}catch(e){NAVH.pend=false;}}
 try{history.replaceState({tab},'');}catch(e){}
 new MutationObserver(()=>{const on=!$('#drive').hidden,hs=history.state||{};
@@ -12162,13 +12208,13 @@ function shItemsFor(u,srcs,len){
 function shBuild(){const S=store.sh;return shItemsFor(S.unit,shSrcOn(),S.len);}
 const shMeN=()=>(typeof ME!=='undefined'&&ME.state==='ready'&&ME.units||[]).length;
 /* 位置を覚える単位。単元をしぼると、単元ごとに続きを覚える */
-function shSig(){const S=store.sh;return [S.unit,S.unit==='p'?S.len:'',S.unit==='s'||S.unit==='p'?shSrcOn().join('.'):'',Number(S.lev)||0,S.grp||''].join('|');}
+function shSig(){const S=store.sh;return [S.unit,S.unit==='p'?S.len:'',S.unit==='s'||S.unit==='p'?shSrcOn().join('.'):'',Number(S.lev)||0,S.grp||''].join('|')+(S.unit==='s'&&SHSLEN[S.slen]?'|L'+S.slen:'');}
 function shWeakSet(){const W=store.pn.weak;return new Set(Object.keys(W).filter(k=>W[k].n>=2&&W[k].s/W[k].n<75));}
 /* 難易度で絞った並び（単元をしぼる前） */
 function shBase(){
-  const S=store.sh,key=[S.unit,S.unit==='p'?S.len:'',S.unit==='s'||S.unit==='p'?shSrcOn().join('.'):'',Number(S.lev)||0,shMeN()].join('|');
+  const S=store.sh,key=[S.unit,S.unit==='p'?S.len:'',S.unit==='s'||S.unit==='p'?shSrcOn().join('.'):'',Number(S.lev)||0,shMeN()].join('|')+(S.unit==='s'&&SHSLEN[S.slen]?'|L'+S.slen:'');
   if(SH.base&&SH.base.key===key)return SH.base.list;
-  let L=shBuild();const lv=Number(S.lev)||0;if(lv)L=L.filter(x=>x.lv===lv);
+  let L=shDedupe(shBuild());const lv=Number(S.lev)||0;if(lv)L=L.filter(x=>x.lv===lv);if(S.unit==='s'&&SHSLEN[S.slen])L=L.filter(shSlenOk);
   SH.base={key,list:L};SH.units=null;return L;
 }
 function shUnits(){
@@ -12239,7 +12285,7 @@ async function shStart(){
   try{ac=new AC();await ac.resume();}catch(e){}
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
   const ns=store.sh.ns!=='off';
-  try{st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:ns,autoGainControl:true}});}
+  try{st=shMicTake(ns)||await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:ns,autoGainControl:true}});}
   catch(e){try{ac&&ac.close();}catch(x){}try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(x){}
     shSay('マイクを使えませんでした。設定で、このアプリ（ブラウザ）にマイクを許可してください。','err');return false;}
   if(!ac){try{st.getTracks().forEach(t=>t.stop());}catch(e){}shSay('この端末（ブラウザ）では、音を扱えません。','err');return false;}
@@ -12247,17 +12293,18 @@ async function shStart(){
   const src=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(2048,1,1),out=ac.createGain(),mute=ac.createGain();
   out.gain.value=SHVOL[store.sh.vol]||1;out.connect(ac.destination);mute.gain.value=0;mute.connect(ac.destination);
   sp.onaudioprocess=shOnAudio;src.connect(sp);sp.connect(mute);
-  Object.assign(SH,{on:true,ac,st,src,sp,out,mute,tok:SH.tok+1});
+  Object.assign(SH,{on:true,ac,st,ns,src,sp,out,mute,tok:SH.tok+1});
   return true;
 }
 function shStop(msg){
   SH.tok++;SH.gen++;SH.running=false;try{shStopAB();}catch(e){}const was=SH.on;SH.on=false;SH.busy=false;
   if(SH.askRes){const f=SH.askRes;SH.askRes=null;try{f(false);}catch(e){}}if(SH.kind==='ask')shSay('');
   if(SH.waitRes){const f=SH.waitRes;SH.waitRes=null;SH.waiting=false;try{f(null);}catch(e){}}
+  SH.waiting=false;SH.cd=null;   // 12/31b：秒読みの途中で止めると残っていて、「次へ」「始める」が効かなくなっていた
   if(SH.cur){try{SH.cur.stop();}catch(e){}SH.cur=null;}
   if(SH.cap){const c=SH.cap;SH.cap=null;try{c.done(null);}catch(e){}}
   try{SH.sp&&SH.sp.disconnect();SH.src&&SH.src.disconnect();}catch(e){}
-  try{SH.st&&SH.st.getTracks().forEach(t=>t.stop());}catch(e){}
+  try{if(SH.st)shMicKeep(SH.st,SH.ns);}catch(e){}   // 12/31b：すぐには切らない（次に始めるとき、マイクの確認が出ないように）
   try{SH.ac&&SH.ac.close();}catch(e){}
   try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(e){}
   Object.assign(SH,{ac:null,st:null,src:null,sp:null,out:null,mute:null});
@@ -12275,12 +12322,12 @@ function shOnAudio(e){
     if(rms>0.02)c.quiet=0;else c.quiet+=len;
     if(c.quiet>c.qs||end>c.until+c.grace)shCapEnd();
   }else{               // あとについて・ひとりで：話し終わって 1秒 静かなら止める
-    if(rms>0.02){c.voice+=len;c.quiet=0;}else if(c.voice>0.25)c.quiet+=len;
-    if((c.voice>0.25&&c.quiet>c.qs)||c.sec>c.max||(c.voice<0.1&&c.sec>7+c.qs))shCapEnd();
+    if(rms>0.02){c.voice+=len;c.quiet=0;}else if(c.voice>c.mv)c.quiet+=len;
+    if((c.voice>c.mv&&c.quiet>c.qs)||c.sec>c.max||(c.voice<0.1&&c.sec>7+c.qs))shCapEnd();
   }
 }
 function shCapEnd(){const c=SH.cap;if(!c)return;SH.cap=null;clearTimeout(c.to);setTimeout(()=>c.done(c),0);}
-function shCap(opt){return new Promise(res=>{const S=store.sh,c=Object.assign({bufs:[],t0:null,sec:0,voice:0,quiet:0,max:30,until:null,qs:Math.max(0.6,Number(S.qs)||2),grace:Math.max(1,Number(S.grace)||5),done:res},opt||{});
+function shCap(opt){return new Promise(res=>{const S=store.sh,c=Object.assign({bufs:[],t0:null,sec:0,voice:0,quiet:0,max:30,until:null,qs:Math.max(0.4,shTempo(SH.item||shCur()).v),mv:shTyOf(SH.item||shCur())==='w'?0.12:0.25,grace:Math.max(1,Number(S.grace)||5),done:res},opt||{});
   c.to=setTimeout(()=>{if(SH.cap===c)shCapEnd();},(c.max+8)*1000);SH.cap=c;});}
 function shF32(c){let n=0;for(const b of c.bufs)n+=b.length;const f=new Float32Array(n);let o=0;for(const b of c.bufs){f.set(b,o);o+=b.length;}return f;}
 /* お手本（文の音声を速さに合わせてつなぐ）。lead・tail＝前後の無音（秒） */
@@ -12641,7 +12688,7 @@ function shPickOpen(){const d=document.getElementById('shDlg'),b=document.getEle
   const on=b.querySelector('.shulist .shurow.on');if(on)on.scrollIntoView({block:'center'});}
 function shPickClose(){const d=document.getElementById('shDlg');if(d&&d.open)d.close();}
 /* ---------- 流れ（1つの教材） ---------- */
-const shGap=()=>Math.max(300,(Number(store.sh.gap)||2)*1000);
+const shGap=()=>Math.max(300,shTempo(SH.item||shCur()).v*1000);
 async function shItem(it,tok){
   const S=store.sh,rate=Math.max(0.5,Math.min(1.3,Number(S.sp)||0.9)),mode=S.mode==='rp'?'rp':'ov',reps=Math.max(1,Number(S.reps)||1),judge=S.judge;
   if(!SH.tries){SH.res=null;SH.shown=false;}shUpd();
@@ -12657,13 +12704,13 @@ async function shItem(it,tok){
     let c,t0=null;
     if(mode==='ov'){shPh(lab+'（お手本といっしょに）');const cp=shCap({max:m.dur+(Number(store.sh.grace)||5)+4,until:Infinity}),pl=shPlayS(m,tok);if(!pl){shCapEnd();return null;}
       t0=pl.t0;if(SH.cap)SH.cap.until=t0+m.dur;await pl.done;c=await cp;}
-    else{shPh(lab+'（まずお手本）');if(!(await shPlay(m,tok)))return null;await shBeep(tok);shPh(lab+'（ピッのあと、どうぞ）');c=await shCap({max:Math.min(120,m.dur*2.5+4+(Number(store.sh.qs)||2))});}
+    else{shPh(lab+'（まずお手本）');if(!(await shPlay(m,tok)))return null;await shBeep(tok);shPh(lab+'（ピッのあと、どうぞ）');c=await shCap({max:Math.min(120,m.dur*2.5+4+shTempo(it).v)});}
     if(!shLive(tok)||!c)return null;
     if(ask){const x=await shJudge(it,c,{mode,m,t0,lat:SH.ac?(SH.ac.outputLatency||SH.ac.baseLatency||0):0},tok);if(x)r=x;if(!shLive(tok))return r;shUpd();if(x){shFocus();shCue(x.pron>=(Number(store.sh.line)||80));}}
     else{const f=shF32(c);SH.last={f,sr:c.sr,mode};shBtns();}
     if(p<reps-1||judge==='solo'){shPh(`ひと息（${Math.round(shGap()/100)/10}秒）`);if(!(await shWait(shGap(),tok)))return r;}
   }
-  if(judge==='solo'){await shBeep(tok);shPh('ひとりで言う（お手本なし・判定）');const c=await shCap({max:Math.min(120,m.dur*2.5+4+(Number(store.sh.qs)||2))});if(!shLive(tok)||!c)return r;
+  if(judge==='solo'){await shBeep(tok);shPh('ひとりで言う（お手本なし・判定）');const c=await shCap({max:Math.min(120,m.dur*2.5+4+shTempo(it).v)});if(!shLive(tok)||!c)return r;
     const x=await shJudge(it,c,{mode:'solo',m,t0:null},tok);if(x)r=x;shUpd();if(x){shFocus();shCue(x.pron>=(Number(store.sh.line)||80));}}
   return r;
 }
@@ -12762,14 +12809,14 @@ function shCardHTML(){
     <button class="shgo${SH.running?' on':''}" data-sh="go"${SH.running?' hidden':''}>${SH.running?'■ 止める':'▶ 始める'}</button>
     <div class="shsub">
       <button class="chip" data-sh="prev">‹ 前</button><button class="chip" data-sh="again">もう一度</button><button class="chip" data-sh="next">次 ›</button>
-      <button class="chip" data-sh="model">${ICON.play(14)}お手本</button><button class="chip" data-sh="mine">${ICON.play(14)}自分の声</button><button class="chip" data-sh="rand">おまかせ</button>
+      <button class="chip" data-sh="model">${ICON.play(14)}お手本</button><button class="chip" data-sh="mine">${ICON.play(14)}自分の声</button><button class="chip" data-sh="rand">おまかせ</button><button class="chip" data-sh="dv">ドライブモード</button>
     </div>
     ${shFileRowHTML(it)}
     <div class="pnmsgbox${SH.kind?' pn-'+SH.kind:''}" id="shMsg" aria-live="polite">${SH.msg||''}</div>`;
 }
 function shUpd(){const c=document.getElementById('shCard');if(c){c.innerHTML=shCardHTML();shBtns();if(document.getElementById('shPit'))shPitchFill();}}
 /* 判定が出たら、カードの上（単元の帯）を画面の上に合わせる。総合点と色つきの英文と「次へ」が一度に見える */
-function shFocus(){const c=document.getElementById('shStat')||document.getElementById('shCard');if(!c)return;const tp=document.querySelector('.top'),y=c.getBoundingClientRect().top+window.scrollY-((tp&&tp.offsetHeight)||70)-8;try{window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}catch(e){window.scrollTo(0,Math.max(0,y));}}
+function shFocus(){const c=document.getElementById('shStat')||document.getElementById('shCard');if(!c)return;const tp=document.querySelector('.top'),hh=tp&&getComputedStyle(tp).position==='static'?0:((tp&&tp.offsetHeight)||70),y=c.getBoundingClientRect().top+window.scrollY-hh-8;try{window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}catch(e){window.scrollTo(0,Math.max(0,y));}}
 function shPh(t){SH.phase=t||'';const e=document.getElementById('shPhase');if(e)e.textContent=SH.phase;const b=document.getElementById('shBarPh');if(b)b.textContent=SH.phase;}
 function shSay(html,kind){SH.msg=html||'';SH.kind=html?kind||'':'';const b=document.getElementById('shMsg');if(b){b.className='pnmsgbox'+(SH.kind?' pn-'+SH.kind:'');b.innerHTML=SH.msg;}}
 /* 練習中は、画面の下（メニューの上）に帯：いまの段階・（判定のあと）もう一度・次へ・止める */
@@ -12809,6 +12856,7 @@ function pnSetHTML(){
     ${setRow('送る前の確認','pnset','ask',[['once','起動ごとに1回'],['every','毎回'],['never','聞かない']],store.pn.ask)}
     <p class="hint" id="pnUse">${pnUseHTML()}</p>
     ${setRow('1日の目安（判定の声・分）','pnset','dg',[[5,'5'],[10,'10'],[15,'15'],[20,'20']],Number(store.pn.dg)||10)}
+    ${setRow('止めたあと、マイクをつないでおく','pnset','mk',[[0,'すぐ切る'],[5,'5分'],[10,'10分'],[30,'30分']],shMicKeepMin())}${shMicHintHTML()}
     <p class="label">鍵の作り方（はじめに1回）</p>
     <ol class="pnhow"><li>パソコンかスマホで Azure（マイクロソフトのクラウド）に、マイクロソフトのアカウントで登録します（無料で始められます）。</li>
       <li>「Speech サービス（音声）」を作ります。価格レベルは <b>Free F0</b>（無料）、地域は <b>Japan East</b> を選びます。</li>
@@ -12824,16 +12872,19 @@ function shSetHTML(){
     ${u==='p'?setRow('文章の長さ','shset','len',[[2,'2文'],[3,'3文'],[4,'4文'],[5,'5文']],Number(S.len)||3):''}
     ${u==='s'||u==='p'?`<p class="label">教材（いくつでも）</p><div class="chips" role="group" aria-label="シャドーイングの教材">${srcs.filter(x=>x[0]!=='me'||meOk).map(([k,n])=>`<button class="chip" data-act="shsrc" data-arg="${k}" aria-pressed="${on.has(k)}">${n}</button>`).join('')}</div>`:''}
     ${setRow('難易度','shset','lev',[[0,'すべて'],[1,'Lv1'],[2,'Lv2'],[3,'Lv3'],[4,'Lv4'],[5,'Lv5']],Number(S.lev)||0)}
+    ${u==='s'?setRow('文の長さ','shset','slen',[['all','すべて'],['short','短い'],['mid','ふつう'],['long','長い']],SHSLEN[S.slen]?S.slen:'all')+'<p class="hint">短い＝6語まで・ふつう＝5〜11語・長い＝10語から。</p>':''}
     ${setRow('順番','shset','ord',[['seq','順番'],['rand','おまかせ'],['weak','苦手から'],['due','復習から'],['new','まだのもの']],S.ord)}
     ${setRow('英語の速さ','shset','sp',[[0.6,'0.6'],[0.7,'0.7'],[0.8,'0.8'],[0.9,'0.9'],[1,'1.0'],[1.1,'1.1'],[1.2,'1.2']],Number(S.sp)||0.9)}
     ${setRow('1回目はゆっくり','shset','slow',[['off','なし'],['on','あり（0.8倍）']],S.slow)}
     ${setRow('お手本を聞く回数','shset','listen',[[0,'0'],[1,'1回'],[2,'2回'],[3,'3回']],Number(S.listen)||0)}
     ${setRow('言い方','shset','mode',[['ov','重ねて言う'],['rp','あとについて言う']],S.mode)}
     ${setRow('言う回数','shset','reps',[[1,'1回'],[2,'2回'],[3,'3回']],Number(S.reps)||1)}
-    ${setRow('回と回の間','shset','gap',[[1,'1秒'],[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(S.gap)||2)}
-    ${setRow('黙ったら止める','shset','qs',[[1,'1秒'],[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(S.qs)||2)}
+    <p class="label">テンポ（間の秒数）</p>
+    ${setRow('単語・熟語','shset','tw',[[0.5,'0.5秒'],[0.8,'0.8秒'],[1.2,'1.2秒'],[2,'2秒']],Number(S.tw)||0.8)}
+    ${setRow('文','shset','ts',[[0.8,'0.8秒'],[1.2,'1.2秒'],[1.5,'1.5秒'],[2,'2秒'],[3,'3秒']],Number(S.ts)||1.5)}
+    ${setRow('文章','shset','tp',[[1,'1秒'],[1.5,'1.5秒'],[2,'2秒'],[3,'3秒'],[5,'5秒']],Number(S.tp)||2)}
     ${S.mode==='rp'?'':setRow('重ねたあとの猶予','shset','grace',[[3,'3秒'],[5,'5秒'],[8,'8秒'],[12,'12秒']],Number(S.grace)||5)}
-    <p class="hint">「回と回の間」は、言ったあと次の回（2回目・3回目）が始まるまでの時間です。「黙ったら止める」は、言い終わってこの秒数だけ静かだと録音を止めます。文章の途中で息つぎをするなら長めに。「重ねたあとの猶予」は、お手本が終わってから言い終わるまで待つ、いちばん長い時間です。文章が長いときは長めに。</p>
+    <p class="hint">「テンポ」は、言い終わってこの秒数だけ静かだと録音を止めて判定へ進む時間と、次の回（2回目・3回目）が始まるまでの時間です。長さで分けているので、単語・熟語は短く（0.5〜0.8秒でテンポよく）、息つぎのある文章は長めにできます（3語までの文は「単語・熟語」のテンポ）。「重ねたあとの猶予」は、お手本が終わってから言い終わるまで待つ、いちばん長い時間です。</p>
     ${setRow('判定','shset','judge',[['last','最後の1回'],['each','毎回'],['solo','<span class="nb">最後に</span><span class="nb">ひとりで</span>']],S.judge)}
     <p class="hint">「重ねて言う」＝お手本が流れているあいだに、すぐあとを追いかけて言う（シャドーイング）。「あとについて言う」＝お手本のあと、ピッの合図で言う（リピート）。「最後にひとりで」＝重ねて練習したあと、お手本なしで言った声を判定します。お手本の音がまざらないので、いちばん正確です。重ねて言うときは、イヤホンを使うと、お手本の音がマイクに入りにくく、判定が正確になります。</p>
     ${setRow('合格ライン','shset','line',[[60,'60点'],[70,'70点'],[80,'80点'],[90,'90点']],Number(S.line)||80)}
@@ -12975,22 +13026,23 @@ function shRvAfter(it,r){
   if(it.ty!=='w')for(const w of r.words){if(!(w.e==='Omission'||(w.s!=null&&w.s<60)))continue;const x=shWordItem(w.w);if(x.ps[0].key&&!RV[x.k])RV[x.k]={d:shAddDay(1),st:0,t:Date.now(),w:1};}
   const ks=Object.keys(RV);if(ks.length>3000)ks.sort((a,b)=>(RV[a].t||0)-(RV[b].t||0)).slice(0,ks.length-3000).forEach(k=>delete RV[k]);
 }
-function shDue(){const RV=store.pn.rv||{},today=dayKey();return Object.entries(RV).filter(([k,v])=>v.d<=today).sort((a,b)=>a[1].d<b[1].d?-1:a[1].d>b[1].d?1:(a[1].w||0)-(b[1].w||0)).map(([k])=>{const x=shFind(k);return x?Object.assign({},x,{why:'復習'}):null;}).filter(Boolean);}
+function shDue(){const RV=store.pn.rv||{},today=dayKey(),T=new Set();return Object.entries(RV).filter(([k,v])=>v.d<=today).sort((a,b)=>a[1].d<b[1].d?-1:a[1].d>b[1].d?1:(a[1].w||0)-(b[1].w||0)).map(([k])=>{const x=shFind(k);return x?Object.assign({},x,{why:'復習'}):null;}).filter(x=>{if(!x)return false;const t=shTxt(x);if(T.has(t))return false;T.add(t);return true;});}
 /* ---------- 4 今日のシャドーイング：復習 → 届かなかった文 → 苦手な語 → 新しい文 を、決めた分数ぶん ---------- */
 function shEst(it){const S=store.sh,sec=it.ps.reduce((a,p)=>a+(((AUDIO.index[p.key]||[])[3])||2000)/1000,0)/(Number(S.sp)||0.9),plays=(Number(S.listen)||0)+(Number(S.reps)||1)+(S.judge==='solo'?1:0);
-  return plays*sec*1.7+(Number(S.gap)||2)*plays+5+(S.auto==='off'?8:(Number(S.auto)||5));}
+  return plays*sec*1.7+shTempo(it).v*plays+5+(S.auto==='off'?8:(Number(S.auto)||5));}
 function shTodayPlan(){
   const S=store.sh,budget=(Number(S.dm)||10)*60,line=Number(S.line)||80,H=store.pn.hist,out=[],seen=new Set(),n={due:0,ng:0,w:0,nw:0};let sec=0;
-  let js=0;const add=(x,why,key)=>{if(!x||seen.has(x.k)||!x.ps[0].key)return 0;const e=shEst(x);if(sec+e>budget&&out.length)return -1;seen.add(x.k);out.push(Object.assign({},x,{why}));sec+=e;js+=shJEst(x);n[key]++;return 1;};
+  let js=0,nW=0;const seenT=new Set(),D=SHTDL[S.tdl]||SHTDL.mid;const add=(x,why,key)=>{if(!x||seen.has(x.k)||!x.ps[0].key)return 0;const tk=shTxt(x);if(seenT.has(tk))return 0;if(x.ty==='w'&&nW>=D.wmax)return 0;const e=shEst(x);if(sec+e>budget&&out.length)return -1;seen.add(x.k);seenT.add(tk);if(x.ty==='w')nW++;out.push(Object.assign({},x,{why}));sec+=e;js+=shJEst(x);n[key]++;return 1;};
   for(const x of shDue()){if(sec>=budget*0.5)break;add(x,'復習','due');}
   for(const [k] of Object.entries(H).filter(([k,h])=>h.b<line&&!k.startsWith('x:')).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,30)){if(sec>=budget*0.7||n.ng>=5)break;add(shFind(k),'もう一度','ng');}
   for(const o of shWordRows().filter(o=>o.a<60&&o.x.n>=2).slice(0,20)){if(sec>=budget*0.85||n.w>=5)break;add(shWordItem(o.k),'苦手な語','w');}
-  const P=shPool(),i0=shIdx();for(let j=0;j<P.length&&sec<budget;j++){const x=P[(i0+j)%P.length];if(H[x.k])continue;if(add(x,'新しい','nw')<0)break;}
+  for(const x of shTodayNew()){if(sec>=budget)break;if(add(x,x.why,'nw')<0)break;}
   return {items:out,n,sec,js};
 }
 function shTodayHTML(){
   const p=shTodayPlan(),S=store.sh,done=S.td===dayKey(),dn=shDue().length,wk=shWeakPlan(),I=shUseInfo();
   return `<div class="shtoday"><div class="shtdh"><b>今日のシャドーイング</b><small>約${Number(S.dm)||10}分${done?'・✓ 今日はやりました':''}</small></div>
+    <div class="shtdl">${setRow('難しさ','shset','tdl',[['easy','やさしめ'],['mid','ふつう'],['hard','むずかしめ']],SHTDL[S.tdl]?S.tdl:'mid')}<small class="shtdd">${(SHTDL[S.tdl]||SHTDL.mid).d}。単語は復習と苦手な語だけ（${(SHTDL[S.tdl]||SHTDL.mid).wmax}こまで）。</small></div>
     <small class="shtdn">${[p.n.due?'復習 '+p.n.due:'',p.n.ng?'もう一度 '+p.n.ng:'',p.n.w?'苦手な語 '+p.n.w:'',p.n.nw?'新しい '+p.n.nw:''].filter(Boolean).join('・')||'組める教材がありません'}（${p.items.length}こ${p.items.length?`・判定の声 約${shMin(p.js/60)}分`:''}）</small>
     ${I.dm>=I.goal?`<small class="shtdw">今日の判定の声は、目安の${I.goal}分に届いています（今月の残り 約${shMin(I.rest)}分）。つづけるときは「判定」を「最後の1回」にすると、使う分が少なくてすみます。</small>`:''}
     <div class="shtdb"><button class="shgo shtgo" data-sh="today"${p.items.length?'':' disabled'}>▶ 今日のぶんを始める</button>${dn?`<button class="chip" data-sh="due">復習だけ（${dn}）</button>`:''}${wk.items.length?`<button class="chip" data-sh="weak">苦手だけ（${wk.items.length}）</button>`:''}</div></div>`;
@@ -13043,6 +13095,8 @@ document.addEventListener('click',e=>{
   if(a==='fopen'){const box=t.parentElement.querySelector('.shrd');if(!box)return;if(box.hidden){box.innerHTML=shFileDetailHTML(t.dataset.id);box.hidden=false;}else box.hidden=true;return;}
   if(a==='flist'){const items=shFileRows().map(o=>o.ty==='w'?shWordItem(o.id.slice(2)):shFind(o.id.slice(2))).filter(x=>x&&x.ps[0].key).slice(0,50);
     if(!items.length){toast('練習できるものがありません');return;}if(SH.running||SH.on)shStop();SH.tmp=null;SH.list={name:'ファイル',items,i:0};shReset();SH.phase='';store.mesub='sh';save();render();window.scrollTo(0,0);return;}
+  if(a==='dv'){shDvOpen();return;}
+  if(a==='dvnext'){const run=SH.running;if(run||SH.on)shStop();if(shMove(shNext())==='end'){SH.phase='最後まで終わりました';shUpd();return;}SH.phase='';shSay('');shUpd();shGo();return;}
   if(a==='xpdf'){shExpGo();return;}
   if(a==='xtxt'){shExpCopy();return;}
   if(a==='xshare'){if(SHX.last)pdfShare(SHX.last);return;}
@@ -13100,13 +13154,13 @@ Object.assign(ACT,{
   mesub(arg){store.mesub=['sh','rec'].includes(arg)?arg:'me';save();if((SH.on||SH.running)&&store.mesub!=='sh')shStop();render();window.scrollTo(0,0);},
   shrsub(arg){store.shr.sub=arg;store.shr.lim=100;save();render();},
   shrset(arg,t){const k=t.dataset.key;store.shr[k]=['min','pm'].includes(k)?Number(arg):arg;store.shr.lim=100;save();render();},
-  shset(arg,t){const k=t.dataset.key,N=['len','lev','sp','listen','reps','line','retry','qs','grace','gap','dm'];store.sh[k]=N.includes(k)?Number(arg):k==='auto'?(arg==='off'?'off':Number(arg)):arg;
-    if(['unit','len','lev','ord'].includes(k)){SH.pool=null;SH.tmp=null;SH.list=null;if(k!=='ord')store.sh.grp='';}
+  shset(arg,t){const k=t.dataset.key,N=['len','lev','sp','listen','reps','line','retry','qs','grace','gap','dm','tw','ts','tp'];store.sh[k]=N.includes(k)?Number(arg):k==='auto'?(arg==='off'?'off':Number(arg)):arg;
+    if(['unit','len','lev','ord','slen'].includes(k)){SH.pool=null;SH.tmp=null;SH.list=null;if(k!=='ord')store.sh.grp='';}
     if(k==='vol'&&SH.out)SH.out.gain.value=SHVOL[arg]||1;
-    if((SH.on||SH.running)&&!['en','ipa','ja','vol','line','auto','gap','qs','grace','uend','dm','cue'].includes(k))shStop();
+    if((SH.on||SH.running)&&!['en','ipa','ja','vol','line','auto','gap','qs','grace','uend','dm','cue','tw','ts','tp','tdl'].includes(k))shStop('設定を変えたので止めました。「▶ 始める」で、いまの教材から続けます');
     save();render();},
   shsrc(arg){const S=store.sh;S.src[arg]=S.src[arg]?0:1;if(!shSrcOn().some(k=>S.src[k]))S.src[arg]=1;SH.pool=null;SH.tmp=null;SH.list=null;S.grp='';if(SH.on||SH.running)shStop();save();render();},
-  pnset(arg,t){const k=t.dataset.key;store.pn[k]=k==='dg'?Number(arg):arg;if(k==='ask')PN.ok=false;save();render();},
+  pnset(arg,t){const k=t.dataset.key;store.pn[k]=k==='dg'||k==='mk'?Number(arg):arg;if(k==='mk'&&!store.pn.mk)shMicRelease();if(k==='ask')PN.ok=false;save();render();},
   pnkey(){const k=($('#pnKeyIn')||{}).value||'',rg=($('#pnRgIn')||{}).value||'';
     if(rg.trim())store.pn.rg=rg.trim().toLowerCase().replace(/[\s_]+/g,'');
     if(k.trim()){try{localStorage.setItem(PNKEY,k.trim());}catch(e){}}
@@ -13182,7 +13236,7 @@ function shJEst(it){const S=store.sh,sec=it.ps.reduce((a,p)=>a+(((AUDIO.index[p.
 /* ---------- 苦手だけ：平均が合格ラインに届かない教材（点の低い順）と、平均60点未満の語。決めた分数ぶん ---------- */
 function shWeakPlan(){
   const S=store.sh,budget=(Number(S.dm)||10)*60,line=Number(S.line)||80,H=store.pn.hist,out=[],seen=new Set();let sec=0,js=0;
-  const add=(x,why)=>{if(!x||seen.has(x.k)||!x.ps[0].key)return 0;const e=shEst(x);if(sec+e>budget&&out.length)return -1;seen.add(x.k);out.push(Object.assign({},x,{why}));sec+=e;js+=shJEst(x);return 1;};
+  let nW=0;const seenT=new Set();const add=(x,why)=>{if(!x||seen.has(x.k)||!x.ps[0].key)return 0;const tk=shTxt(x);if(seenT.has(tk))return 0;if(x.ty==='w'&&nW>=6)return 0;const e=shEst(x);if(sec+e>budget&&out.length)return -1;seen.add(x.k);seenT.add(tk);if(x.ty==='w')nW++;out.push(Object.assign({},x,{why}));sec+=e;js+=shJEst(x);return 1;};
   const L=Object.entries(H).filter(([k,h])=>!k.startsWith('x:')&&h.n&&h.s!=null&&h.s/h.n<line).sort((a,b)=>a[1].s/a[1].n-b[1].s/b[1].n);
   for(const [k,h] of L){if(sec>=budget*0.7)break;if(add(shFind(k),`苦手・平均${Math.round(h.s/h.n)}点`)<0)break;}
   const W=Object.entries(store.pn.weak).filter(([k,x])=>x.n&&x.s/x.n<60).sort((a,b)=>a[1].s/a[1].n-b[1].s/b[1].n);
@@ -13202,6 +13256,7 @@ function shExpData(){
   const av=h=>h.s!=null&&h.n?h.s/h.n:h.l;
   for(const [k,h] of Object.entries(H)){if(k.startsWith('x:')||!h.n||h.ty==='w')continue;const a=av(h);if(a>=line)continue;const x=shFind(k);if(!x){miss++;continue;}if(G[x.ty])G[x.ty].push({k,h,a,x});}
   for(const g of Object.values(G))g.sort((p,q)=>p.a-q.a||q.h.n-p.h.n);
+  for(const ty of Object.keys(G)){const T=new Set();G[ty]=G[ty].filter(o=>{const t=shTxt(o.x);if(T.has(t))return false;T.add(t);return true;});}   // 12/31b：同じ英文は1つ
   const W=Object.entries(P.weak).map(([k,x])=>({k,x,a:x.n?x.s/x.n:100})).filter(o=>o.x.n&&o.a<line).sort((p,q)=>p.a-q.a||q.x.n-p.x.n);
   const Za=Object.entries(P.phs||{}).map(([p,z])=>({p,z,a:z.s/z.n})).filter(o=>o.z.n&&o.a<line).sort((p,q)=>p.a-q.a),Z3=Za.filter(o=>o.z.n>=3),Z=Z3.length>=3?Z3:Za;
   const F=Object.entries(P.file||{}).map(([id,f])=>{const w=id[0]==='w',x=w?null:shFind(id.slice(2));return {id,f,en:w?id.slice(2):x?x.en:'',ja:w?(shWordItem(id.slice(2)).ps[0].ja||''):x?x.ps.map(p=>p.ja).join(' '):''};}).filter(o=>o.en).sort((a,b)=>(b.f.t||0)-(a.f.t||0));
@@ -13237,25 +13292,77 @@ function shExpText(D){
   return out.join('\n');
 }
 async function shExpPdf(D,onp){
+  /* 12/31b：A4 縦。まとめの数字 → AI へのお願い → 見方 → 表（音・語）とカード（熟語・文・文章）。表は列の見出しを、ページが変わってもくり返す */
   await pdfLoadFonts(p=>onp&&onp('PDF用の文字を読みこんでいます… '+Math.round(p*100)+'%'));
-  const d=new PdfDoc(),fl=new PdfFlow(d),S=pdfStyles(false,false),L={d,S,X0:fl.X0,X1:fl.X1},W=L.X1-L.X0,NW=22;
-  let b=new PdfBlk(d),y=b.p(L.X0,0,W,'シャドーイングの苦手リスト',S.h1);y=b.p(L.X0,y+2,W,D.date+'　判定 '+D.sum.tot+'回・判定したもの '+D.sum.items+'こ・練習 '+D.sum.min+'分'+(D.sum.r20!=null?'・最近20回の平均 '+D.sum.r20+'点':''),S.meta);b.h=y+8;fl.place(b);
-  b=new PdfBlk(d);y=b.p(L.X0+10,8,W-20,SHXAI,S.note);y=b.p(L.X0+10,y+2,W-20,shXAsk(D.line),S.note);b.ops.unshift({k:'r',x:L.X0,y:0,w:W,h:y+8,o:{fill:PC.tint,r:5}});b.h=y+16;fl.place(b);
-  b=new PdfBlk(d);y=b.p(L.X0,0,W,`苦手（平均が${D.line}点未満）：語 ${D.W.length}・熟語 ${D.G.i.length}・かたまり ${D.G.b.length}・文 ${D.G.s.length}・文章・会話 ${D.G.p.length}・音 ${D.Z.length}`,S.ja);b.h=y+6;fl.place(b);
-  const row=(no,r,big)=>{const b=new PdfBlk(d);let y=4;b.p(L.X0,y+1,NW-4,String(no),S.no);
-    y=b.p(L.X0+NW,y,W-NW,r.en,big?S.en2:S.en2,{lh:1.32,bp:1});if(r.ipa)y=b.p(L.X0+NW,y,W-NW,pdfIpa(r.ipa),S.ipa);if(r.ja)y=b.p(L.X0+NW,y,W-NW,r.ja,S.ex,{bp:1});
-    if(r.st)y=b.p(L.X0+NW,y+1,W-NW,r.st,S.recs);b.l(L.X0,y+4,L.X1,y+4,{c:PC.line,lw:0.4});b.h=y+6;return b;};
-  const sec=async(t,Lx,lim,fn)=>{if(!Lx.length)return;const show=Lx.slice(0,lim);
-    for(let i=0;i<show.length;i++){let blk=row(i+1,fn(show[i]));if(!i)blk=pdfJoin(pdfSecHead(L,t+'（'+Lx.length+'）'),blk);fl.place(blk,i?0:10);if(i%40===39){onp&&onp('PDFを作っています…');await new Promise(r=>setTimeout(r,0));}}
-    if(Lx.length>lim){const bb=new PdfBlk(d);const yy=bb.p(L.X0+NW,3,W-NW,`ほか ${Lx.length-lim}こ（点の低いものから ${lim}こを入れました）`,S.meta);bb.h=yy+4;fl.place(bb);}};
-  await sec('苦手な音（発音記号）',D.Z,SHXLIM.z,shXPh);
-  await sec('苦手な語',D.W,SHXLIM.w,shXWord);
-  for(const ty of ['i','b','s','p'])await sec('苦手な'+SHXTY[ty],D.G[ty],SHXLIM[ty],shXItem);
-  if(D.F.length)await sec('ファイルとメモ',D.F,SHXLIM.f,o=>({en:o.en,ja:o.ja,st:(SHFC[o.f.c]||'')+'のファイル'+(o.f.s!=null&&o.f.s!==''?'・入れたときの点 '+o.f.s:'')+(o.f.memo?'・メモ：'+o.f.memo:'')}));
-  if(D.miss){const bb=new PdfBlk(d);const yy=bb.p(L.X0,8,W,`いまは開けない教材 ${D.miss}こは入っていません（自分専用の教材を開いてから作ると入ります）。`,S.meta);bb.h=yy+4;fl.place(bb);}
+  const d=new PdfDoc(),fl=new PdfFlow(d),S=pdfStyles(false,false),L={d,S,X0:fl.X0,X1:fl.X1},X0=L.X0,W=L.X1-L.X0;
+  const C={g:'#1b6e2a',y:'#9a5b00',r:'#b3261e',n:'#8a939e'},cc=v=>v==null||v<0?C.n:v>=80?C.g:v>=60?C.y:C.r;
+  const st=(f,s,c)=>({f,s,c:c||PC.ink});
+  const T={th:st('jpb',7.4,PC.sub),td:st('jp',8.6),tdb:st('jpb',10),tds:st('jp',7.5,PC.sub),ipa:st('ipa',7.8,PC.sub),chip:st('jpb',9.2,'#ffffff'),big:st('jpb',17),lab:st('jp',7.4,PC.sub),
+    sec:st('jpb',12,PC.ink),secs:st('jp',7.8,PC.sub),en:st('jpb',10.2),ja:st('jp',8.8,'#3a4250'),meta:st('jp',7.6,PC.sub),ai:st('jp',8.4,'#2d3440'),aib:st('jpb',8.8,PC.acc)};
+  const chip=(b,x,y,v,w=30)=>{const t=v==null?'—':v<0?'ぬけ':String(Math.round(v));b.r(x,y,w,15,{fill:cc(v),r:3.5});b.p(x,y+0.6,w,t,T.chip,{al:'c',lh:1.5});};
+  let HDR=null;fl.onPage=f=>{if(!HDR)return;const hb=HDR();f.emit(hb,0,hb.h+0.5,f.y);f.y+=hb.h;};
+  /* 1 題・まとめの数字 */
+  let b=new PdfBlk(d),y=b.p(X0,0,W,'シャドーイングの苦手リスト',S.h1);y=b.p(X0,y+1,W,D.date+'　発音の判定（マイクロソフト Azure・アメリカ英語）の記録から',S.meta);
+  const tiles=[['判定した回数',D.sum.tot,'回'],['シャドーイングの練習',D.sum.min,'分'],['最近20回の平均',D.sum.r20==null?'—':D.sum.r20,D.sum.r20==null?'':'点'],['苦手（平均が'+D.line+'点未満）',D.n,'こ']],tw=(W-18)/4;
+  y+=8;tiles.forEach(([l,v,u],i)=>{const x=X0+i*(tw+6);b.r(x,y,tw,44,{fill:PC.tint,r:6});b.p(x+8,y+5,tw-16,l,T.lab);const vs=String(v);b.t(x+8,y+35,vs,T.big);b.t(x+10+d.measure(vs,T.big),y+35,u,T.lab);});
+  b.h=y+54;fl.place(b);
+  /* 2 AI へのお願い */
+  b=new PdfBlk(d);y=b.p(X0+12,8,W-24,'AI へのお願い（このPDFを読みこませるとき）',T.aib);y=b.p(X0+12,y+2,W-24,SHXAI,T.ai,{lh:1.55});y=b.p(X0+12,y+1,W-24,shXAsk(D.line),T.ai,{lh:1.55});
+  b.ops.unshift({k:'r',x:X0,y:0,w:3,h:y+8,o:{fill:PC.acc}},{k:'r',x:X0,y:0,w:W,h:y+8,o:{fill:'#eef4fb',r:4}});b.h=y+16;fl.place(b);
+  /* 3 見方 */
+  b=new PdfBlk(d);y=4;let x=X0;b.t(x,y+10,'見方：',T.meta);x+=d.measure('見方：',T.meta)+2;
+  [[85,'80点から（合格）'],[70,'60〜79点'],[40,'60点未満']].forEach(([v,t])=>{b.r(x,y+2.5,10,10,{fill:cc(v),r:2});b.t(x+13,y+10,t,T.meta);x+=13+d.measure(t,T.meta)+12;});
+  y=b.p(X0,y+16,W,'点は100点満点。どの表も、平均点の低い順（いちばん苦手なものが上）です。「前回」は最後に判定したときの点、「最高」はいちばんよかった点です。',T.meta,{lh:1.5});
+  const cnt=[['苦手な音',D.Z.length],['苦手な語',D.W.length],['熟語',D.G.i.length],['かたまり',D.G.b.length],['文',D.G.s.length],['文章・会話',D.G.p.length],['ファイルとメモ',D.F.length]].filter(e=>e[1]).map(e=>e[0]+' '+e[1]).join('・');
+  y=b.p(X0,y+2,W,'このPDFの中身：'+(cnt||'—'),T.meta);b.h=y+8;fl.place(b);
+  /* 見出しと表 */
+  const secHead=(t,n,sub)=>{const b=new PdfBlk(d);b.r(X0,10,W,24,{fill:PC.tint2,r:4});b.r(X0,10,4,24,{fill:PC.acc});b.t(X0+12,27,t,T.sec);const tw2=d.measure(t,T.sec);b.t(X0+18+tw2,27,n+'こ',T.secs);if(sub)b.t(L.X1-8-d.measure(sub,T.secs),27,sub,T.secs);b.h=40;return b;};
+  const thead=cols=>()=>{const b=new PdfBlk(d);cols.forEach(c=>b.p(X0+c.x,3,c.w,c.h,T.th,{al:c.al}));b.l(X0,16,L.X1,16,{c:PC.line,lw:0.8});b.h=18;return b;};
+  const tick=async i=>{if(i%40===39){onp&&onp('PDFを作っています…');await new Promise(r=>setTimeout(r,0));}};
+  const more=(n,lim)=>{if(n<=lim)return;const bb=new PdfBlk(d);const yy=bb.p(X0+4,4,W-8,`ほか ${n-lim}こ（点の低いものから ${lim}こを入れました）`,T.meta);bb.h=yy+4;fl.place(bb);};
+  const table=async(t,sub,rows,lim,cols,cell)=>{if(!rows.length)return;const HD=thead(cols),show=rows.slice(0,lim);HDR=null;
+    for(let i=0;i<show.length;i++){const b=new PdfBlk(d);let h=0;cols.forEach(c=>{const yy=cell(b,c,show[i],i);if(yy>h)h=yy;});h+=5;
+      if(i%2)b.ops.unshift({k:'r',x:X0,y:0,w:W,h,o:{fill:'#f6f8fb'}});b.l(X0,h,L.X1,h,{c:PC.line,lw:0.3});b.h=h;
+      if(i)fl.place(b);else{fl.place(pdfJoin(pdfJoin(secHead(t,rows.length,sub),HD()),b));HDR=HD;}await tick(i);}
+    HDR=null;more(rows.length,lim);};
+  /* 4 苦手な音 */
+  const ZC=[{k:'p',x:4,w:44,h:'音'},{k:'a',x:50,w:34,h:'平均',al:'c'},{k:'n',x:90,w:34,h:'判定',al:'r'},{k:'r',x:128,w:44,h:'60点未満',al:'r'},{k:'alt',x:180,w:110,h:'よく聞こえた音'},{k:'ex',x:296,w:W-300,h:'点の低い語（その音の点）'}];
+  await table('苦手な音（発音記号）','音ごとの平均',D.Z,SHXLIM.z,ZC,(b,c,o)=>{const z=o.z,x=X0+c.x;
+    if(c.k==='p')return b.p(x,4,c.w,'/'+o.p+'/',st('ipa',11.5));
+    if(c.k==='a'){chip(b,x+2,4,o.a,c.w-4);return 20;}
+    if(c.k==='n')return b.p(x,5,c.w,z.n+'回',T.td,{al:'r'});
+    if(c.k==='r')return b.p(x,5,c.w,(z.r||0)+'回',T.td,{al:'r'});
+    if(c.k==='alt'){const a=Object.entries(z.alt||{}).sort((p,q)=>q[1]-p[1]).slice(0,2);return b.p(x,5,c.w,a.length?a.map(([p,n])=>`/${p}/ ${n}回`).join('　'):'—',T.td);}
+    const r=shXPh(o);return b.p(x,5,c.w,(r.ja||'').replace(/^点の低い語：/,'')||'—',T.td,{lh:1.45});});
+  /* 5 苦手な語 */
+  const WC=[{k:'no',x:0,w:18,h:'',al:'r'},{k:'w',x:24,w:118,h:'語・発音記号'},{k:'ja',x:146,w:148,h:'意味'},{k:'a',x:298,w:34,h:'平均',al:'c'},{k:'l',x:336,w:30,h:'前回',al:'r'},{k:'b',x:368,w:30,h:'最高',al:'r'},{k:'n',x:400,w:30,h:'判定',al:'r'},{k:'ph',x:436,w:W-436,h:'苦手な音'}];
+  await table('苦手な語','単語',D.W,SHXLIM.w,WC,(b,c,o,i)=>{const x=X0+c.x,w=o.x,it=shWordItem(o.k),p0=it.ps[0];
+    if(c.k==='no')return b.p(x,5,c.w,String(i+1),T.tds,{al:'r'});
+    if(c.k==='w'){let yy=b.p(x,4,c.w,o.k,T.tdb);if(p0.ipa)yy=b.p(x,yy,c.w,pdfIpa(p0.ipa),T.ipa);return yy;}
+    if(c.k==='ja')return b.p(x,5,c.w,p0.ja||'—',T.td,{lh:1.45});
+    if(c.k==='a'){chip(b,x+2,4,o.a,c.w-4);return 20;}
+    if(c.k==='l')return b.p(x,5,c.w,w.l==null?'—':w.l<0?'ぬけ':String(w.l),T.td,{al:'r'});
+    if(c.k==='b')return b.p(x,5,c.w,w.b!=null?String(w.b):'—',T.td,{al:'r'});
+    if(c.k==='n')return b.p(x,5,c.w,w.n+'回',T.td,{al:'r'});
+    const wp=shWorstPh(w);return b.p(x,5,c.w,wp?`/${wp.p}/ ${Math.round(wp.v)}点`:'—',T.td);});
+  /* 6 熟語・かたまり・文・文章（カード） */
+  const card=async(t,sub,rows,lim)=>{if(!rows.length)return;const show=rows.slice(0,lim);
+    for(let i=0;i<show.length;i++){const o=show[i],r=shXItem(o),b=new PdfBlk(d);chip(b,X0+2,6,o.a,32);b.p(X0+2,22,32,'平均',T.lab,{al:'c'});
+      let yy=b.p(X0+44,4,W-44,r.en,T.en,{lh:1.35,bp:1});if(r.ipa)yy=b.p(X0+44,yy,W-44,pdfIpa(r.ipa),T.ipa);if(r.ja)yy=b.p(X0+44,yy+1,W-44,r.ja,T.ja,{lh:1.45,bp:1});
+      yy=b.p(X0+44,yy+2,W-44,r.st,T.meta);const h=Math.max(yy,34)+6;if(i%2)b.ops.unshift({k:'r',x:X0,y:0,w:W,h,o:{fill:'#f6f8fb'}});b.l(X0,h,L.X1,h,{c:PC.line,lw:0.3});b.h=h;
+      fl.place(i?b:pdfJoin(secHead(t,rows.length,sub),b));await tick(i);}
+    more(rows.length,lim);};
+  for(const ty of ['i','b','s','p'])await card('苦手な'+SHXTY[ty],{i:'熟語',b:'かたまり',s:'文',p:'文章・会話'}[ty],D.G[ty],SHXLIM[ty]);
+  /* 7 ファイルとメモ */
+  if(D.F.length){const show=D.F.slice(0,SHXLIM.f);
+    for(let i=0;i<show.length;i++){const o=show[i],b=new PdfBlk(d),cl={r:C.r,y:C.y,g:C.g,o:C.n}[o.f.c]||C.n,tg=(SHFC[o.f.c]||'')||'—';b.r(X0+2,6,32,15,{fill:cl,r:3.5});b.p(X0+2,6.6,32,tg,T.chip,{al:'c',lh:1.5});
+      let yy=b.p(X0+44,4,W-44,o.en,T.en,{lh:1.35});if(o.ja)yy=b.p(X0+44,yy+1,W-44,o.ja,T.ja,{lh:1.45});if(o.f.memo)yy=b.p(X0+44,yy+2,W-44,'メモ：'+o.f.memo,T.ai,{lh:1.5});
+      const h=Math.max(yy,26)+6;b.l(X0,h,L.X1,h,{c:PC.line,lw:0.3});b.h=h;fl.place(i?b:pdfJoin(secHead('ファイルとメモ',D.F.length,'自分で入れたもの'),b));}
+    more(D.F.length,SHXLIM.f);}
+  if(D.miss){const bb=new PdfBlk(d);const yy=bb.p(X0,10,W,`いまは開けない教材 ${D.miss}こは入っていません（自分専用の教材を開いてから作ると入ります）。`,T.meta);bb.h=yy+4;fl.place(bb);}
   const N=d.pages.length,hs=S.hdr;
-  d.pages.forEach((p,i)=>{d.page=p;d.text(L.X0,30,'シャドーイングの苦手リスト',hs);const r=D.date;d.text(L.X1-d.measure(r,hs),30,r,hs);d.line(L.X0,35,L.X1,35,{c:PC.line,lw:0.5});
-    const f=(i+1)+' / '+N;d.text((d.W-d.measure(f,hs))/2,d.H-22,f,hs);d.text(L.X0,d.H-22,'一般英会話リスニング',hs);});
+  d.pages.forEach((p,i)=>{d.page=p;d.text(X0,30,'シャドーイングの苦手リスト',hs);const r=D.date;d.text(L.X1-d.measure(r,hs),30,r,hs);d.line(X0,35,L.X1,35,{c:PC.line,lw:0.5});
+    const f=(i+1)+' / '+N;d.text((d.W-d.measure(f,hs))/2,d.H-22,f,hs);d.text(X0,d.H-22,'一般英会話リスニング',hs);});
   onp&&onp('PDFを書き出しています…');await new Promise(r=>setTimeout(r,0));
   const blob=await d.build({title:'シャドーイングの苦手リスト',subject:D.date});
   return {blob,name:'シャドーイングの苦手リスト_'+D.fn+'.pdf',pages:N,n:D.n,size:blob.size};
@@ -13286,6 +13393,107 @@ function shExpCopy(){
   const ng=()=>{SHX.txt=t;shExpRefresh();const a=document.querySelector('.shxta');if(a){a.focus();a.select();}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{SHX.txt='';shExpRefresh();toast('苦手リストをコピーしました。AI のチャットに貼ってください');},ng);else ng();}catch(e){ng();}
 }
+/* ===================== 12/31b：マイクをつないだまま・テンポ（長さごと）・同じ教材をくり返さない・今日の難しさ・ドライブモード ===================== */
+if(store.sh.tw==null){store.sh.tw=0.8;store.sh.ts=1.5;store.sh.tp=Math.max(2,Number(store.sh.qs)||2);}
+if(store.sh.tdl==null)store.sh.tdl='mid';
+if(store.sh.slen==null)store.sh.slen='all';
+if(store.pn.mk==null)store.pn.mk=10;
+/* ---------- テンポ：単語・熟語／文／文章 で、間（黙ったら止める・次の回まで）を分ける ---------- */
+const shNW=x=>pnRef(x.en||'').split(' ').filter(t=>shNorm(t)).length;
+function shTyOf(it){if(!it)return 's';if(it.ty==='p'||it.ps.length>1)return 'p';if(it.ty==='w'||it.ty==='i'||shNW(it)<=3)return 'w';return 's';}
+function shTempo(it){const S=store.sh,t=shTyOf(it),v=Number(t==='w'?S.tw:t==='p'?S.tp:S.ts);return {v:v>0?v:(t==='w'?0.8:t==='p'?2:1.5),ty:t};}
+const SHTYN={w:'単語・熟語',s:'文',p:'文章'};
+/* ---------- 同じ教材をくり返さない：同じ英文は1つに（熟語・単語の意味はまとめる） ---------- */
+const shTxt=x=>(x.en||'').toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+function shDedupe(L){
+  const m=new Map(),out=[];
+  for(const x of L){const k=shTxt(x);if(!k){out.push({o:x,ja:[]});continue;}const f=m.get(k);
+    if(f){const j=x.ps.length===1?x.ps[0].ja:'';if(j&&(x.ty==='w'||x.ty==='i')&&!f.ja.includes(j))f.ja.push(j);continue;}
+    const o={o:x,ja:x.ps.length===1&&x.ps[0].ja?[x.ps[0].ja]:[]};m.set(k,o);out.push(o);}
+  return out.map(o=>o.ja.length>1?Object.assign({},o.o,{ps:[Object.assign({},o.o.ps[0],{ja:o.ja.slice(0,4).join('／')})]}):o.o);
+}
+/* 文の長さ（単位が「文」のとき） */
+const SHSLEN={short:[1,6],mid:[5,11],long:[10,99]};
+function shSlenOk(x){const r=SHSLEN[store.sh.slen];if(!r||store.sh.unit!=='s')return true;const n=shNW(x);return n>=r[0]&&n<=r[1];}
+/* ---------- 今日の難しさ：やさしめ・ふつう・むずかしめ。新しい教材を、熟語・文・文章から ---------- */
+const SHTDL={easy:{n:'やさしめ',d:'熟語と短い文（7語まで）が中心',mix:[['i',4],['b',1],['s',5]],s:[1,7],lv:[1,2],wmax:6},
+  mid:{n:'ふつう',d:'文（5〜12語）が中心に、熟語と2文の文章',mix:[['i',2],['s',6],['p',2]],s:[5,12],lv:[2,4],wmax:3},
+  hard:{n:'むずかしめ',d:'長い文（9語から）と3文の文章が中心',mix:[['i',1],['s',5],['p',4]],s:[9,60],lv:[3,5],wmax:2}};
+function shRng(seed){let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shTodaySrc(){const on=Object.keys(store.sh.src||{}).filter(k=>store.sh.src[k]&&(k!=='me'||(typeof ME!=='undefined'&&ME.state==='ready'&&ME.units.length)));return [...new Set(['base','dlg','nat','long','mot','grow',...on])];}
+function shTodayNew(){
+  const tdl=SHTDL[store.sh.tdl]?store.sh.tdl:'mid',D=SHTDL[tdl],H=store.pn.hist,src=shTodaySrc(),key=[tdl,dayKey(),src.join('.'),store.sh.td===dayKey()?1:0].join('|');
+  if(SH.tdn&&SH.tdn.key===key)return SH.tdn.list;
+  const rnd=shRng(shHash(key));
+  const pick=u=>{let L=shDedupe(shItemsFor(u,u==='s'?src:u==='p'?src.filter(k=>SHPSRC.includes(k)):[],u==='p'?(tdl==='hard'?3:2):3)).filter(x=>!H[x.k]&&x.ps.every(p=>p.key));
+    if(u==='s')L=L.filter(x=>{const n=shNW(x);return n>=D.s[0]&&n<=D.s[1];});
+    if(u==='i'&&tdl==='hard')L=L.filter(x=>shNW(x)>=3);
+    const lv=L.filter(x=>x.lv>=D.lv[0]&&x.lv<=D.lv[1]);if(lv.length>=20)L=lv;
+    for(let i=L.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[L[i],L[j]]=[L[j],L[i]];}return L.slice(0,80);};
+  const Q=D.mix.map(([u,w])=>({u,w,L:pick(u),i:0})),tot=Q.reduce((a,q)=>a+q.w,0),acc=Q.map(()=>0),out=[],seenT=new Set();
+  for(let k=0;k<160;k++){Q.forEach((q,i)=>acc[i]+=q.w/tot);let bi=-1,bv=-Infinity;Q.forEach((q,i)=>{if(q.i<q.L.length&&acc[i]>bv){bv=acc[i];bi=i;}});if(bi<0)break;acc[bi]-=1;
+    const q=Q[bi],x=q.L[q.i++],t=shTxt(x);if(seenT.has(t))continue;seenT.add(t);out.push(Object.assign({},x,{why:'新しい・'+({i:'熟語',b:'かたまり',s:'文',p:'文章'})[q.u]}));}
+  SH.tdn={key,list:out};return out;
+}
+/* ---------- マイク：一度つないだら、止めてもしばらくつないだまま（そのあいだは聞かれない） ---------- */
+SH.keep=null;
+function shMicKeepMin(){const v=Number(store.pn.mk);return isNaN(v)?10:v;}
+function shMicRelease(){const k=SH.keep;SH.keep=null;if(!k)return;clearTimeout(k.to);try{k.st.getTracks().forEach(t=>t.stop());}catch(e){}}
+function shMicKeep(st,ns){shMicRelease();if(!st)return;const m=shMicKeepMin();
+  if(!m||document.visibilityState==='hidden'){try{st.getTracks().forEach(t=>t.stop());}catch(e){}return;}
+  SH.keep={st,ns,to:setTimeout(shMicRelease,m*60000)};}
+function shMicTake(ns){const k=SH.keep;if(!k)return null;if(k.ns!==ns||!k.st.getAudioTracks().some(t=>t.readyState==='live')){shMicRelease();return null;}clearTimeout(k.to);SH.keep=null;return k.st;}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')shMicRelease();});
+/* ほかの音声（リスニングなど）を流すときは、すぐ切る（iPhone はマイクをつないでいると音が小さくなるため） */
+try{const _sp=startProg;startProg=function(){try{shMicRelease();}catch(e){}return _sp.apply(this,arguments);};}catch(e){}
+try{const _po=playOne;playOne=function(){try{if(!SH.on)shMicRelease();}catch(e){}return _po.apply(this,arguments);};}catch(e){}
+const shIosApp=()=>OS==='ios'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+function shMicHintHTML(){return `<p class="hint shmich">${shIosApp()?'iPhone のホーム画面から開いたアプリは、iPhone の決まりで、アプリを起動するたびに1回はマイクの確認が出ます（アプリからは止められません）。一度「許可」すれば、そのあとは下の時間のあいだ聞かれません。':OS==='ios'?'Safari で開いているときは、アドレスバーの「ぁあ」（ページのメニュー）→「Webサイトの設定」→「マイク」を「許可」にすると、聞かれなくなります。':'ブラウザでマイクを「許可」にしておくと、次からは聞かれません。'}練習を止めても、決めた時間はマイクをつないだままにします（そのあいだ、画面の上にマイクの印が出ることがあります）。ほかの画面のタブへ移る・アプリを閉じる・ほかの音声を流すと、すぐ切ります。</p>`;}
+/* ---------- ドライブモード（シャドーイング）：大きな字と大きなボタン。縦でも横でも ---------- */
+const SDV={on:false,timer:null,sig:'',wake:null};
+const SDVI={again:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'};
+function shDvEl(){let e=document.getElementById('shDv');if(!e){e=document.createElement('div');e.id='shDv';e.className='shdv';e.hidden=true;e.setAttribute('role','dialog');e.setAttribute('aria-label','シャドーイングのドライブモード');document.body.appendChild(e);}return e;}
+function shDvOpen(){SDV.on=true;SDV.sig='';shDvEl().hidden=false;document.body.classList.add('driving');shDvUpd();clearInterval(SDV.timer);SDV.timer=setInterval(shDvUpd,250);shDvWake();}
+function shDvClose(){SDV.on=false;const e=document.getElementById('shDv');if(e)e.hidden=true;document.body.classList.remove('driving');clearInterval(SDV.timer);SDV.timer=null;if(SDV.wake){SDV.wake.release().catch(()=>{});SDV.wake=null;}shUpd();}
+async function shDvWake(){try{if('wakeLock' in navigator&&SDV.on&&!SDV.wake){SDV.wake=await navigator.wakeLock.request('screen');SDV.wake.addEventListener('release',()=>{SDV.wake=null;});}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SDV.on)shDvWake();});
+const shDvLen=s=>{const n=(s||'').length;return n<=18?'l1':n<=36?'l2':n<=70?'l3':n<=130?'l4':'l5';};
+const SDVC={'pn-g':'g','pn-y':'y','pn-r':'r'};
+function shDvHTML(){
+  const it=shCur(),S=store.sh,r=SH.res&&SH.item===it?SH.res:null,wait=!!SH.waiting,run=!!SH.running,L=SH.list;
+  let pos='';if(L)pos=`${L.i+1} / ${L.items.length}`;else{const P=shPool();if(P.length)pos=`${shIdx()+1} / ${P.length}`;}
+  const label=L?L.name:(it?(it.ut||it.t||''):''),h=it?store.pn.hist[it.k]:null,ja=it&&S.ja==='on'?it.ps.map(p=>p.ja).filter(Boolean).join(' '):'';
+  let body='';
+  if(!it)body='<p class="sdv-msg">この範囲には教材がありません</p>';
+  else if(r){const line=Number(S.line)||80,pass=r.pron>=line;let n=0;
+    const words=it.ps.map(p=>pnRef(p.en).split(' ').filter(t=>shNorm(t)).map(t=>{const w=r.words[n++];if(!w)return esc(t);const om=w.e==='Omission';return `<span class="sw ${om?'o':SDVC[pnCls(w.s)]||''}">${esc(t)}</span>`;}).join(' ')).join('<br>');
+    const d=h&&h.q!=null?h.l-h.q:null;
+    body=`<div class="sdv-score ${SDVC[pnCls(r.pron)]||''}"><b>${Math.round(r.pron)}</b><span>${pass?'合格':'もう少し'}${d!=null?`<small>前の回より ${d>0?'▲+'+d:d<0?'▼−'+(-d):'±0'}</small>`:''}</span></div>
+      <p class="sdv-en sdv-words ${shDvLen(it.en)}" lang="en">${words}</p>${ja?`<p class="sdv-ja">${esc(ja)}</p>`:''}`;}
+  else body=`<p class="sdv-en ${shDvLen(it.en)}" lang="en">${S.en==='hide'&&run?'<span class="sdv-hid">（英文はかくしています）</span>':it.ps.map(p=>(p.who&&it.ps.length>1?`<small class="sdv-who">${esc(p.who)}</small> `:'')+esc(p.en)).join('<br>')}</p>${ja?`<p class="sdv-ja">${esc(ja)}</p>`:''}`;
+  const au=S.auto==='off'?'off':String(Number(S.auto)),ph=SH.phase||(run?'':'「始める」で練習が始まります');
+  return `<div class="sdv-top"><span class="sdv-no">${esc(pos)}</span><span class="sdv-lab">シャドーイング${label?'・'+esc(label):''}</span><button type="button" class="dv-exit" data-sdv="exit">終了</button></div>
+    ${store.driveOK?'':`<div class="dv-note"><span>運転中は画面を見たり操作したりしないでください。操作は停車中に。「自動で次へ」にすると、手を使わずに続けられます。</span><button type="button" data-sdv="ok">OK</button></div>`}
+    <p class="sdv-phase" aria-live="polite">${esc(ph)}</p>
+    <div class="sdv-body">${body}</div>
+    <div class="sdv-sub"><span class="sdv-auto" role="group" aria-label="判定のあと">${[['off','判定で止まる'],['5','5秒で次へ'],['8','8秒で次へ']].map(([v,t])=>`<button type="button" data-sdv="auto" data-v="${v}" aria-pressed="${au===v}">${t}</button>`).join('')}</span><span class="sdv-use">${esc(shUseShort())}</span></div>
+    <div class="sdv-ctrl">
+      <button type="button" class="sdv-b" data-sh="${wait?'wagain':'again'}"${SH.busy||!it?' disabled':''}>${SDVI.again}<span>もう一度</span></button>
+      <button type="button" class="sdv-b main${run?' on':''}" data-sh="go"${it?'':' disabled'}>${run?SDVI.stop:SDVI.play}<span>${run?'止める':'始める'}</span></button>
+      <button type="button" class="sdv-b" data-sh="${wait?'wnext':'dvnext'}"${SH.busy||!it?' disabled':''}>${SDVI.next}<span>次へ</span></button>
+    </div>`;
+}
+function shDvUpd(){if(!SDV.on)return;const it=shCur(),r=SH.res;
+  const sig=[SH.running,SH.waiting,SH.busy,SH.phase,it&&it.k,r&&SH.item===it?Math.round(r.pron):'',store.sh.auto,store.driveOK,shUseShort(),SH.list?SH.list.i+'/'+SH.list.items.length:'',store.sh.ja,store.sh.en].join('|');
+  if(sig===SDV.sig)return;SDV.sig=sig;shDvEl().innerHTML=shDvHTML();}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sdv]');if(!t)return;const a=t.dataset.sdv;
+  if(a==='exit'){shDvClose();return;}
+  if(a==='ok'){store.driveOK=true;save();SDV.sig='';shDvUpd();return;}
+  if(a==='auto'){const v=t.dataset.v;store.sh.auto=v==='off'?'off':Number(v);save();SDV.sig='';shDvUpd();return;}});
 document.getElementById('shDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)shPickClose();});
 render();
 loadAudio(false);
