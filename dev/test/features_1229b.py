@@ -61,7 +61,7 @@ async def features(index):
               for(let j=0;j<200;j++){await W(100);if(SH.waiting&&SH.res&&SH.item&&SH.item.k===o.k1)break;}
               o.second=SH.waiting&&SH.item.k===o.k1;const n0=store.pn.tot;document.querySelector('#shBar [data-sh="wagain"]').click();
               for(let j=0;j<200;j++){await W(100);if(store.pn.tot>n0&&SH.waiting)break;}o.again=shCur().k===o.k1&&store.pn.tot===n0+1;
-              document.querySelector('#shBar [data-sh="go"]').click();await W(200);o.stopped=!SH.running&&!SH.on&&document.getElementById('shBar').hidden;return o;})()""")
+              document.querySelector('#shBar [data-sh="go"]').click();await W(200);o.stopped=!SH.running&&!SH.on&&(document.getElementById('shBar').hidden||!!document.querySelector('#shBar .shres'));return o;})()""")
             chk(r2['log'] > 0 and abs(r2['log'] - r2['sh']) < 0.05 and r2['play'] == 1, f"1 ふだんの学習に合算 学習時間 +{r2['log']}秒（内わけ +{r2['sh']}秒）・再生 +{r2['play']}")
             chk(r2['waiting'] and r2['running'] and r2['on'] and all(t == 'live' for t in r2['tracks']) and r2['bar'] and abs(r2['barBottom'] - r2['navTop']) <= 2 and r2['moved'] and r2['second'] and r2['again'] and r2['stopped'],
                 f"2 判定のあとは止まる 待つ {r2['waiting']}・マイク {r2['tracks']}・帯 {r2['bar']}（下 {r2['barBottom']}／メニュー {r2['navTop']}）・次へ {r2['moved']}・もう一度 {r2['again']}・止める {r2['stopped']}")

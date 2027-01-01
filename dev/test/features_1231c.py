@@ -54,7 +54,7 @@ async def features(index):
               const o={name:L&&L.name,i:L&&L.i,n:L&&L.items.length,k:shCur()&&shCur().k,panel:rs?rs.textContent.replace(/\\s+/g,' '):'',today:tb?tb.textContent:'',re:!!document.querySelector('#view .shtoday [data-sh="todayre"]')};
               rs.querySelector('[data-sh="resume"]').click();await W(500);o.run=SH.running;o.item=SH.item&&SH.item.k;shStop();await W(200);return o;})()""")
             chk(r2a['i'] == 2 and r2['name'] == '今日のシャドーイング' and r2['i'] == 2 and r2['n'] == r2a['n'] and r2['k'] == r2a['k'] and '練習中のメニュー' in r2['panel'] and f"3 / {r2a['n']}" in r2['panel']
-                and f"続きから（3 / {r2a['n']}）" in r2['today'] and r2['re'] and r2['run'] and r2['item'] == r2a['k'],
+                and f"（3 / {r2a['n']}）" in r2['today'] and '続き' in r2['today'] and r2['re'] and r2['run'] and r2['item'] == r2a['k'],
                 f"2 メニューの続き 止めたとき {r2a['i'] + 1}/{r2a['n']} → 開き直して {r2['i'] + 1 if r2['i'] is not None else None}/{r2['n']}・帯「{r2['panel'][:40]}」・今日のボタン「{r2['today']}」・押すと同じ教材 {r2['item'] == r2a['k']}")
             # ---------- 3 ----------
             r3 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const k=shCur().k;
