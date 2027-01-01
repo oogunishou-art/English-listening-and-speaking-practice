@@ -83,13 +83,13 @@ async def features(index):
               ACT.mesub('sh');const b=document.querySelector('#view [data-sh="due"]');o.btn=!!b&&/復習だけ/.test(b.textContent);return o;})()""")
             chk(all(r5.values()), f"5 忘れたころの復習 {r5}")
             # ---------- 4 ----------
-            r4 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const P=shPool(),H=store.pn.hist;
+            r4 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const P=shPool(),H=store.pn.hist;store.sh.tmode='calm';
               for(let j=10;j<14;j++)H[P[j].k]={b:50,l:50,n:1,s:50,t:Date.now()-j,u:P[j].u,ty:'s'};store.pn.weak['think']={n:3,s:120,t:Date.now(),r:3};
               const p=shTodayPlan(),budget=store.sh.dm*60,o={n:p.n,len:p.items.length,within:p.sec<=budget+60,whys:[...new Set(p.items.map(x=>x.why))]};
               store.sh.dm=5;const p5=shTodayPlan();o.less=p5.items.length<p.items.length;store.sh.dm=10;render();
               const card=document.querySelector('#view .shtoday');o.card=!!card&&/今日のシャドーイング/.test(card.textContent)&&/復習/.test(card.textContent);
               card.querySelector('[data-sh="today"]').click();await W(300);o.started=!!SH.list&&SH.list.today&&SH.running;const n=SH.list?SH.list.items.length:0;
-              shStop();SH.list.i=n-1;const e=shMove(1);o.end=e==='end'&&store.sh.td===dayKey();render();o.mark=/今日はやりました/.test(document.querySelector('#view .shtoday').textContent);return o;})()""")
+              shStop();SH.list.i=n-1;const e=shMove(1);o.end=e==='end'&&store.sh.td===dayKey();render();o.mark=/今日はやりました/.test(document.querySelector('#view .shtoday').textContent);delete store.sh.tmode;return o;})()""")
             chk(r4['n']['due'] >= 1 and r4['n']['ng'] >= 1 and r4['n']['w'] >= 1 and r4['n']['nw'] >= 1 and r4['within'] and r4['less'] and r4['card'] and r4['started'] and r4['end'] and r4['mark'],
                 f"4 今日のシャドーイング {r4['n']}（{r4['len']}こ・{r4['whys']}）・5分は少ない {r4['less']}・押して始まる {r4['started']}・最後まで → 今日はやりました {r4['mark']}")
             # ---------- 7 ----------
@@ -101,7 +101,7 @@ async def features(index):
             chk(r7['weeks'] >= 2 and r7['spark'] and '前の週より' in (r7['dl'] or '') and r7['big'] and r7['today'] and r7['today'][0] >= 1, f"7 音ごとの伸び {r7}")
             # ---------- 8 ----------
             r8 = await ev("""(()=>{ACT.mesub('sh');document.querySelector('details.setp[data-fold="s:SH"]').open=true;const rows=[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow>span')].map(x=>x.textContent);
-              const ord=[...[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow')].find(r=>r.querySelector('span').textContent==='順番').querySelectorAll('button')].map(b=>b.textContent.trim());
+              const ord=[...[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow, #shWhat .setrow')].find(r=>r.querySelector('span').textContent==='順番').querySelectorAll('button')].map(b=>b.textContent.trim());
               ACT.mesub('rec');const tiles=document.querySelectorAll('#view .shtile').length;return {rows,ord,tiles};})()""")
             bad = []; sw = []
             for js in ["ACT.mesub('sh');document.querySelectorAll('#view details.setp').forEach(d=>d.open=true)", "ACT.mesub('rec');ACT.shrsub('p');document.querySelectorAll('#view [data-sh=phopen]').forEach(b=>b.click())",

@@ -74,7 +74,7 @@ async def features(index):
             r4 = await ev("""(()=>{const o={};const pool=u=>{store.sh.unit=u;SH.pool=null;SH.base=null;return shPool().map(shTxt);};const iT=pool('i');o.i=iT.length-new Set(iT).size;
               const co=shPool().find(x=>shTxt(x)==='come out');o.co=co?co.ps[0].ja.split('／').length:0;store.sh.src={base:1,dlg:1,nat:1,long:1};const sT=pool('s');o.s=sT.length-new Set(sT).size;store.sh.src={base:1};pool('s');
               const I=shItemsFor('i',[],3),dupK=I.filter(x=>shTxt(x)==='come out').map(x=>x.k);const RV=store.pn.rv,d=dayKey();dupK.forEach(k=>RV[k]={d,st:0,t:1});o.due=shDue().filter(x=>shTxt(x)==='come out').length;
-              const H=store.pn.hist;dupK.forEach(k=>H[k]={b:40,l:40,n:2,s:80,t:Date.now(),u:'i:x',ty:'i'});const tp=shTodayPlan().items.map(shTxt),wp=shWeakPlan().items.map(shTxt);
+              const H=store.pn.hist;dupK.forEach(k=>H[k]={b:40,l:40,n:2,s:80,t:Date.now()-2*86400000,u:'i:x',ty:'i'});const tp=shTodayPlan().items.map(shTxt),wp=shWeakPlan().items.map(shTxt);
               o.today=tp.length-new Set(tp).size;o.weak=wp.length-new Set(wp).size;o.inToday=tp.filter(t=>t==='come out').length;dupK.forEach(k=>{delete RV[k];delete H[k];});return o;})()""")
             chk(r4['i'] == 0 and r4['co'] >= 2 and r4['s'] == 0 and r4['due'] == 1 and r4['today'] == 0 and r4['weak'] == 0 and r4['inToday'] == 1, f"4 同じ教材をくり返さない {r4}")
             # ---------- 5 ----------

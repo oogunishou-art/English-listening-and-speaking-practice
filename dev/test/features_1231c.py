@@ -61,8 +61,9 @@ async def features(index):
               document.querySelector('#view [data-act="shset"][data-key="unit"][data-arg="i"]').click();await W(200);o.keepUnit=!!SH.list&&shCur().k===k;
               document.querySelector('#view [data-act="shset"][data-key="unit"][data-arg="s"]').click();await W(200);
               document.querySelector('#shResume [data-sh="lend"]').click();await W(200);o.lend=!SH.list&&!store.sh.lst;
+              store.sh.tmode='calm';render();   // 2027-01-01b：「どんどん新しく」は最後で次の組に進むので、終わりを見るのは「じっくり」で
               document.querySelector('#view .shtoday [data-sh="today"]').click();await W(300);shStop();await W(100);o.re=!!store.sh.lst;const n=SH.list.items.length;SH.list.i=n-1;shMove(1);await W(100);o.end=!SH.list&&!store.sh.lst;render();
-              document.querySelector('#view .shtoday [data-sh="today"]').click();await W(300);shStop();await W(100);store.sh.lst.day='2026-12-30';save();return o;})()""")
+              document.querySelector('#view .shtoday [data-sh="today"]').click();await W(300);shStop();await W(100);store.sh.lst.day='2026-12-30';delete store.sh.tmode;save();return o;})()""")
             await pg.reload(); await boot(pg)
             r3b = await ev("(()=>{render();return {list:!!SH.list,lst:store.sh.lst,panel:(document.querySelector('#shResume small')||{}).textContent||''};})()")
             chk(r3['keepUnit'] and r3['lend'] and r3['re'] and r3['end'] and not r3b['list'] and r3b['lst'] is None and r3b['panel'] == 'いつもの練習',

@@ -91,9 +91,9 @@ async def features(index):
             await ev("document.querySelectorAll('#view details.setp').forEach(d=>d.open=true)")
             r2b = await ev("""(()=>{const v=document.getElementById('view');""" + LONE + """const S=document.documentElement;
               return {sw:[S.scrollWidth,S.clientWidth],bad:[...v.querySelectorAll('button')].filter(x=>x.offsetParent&&lone(x)).map(x=>x.textContent.trim()).slice(0,5),
-                rows:[...v.querySelectorAll('details.setp[data-fold="s:SH"] .setrow>span')].map(x=>x.textContent)};})()""")
+                rows:[...v.querySelectorAll('details.setp[data-fold="s:SH"] .setrow>span, #shWhat .setrow>span')].map(x=>x.textContent)};})()""")
             await ev("document.querySelectorAll('#view details.setp').forEach(d=>d.open=false);store.fold['s:SH']=0;store.fold['s:PN']=0")
-            need = ['単位', '難易度', '順番', '英語の速さ', 'お手本を聞く回数', '言い方', '言う回数', '判定', '合格ライン', '判定のあと', '英語の文字', '発音記号', '訳']
+            need = ['種類', 'レベル', '順番', '英語の速さ', 'お手本を聞く回数', '言い方', '言う回数', '判定', '合格ライン', '判定のあと', '英語の文字', '発音記号', '訳']
             chk(r2['nav'] == ['自分専用の教材', 'シャドーイング', '発音の記録'] and r2['box'] and r2['before'] and r2['key'] and r2['weak'] and r2['nokey'] and r2['go'] == '▶ 始める' and r2['en'] and r2['ipa']
                 and r2['sw'][0] <= r2['sw'][1] and not r2['bad'] and r2b['sw'][0] <= r2b['sw'][1] and not r2b['bad'] and all(n in r2b['rows'] for n in need),
                 f"2 自分専用の切りかえ {r2['nav']}・設定がカードより上 {r2['before']}・鍵 {r2['key']}・はみ出し {r2['sw']}/{r2b['sw']}・1文字 {r2['bad'] + r2b['bad']}・足りない行 {[n for n in need if n not in r2b['rows']]}")
@@ -116,12 +116,12 @@ async def features(index):
                 f"3 教材 単語 {r3['w']}・熟語 {r3['i']}・かたまり {r3['b']}・文 {r3['s']}（全部 {r3['sAll']}）・文章 {r3['p']}（{r3['pMin']}〜{r3['pMax']}文）・音声なし {r3['noKey']}・種類 {len(r3['srcs'])}・チップ {len(r3['chips'])}")
             # ---------- 4 ----------
             r4 = await ev("""(()=>{const q=s=>document.querySelector('#view details.setp[data-fold="s:SH"] '+s);
-              const btn=(row,txt)=>[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow')].find(r=>r.querySelector('span').textContent===row).querySelector('button[data-arg="'+txt+'"]');
-              btn('単位','p').click();const len=!!btn('文章の長さ','4'),chips=[...document.querySelectorAll('#view [data-act="shsrc"]')].map(b=>b.textContent);
+              const btn=(row,txt)=>[...document.querySelectorAll('#view details.setp[data-fold="s:SH"] .setrow, #shWhat .setrow')].find(r=>r.querySelector('span').textContent===row).querySelector('button[data-arg="'+txt+'"]');
+              btn('種類','p').click();const len=!!btn('文章の長さ','4'),chips=[...document.querySelectorAll('#view [data-act="shsrc"]')].map(b=>b.textContent);
               btn('文章の長さ','4').click();const n4=shPool().length,m4=Math.max(...shPool().map(x=>x.ps.length));
-              btn('英語の速さ','1.1').click();btn('難易度','2').click();const lv=shPool().every(x=>x.lv===2),n=shPool().length;
+              btn('英語の速さ','1.1').click();btn('レベル','2').click();const lv=shPool().every(x=>x.lv===2),n=shPool().length;
               document.querySelector('#view [data-act="shsrc"][data-arg="mot"]').click();const mot=!!store.sh.src.mot;
-              btn('単位','s').click();btn('難易度','0').click();
+              btn('種類','s').click();btn('レベル','0').click();
               return {len,chips,n4,m4,sp:store.sh.sp,lv,n,mot,unit:store.sh.unit};})()""")
             chk(r4['len'] and r4['chips'] == ['会話', '自然な会話', '長めのリスニング', 'モチベーション', '1文を広げる'] and r4['m4'] <= 5 and r4['n4'] > 50 and r4['sp'] == 1.1 and r4['lv'] and r4['n'] > 0 and r4['unit'] == 's',
                 f"4 設定 文章の長さ {r4['len']}・教材 {r4['chips']}・4文 {r4['n4']}（最大 {r4['m4']}文）・速さ {r4['sp']}・Lv2だけ {r4['lv']}（{r4['n']}）・モチベーションを切りかえ {r4['mot']}")
