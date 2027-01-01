@@ -1539,6 +1539,10 @@ html[data-theme="dark"] .shfb.shf-r:not(.on){color:#ff8a80}html[data-theme="dark
 .shpit .shleg{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.shpit .shsim{font-size:12.5px}.shpit .shchart{margin:0 0 2px;max-height:96px}
 .shhow summary{cursor:pointer;font-size:12px;color:var(--sub)}.shhow .hint{margin:2px 0 0}
 .pnkey .nb{white-space:nowrap}
+.shwk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0}.shwk small{font-size:11.5px;color:var(--sub);line-height:1.45}
+.shwbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0}.shwbar small{font-size:11.5px;color:var(--sub);line-height:1.45;flex:1 1 180px}
+.mxbox{margin:10px 0 4px}.mxbox>summary .sps{font-size:11.5px;color:var(--sub)}.mxb{padding:0 14px 14px}.mxb .hint{margin:0 0 8px}
+.linkbtn{background:none;border:0;padding:0 0 0 6px;color:var(--sky);font:inherit;text-decoration:underline;cursor:pointer}
 .shtoday{border:1.5px solid var(--sky);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:6px;background:var(--surface)}
 .shtdh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.shtdh b{font:800 16px var(--font-ja)}.shtdh small,.shtdn{font-size:12px;color:var(--sub)}
 .shtdb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shtgo{flex:1;min-height:48px;font-size:16px;min-width:180px}.shtdb .chip{margin:0;white-space:nowrap}.shtgo:disabled{opacity:.5}
@@ -1692,7 +1696,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2026-12-31d';
+const APPV='2027-01-01a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -2817,10 +2821,10 @@ function trackListen(pr,t){
   if(pr&&pr.name==='one'&&typeof STY!=='undefined'&&STY.on&&!STY.sum&&document.visibilityState==='visible'){PL.lastT=t;return;}
   if(PL.playing&&!el.paused&&el.src!==SILENT){
     const dt=t-(PL.lastT||0);
-    if(dt>0&&dt<2){const k=dayKey(),t0=store.log[k]||0;store.log[k]=t0+dt/(el.playbackRate||1);bdTime(dt/(el.playbackRate||1),k);progCheck(pr,t0,store.log[k],k);volTime(pr,dt/(el.playbackRate||1),k);goalCheck(k);if(Date.now()-lastSave>15000){lastSave=Date.now();save();checkBadges();growCheck();}}
+    if(dt>0&&dt<2){const k=dayKey(),t0=store.log[k]||0;store.log[k]=t0+dt/(el.playbackRate||1);bdTime(dt/(el.playbackRate||1),k);progCheck(pr,t0,store.log[k],k);volTime(pr,dt/(el.playbackRate||1),k);hxTime(pr,dt/(el.playbackRate||1),k);goalCheck(k);if(Date.now()-lastSave>15000){lastSave=Date.now();save();checkBadges();growCheck();}}
     if(!PL.counted&&pr.name!=='one'&&!PL.det&&PL.dur>0&&t-(PL.base||0)>PL.dur*0.5&&!cueOnly(pr)){
       PL.counted=true;const u=pr.units[pr.unitIdx];const id=u&&u.id;PL.cntU=u;
-      if(id){store.plays[id]=(store.plays[id]||0)+1;if(!String(id).startsWith('c:')){const H=store.habit,dk=dayKey();H.playLog[dk]=(H.playLog[dk]||0)+1;volNote(id,dk);if(typeof monPc==='function')monPc(id);}save();checkBadges();updPcAll();updTodayBar();}
+      if(id){store.plays[id]=(store.plays[id]||0)+1;if(!String(id).startsWith('c:')){const H=store.habit,dk=dayKey();H.playLog[dk]=(H.playLog[dk]||0)+1;volNote(id,dk);hxPlay(id,dk);if(typeof monPc==='function')monPc(id);}save();checkBadges();updPcAll();updTodayBar();}
     }
   }
   PL.lastT=t;
@@ -4111,7 +4115,7 @@ function recordsHTML(){
 function renderRecTab(v){   /* 録音の画面の renderRec とは別 */
   const R=store.rec,sub=['grow','month','sum','count','days','badge','weak','audio'].includes(R.sub)?R.sub:'grow';
   const head=`<h2 class="h">記録</h2><div class="subnav recnav">${segHTML('表示','rcset','sub',[['grow','積み上げ'],['month','月のふり返り'],['sum','まとめ'],['count','回数'],['days','日ごと'],['badge','バッジ'],['weak','苦手'],['audio','音声']],sub)}</div>`;
-  v.innerHTML=head+(sub==='grow'?growHTML():sub==='month'?monthHTML():sub==='weak'?weakHTML():sub==='audio'?audioCheckHTML():sub==='count'?countHTML():sub==='days'?daysHTML():sub==='badge'?badgesHTML():rtHTML()+recordsHTML()+progressHTML());
+  v.innerHTML=head+mxHTML()+(sub==='grow'?growHTML():sub==='month'?monthHTML():sub==='weak'?weakHTML():sub==='audio'?audioCheckHTML():sub==='count'?countHTML():sub==='days'?daysHTML():sub==='badge'?badgesHTML():rtHTML()+recordsHTML()+progressHTML());
 }
 /* これまでの全記録 */
 function allTimeHTML(){
@@ -6968,6 +6972,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2027-01-01a',d:'1月1日',t:'シャドーイングの苦手を自分専用のリスニングに・学習記録を PDF で書き出す',s:'シャドーイングで合格ラインより低かった文と、赤い語が、自分専用のリスニングの「シャドーイングの苦手」に自動でたまります（合格が2回続くと外れます）。判定のあとの「苦手を自分専用のリスニングに足す」を押すと、黄色の語も入ります。自分専用の「えらんで聞く」から流せて、これまでの苦手をまとめて足すこともできます。記録の画面の上の「学習記録を PDF で書き出す」で、月ごと・日ごとの学習時間、聞いた時間の内わけ、再生、言えた・覚えた、シャドーイングの回数と点、聞いた教材のくわしい記録、苦手な音・語・文を、A4 縦の PDF にまとめます。AI に読みこませると、進み方をふり返ってもらえます。',w:'記録',go:'tab:rec'},
 {v:'2026-12-31d',d:'12月31日',t:'シャドーイング：ドライブモードに回数と点数・1語ずつの判定、話す速さをわかりやすく、抑揚のグラフを小さく',s:'ドライブモードにも、その教材の練習・判定の回数、前回（今回）・最高・平均と、前の回より上がったか下がったかを出します。判定のあとは、ふだんの画面と同じように、語ごとに色の札（緑・黄・赤・灰＝ぬけ）と点数を出すので、どの語が足りなかったかがわかります。判定の「話す速さ」は、お手本より速いか遅いかを目盛りと言葉で出し、もっと速く言うかどうかの目安も出します。抑揚のグラフは小さくして、たて画面で判定といっしょに見えるようにしました。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-31c',d:'12月31日',t:'シャドーイング：続きから再開・つづきの帯・ドライブモードに発音記号',s:'今日のシャドーイング・苦手だけ・復習などのメニューを途中でやめても、アプリを開き直しても、続きから始められるようにしました。画面の上の「つづき」の帯に、いま練習しているメニュー（またはいつもの練習の単元）と何番目かを出し、「▶ 続きから始める」で再開します。設定を変えてもメニューはやめません。ドライブモードにも発音記号を出し、発音記号と訳をその場で切りかえられます。',w:'自分専用',go:'act:shgo'},
 {v:'2026-12-31b',d:'12月31日',t:'シャドーイング：止めたあとに固まる不具合を直す・同じ教材をくり返さない・テンポを長さごとに・今日の難しさ・ドライブモード・横画面・マイクの確認を減らす・苦手リストの PDF を見やすく',s:'判定のあと秒読みの途中で止めたり設定を変えたりすると「次へ」「始める」が効かなくなる不具合を直しました。同じ英文（意味のちがう同じ熟語など）は1つにまとめ、続けて出ないようにしました。テンポ（間の秒数）を「単語・熟語」「文」「文章」で別々に決められます。今日のシャドーイングに「難しさ」（やさしめ・ふつう・むずかしめ）をつけ、熟語・文・文章から組んで、単語は少なめにしました。単位が「文」のときは「文の長さ」も選べます。シャドーイングのドライブモード（縦・横）、スマホの横画面、止めたあともマイクをしばらくつないでおく設定、苦手リストの PDF（A4 縦・表の形）も。',w:'自分専用',go:'act:shgo'},
@@ -10655,7 +10660,7 @@ const meAlts=(u,lv)=>(u.alts||[]).filter(a=>MEALT[a.k]&&(lv==null?meAltLv():Stri
 const meB64e=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s);};
 const meB64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const meCan=()=>!!(window.crypto&&crypto.subtle&&window.TextEncoder);
-const meCatName=id=>((ME.cats.find(c=>c.id===id)||{}).name||'');
+const meCatName=id=>id==='shw'?'シャドーイングの苦手':((ME.cats.find(c=>c.id===id)||{}).name||'');
 /* 鍵の情報：版に入っている鍵（MEKEY）と、この端末で作った鍵の新しいほう */
 function meKeyInfo(){const L=ME.keyLocal,M=MEKEY;if(L&&M)return (L.pub===M.pub||(L.t||0)>(M.t||0))?L:M;return L||M||null;}
 const meKeyText=()=>{const k=meKeyInfo();return k?'GEMYKEY1:'+btoa(JSON.stringify(k)):'';};
@@ -10803,7 +10808,7 @@ function meSteps(u,P,ov){   // ov：設定を一部だけ変えて流す（12/13
   if(u.ls)return meConvSteps(u,P);
   const pre=u.core&&P===MEP&&P.nCore&&P.units[0]===u&&AUDIO.index['j:me-cue-core']?[{key:'j:me-cue-core',lang:'ja',phase:'はじめに',dv:{who:'自分専用',en:'',ja:''}},S(400)]:[];
   const o=ov?Object.assign({},store.me,ov):store.me,es=Number(store.settings.enSpeed)||1,W='自分専用'+(u.cat&&meCatName(u.cat)?'｜'+meCatName(u.cat):''),s=[];
-  const ek='e:'+u.id,fk=AUDIO.index['f:'+u.id]?'f:'+u.id:ek,jk='j:'+u.id,hasJ=!!AUDIO.index[jk];
+  const ek=u.ek||'e:'+u.id,fk=!u.ek&&AUDIO.index['f:'+u.id]?'f:'+u.id:ek,jk='j:'+u.id,hasJ=!!AUDIO.index[jk];
   const ipaP=u.ipa?{ipa:u.ipa}:null,dq={who:W,en:'',ja:u.ja},da={who:W,en:u.en,ja:u.ja,note:u.note||'',kana:u.kana||'',ipaP},de={who:W,en:u.en,ja:'',ipaP};
   const ix=AUDIO.index[ek],d0=ix?ix[3]:2000,rep=Math.max(1,Math.min(3,Number(o.rep)||2));
   const ens=(n,ph,k1,k2,d)=>{const r=[];for(let i=0;i<n;i++){r.push({key:i%2?k2:k1,lang:'en',phase:i?'もう一度':ph,dv:d});
@@ -10909,6 +10914,7 @@ function meMenuHTML(P){
     <div class="meord"><span>順番</span>${segHTML('順番','order','order',[['seq','順番どおり'],['shuffle','シャッフル']],store.me.order==='shuffle'?'shuffle':'seq',`data-prog="${P.name}"`)}</div>
     ${meCoreCat()?`<div class="metiles">${meTile(meCoreCat(),meCatName(meCoreCat())||'最初に流す文',P,'いつも最初に流れます','mecore')}</div>`:''}
     <div class="metiles">${meTile('all','ぜんぶ',P)}${meTile('unheard','まだ聞いていない',P)}${meTile('review','要復習',P)}${last?meTile('dt:'+last,'新しく入った分',P,meDayName(last)):''}</div>
+    ${shwMenuHTML(P)}
     ${hbs.length?`<p class="label">クセで選ぶ</p><div class="metiles">${meTile('hb:*','ぜんぶのクセ',P,'まぜて練習','mewide')}${hbs.map(t=>meTile('hb:'+t.id,t.name,P,t.sub||'')).join('')}</div>`:''}
     ${tps.length?`<p class="label">話題で選ぶ</p><div class="metiles">${tps.map(t=>meTile('tp:'+t.id,t.name,P)).join('')}</div>`:''}
     <p class="label">練習のしかたで選ぶ</p><div class="metiles">${meCatsSorted().map(c=>meTile(c.id,c.name,P)).join('')}</div>
@@ -12519,6 +12525,7 @@ function shRecord(it,r,sec){
   if(lg.length>SHLOGMAX)lg.splice(0,lg.length-SHLOGMAX);
   const ks=Object.keys(P.weak);if(ks.length>1500)ks.sort((a,b)=>(P.weak[a].t||0)-(P.weak[b].t||0)).slice(0,ks.length-1500).forEach(k=>delete P.weak[k]);
   const hs=Object.keys(P.hist);if(hs.length>8000)hs.sort((a,b)=>(P.hist[a].t||0)-(P.hist[b].t||0)).slice(0,hs.length-8000).forEach(k=>delete P.hist[k]);
+  shwAuto(it,r);   // 2027-01-01a
   SH.pool=null;save();shUseCheck(u0);
 }
 /* ---------- ファイル（とっておく）とメモ。id＝'w:語' か 's:項目のキー'。色はとっておいたときの点 ---------- */
@@ -12845,6 +12852,7 @@ function shCardHTML(){
       <button class="chip" data-sh="model">${ICON.play(14)}お手本</button><button class="chip" data-sh="mine">${ICON.play(14)}自分の声</button><button class="chip" data-sh="rand">おまかせ</button><button class="chip" data-sh="dv">ドライブモード</button>
     </div>
     ${shFileRowHTML(it)}
+    ${shwRowHTML(it)}
     <div class="pnmsgbox${SH.kind?' pn-'+SH.kind:''}" id="shMsg" aria-live="polite">${SH.msg||''}</div>`;
 }
 function shUpd(){try{shLstSync();}catch(e){}const c=document.getElementById('shCard');if(c){c.innerHTML=shCardHTML();shBtns();if(document.getElementById('shPit'))shPitchFill();}}
@@ -12921,6 +12929,8 @@ function shSetHTML(){
     ${setRow('判定','shset','judge',[['last','最後の1回'],['each','毎回'],['solo','<span class="nb">最後に</span><span class="nb">ひとりで</span>']],S.judge)}
     <p class="hint">「重ねて言う」＝お手本が流れているあいだに、すぐあとを追いかけて言う（シャドーイング）。「あとについて言う」＝お手本のあと、ピッの合図で言う（リピート）。「最後にひとりで」＝重ねて練習したあと、お手本なしで言った声を判定します。お手本の音がまざらないので、いちばん正確です。重ねて言うときは、イヤホンを使うと、お手本の音がマイクに入りにくく、判定が正確になります。</p>
     ${setRow('合格ライン','shset','line',[[60,'60点'],[70,'70点'],[80,'80点'],[90,'90点']],Number(S.line)||80)}
+    ${setRow('苦手を自分専用のリスニングに','shset','wka',[['on','自動で足す'],['off','ボタンで足す']],S.wka==='off'?'off':'on')}
+    <p class="hint">自動で足す：判定で合格ラインより低かった文と、60点未満（赤）の語を、自分専用のリスニングの「シャドーイングの苦手」に入れます。判定のあとの「苦手を自分専用のリスニングに足す」を押すと、黄色の語も入ります。合格が${SHWPASS}回続くと外れます。</p>
     ${setRow('とどかないとき','shset','retry',[[0,'そのまま'],[1,'もう一度'],[2,'2回まで']],Number(S.retry)||0)}
     ${setRow('今日のシャドーイング','shset','dm',[[5,'5分'],[10,'10分'],[15,'15分'],[20,'20分']],Number(S.dm)||10)}
     ${setRow('判定の合図（音）','shset','cue',[['on','鳴らす'],['off','鳴らさない']],S.cue)}
@@ -13132,6 +13142,7 @@ document.addEventListener('click',e=>{
     if(!items.length){toast('練習できるものがありません');return;}if(SH.running||SH.on)shStop();SH.tmp=null;SH.list={name:'ファイル',items,i:0};shReset();SH.phase='';store.mesub='sh';save();render();window.scrollTo(0,0);return;}
   if(a==='dv'){shDvOpen();return;}
   if(a==='dvnext'){const run=SH.running;if(run||SH.on)shStop();if(shMove(shNext())==='end'){SH.phase='最後まで終わりました';shUpd();return;}SH.phase='';shSay('');shUpd();shGo();return;}
+  if(a==='wkadd'){const it=SH.item,r=SH.res;if(!it||!r)return;const n=shwBtnAdd(it,r);toast(n?`自分専用のリスニングの「シャドーイングの苦手」に ${n}こ足しました`:'足す苦手はありません');shUpd();return;}
   if(a==='xpdf'){shExpGo();return;}
   if(a==='xtxt'){shExpCopy();return;}
   if(a==='xshare'){if(SHX.last)pdfShare(SHX.last);return;}
@@ -13417,7 +13428,7 @@ function shExpHTML(){const n=shExpCount(),line=Number(store.sh.line)||80;
   return `<div class="shexp" id="shExp"><div class="shtdh"><b>苦手リストを書き出す</b><small>${n?`苦手 ${n}こ`:'まだありません'}</small></div>
     <p class="hint">平均点が合格ライン（${line}点）に届かない語・熟語・文・文章と会話、苦手な音（発音記号）、ファイルとメモを、点の低い順にまとめます。PDF は保存・印刷や AI に読み込ませるのに、テキストは AI のチャットにそのまま貼るのに向いています。どちらにも、AI への頼み方を書いておきます。</p>
     <div class="pnbtns"><button class="chip" data-sh="xpdf"${SHX.busy||!n?' disabled':''}>PDF を作る</button><button class="chip" data-sh="xtxt"${n?'':' disabled'}>テキストをコピー（AI に貼る）</button></div>
-    <div id="shExpOut">${shExpOutHTML()}</div></div>`;}
+    <div id="shExpOut">${shExpOutHTML()}</div><p class="hint">すべての学習記録（日ごと・月ごと・聞いた教材）の PDF は、記録の画面にあります。<button class="linkbtn" data-act="gomx">記録の画面へ</button></p></div>`;}
 function shExpRefresh(){const o=document.getElementById('shExpOut');if(o)o.innerHTML=shExpOutHTML();const b=document.querySelector('[data-sh="xpdf"]');if(b)b.disabled=SHX.busy;}
 async function shExpGo(){
   if(SHX.busy)return;SHX.busy=true;SHX.err='';SHX.txt='';SHX.msg='準備しています…';shExpRefresh();
@@ -13579,6 +13590,260 @@ function shPitShow(){   // 12/31d：たて画面で、判定の総合点から�
   const need=(d.open&&g.getBoundingClientRect().bottom>0?d.getBoundingClientRect().bottom:0)+Y-bt+8,cap=sc?abs(sc)-hh-6:abs(d)-hh-6,base=st?abs(st)-hh-8:0;
   const y=Math.max(0,base,Math.min(need,cap));if(Math.abs(y-Y)<3)return;try{window.scrollTo({top:y,behavior:'smooth'});}catch(e){window.scrollTo(0,y);}}
 view.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.shpit')&&d.open)setTimeout(shPitShow,60);},true);
+/* ===================== 2027-01-01a：苦手の教材（自分専用のリスニング）・学習記録の PDF =====================
+   1 苦手の教材：シャドーイングで合格ラインより低かった文と、低かった語を、自分専用のリスニングの「シャドーイングの苦手」にためる。
+     store.pn.wk＝{項目のキー:{t:入れた時刻, by:'auto'|'btn', ok:続けて合格した回数}}。合格が SHWPASS 回続くと外す。
+     store.sh.wka：'on'＝判定のたびに自動で足す（文は合格ライン未満、語は60点未満）／'off'＝ボタンで足すときだけ。
+     判定のあとのボタン：この文（合格ライン未満なら）と、黄・赤の語を足す。自分専用の「えらんで聞く」の「まとめて足す」：これまでの記録の苦手を足す。
+     聞くときは、お手本の音声（もとの教材の音声）を、自分専用の流し方（日→間→英など）で流す。
+   2 学習記録の PDF：日ごと・月ごとの表、聞いた教材のくわしい記録（store.hx）、シャドーイングの記録と苦手。A4 縦。AI に渡してふり返る用。
+     store.hx＝{日:{s:{流した画面:秒}, p:{教材の id:回}}}（この版から。200日分）。 */
+const SHWPASS=2;
+const SHW={cache:null,last:null};
+const shwW=()=>store.pn.wk&&typeof store.pn.wk==='object'?store.pn.wk:(store.pn.wk={});
+function shwWordKey(w){try{const x=shWordItem(w);return x&&x.ps[0]&&x.ps[0].key?x.k:'';}catch(e){return '';}}
+function shwFromKey(k){const m=/^e:(.+)$/.exec(k||'');if(!m)return null;const p=BYID[m[1]];if(!p)return null;return {k,ps:[{key:k,en:p.en,ja:p.ja||'',ipa:p.ipa||''}],ty:'w',lv:p.lv||3,en:p.en};}
+const shwItem=k=>shFind(k)||shwFromKey(k);
+function shwAdd(k,by){if(!k||k.startsWith('x:'))return 0;const W=shwW();if(W[k]){W[k].ok=0;return 0;}W[k]={t:Date.now(),by:by||'auto',ok:0};SHW.cache=null;return 1;}
+function shwPass(k,ok){const W=shwW(),o=W[k];if(!o)return 0;if(ok){o.ok=(o.ok||0)+1;if(o.ok>=SHWPASS){delete W[k];SHW.cache=null;return -1;}}else o.ok=0;SHW.cache=null;return 0;}
+/* 判定のたびに（shRecord から）。入っているものは合格を数える。自動なら、低かった文と赤い語を足す */
+function shwAuto(it,r){
+  try{const line=Number(store.sh.line)||80,pr=Math.round(r.pron),au=store.sh.wka!=='off',W=shwW();let add=0,del=0;
+    const one=(k,ok,bad)=>{if(!k)return;if(W[k]){if(shwPass(k,ok)<0)del++;}else if(au&&bad&&shwAdd(k,'auto'))add++;};
+    if(it&&it.k&&!it.k.startsWith('x:')&&it.ps&&it.ps[0]&&it.ps[0].key)one(it.k,pr>=line,pr<line);
+    if(it&&it.ty!=='w')for(const w of r.words||[]){if(!w.w||w.e==='Omission')continue;const s=Math.round(w.s||0),k=shwWordKey(w.w);if(k&&k!==it.k)one(k,s>=80,s<60);}
+    SHW.last={add,del};
+  }catch(e){}
+}
+/* この判定で足せるもの：文（合格ライン未満）と、黄・赤の語（ぬけは入れない） */
+function shwCand(it,r){
+  const line=Number(store.sh.line)||80,o={s:[],w:[]};if(!it||!r)return o;
+  if(it.k&&!it.k.startsWith('x:')&&it.ps&&it.ps[0]&&it.ps[0].key&&Math.round(r.pron)<line)o.s.push(it.k);
+  const seen=new Set();for(const w of r.words||[]){if(!w.w||w.e==='Omission'||Math.round(w.s||0)>=80)continue;const k=shwWordKey(w.w);if(k&&k!==it.k&&!seen.has(k)){seen.add(k);o.w.push(k);}}
+  return o;
+}
+function shwBtnAdd(it,r){const c=shwCand(it,r);let n=0;for(const k of [...c.s,...c.w])n+=shwAdd(k,'btn');save();return n;}
+function shwRowHTML(it){
+  const r=SH.res&&SH.item===it?SH.res:null;if(!r)return '';
+  const W=shwW(),c=shwCand(it,r),nw=k=>!W[k],fs=c.s.filter(nw).length,fw=c.w.filter(nw).length,n=fs+fw,lab=[fs?'文1':'',fw?'語'+fw:''].filter(Boolean).join('・');
+  const inS=it.k&&W[it.k],inN=c.s.length+c.w.length-n;
+  const st=inS?`この文は苦手の教材に入っています（あと${Math.max(1,SHWPASS-(W[it.k].ok||0))}回の合格で外れます）`:inN&&n?`この判定の語のうち ${inN}こは入っています`:!inN&&store.sh.wka!=='off'?'合格ライン未満の文と、赤い語は、自動でたまります':'';
+  return `<div class="shwk"><button class="chip" data-sh="wkadd"${n?'':' disabled'}>${n?`苦手を自分専用のリスニングに足す（${lab}）`:(c.s.length+c.w.length?`自分専用のリスニングに入りました（${[c.s.length?'文1':'',c.w.length?'語'+c.w.length:''].filter(Boolean).join('・')}）`:'足す苦手はありません')}</button>${st?`<small>${esc(st)}</small>`:''}</div>`;
+}
+/* 自分専用のリスニングで流す形に（1つの項目が何文かあるときは、1文ずつ）。お手本の音声はもとの教材のもの */
+function shwUnits(){
+  const W=shwW(),sig=Object.keys(W).map(k=>k+':'+(W[k].ok||0)).join('|')+'|'+shMeN()+'|'+(Number(store.sh.line)||80);
+  if(SHW.cache&&SHW.cache.sig===sig)return SHW.cache.list;
+  const H=store.pn.hist,out=[],seen=new Set();
+  for(const [k,o] of Object.entries(W).sort((a,b)=>(a[1].t||0)-(b[1].t||0))){
+    const x=shwItem(k);if(!x)continue;const h=H[k],isW=x.ty==='w',q=isW?store.pn.weak[String(x.en||'').toLowerCase()]:null;
+    const av=isW?(q&&q.n?Math.round(q.s/q.n):null):(h&&h.n?Math.round(h.s!=null?h.s/h.n:h.l):null);
+    const note='シャドーイング'+(av!=null?` 平均${av}点`:'')+`・あと${Math.max(1,SHWPASS-(o.ok||0))}回の合格で外れます`;
+    for(const p of x.ps){if(!p.key||seen.has(p.key))continue;seen.add(p.key);const e=p.key.startsWith('e:');
+      out.push({id:e?p.key.slice(2):p.key,ek:e?'':p.key,en:p.en,ja:p.ja||'',ipa:p.ipa||'',cat:'shw',src:dayKey(new Date(o.t||Date.now())),lv:x.lv||0,note,shw:k});}
+  }
+  SHW.cache={sig,list:out};return out;
+}
+/* これまでの記録から、まとめて足す（平均が合格ライン未満の文・熟語など、平均60点未満か2回以上で80点未満の語。点の低い順に200こまで） */
+function shwBulk(){
+  const line=Number(store.sh.line)||80,H=store.pn.hist,W=shwW(),c=[];let n=0;
+  for(const [k,h] of Object.entries(H)){if(k.startsWith('x:')||!h.n||h.ty==='w')continue;const a=h.s!=null?h.s/h.n:h.l;if(a<line)c.push([k,a]);}
+  for(const [w,q] of Object.entries(store.pn.weak||{})){if(!q.n)continue;const a=q.s/q.n;if(a<60||(a<80&&q.n>=2)){const k=shwWordKey(w);if(k)c.push([k,a]);}}
+  c.sort((a,b)=>a[1]-b[1]);
+  for(const [k] of c){if(n>=200)break;if(W[k]||!shwItem(k))continue;n+=shwAdd(k,'btn');}
+  save();return n;
+}
+function shwMenuHTML(P){
+  const n=Object.keys(shwW()).length;
+  return `<p class="label">シャドーイングの苦手</p><div class="metiles">${meTile('shw','シャドーイングの苦手',P,`合格${SHWPASS}回で外れます`,'mewide')}</div>
+    <div class="shwbar"><button class="chip" data-act="shwall">これまでの苦手をまとめて足す</button><small>${n?`いま ${n}こ。`:''}${store.sh.wka!=='off'?'シャドーイングで合格ラインより低かった文と、赤い語が、自動でたまります。':'シャドーイングの判定のあとの「苦手を自分専用のリスニングに足す」で入ります。'}</small></div>`;
+}
+Object.assign(ACT,{
+  shwall(){const n=shwBulk();toast(n?`シャドーイングの苦手を ${n}こ足しました`:'新しく足す苦手はありません');try{if((store.me.scope||'all')==='shw'&&PL.prog!==MEP)MEP.rebuild(true);}catch(e){}render();},
+  mxpdf(){mxGo();},
+  gomx(){if(SH.running||SH.on)shStop();store.fold['f:mx']=1;save();go('rec');window.scrollTo(0,0);},
+  mxshare(){if(MXS.last)pdfShare(MXS.last);},
+  mxdl(){if(MXS.last)pdfDownload(MXS.last);},
+  mxopen(){if(MXS.last)pdfOpen(MXS.last);},
+  mxset(arg,t){store.mx[t.dataset.key]=Number(arg)||arg;save();render();},
+});
+
+/* ---------- 2 くわしい記録（聞いた画面ごとの時間・聞いた教材） ---------- */
+if(!store.hx||typeof store.hx!=='object'||Array.isArray(store.hx))store.hx={};
+store.mx=Object.assign({dd:14},store.mx||{});
+function hxDay(k){const H=store.hx;let o=H[k];if(!o||typeof o!=='object'){o=H[k]={s:{},p:{}};const ks=Object.keys(H);if(ks.length>200)ks.sort().slice(0,ks.length-200).forEach(x=>delete H[x]);}if(!o.s)o.s={};if(!o.p)o.p={};return o;}
+function hxTime(pr,sec,k){try{if(!(sec>0)||!pr)return;const o=hxDay(k),nm=String(pr.label||pr.name||'そのほか');o.s[nm]=Math.round(((o.s[nm]||0)+sec)*10)/10;}catch(e){}}
+function hxPlay(id,k){try{if(!id||String(id).startsWith('c:'))return;const o=hxDay(k);o.p[id]=(o.p[id]||0)+1;}catch(e){}}
+
+/* ---------- 3 学習記録の PDF ---------- */
+const MXS={busy:false,last:null,err:'',msg:''};
+const MXKIND={talk:'会話',base:'フレーズ',word:'単語',idiom:'熟語',other:'ほか'};
+const MXINAME={base:'フレーズ',word:'単語',idiom:'熟語',talk:'会話',poly:'使い分け',gram:'文法',ear:'耳トレ',long:'長め',nat:'自然な会話',tr:'練習',jba:'型で覚える',yt:'YouTube',me:'自分専用'};
+const MXAI='この PDF は、英語のリスニングとスピーキング（シャドーイング）の学習アプリ「一般英会話リスニング」の記録です。次のことを、日本語でわかりやすく教えてください。①学習量（日ごと・月ごと）の流れと、続いているかどうか。②何をよく聞いていて、何が足りないか。③シャドーイングの点の変わり方と、苦手な音・語・文の傾向。④次の1〜2週間の練習のしかた（1日の時間と、何をどれだけ）。どれも、この PDF の数字を根拠にしてください。';
+const mxMin=s=>Math.round((Number(s)||0)/60);
+const mxDate=k=>{const d=new Date(k+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}（${WDAY[d.getDay()]}）`;};
+const mxDateL=k=>{const d=new Date(k+'T00:00:00');return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WDAY[d.getDay()]}）`;};
+function mxItemMap(){
+  const m=new Map();try{for(const x of recItems())m.set(x.id,{en:x.en||'',ja:x.ja||'',kd:MXINAME[x.kind]||''});}catch(e){}
+  try{if(typeof ME!=='undefined'&&ME.units)for(const u of ME.units)m.set(u.id,{en:u.en||(u.t||''),ja:u.ja||'',kd:'自分専用'});}catch(e){}
+  return m;
+}
+function mxData(){
+  const t=new Date(),today=dayKey(),z2=n=>String(n).padStart(2,'0'),days=new Set(),P=store.pn,SL=store.study&&store.study.log||{},SH2=store.shtm||{};
+  const add=o=>{for(const k in o||{})if(/^\d{4}-\d\d-\d\d$/.test(k)&&k<=today)days.add(k);};
+  add(store.log);add(SH2);add(SL);add(P.days);add(store.hx);add(store.habit.playLog);
+  /* シャドーイングの判定を日ごとに（正確さ・流暢さ・言えた割合の平均。記録に残っている最近2000回から） */
+  const LD={};for(const g of P.log||[]){const k=dayKey(new Date(g.t));const o=LD[k]||(LD[k]={n:0,s:0,a:0,f:0,c:0});o.n++;o.s+=g.s||0;o.a+=g.a||0;o.f+=g.f||0;o.c+=g.c||0;}
+  const rows=[];
+  for(const k of [...days].sort()){
+    const sec=store.log[k]||0,sh=SH2[k]||0,sd=SL[k]||0,V=store.vol&&store.vol[k]||{},vt=V.t||{},pl=store.habit.playLog[k]||0,L=store.srsLog[k]||{},pd=P.days&&P.days[k]||[0,0,0],ld=LD[k];
+    let ls=0;for(const x in vt)ls+=vt[x]||0;if(!ls)ls=Math.max(0,sec-sh-sd*STW.time);
+    const r={k,sec,sh,sd,ls,vt,pl,nw:V.n||0,rc:L.rc||0,okb:L.okb||0,rev:(L.rev||0)+(L.ok||0),ag:L.again||0,jn:pd[0]||0,js:pd[0]?Math.round(pd[1]/pd[0]):null,
+      ja:ld&&ld.n?Math.round(ld.a/ld.n):null,jf:ld&&ld.n?Math.round(ld.f/ld.n):null,jc:ld&&ld.n?Math.round(ld.c/ld.n):null};
+    if(sec>=1||pl||r.jn||sh>=1||sd>=1)rows.push(r);
+  }
+  const mo={};for(const r of rows){const m=r.k.slice(0,7),o=mo[m]||(mo[m]={m,d:0,sec:0,sh:0,sd:0,ls:0,pl:0,nw:0,rc:0,okb:0,jn:0,jsum:0});if(r.sec>=60)o.d++;o.sec+=r.sec;o.sh+=r.sh;o.sd+=r.sd;o.ls+=r.ls;o.pl+=r.pl;o.nw+=r.nw;o.rc+=r.rc;o.okb+=r.okb;o.jn+=r.jn;if(r.jn)o.jsum+=r.js*r.jn;}
+  const months=Object.values(mo).sort((a,b)=>a.m<b.m?-1:1);
+  const sum={days:rows.filter(r=>r.sec>=60).length,sec:rows.reduce((a,r)=>a+r.sec,0),pl:totalPlays(),jn:P.tot||rows.reduce((a,r)=>a+r.jn,0),first:rows.length?rows[0].k:'',
+    w7:rows.filter(r=>r.k>shiftDay(today,-7)).reduce((a,r)=>a+r.sec,0),m0:(mo[today.slice(0,7)]||{sec:0}).sec,streak:(()=>{try{return streakInfo().n||0;}catch(e){return 0;}})()};
+  const lg=P.log||[],r20=lg.slice(-20);sum.r20=r20.length?Math.round(r20.reduce((a,g)=>a+(g.s||0),0)/r20.length):null;
+  /* 聞いた教材（くわしい記録がある日。新しい日から dd 日） */
+  const dd=Number(store.mx.dd)||14,IM=mxItemMap(),det=Object.keys(store.hx||{}).filter(k=>k<=today).sort().reverse().slice(0,dd).map(k=>{const o=store.hx[k]||{},it=Object.entries(o.p||{}).map(([id,n])=>{const x=IM.get(id)||{};return {id,n,en:x.en||'',ja:x.ja||'',kd:x.kd||''};}).filter(x=>x.en).sort((a,b)=>b.n-a.n);
+    return {k,s:Object.entries(o.s||{}).sort((a,b)=>b[1]-a[1]),it,row:rows.find(r=>r.k===k)};}).filter(o=>o.it.length||o.s.length);
+  let X=null;try{X=shExpData();}catch(e){X=null;}
+  const rec=lg.slice(-30).reverse().map(g=>{const x=g.k?(g.k.startsWith('x:')?null:shFind(g.k)):null;const en=x?x.en:(g.k||'').replace(/^x:/,'');const low=(g.w||[]).filter(w=>w[1]>=0&&w[1]<60).map(w=>w[0]).slice(0,6);return {t:g.t,en,s:g.s,a:g.a,f:g.f,c:g.c,low,om:(g.w||[]).filter(w=>w[1]<0).length};});
+  const wkN=Object.keys(shwW()).length,wd='日月火水木金土'[t.getDay()];
+  return {rows,months,sum,det,dd,X,rec,wkN,line:Number(store.sh.line)||80,date:`${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日（${wd}）${z2(t.getHours())}:${z2(t.getMinutes())}`,fn:`${t.getFullYear()}${z2(t.getMonth()+1)}${z2(t.getDate())}`};
+}
+async function mxPdf(D,onp){
+  /* A4 縦。題とまとめ → AI へのお願い → 見方 → 月ごと → 日ごと → 聞いた教材（くわしく） → シャドーイング（日ごと・苦手・最近の判定）。表は列の見出しを、ページが変わってもくり返す */
+  await pdfLoadFonts(p=>onp&&onp('PDF用の文字を読みこんでいます… '+Math.round(p*100)+'%'));
+  const d=new PdfDoc(),fl=new PdfFlow(d),S=pdfStyles(false,false),X0=fl.X0,X1=fl.X1,W=X1-X0;
+  const C={g:'#1b6e2a',y:'#9a5b00',r:'#b3261e',n:'#8a939e'},cc=v=>v==null||v<0?C.n:v>=80?C.g:v>=60?C.y:C.r;
+  const st=(f,s,c)=>({f,s,c:c||PC.ink});
+  const T={th:st('jpb',7,PC.sub),td:st('jp',7.8),tdb:st('jpb',8.2),tds:st('jp',6.8,PC.sub),en:st('jpb',8.4),ja:st('jp',7.4,'#3a4250'),big:st('jpb',16),lab:st('jp',7.2,PC.sub),
+    sec:st('jpb',12,PC.ink),secs:st('jp',7.6,PC.sub),meta:st('jp',7.4,PC.sub),ai:st('jp',8.2,'#2d3440'),aib:st('jpb',8.8,PC.acc),chip:st('jpb',8,'#ffffff'),dh:st('jpb',9.6,PC.ink),ds:st('jp',7.4,PC.sub)};
+  const chip=(b,x,y,v,w=26)=>{const s=v==null?'—':v<0?'ぬけ':String(Math.round(v));b.r(x,y,w,13,{fill:cc(v),r:3});b.p(x,y+0.4,w,s,T.chip,{al:'c',lh:1.55});};
+  let HDR=null;fl.onPage=f=>{if(!HDR)return;const hb=HDR();f.emit(hb,0,hb.h+0.5,f.y);f.y+=hb.h;};
+  const tick=async i=>{if(i%40===39){onp&&onp('PDFを作っています…');await new Promise(r=>setTimeout(r,0));}};
+  const secHead=(t,sub)=>{const b=new PdfBlk(d);b.r(X0,10,W,24,{fill:PC.tint2,r:4});b.r(X0,10,4,24,{fill:PC.acc});b.t(X0+12,27,t,T.sec);if(sub)b.t(X1-8-d.measure(sub,T.secs),27,sub,T.secs);b.h=40;return b;};
+  const thead=cols=>()=>{const b=new PdfBlk(d);cols.forEach(c=>b.p(X0+c.x,3,c.w,c.h,T.th,{al:c.al}));b.l(X0,16,X1,16,{c:PC.line,lw:0.8});b.h=18;return b;};
+  const table=async(t,sub,rows,cols,cell,note)=>{if(!rows.length)return;const HD=thead(cols);HDR=null;
+    for(let i=0;i<rows.length;i++){const b=new PdfBlk(d);let h=0;cols.forEach(c=>{const yy=cell(b,c,rows[i],i);if(yy>h)h=yy;});h+=4;
+      if(i%2)b.ops.unshift({k:'r',x:X0,y:0,w:W,h,o:{fill:'#f6f8fb'}});b.l(X0,h,X1,h,{c:PC.line,lw:0.3});b.h=h;
+      if(i)fl.place(b);else{fl.place(pdfJoin(pdfJoin(secHead(t,sub),HD()),b));HDR=HD;}await tick(i);}
+    HDR=null;if(note){const bb=new PdfBlk(d);const yy=bb.p(X0+4,4,W-8,note,T.meta,{lh:1.5});bb.h=yy+4;fl.place(bb);}};
+  const txt=(b,c,s,o,sty)=>b.p(X0+c.x,4,c.w,s,sty||T.td,Object.assign({al:c.al},o||{}));
+  /* 1 題・まとめ */
+  let b=new PdfBlk(d),y=b.p(X0,0,W,'学習記録（マスターデータ）',S.h1);
+  y=b.p(X0,y+1,W,`${D.date} 作成・版 ${APPV}・${D.sum.first?mxDateL(D.sum.first)+'から':''}・シャドーイングの合格ライン ${D.line}点`,S.meta);
+  const tiles=[['学習した日（1分以上）',D.sum.days,'日'],['学習時間の合計',(D.sum.sec/3600).toFixed(1),'時間'],['今月',mxMin(D.sum.m0),'分'],['最近7日',mxMin(D.sum.w7),'分'],
+    ['再生の合計',D.sum.pl.toLocaleString(),'回'],['いまの連続',D.sum.streak,'日'],['シャドーイングの判定',D.sum.jn,'回'],['最近20回の平均',D.sum.r20==null?'—':D.sum.r20,D.sum.r20==null?'':'点']],tw=(W-18)/4;
+  y+=8;tiles.forEach(([l,v,u],i)=>{const x=X0+(i%4)*(tw+6),yy=y+Math.floor(i/4)*50;b.r(x,yy,tw,44,{fill:PC.tint,r:6});b.p(x+8,yy+5,tw-16,l,T.lab);const vs=String(v);b.t(x+8,yy+35,vs,T.big);b.t(x+10+d.measure(vs,T.big),yy+35,u,T.lab);});
+  b.h=y+104;fl.place(b);
+  /* 2 AI へのお願い */
+  b=new PdfBlk(d);y=b.p(X0+12,8,W-24,'AI へのお願い（このPDFを読みこませるとき）',T.aib);y=b.p(X0+12,y+2,W-24,MXAI,T.ai,{lh:1.55});
+  b.ops.unshift({k:'r',x:X0,y:0,w:3,h:y+8,o:{fill:PC.acc}},{k:'r',x:X0,y:0,w:W,h:y+8,o:{fill:'#eef4fb',r:4}});b.h=y+16;fl.place(b);
+  /* 3 見方 */
+  b=new PdfBlk(d);y=b.p(X0,4,W,'見方',T.dh);
+  [`学習時間＝聞いた時間＋座学の時間の半分＋シャドーイングの練習時間（アプリの「今日の目標」と同じ数え方）。時間はすべて分。`,
+   `聞いた＝音声を流した時間。内わけは、流した教材の種類（会話・フレーズ・単語・熟語・ほか）ごと。再生＝1つの教材を半分以上聞いた回数。新しく＝はじめて聞いた教材の数。`,
+   `言えた＝考える間のうちに英語で言えて「次へ」を押した回数。覚えた＝「覚えた」を押した回数。`,
+   `シャドーイング＝お手本に重ねて（またはあとについて）言い、マイクロソフトの発音判定（アメリカ英語）で採点したもの。100点満点。点の色：`,].forEach(s=>{y=b.p(X0,y+2,W,s,T.meta,{lh:1.5});});
+  {let x=X0;[[85,'80点から（合格）'],[70,'60〜79点'],[40,'60点未満']].forEach(([v,t2])=>{b.r(x,y+3,10,10,{fill:cc(v),r:2});b.t(x+13,y+11,t2,T.meta);x+=13+d.measure(t2,T.meta)+12;});y+=16;}
+  y=b.p(X0,y+2,W,`聞いた教材のくわしい記録は、2027年1月1日の版から残しています（それより前の日は、時間と回数だけ）。このPDFには、新しい日から ${D.dd}日分を入れています。`,T.meta,{lh:1.5});
+  b.h=y+8;fl.place(b);
+  /* 4 月ごと */
+  const MC=[{k:'m',x:0,w:52,h:'月'},{k:'d',x:54,w:34,h:'学習日',al:'r'},{k:'sec',x:90,w:44,h:'学習',al:'r'},{k:'avg',x:136,w:40,h:'1日平均',al:'r'},{k:'ls',x:178,w:38,h:'聞いた',al:'r'},
+    {k:'sh',x:226,w:100,h:'シャドーイング'},{k:'sd',x:328,w:30,h:'座学',al:'r'},{k:'pl',x:360,w:38,h:'再生',al:'r'},{k:'nw',x:400,w:36,h:'新しく',al:'r'},{k:'rc',x:438,w:36,h:'言えた',al:'r'},{k:'okb',x:476,w:W-476,h:'覚えた',al:'r'}];
+  await table('月ごと','時間は分',D.months.slice().reverse(),MC,(b2,c,o)=>{
+    if(c.k==='m')return txt(b2,c,`${o.m.slice(0,4)}年${+o.m.slice(5)}月`,null,T.tdb);
+    if(c.k==='d')return txt(b2,c,o.d+'日');
+    if(c.k==='sec')return txt(b2,c,mxMin(o.sec)+'分',null,T.tdb);
+    if(c.k==='avg')return txt(b2,c,(o.d?mxMin(o.sec/o.d):0)+'分');
+    if(c.k==='ls'||c.k==='sd')return txt(b2,c,mxMin(o[c.k])+'分');
+    if(c.k==='sh')return txt(b2,c,o.jn||o.sh>=60?`${mxMin(o.sh)}分・${o.jn}回${o.jn?'・平均'+Math.round(o.jsum/o.jn)+'点':''}`:'—');
+    return txt(b2,c,String(o[c.k]||0));});
+  /* 5 日ごと（新しい日から） */
+  const DC=[{k:'k',x:0,w:54,h:'日'},{k:'sec',x:56,w:30,h:'学習',al:'r'},{k:'ls',x:88,w:30,h:'聞いた',al:'r'},{k:'vt',x:122,w:148,h:'聞いた内わけ'},{k:'sh',x:272,w:88,h:'シャドーイング'},
+    {k:'sd',x:362,w:26,h:'座学',al:'r'},{k:'pl',x:390,w:30,h:'再生',al:'r'},{k:'nw',x:422,w:28,h:'新しく',al:'r'},{k:'rc',x:452,w:30,h:'言えた',al:'r'},{k:'okb',x:484,w:W-484,h:'覚えた',al:'r'}];
+  await table('日ごと','新しい日から・時間は分',D.rows.slice().reverse(),DC,(b2,c,o)=>{
+    if(c.k==='k')return txt(b2,c,mxDate(o.k),null,T.tdb);
+    if(c.k==='sec')return txt(b2,c,String(mxMin(o.sec)),null,T.tdb);
+    if(c.k==='ls'||c.k==='sd')return txt(b2,c,String(mxMin(o[c.k])));
+    if(c.k==='vt'){const a=Object.entries(o.vt).filter(([,v])=>v>=30).sort((p,q)=>q[1]-p[1]).map(([kd,v])=>(MXKIND[kd]||kd)+' '+mxMin(v));return txt(b2,c,a.join('・')||'—',{lh:1.4},T.tds);}
+    if(c.k==='sh')return txt(b2,c,o.jn||o.sh>=60?`${mxMin(o.sh)}分・${o.jn}回${o.js!=null?'・'+o.js+'点':''}`:'—',{lh:1.4});
+    return txt(b2,c,String(o[c.k]||0));},'');
+  /* 6 聞いた教材（くわしく） */
+  if(D.det.length){let first=true;
+    const IC=[{k:'n',x:0,w:24,h:'回',al:'r'},{k:'en',x:30,w:250,h:'英語'},{k:'ja',x:286,w:180,h:'日本語'},{k:'kd',x:470,w:W-470,h:'種類'}];
+    for(const o of D.det){const r=o.row||{};b=new PdfBlk(d);y=b.p(X0,8,W,mxDateL(o.k),T.dh);
+      y=b.p(X0,y+1,W,[`学習 ${mxMin(r.sec)}分`,`聞いた ${mxMin(r.ls)}分`,`再生 ${r.pl||0}回`,`新しく ${r.nw||0}`,r.jn?`シャドーイング ${r.jn}回`:''].filter(Boolean).join('・'),T.ds);
+      if(o.s.length)y=b.p(X0,y+1,W,'流した画面：'+o.s.filter(([,v])=>v>=30).map(([nm,v])=>nm+' '+mxMin(v)+'分').join('・'),T.ds,{lh:1.45});
+      const HD=thead(IC),hb=HD();b.h=y+4;const bh=pdfJoin(b,hb);fl.place(first?pdfJoin(secHead('聞いた教材（くわしい記録）',`新しい日から ${D.det.length}日`),bh):bh);first=false;HDR=HD;const show=o.it.slice(0,40);
+      for(let i=0;i<show.length;i++){const x=show[i],bb=new PdfBlk(d);let h=0;
+        h=Math.max(bb.p(X0+IC[0].x,4,IC[0].w,x.n+'回',T.td,{al:'r'}),bb.p(X0+IC[1].x,4,IC[1].w,x.en,T.en,{lh:1.35}),bb.p(X0+IC[2].x,4,IC[2].w,x.ja,T.ja,{lh:1.4}),bb.p(X0+IC[3].x,4,IC[3].w,x.kd,T.tds))+3;
+        if(i%2)bb.ops.unshift({k:'r',x:X0,y:0,w:W,h,o:{fill:'#f6f8fb'}});bb.l(X0,h,X1,h,{c:PC.line,lw:0.3});bb.h=h;fl.place(bb);await tick(i);}
+      HDR=null;if(o.it.length>show.length){const bb=new PdfBlk(d);const yy=bb.p(X0+4,3,W-8,`ほか ${o.it.length-show.length}こ（回数の多いものから40こを入れました）`,T.meta);bb.h=yy+3;fl.place(bb);}
+    }}
+  /* 7 シャドーイング */
+  const SR=D.rows.filter(r=>r.jn).slice().reverse();
+  const SC=[{k:'k',x:0,w:60,h:'日'},{k:'jn',x:64,w:40,h:'判定',al:'r'},{k:'js',x:110,w:34,h:'総合',al:'c'},{k:'ja',x:150,w:40,h:'正確さ',al:'r'},{k:'jf',x:196,w:40,h:'流暢さ',al:'r'},{k:'jc',x:242,w:56,h:'言えた割合',al:'r'},{k:'sh',x:304,w:60,h:'練習',al:'r'}];
+  await table('シャドーイング（日ごと）','平均点',SR,SC,(b2,c,o)=>{
+    if(c.k==='k')return txt(b2,c,mxDate(o.k),null,T.tdb);if(c.k==='jn')return txt(b2,c,o.jn+'回');
+    if(c.k==='js'){chip(b2,X0+c.x+4,3,o.js,c.w-8);return 17;}if(c.k==='sh')return txt(b2,c,mxMin(o.sh)+'分');
+    return txt(b2,c,o[c.k]==null?'—':String(o[c.k]));},'正確さ・流暢さ・言えた割合は、記録に残っている最近2000回の判定から出しています。');
+  const X=D.X;
+  if(X){
+    await table('苦手な音（発音記号）','音ごとの平均',X.Z.slice(0,15),[{k:'p',x:4,w:60,h:'音'},{k:'a',x:70,w:34,h:'平均',al:'c'},{k:'n',x:110,w:40,h:'判定',al:'r'},{k:'r',x:156,w:50,h:'60点未満',al:'r'},{k:'alt',x:214,w:W-214,h:'よく聞こえた音（言いまちがえやすい音）'}],(b2,c,o)=>{const z=o.z;
+      if(c.k==='p')return b2.p(X0+c.x,3,c.w,'/'+o.p+'/',st('ipa',10));if(c.k==='a'){chip(b2,X0+c.x+4,3,o.a,c.w-8);return 17;}
+      if(c.k==='n')return txt(b2,c,z.n+'回');if(c.k==='r')return txt(b2,c,(z.r||0)+'回');
+      const a=Object.entries(z.alt||{}).sort((p,q)=>q[1]-p[1]).slice(0,3);return txt(b2,c,a.length?a.map(([p,n])=>`/${p}/ ${n}回`).join('　'):'—');});
+    await table('苦手な語','平均の低い順',X.W.slice(0,40),[{k:'w',x:0,w:110,h:'語'},{k:'ja',x:114,w:220,h:'意味'},{k:'a',x:340,w:34,h:'平均',al:'c'},{k:'l',x:380,w:34,h:'前回',al:'r'},{k:'b',x:418,w:34,h:'最高',al:'r'},{k:'n',x:456,w:W-456,h:'判定',al:'r'}],(b2,c,o)=>{const w=o.x;
+      if(c.k==='w')return txt(b2,c,o.k,null,T.tdb);if(c.k==='ja'){let j='';try{j=shWordItem(o.k).ps[0].ja||'';}catch(e){}return txt(b2,c,j||'—',{lh:1.4});}
+      if(c.k==='a'){chip(b2,X0+c.x+4,3,o.a,c.w-8);return 17;}if(c.k==='l')return txt(b2,c,w.l==null?'—':w.l<0?'ぬけ':String(w.l));if(c.k==='b')return txt(b2,c,w.b!=null?String(w.b):'—');return txt(b2,c,w.n+'回');},X.W.length>40?`ほか ${X.W.length-40}こ`:'');
+    const GS=['i','b','s','p'].flatMap(ty=>X.G[ty].map(o=>Object.assign({ty},o))).sort((p,q)=>p.a-q.a);
+    await table('苦手な熟語・文・会話','平均が合格ライン未満・低い順',GS.slice(0,30),[{k:'a',x:0,w:30,h:'平均',al:'c'},{k:'en',x:36,w:300,h:'英語・日本語'},{k:'ty',x:342,w:60,h:'種類'},{k:'n',x:406,w:40,h:'判定',al:'r'},{k:'l',x:452,w:W-452,h:'前回',al:'r'}],(b2,c,o)=>{
+      if(c.k==='a'){chip(b2,X0+c.x+2,3,o.a,c.w-4);return 17;}
+      if(c.k==='en'){let yy=b2.p(X0+c.x,3,c.w,o.x.en,T.en,{lh:1.35});const j=o.x.ps.map(p=>p.ja).filter(Boolean).join(' ');if(j)yy=b2.p(X0+c.x,yy,c.w,j,T.ja,{lh:1.4});return yy;}
+      if(c.k==='ty')return txt(b2,c,SHXTY[o.ty]||'',null,T.tds);if(c.k==='n')return txt(b2,c,o.h.n+'回');return txt(b2,c,o.h.l!=null?String(o.h.l):'—');},GS.length>30?`ほか ${GS.length-30}こ`:'');
+  }
+  await table('最近の判定','新しい順に30回',D.rec,[{k:'t',x:0,w:62,h:'日時'},{k:'en',x:66,w:250,h:'英語'},{k:'s',x:320,w:30,h:'総合',al:'c'},{k:'af',x:354,w:60,h:'正確・流暢',al:'r'},{k:'low',x:420,w:W-420,h:'60点未満の語'}],(b2,c,o)=>{
+    if(c.k==='t'){const dt=new Date(o.t);return txt(b2,c,`${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`,null,T.tds);}
+    if(c.k==='en')return txt(b2,c,o.en||'—',{lh:1.35},T.en);if(c.k==='s'){chip(b2,X0+c.x+2,3,o.s,c.w-4);return 17;}
+    if(c.k==='af')return txt(b2,c,`${o.a==null?'—':o.a}・${o.f==null?'—':o.f}`);return txt(b2,c,(o.low.join(', ')||'—')+(o.om?`（ぬけ ${o.om}）`:''),{lh:1.35},T.tds);},
+    `自分専用のリスニングの「シャドーイングの苦手」：いま ${D.wkN}こ（合格が${SHWPASS}回続くと外れます）。`);
+  const N=d.pages.length,hs=S.hdr;
+  d.pages.forEach((p,i)=>{d.page=p;d.text(X0,30,'学習記録（マスターデータ）',hs);const r=D.date;d.text(X1-d.measure(r,hs),30,r,hs);d.line(X0,35,X1,35,{c:PC.line,lw:0.5});
+    const f=(i+1)+' / '+N;d.text((d.W-d.measure(f,hs))/2,d.H-22,f,hs);d.text(X0,d.H-22,'一般英会話リスニング',hs);});
+  onp&&onp('PDFを書き出しています…');await new Promise(r=>setTimeout(r,0));
+  const blob=await d.build({title:'学習記録（マスターデータ）',subject:D.date});
+  return {blob,name:'学習記録_'+D.fn+'.pdf',pages:N,days:D.rows.length,size:blob.size};
+}
+function mxOutHTML(){
+  if(MXS.busy)return `<div class="pdfres busy" role="status"><span class="spin" aria-hidden="true"></span><span id="mxMsg">${esc(MXS.msg||'準備しています…')}</span></div>`;
+  if(MXS.err)return `<div class="pdfres err" role="alert">${esc(MXS.err)}</div>`;
+  const r=MXS.last;if(!r)return '';const sh=pdfCanShare(),mob=OS!=='other',kb=r.size>=1048576?(r.size/1048576).toFixed(1)+'MB':Math.max(1,Math.round(r.size/1024))+'KB';
+  return `<div class="pdfres"><p class="pdfname">${esc(r.name)}</p><p class="pdfmeta">${r.days}日分・${r.pages}ページ・${kb}</p>
+    <div class="pdfbtns">${sh&&mob?`<button class="primary" data-act="mxshare">共有・保存（ファイル・AI のアプリなど）</button>`:''}<button class="${sh&&mob?'sec':'primary'}" data-act="mxdl">ダウンロード</button>${sh&&!mob?'<button class="sec" data-act="mxshare">共有</button>':''}<button class="sec" data-act="mxopen">開いて見る</button></div></div>`;
+}
+function mxHTML(){const k='f:mx';
+  return `<details class="memenu mxbox" data-fold="${k}"${store.fold[k]===1?' open':''}><summary><span class="spt">学習記録を PDF で書き出す</span><span class="sps">AI に渡して進み方をふり返る用</span></summary><div class="mxb">
+    <p class="hint">これまでの学習を、月ごと・日ごとの表にまとめます（学習時間、聞いた時間と内わけ、再生、新しく聞いた数、言えた・覚えた、シャドーイングの回数と点）。聞いた教材のくわしい記録、シャドーイングの苦手（音・語・文）と最近の判定も入ります。A4 縦で、AI への頼み方も書いておきます。</p>
+    ${setRow('聞いた教材のくわしい記録','mxset','dd',[[7,'7日分'],[14,'14日分'],[31,'31日分']],Number(store.mx.dd)||14)}
+    <div class="pnbtns"><button class="chip" data-act="mxpdf"${MXS.busy?' disabled':''}>PDF を作る</button></div>
+    <div id="mxOut">${mxOutHTML()}</div></div></details>`;
+}
+function mxRefresh(){const o=document.getElementById('mxOut');if(o)o.innerHTML=mxOutHTML();const b=document.querySelector('[data-act="mxpdf"]');if(b)b.disabled=MXS.busy;}
+async function mxGo(){
+  if(MXS.busy)return;MXS.busy=true;MXS.err='';MXS.msg='準備しています…';mxRefresh();
+  try{const D=mxData();if(!D.rows.length)throw new Error('まだ学習の記録がありません');
+    MXS.last=await mxPdf(D,m=>{MXS.msg=m;const e=document.getElementById('mxMsg');if(e)e.textContent=m;});toast('PDFができました（'+MXS.last.pages+'ページ）');}
+  catch(e){MXS.err='PDFを作れませんでした：'+(e&&e.message||e);}
+  finally{MXS.busy=false;mxRefresh();}
+}
+
+{const op=MEP.pool;MEP.pool=sc=>sc==='shw'?shwUnits():op(sc);}   // 2027-01-01a：シャドーイングの苦手
 document.getElementById('shDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)shPickClose();});
 render();
 loadAudio(false);
