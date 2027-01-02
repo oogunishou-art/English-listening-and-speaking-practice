@@ -1584,6 +1584,7 @@ body.shbarp #view{padding-bottom:150px}
   .shbar.hl{grid-template-columns:auto minmax(0,1fr)}.shbar.hl .shbtop{grid-column:2}.shbar.hl .shbarb,.shbar.hl .shbarb.w{grid-column:1}.shbar.hl .shhold{grid-column:2}
   body.shbarp #view{padding-bottom:78px}
 }
+.shmerr{display:block;font-size:11px;opacity:.75;margin-top:2px}
 .shtoday{border:1.5px solid var(--sky);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:6px;background:var(--surface)}
 .shtdh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.shtdh b{font:800 16px var(--font-ja)}.shtdh small,.shtdn{font-size:12px;color:var(--sub)}
 .shtdb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shtgo{flex:1;min-height:48px;font-size:16px;min-width:180px}.shtdb .chip{margin:0;white-space:nowrap}.shtgo:disabled{opacity:.5}
@@ -1737,7 +1738,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2027-01-01c';
+const APPV='2027-01-02a';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -7013,6 +7014,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2027-01-02a',d:'1月2日',t:'シャドーイング：練習の途中でマイクが取れなくなったときの立て直し・マイクは「ずっと」つないだまま',s:'練習の途中でマイクが取れなかったときは、少し待ってもう一度つなぎ直します。それでもだめなときは、理由に合わせた案内（ほかのアプリがマイクを使っている・見つからない など）を出し、左下（右下）に「▶ 再開」を出すので、ひと押しで続けられます。「止めたあと、マイクをつないでおく」に「ずっと」を足し、はじめからこれにしました。アプリを開いているあいだは、マイクの確認が何度も出ません。',w:'自分専用',go:'act:shgo'},
 {v:'2027-01-01c',d:'1月1日',t:'シャドーイング：止める・再開・新しいセットのボタンを手もとに・今日のセットは毎回ちがう教材',s:'練習中の下の帯の「■ 止める」と、止めたあとの「▶ 再開」を、左下（左手で持つとき）に置きました。設定の「止める・再開ボタン」で右下にもできます。となりの「⟳ 新しいセット」を押すと、すぐに別の教材のセットに切りかわります。今日のシャドーイングは、一度セットに入った教材はその日はもう出さないので、セットを重ねるたびにちがう教材になります。今日のカードも「新しいセットを始める」が先です（前のセットの続きもできます）。',w:'自分専用',go:'act:shgo'},
 {v:'2027-01-01b',d:'1月1日',t:'シャドーイング：今日の練習は「どんどん新しく」・同じものをくり返さない・選び方と画面を見やすく',s:'今日のシャドーイングは「どんどん新しく」で、今日やったものは出さずに、新しい熟語・文・文章を中心に組みます。お手本を聞くのは1回まで、言うのは1回、判定のあと3秒で次へ進み、終わると次の組を自動で組むので、止めるまでたくさん話せます（「じっくり」にすると、いつもの設定で復習も多めに）。おまかせ・苦手から・復習から・まだのもの の順番でも、その日に済んだものは飛ばします。種類・レベル・単元・順番は「自分で選んで練習」の箱で選べます。練習中は上の見出しと下のタブを細くして画面を広く、判定は総合点を大きく・合格かどうかを色の帯で出します。止めるボタンは赤くしました。',w:'自分専用',go:'act:shgo'},
 {v:'2027-01-01a',d:'1月1日',t:'シャドーイングの苦手を自分専用のリスニングに・学習記録を PDF で書き出す',s:'シャドーイングで合格ラインより低かった文と、赤い語が、自分専用のリスニングの「シャドーイングの苦手」に自動でたまります（合格が2回続くと外れます）。判定のあとの「苦手を自分専用のリスニングに足す」を押すと、黄色の語も入ります。自分専用の「えらんで聞く」から流せて、これまでの苦手をまとめて足すこともできます。記録の画面の上の「学習記録を PDF で書き出す」で、月ごと・日ごとの学習時間、聞いた時間の内わけ、再生、言えた・覚えた、シャドーイングの回数と点、聞いた教材のくわしい記録、苦手な音・語・文を、A4 縦の PDF にまとめます。AI に読みこませると、進み方をふり返ってもらえます。',w:'記録',go:'tab:rec'},
@@ -12370,6 +12372,18 @@ function shWordItem(w){
 }
 /* ---------- 音：マイクとお手本を、同じ AudioContext で ---------- */
 const SHVOL={low:0.55,mid:1,high:1.6};
+/* 2027-01-02a：練習の途中でマイクが取れなくなったとき（ほかのアプリがマイクを使っている・iPhone が一時的に止めた など）は、少し待って、かんたんな条件でもう一度 */
+async function shMicOpen(ns){let last=null;
+  const T=[{audio:{channelCount:1,echoCancellation:true,noiseSuppression:ns,autoGainControl:true}},{audio:true}];
+  for(let i=0;i<T.length;i++){try{const st=await navigator.mediaDevices.getUserMedia(T[i]);if(store.pn.merr){store.pn.merr='';save();}return st;}
+    catch(e){last=e;try{shMicRelease();}catch(x){}if(i<T.length-1)await new Promise(r=>setTimeout(r,500));}}
+  throw last;}
+function shMicErrMsg(e){const n=String(e&&e.name||'');store.pn.merr=n;store.pn.merrT=Date.now();save();
+  const again='そちらを終えてから、下の「▶ 再開」を押してください。',tag=n?`<small class="shmerr">（${esc(n)}）</small>`:'';
+  if(n==='NotFoundError'||n==='OverconstrainedError')return 'マイクが見つかりませんでした。イヤホンのマイクなどをつなぎ直してから、下の「▶ 再開」を押してください。'+tag;
+  if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError')return 'マイクを、ほかのアプリ（電話・音声通話・録音・Siri など）が使っているようです。'+again+tag;
+  return 'マイクを使えませんでした。ほかのアプリ（電話・音声通話・録音など）がマイクを使っているときも、こうなります。'+again
+    +(shIosApp()?'続くときは、このアプリを一度閉じて開き直し、マイクの確認で「許可」を押してください。':OS==='ios'?'続くときは、iPhone の「設定」→「アプリ」→「Safari」→「マイク」を「許可」にしてください。':'続くときは、ブラウザのサイトの設定で、マイクを「許可」にしてください。')+tag;}
 async function shStart(){
   if(SH.on)return true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){shSay('この端末（ブラウザ）では、マイクを使えません。','err');return false;}
@@ -12378,9 +12392,9 @@ async function shStart(){
   try{ac=new AC();await ac.resume();}catch(e){}
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
   const ns=store.sh.ns!=='off';
-  try{st=shMicTake(ns)||await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:ns,autoGainControl:true}});}
+  try{st=shMicTake(ns)||await shMicOpen(ns);}
   catch(e){try{ac&&ac.close();}catch(x){}try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(x){}
-    shSay('マイクを使えませんでした。設定で、このアプリ（ブラウザ）にマイクを許可してください。','err');return false;}
+    shSay(shMicErrMsg(e),'err');return false;}
   if(!ac){try{st.getTracks().forEach(t=>t.stop());}catch(e){}shSay('この端末（ブラウザ）では、音を扱えません。','err');return false;}
   try{await ac.resume();}catch(e){}
   const src=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(2048,1,1),out=ac.createGain(),mute=ac.createGain();
@@ -12845,7 +12859,7 @@ async function shGo(){
   if(SH.running)return;
   const my=++SH.gen;SH.running=true;shBtns();
   const ok=await shStart();
-  if(!ok){if(SH.gen===my){SH.running=false;shBtns();}return;}
+  if(!ok){if(SH.gen===my){SH.running=false;SH.paused=true;shBtns();}return;}   // 2027-01-02a：左下（右下）に「▶ 再開」
   if(SH.gen!==my){if(SH.on&&!SH.running)shStop();return;}   // マイクの許可を待つあいだに止めた・ほかへ移った
   try{await shLoop();}
   finally{if(SH.gen===my){SH.running=false;if(SH.on)shStop(SH.phase);else shBtns();}}   // 終わったらマイクを閉じる
@@ -12968,7 +12982,7 @@ function pnSetHTML(){
     ${setRow('送る前の確認','pnset','ask',[['once','起動ごとに1回'],['every','毎回'],['never','聞かない']],store.pn.ask)}
     <p class="hint" id="pnUse">${pnUseHTML()}</p>
     ${setRow('1日の目安（判定の声・分）','pnset','dg',[[5,'5'],[10,'10'],[15,'15'],[20,'20']],Number(store.pn.dg)||10)}
-    ${setRow('止めたあと、マイクをつないでおく','pnset','mk',[[0,'すぐ切る'],[5,'5分'],[10,'10分'],[30,'30分']],shMicKeepMin())}${shMicHintHTML()}
+    ${setRow('止めたあと、マイクをつないでおく','pnset','mk',[[0,'すぐ切る'],[10,'10分'],[30,'30分'],[-1,'ずっと']],shMicKeepMin())}${shMicHintHTML()}
     <p class="label">鍵の作り方（はじめに1回）</p>
     <ol class="pnhow"><li>パソコンかスマホで Azure（マイクロソフトのクラウド）に、マイクロソフトのアカウントで登録します（無料で始められます）。</li>
       <li>「Speech サービス（音声）」を作ります。価格レベルは <b>Free F0</b>（無料）、地域は <b>Japan East</b> を選びます。</li>
@@ -13547,7 +13561,7 @@ function shExpCopy(){
 if(store.sh.tw==null){store.sh.tw=0.8;store.sh.ts=1.5;store.sh.tp=Math.max(2,Number(store.sh.qs)||2);}
 if(store.sh.tdl==null)store.sh.tdl='mid';
 if(store.sh.slen==null)store.sh.slen='all';
-if(store.pn.mk==null)store.pn.mk=10;
+if(store.pn.mk==null)store.pn.mk=-1;if(!store.pn.mk2){store.pn.mk2=1;if(store.pn.mk>0)store.pn.mk=-1;}   // 2027-01-02a：はじめは「ずっと」（一度だけ切りかえ）
 /* ---------- テンポ：単語・熟語／文／文章 で、間（黙ったら止める・次の回まで）を分ける ---------- */
 const shNW=x=>pnRef(x.en||'').split(' ').filter(t=>shNorm(t)).length;
 function shTyOf(it){if(!it)return 's';if(it.ty==='p'||it.ps.length>1)return 'p';if(it.ty==='w'||it.ty==='i'||shNW(it)<=3)return 'w';return 's';}
@@ -13592,14 +13606,14 @@ function shMicKeepMin(){const v=Number(store.pn.mk);return isNaN(v)?10:v;}
 function shMicRelease(){const k=SH.keep;SH.keep=null;if(!k)return;clearTimeout(k.to);try{k.st.getTracks().forEach(t=>t.stop());}catch(e){}}
 function shMicKeep(st,ns){shMicRelease();if(!st)return;const m=shMicKeepMin();
   if(!m||document.visibilityState==='hidden'){try{st.getTracks().forEach(t=>t.stop());}catch(e){}return;}
-  SH.keep={st,ns,to:setTimeout(shMicRelease,m*60000)};}
-function shMicTake(ns){const k=SH.keep;if(!k)return null;if(k.ns!==ns||!k.st.getAudioTracks().some(t=>t.readyState==='live')){shMicRelease();return null;}clearTimeout(k.to);SH.keep=null;return k.st;}
+  SH.keep={st,ns,to:m>0?setTimeout(shMicRelease,m*60000):0};}   // 2027-01-02a：m<0＝ずっと（アプリを閉じる・ほかの音を流すまで）
+function shMicTake(ns){const k=SH.keep;if(!k)return null;if(k.ns!==ns||!k.st.getAudioTracks().some(t=>t.readyState==='live'&&!t.muted)){shMicRelease();return null;}clearTimeout(k.to);SH.keep=null;return k.st;}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')shMicRelease();});
 /* ほかの音声（リスニングなど）を流すときは、すぐ切る（iPhone はマイクをつないでいると音が小さくなるため） */
 try{const _sp=startProg;startProg=function(){try{shMicRelease();}catch(e){}return _sp.apply(this,arguments);};}catch(e){}
 try{const _po=playOne;playOne=function(){try{if(!SH.on)shMicRelease();}catch(e){}return _po.apply(this,arguments);};}catch(e){}
 const shIosApp=()=>OS==='ios'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
-function shMicHintHTML(){return `<p class="hint shmich">${shIosApp()?'iPhone のホーム画面から開いたアプリは、iPhone の決まりで、アプリを起動するたびに1回はマイクの確認が出ます（アプリからは止められません）。一度「許可」すれば、そのあとは下の時間のあいだ聞かれません。':OS==='ios'?'Safari で開いているときは、アドレスバーの「ぁあ」（ページのメニュー）→「Webサイトの設定」→「マイク」を「許可」にすると、聞かれなくなります。':'ブラウザでマイクを「許可」にしておくと、次からは聞かれません。'}練習を止めても、決めた時間はマイクをつないだままにします（そのあいだ、画面の上にマイクの印が出ることがあります）。ほかの画面のタブへ移る・アプリを閉じる・ほかの音声を流すと、すぐ切ります。</p>`;}
+function shMicHintHTML(){return `<p class="hint shmich">${shIosApp()?'iPhone のホーム画面から開いたアプリは、iPhone の決まりで、アプリを起動するたびに1回はマイクの確認が出ます（アプリからは止められません）。一度「許可」すれば、「ずっと」にしておくと、アプリを閉じるまでは聞かれません。':OS==='ios'?'Safari で開いているときは、iPhone の「設定」→「アプリ」→「Safari」→「マイク」を「許可」にすると、聞かれなくなります（アドレスバーの左のボタン →「Webサイトの設定」→「マイク」でも）。':'ブラウザでマイクを「許可」にしておくと、次からは聞かれません。'}練習を止めても、決めた時間はマイクをつないだままにします（そのあいだ、画面の上にマイクの印が出ることがあります）。ほかの画面のタブへ移る・アプリを閉じる・ほかの音声を流すと、すぐ切ります。</p>`;}
 /* ---------- ドライブモード（シャドーイング）：大きな字と大きなボタン。縦でも横でも ---------- */
 const SDV={on:false,timer:null,sig:'',wake:null};
 const SDVI={again:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>',
