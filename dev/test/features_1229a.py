@@ -144,7 +144,7 @@ async def features(index):
             chk(r5['ref'] == await ev("pnRef(" + repr(r5['en']) + ")") and r5['mis'] is False and r5['ap'] == ['apply', 'IPA', 3] and r5['cont'] and not r5['once'] and r5['write'] and r5['cfg'] == ['abcd-test-key-1234', 'japaneast'] and r5['lang'] == 'en-US',
                 f"5 SDK に渡す 文 {str(r5['ref'])[:40]}・ぬけは自分で数える {r5['mis'] is False}・{r5['ap']}・連続認識 {r5['cont']}・{r5['write']}バイト・{r5['cfg']}")
             chk(any('お手本を聞く' in x for x in r5['ph']) and any('重ねて言う' in x for x in r5['ph']) and any(('判定' in x or '合格' in x or '次へ' in x) for x in r5['ph']) and r5['pron'] and r5['bars'] == 4 and r5['red'] == 1
-                and '速さ' in r5['pace'] and '遅れ' in r5['pace'] and r5['hist'] and r5['n'] == 1 and r5['day'] >= 1 and r5['mic'] and r5['ec'] and '/s/ に近い' in r5.get('phx', '') and r5['moved'] and not r5['on'] and all(t == 'ended' for t in r5['tracks']),
+                and '速さ' in r5['pace'] and '遅れ' in r5['pace'] and r5['hist'] and r5['n'] == 1 and r5['day'] >= 1 and r5['mic'] and r5['ec'] and '/s/ に近' in r5.get('phx', '') and r5['moved'] and not r5['on'] and all(t == 'ended' for t in r5['tracks']),
                 f"5 重ねて言う 流れ {r5['ph'][:5]}・点数 {r5['pron']}・語 {r5['words']}（赤 {r5['red']}）・{r5['pace'][:60]}・記録 {r5['hist']}・自動で次へ {r5['moved']}・マイクを閉じる {r5['tracks']}")
             # ---------- 6 ----------
             r6 = await ev("""(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));Object.assign(store.sh,{mode:'rp',reps:1,judge:'solo',listen:0,auto:'off'});SH.pool=null;render();

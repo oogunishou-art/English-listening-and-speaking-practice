@@ -1592,6 +1592,17 @@ body.shbarp #view{padding-bottom:150px}
 .shfixh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.shfixh .kk{font:700 14px var(--font-ja)}.shfixn{color:var(--ng)}.shfixn b{font-family:var(--font-ipa,inherit)}.shfixg{color:var(--sub);font-size:12.5px!important}
 .shtmpb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0}.shtmpb small{font-size:12px;color:var(--sub)}
 .shwtry{border-color:var(--sky);font-weight:700}
+body.shbaron #view,body.shbaron .shbar{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}   /* 2027-01-02c */
+/* 2027-01-02c：音に分けた直し方・同じ音の教材 */
+.shsegs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px}.shseg{display:inline-grid;justify-items:center;gap:1px;min-width:44px;padding:5px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface)}
+.shseg b{font:700 15px var(--font-ipa,inherit)}.shseg small{font-size:11px;color:var(--sub)}.shseg i{font-style:normal;font:800 12px var(--font-en,system-ui)}.shseg em{font-style:normal;font-size:10.5px;color:#b3261e;white-space:nowrap}
+.shseg.pn-g{border-color:#2e9e5b;background:rgba(46,158,91,.10)}.shseg.pn-y{border-color:#e9b31d;background:rgba(233,179,29,.14)}.shseg.pn-r{border-color:#d64541;background:rgba(214,69,65,.10)}
+.shseg.pn-g,.shseg.pn-y,.shseg.pn-r{color:var(--ink)}.shsegp{color:var(--sub);font-size:11px}
+.shfixk{font-size:13px!important}.shfixk b{font-size:15px}.shfixk small{display:block;color:var(--sub);font-size:11px}.shfixc{background:rgba(74,144,226,.08);border-radius:8px;padding:4px 8px!important}
+.shfixe{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.shfixe>span{flex:1 1 100%;font-size:12px;color:var(--sub)}.shexw{min-height:34px}
+.shchr{border:1.5px solid #d64541;border-radius:12px;padding:8px 10px;margin:8px 0;background:rgba(214,69,65,.06)}.shchr p{margin:0;font-size:13.5px;line-height:1.6}
+.shphj{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;padding:8px 10px;border-radius:12px;border:1.5px solid #e9b31d;background:rgba(233,179,29,.10)}.shphj p{margin:0;font-size:13.5px;flex:1 1 200px}.shphj small{display:block;font-size:12px;color:var(--sub)}
+.shphset{border-color:var(--sky);font-weight:700;white-space:normal;line-height:1.3;text-align:left}
 .shtoday{border:1.5px solid var(--sky);border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:6px;background:var(--surface)}
 .shtdh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.shtdh b{font:800 16px var(--font-ja)}.shtdh small,.shtdn{font-size:12px;color:var(--sub)}
 .shtdb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shtgo{flex:1;min-height:48px;font-size:16px;min-width:180px}.shtdb .chip{margin:0;white-space:nowrap}.shtgo:disabled{opacity:.5}
@@ -1745,7 +1756,7 @@ const DIAG={err:[],wait:null,play:null,put:0,putErr:''};
 function diagNote(kind,msg){try{DIAG.err.push(new Date().toTimeString().slice(0,8)+' '+kind+'：'+String(msg&&msg.message||msg).slice(0,240));if(DIAG.err.length>40)DIAG.err.shift();}catch(e){}}
 window.addEventListener('error',e=>diagNote('エラー',(e.message||'')+(e.lineno?' 行'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>diagNote('約束',e.reason));
-const APPV='2027-01-02b';
+const APPV='2027-01-02c';
 /* 12/02a から：教材データ（DATA）と音声の目次（AUDIO）は、ページとは別のファイル（ge-data-*.js・ge-audio-*.js）。
    ファイル名は中身のハッシュなので、中身が変わらない版では読み直さない（コードだけの更新は約0.8MB）。sw.js が端末に保存する。
    読み込めなかったときは、ここで止めて知らせる */
@@ -7021,6 +7032,7 @@ Object.assign(ACT,{
 /* ===== 新しく追加したもの（お知らせ）=====
    ホームの上に「お知らせ」として出し、「開く」でその場所へ移る。追加した範囲のボタンには、開くまで NEW をつける。 */
 const WHATSNEW=[
+{v:'2027-01-02c',d:'1月2日',t:'シャドーイング：語を音ごとに分けた直し方と、同じ音の教材ですぐ練習。指をふれたままなら進まない',s:'判定のあとで語を押すと、その語を音ごとに分けて左から順に並べ（water なら w・ɔ・t・ɚ）、音ごとの点とカタカナのめやすを出します。点の低い音には、いまどの音に聞こえたか、この語での言い方（母音にはさまれた t は「ラ」に近い、など）、こうする、よくある間違い、同じ音を使うほかの語を出します。/ɔ/（「ア」と「オ」の中間）のような音は、ボタン一つで、その音をふくむ単語・熟語・文だけのセットを組んで、すぐ練習できます。同じ語をくり返しても点が上がらない音があると、判定の下と語の説明に、その音の教材へとぶボタンが出ます。「‹ もとのセットにもどる」で元の練習にもどれます。また、指をふれたまま止まって読んでいるときや、長押ししたときも、次へは進みません。',w:'自分専用',go:'act:shgo'},
 {v:'2027-01-02b',d:'1月2日',t:'シャドーイング：見ているあいだは進まない・前へ次へは出た順番どおり・語の直し方を日本語で',s:'判定のあとの「◯秒後に次へ」は、指が画面にふれている・スクロールしている・語の説明を開いているあいだは止まり、終わってから数え直します。「‹ 前」「次 ›」は、おまかせでも一度出た順番どおりに進む・もどるので、進みすぎても前の文にもどれます（今日のシャドーイングの次の組も、同じメニューのうしろに続きます）。判定の語を押すと、点の低い音ごとに「今は◯に近く聞こえました」「こうする（口・舌の使い方）」を日本語で出します。「この語をもう一度言う」でその場で練習して、終わるともとの文にもどります。',w:'自分専用',go:'act:shgo'},
 {v:'2027-01-02a',d:'1月2日',t:'シャドーイング：練習の途中でマイクが取れなくなったときの立て直し・マイクは「ずっと」つないだまま',s:'練習の途中でマイクが取れなかったときは、少し待ってもう一度つなぎ直します。それでもだめなときは、理由に合わせた案内（ほかのアプリがマイクを使っている・見つからない など）を出し、左下（右下）に「▶ 再開」を出すので、ひと押しで続けられます。「止めたあと、マイクをつないでおく」に「ずっと」を足し、はじめからこれにしました。アプリを開いているあいだは、マイクの確認が何度も出ません。',w:'自分専用',go:'act:shgo'},
 {v:'2027-01-01c',d:'1月1日',t:'シャドーイング：止める・再開・新しいセットのボタンを手もとに・今日のセットは毎回ちがう教材',s:'練習中の下の帯の「■ 止める」と、止めたあとの「▶ 再開」を、左下（左手で持つとき）に置きました。設定の「止める・再開ボタン」で右下にもできます。となりの「⟳ 新しいセット」を押すと、すぐに別の教材のセットに切りかわります。今日のシャドーイングは、一度セットに入った教材はその日はもう出さないので、セットを重ねるたびにちがう教材になります。今日のカードも「新しいセットを始める」が先です（前のセットの続きもできます）。',w:'自分専用',go:'act:shgo'},
@@ -12613,7 +12625,7 @@ function shRecord(it,r,sec){
   for(const w of r.words){if(!w.w)continue;const k=w.w.toLowerCase(),om=w.e==='Omission',s=om?0:Math.round(w.s||0);
     const q=P.weak[k]||{n:0,s:0};if(q.n>0&&q.l!=null)q.q=q.l;q.n++;q.s+=s;q.t=now;q.l=om?-1:s;q.b=Math.max(q.b||0,s);
     if(om)q.o=(q.o||0)+1;else if(s>=80)q.g=(q.g||0)+1;else if(s>=60)q.y=(q.y||0)+1;else q.r=(q.r||0)+1;
-    for(const p of w.ph||[]){if(!p.p||p.s==null)continue;const a=(q.ph=q.ph||{})[p.p]||[0,0];a[0]++;a[1]+=Math.round(p.s);q.ph[p.p]=a;
+    for(const p of w.ph||[]){if(!p.p||p.s==null)continue;const a=(q.ph=q.ph||{})[p.p]||[0,0];a[0]++;a[1]+=Math.round(p.s);q.ph[p.p]=a;{const pc=shPhCanon(p.p),pl=q.pl||(q.pl={}),b=pl[pc]||(pl[pc]=[]);b.push(Math.round(p.s));if(b.length>4)b.shift();}
       const dd=P.phd||(P.phd={}),od=dd[d]||(dd[d]={}),q2=od[p.p]||[0,0];q2[0]++;q2[1]+=Math.round(p.s);od[p.p]=q2;
       const z=ph[p.p]||{n:0,s:0,r:0};z.n++;z.s+=Math.round(p.s);if(p.s<60){z.r++;const top=p.nb&&p.nb[0];if(top&&top.p&&top.p!==p.p){z.alt=z.alt||{};z.alt[top.p]=(z.alt[top.p]||0)+1;}}ph[p.p]=z;}
     P.weak[k]=q;}
@@ -12725,7 +12737,7 @@ function shPhTabHTML(){
   const ex=p=>Object.entries(W).filter(([k,x])=>x.ph&&x.ph[p]&&x.ph[p][1]/x.ph[p][0]<70).sort((a,b)=>a[1].ph[p][1]/a[1].ph[p][0]-b[1].ph[p][1]/b[1].ph[p][0]).slice(0,8);
   const rows=L.slice(0,60).map(o=>{const alt=Object.entries(o.z.alt||{}).sort((a,b)=>b[1]-a[1])[0],E=ex(o.p);
     const W8=shPhWeeks(o.p,8),hw=W8.filter(x=>x.a!=null),dl=hw.length>=2?Math.round(hw[hw.length-1].a-hw[hw.length-2].a):null;
-    return `<li class="shph"><button class="shphh" data-sh="phopen" data-p="${esc(o.p)}">${shChip(o.a,'/'+esc(o.p)+'/')}<span class="m"><b>平均 ${Math.round(o.a)}点${dl!=null?`<small class="shdl">（前の週より ${dl>=0?'+':''}${dl}）</small>`:''}</b><small>${o.z.n}回・60点未満 ${o.z.r}回${alt?`・よく /${esc(alt[0])}/ に聞こえた（${alt[1]}回）`:''}</small></span>${shSparkHTML(W8)}</button><div class="shrd" hidden></div><p class="pnphb">${shDrillBtn(o.p)}</p>
+    return `<li class="shph"><button class="shphh" data-sh="phopen" data-p="${esc(o.p)}">${shChip(o.a,'/'+esc(o.p)+'/')}<span class="m"><b>平均 ${Math.round(o.a)}点${dl!=null?`<small class="shdl">（前の週より ${dl>=0?'+':''}${dl}）</small>`:''}</b><small>${o.z.n}回・60点未満 ${o.z.r}回${alt?`・よく /${esc(alt[0])}/ に聞こえた（${alt[1]}回）`:''}</small></span>${shSparkHTML(W8)}</button><div class="shrd" hidden></div><p class="pnphb">${shDrillBtn(o.p)}${shPhSetBtn(o.p)}</p>
       ${E.length?`<div class="pnwk">${E.map(([k,x])=>`<button class="pnw ${pnCls(x.ph[o.p][1]/x.ph[o.p][0])}" data-sh="wtry" data-w="${esc(k)}" lang="en">${esc(k)}<small>${Math.round(x.ph[o.p][1]/x.ph[o.p][0])}</small></button>`).join('')}</div><button class="chip" data-sh="plist" data-p="${esc(o.p)}">${MICSVG(14)}この音の語を練習</button>`:''}</li>`;}).join('');
   return `${setRow('回数','shrset','pm',[[1,'1回から'],[3,'3回から'],[10,'10回から']],min)}
     <p class="hint">発音記号の音ごとの平均点です（点の低い順）。右の小さな線は、週ごとの平均点の動きです（音を押すと大きく出ます）。「ミニ練習」は、その音と、よくまちがえる音が1つだけちがう語の組（think と sink など）を言い分けます。マイクロソフトの判定は、アメリカ英語の発音記号で出ます。「よく /s/ に聞こえた」は、その音が別の音に聞こえた回数です。下の語は、その音の点が低い語です。</p>
@@ -12862,9 +12874,9 @@ async function shLoop(){
     if(shAutoSec()&&(r||!pnKey())){
       SH.cd={hold:false,go:false};SH.waiting=true;shBtns();
       {const T=shAutoSec()*1000;let left=T,lt='';SH.cd.busy=false;   // 2027-01-02b：指がふれている・スクロール中は止めて、はなしてから数え直す
-        while(left>0&&shLive(tok)&&!SH.cd.hold&&!SH.cd.go&&shAutoSec()){const bp=shPhOpen(),bz=bp||shTouchBusy();SH.cd.busy=bz;
+        while(shLive(tok)&&!SH.cd.hold&&!SH.cd.go&&shAutoSec()){const bp=shPhOpen(),bz=bp||shTouchBusy();SH.cd.busy=bz;if(!bz&&left<=0)break;   // 2027-01-02c
           const tx=bp?'語の説明を見ているあいだは止まっています（閉じるか「次へ ›」で進みます）':bz?'見ているあいだは止まっています（指をはなすと、また数えます）':`${pass?'合格。':''}${Math.ceil(left/1000)}秒後に次へ進みます（「ここで止まる」で止まります）`;
-          if(tx!==lt){shPh(tx);lt=tx;}if(bz)left=T;else left-=250;if(!(await shWait(250,tok)))return;}}
+          if(tx!==lt){shPh(tx);lt=tx;}if(bz)left=T;if(!(await shWait(250,tok)))return;if(!bz&&!shPhOpen()&&!shTouchBusy())left-=250;else left=T;}}
       if(!shLive(tok))return;a=SH.cd.hold||!shAutoSec()?null:'next';SH.cd=null;SH.waiting=false;
     }
     if(!a){shPh(r?(pass?'合格です。判定を見て「次へ ›」で進みます':`合格ライン（${line}点）まで、もう少し。「もう一度」か「次へ ›」`):'「次へ ›」で進みます');a=await shWaitUser(tok);}
@@ -12884,9 +12896,11 @@ function shAddTime(sec){
 function shAddPlay(){const H=store.habit,k=dayKey();H.playLog[k]=(H.playLog[k]||0)+1;save();try{HB.tb='';updTodayBar();checkBadges();}catch(e){}}
 function shNext(){return store.sh.ord==='rand'?'rand':1;}
 /* 2027-01-02b：画面にふれている・自分でスクロールしているかを見る（アプリが自分で動かしたスクロールは数えない） */
-const SHTI={n:0,pd:false,t:0,ua:0,s:0};
-(()=>{const now=()=>Date.now(),tc=e=>{SHTI.n=e.touches?e.touches.length:0;SHTI.t=SHTI.ua=now();};
-  document.addEventListener('touchstart',tc,{passive:true,capture:true});document.addEventListener('touchend',tc,{passive:true,capture:true});document.addEventListener('touchcancel',tc,{passive:true,capture:true});
+const SHTI={n:0,pd:false,t:0,ua:0,s:0,cx:0};   // 2027-01-02c：cx＝touchcancel の時刻
+(()=>{const now=()=>Date.now(),tc=e=>{SHTI.n=e.touches?e.touches.length:0;SHTI.t=SHTI.ua=now();SHTI.cx=0;};
+  const tx=e=>{const k=e.touches?e.touches.length:0;SHTI.t=SHTI.ua=now();if(k>0)SHTI.n=k;else{SHTI.n=0;SHTI.cx=now();}};
+  const tm=e=>{const k=e.touches?e.touches.length:0;if(k>0)SHTI.n=k;SHTI.t=SHTI.ua=now();};
+  document.addEventListener('touchstart',tc,{passive:true,capture:true});document.addEventListener('touchend',tc,{passive:true,capture:true});document.addEventListener('touchcancel',tx,{passive:true,capture:true});document.addEventListener('touchmove',tm,{passive:true,capture:true});
   document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){SHTI.pd=true;SHTI.t=SHTI.ua=now();}},true);
   document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'){SHTI.pd=false;SHTI.t=SHTI.ua=now();}},true);
   document.addEventListener('pointercancel',()=>{SHTI.pd=false;SHTI.t=now();},true);
@@ -12894,7 +12908,7 @@ const SHTI={n:0,pd:false,t:0,ua:0,s:0};
   document.addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key))SHTI.ua=now();},true);
   document.addEventListener('scroll',()=>{SHTI.s=now();},{passive:true,capture:true});})();
 function shPhOpen(){const b=document.getElementById('shPh');return !!(b&&!b.hidden&&b.innerHTML);}
-function shTouchBusy(){const n=Date.now();return SHTI.n>0||SHTI.pd||n-SHTI.t<400||(n-SHTI.s<700&&n-SHTI.ua<2500);}
+function shTouchBusy(){const n=Date.now();return SHTI.n>0||SHTI.pd||n-SHTI.t<400||(SHTI.cx&&n-SHTI.cx<5000)||(n-SHTI.s<700&&n-SHTI.ua<2500);}
 async function shGo(){
   SH.paused=false;   // 2027-01-01c
   if(SH.running)return;
@@ -12946,14 +12960,14 @@ const SHPHT={
   'ɛ':{k:'「エ」',h:'口を少し大きめに開けて、短く言います（bed・get）。',ng:'口が小さいと /ɪ/ に近くなります。'},
   'æ':{k:'「ア」と「エ」のあいだ',h:'口を横に大きく開けて、「エ」の口のまま「ア」と言います（cat・have）。',ng:'日本語の「ア」だと /ʌ/ や /ɑ/ に聞こえます。'},
   'ɑ':{k:'口を縦に開く「アー」',h:'口を縦に大きく開けて、のどの奥から言います（hot・father）。',ng:'口の開きが小さいと /ʌ/ に聞こえます。'},
-  'ɔ':{k:'口を開けた「オー」',h:'唇を少し丸めて、口を縦に開けて言います（talk・all）。',ng:'唇をすぼめすぎると /oʊ/ に近くなります。'},
+  'ɔ':{k:'「ア」と「オ」の中間',h:'口を縦に大きく開けて、唇は少しだけ丸めます。「オー」と言いながら、あごを下げる感じです（water・talk・call・all）。',ng:'日本語の「オー」は唇を丸めすぎで /oʊ/ に、「アー」は丸めなさすぎで /ɑ/ に聞こえます。'},
   'oʊ':{k:'「オウ」',h:'「オ」から唇を丸めて「ウ」へすべらせます（go・no）。',ng:'「オー」と伸ばすと /ɔ/ に聞こえます。'},
   'ʊ':{k:'短い「ウ」',h:'唇をゆるく丸めて、短く言います（book・good）。',ng:'長い「ウー」だと /u/ に聞こえます。'},
   'u':{k:'長い「ウー」',h:'唇を小さく丸めて前に突き出し、長めに言います（food・you）。',ng:'唇が丸まっていないと弱く聞こえます。'},
   'ʌ':{k:'短い「ア」',h:'口はあまり開けず、力を抜いて短く「ア」（but・up）。',ng:'口を大きく開けると /ɑ/ に聞こえます。'},
   'ə':{k:'弱いあいまいな「ア」',h:'力を抜いて、軽く短く言います。強く言いません（about・the）。',ng:'はっきり「ア」「オ」と言うと、不自然に聞こえます。'},
   'ɝ':{k:'舌を丸めた「アー」',h:'舌先を少し奥に丸めて、どこにも触れさせずに言います（bird・work）。',ng:'日本語の「アー」「ワー」だと /ɑ/ や /ʌ/ に聞こえます。'},
-  'ɚ':{k:'舌を丸めた弱い「ア」',h:'舌先を少し奥に丸めて、軽く言います（teacher・better の最後）。',ng:'「アー」と言い切ると /ə/ や /ɑ/ に聞こえます。'},
+  'ɚ':{k:'舌を丸めた弱い「ア」',h:'弱く「ア」と言いながら、舌先を少し奥に丸めて、どこにも触れさせません。唇も少しだけ丸めます（water・better・teacher の最後）。',ng:'「アー」と言い切ると /ə/ や /ɑ/ に聞こえます。舌を丸めるのを忘れないで。'},
   'aɪ':{k:'「アイ」',h:'「ア」を大きく、「イ」は軽く添えます（time・like）。',ng:'「イ」を強くしすぎないように。'},
   'aʊ':{k:'「アウ」',h:'「ア」から唇を丸めて「ウ」へ（now・out）。',ng:'「アー」で止まると弱く聞こえます。'},
   'ɔɪ':{k:'「オイ」',h:'「オ」から軽く「イ」へ（boy・voice）。',ng:''},
@@ -12993,16 +13007,74 @@ const SHPHP={
   'ʊ>u':'長すぎます。唇をゆるく、短く。','u>ʊ':'唇を小さく丸めて、長めに。','ɝ>ɑ':'舌を少し奥に丸めます。','ɝ>ʌ':'舌を少し奥に丸めます。','ɚ>ə':'舌を少し奥に丸めます。',
   'ŋ>n':'舌の奥を上あごにつけます（舌先ではなく）。','n>ŋ':'舌先を歯ぐきにしっかりつけて終わります。','oʊ>ɔ':'最後に唇を丸めて「ウ」へ。','eɪ>ɛ':'最後に軽く「イ」へ。',
 };
-/* 語を押したときの「直し方」：点の低い音から3つまで */
+/* 2027-01-02c：語を音ごとに分けて、左から順に並べる。点の低い音ごとに、聞こえ方・この語での言い方（前後の音で変わるもの）・こうする・同じ音の語・「この音の教材で練習」 */
+const SHPHK={'i':'イー','ɪ':'イ','eɪ':'エイ','ɛ':'エ','æ':'ア(エ)','ɑ':'アー','ɔ':'オー','oʊ':'オウ','ʊ':'ウ','u':'ウー','ʌ':'ア','ə':'ァ','ɝ':'アー(r)','ɚ':'ァ(r)','aɪ':'アイ','aʊ':'アウ','ɔɪ':'オイ',
+  'p':'プ','b':'ブ','t':'トゥ','d':'ドゥ','k':'ク','g':'グ','f':'フ','v':'ヴ','θ':'ス(th)','ð':'ズ(th)','s':'ス','z':'ズ','ʃ':'シュ','ʒ':'ジュ','tʃ':'チ','dʒ':'ヂ','h':'ハ','m':'ム','n':'ン','ŋ':'ング','l':'ル','ɹ':'ゥル','w':'ゥ','j':'イ'};
+const SHVOW=new Set(['i','ɪ','eɪ','ɛ','æ','ɑ','ɔ','oʊ','ʊ','u','ʌ','ə','ɝ','ɚ','aɪ','aʊ','ɔɪ']);
+function shPhCtx(L,i){   // 前後の音で言い方が変わるもの
+  const c=shPhCanon(L[i].p),pv=i>0?shPhCanon(L[i-1].p):'',nx=i<L.length-1?shPhCanon(L[i+1].p):'',last=i===L.length-1;
+  if((c==='t'||c==='d')&&SHVOW.has(pv)&&SHVOW.has(nx))return {k:'ラ',own:1,nm:'「ラ」と「ダ」の間',tip:'母音にはさまれた t・d は、アメリカ英語では、舌先で上の歯ぐきを1回だけ軽くはじく「ラ」と「ダ」の間の音になります（water→ウォーラr、better→ベラr、city→スィリィ）。強く「トゥ」と言わないで。'};
+  if(c==='t'&&nx==='n')return {k:'ッ',own:1,nm:'のどで止める音',tip:'t のあとに n が来るときは、t をはっきり言わずに、のどで一瞬止めてから n へ（button→バッ・ン、written→リッ・ン）。'};
+  if(c==='l'&&last)return {k:'ゥ',tip:'語の最後の l は、舌先を歯ぐきにつけたまま、「ウ」に近い暗い音にします（call→コーゥ、feel→フィーゥ）。'};
+  if(last&&['t','d','k','g','p','b'].includes(c))return {k:c==='t'||c==='d'?'(ト)':c==='k'||c==='g'?'(ク)':'(プ)',own:1,nm:'息を止めて終わる音',tip:`語の最後の ${c} は、口の形だけ作って息を軽く止めます。「トゥ」「ドゥ」のように母音をつけないで。`};
+  if(c==='ɹ'&&last)return {k:'r',tip:'語の最後の r は、舌先を少し奥に丸めて終わります（car→カーr、more→モーr）。'};
+  return null;}
+function shPhEx(c,ex,n){   // 同じ音を使う、お手本の音声がある短い語
+  const X=String(ex||'').toLowerCase();try{return shMpIndex().W.filter(x=>x.t.includes(c)&&x.en.toLowerCase()!==X).sort((a,b)=>a.lv-b.lv||a.t.length-b.t.length).slice(0,n||5).map(x=>x.en);}catch(e){return [];}}
+function shPhSetBtn(p){const c=shPhCanon(p);return `<button class="chip shphset" data-sh="phset" data-p="${esc(c)}">${MICSVG(14)}/${esc(c)}/ の教材で練習（単語・熟語・文）</button>`;}
 function shPhFixHTML(w){
   if(!w)return '';
   if(w.e==='Omission')return `<div class="shfix"><p class="shfixh"><b>この語が聞き取られませんでした</b></p><p>お手本を聞いて、ひとつひとつの音をはっきり、少しゆっくり言ってみてください。となりの語とつなげて言うときも、この語の音は落とさないように。</p></div>`;
-  const L=(w.ph||[]).filter(p=>p.s!=null&&p.s<80).sort((a,b)=>a.s-b.s).slice(0,3);
-  if(!L.length)return w.s!=null&&w.s<80?`<div class="shfix"><p class="shfixh"><b>音はだいたい合っています</b></p><p>強く読むところ（アクセント）と、語と語のつながりを、お手本にそろえると点が上がります。お手本を聞いて、同じリズムで言ってみてください。</p></div>`:'';
-  return `<div class="shfix"><p class="shfixt">直し方（点の低い音から）</p>${L.map(p=>{const c=shPhCanon(p.p),T=SHPHT[c]||SHPHT[p.p],top=p.nb&&p.nb[0],hp=top&&top.p&&top.p!==p.p&&p.s<70?shPhCanon(top.p):'',pt=hp?SHPHP[c+'>'+hp]:'';
-    return `<div class="shfixi"><p class="shfixh"><span class="pnp ${pnCls(p.s)}"><b>/${esc(p.p)}/</b>${Math.round(p.s)}</span>${T?`<span class="kk">${esc(T.k)}</span>`:''}</p>
+  const L=(w.ph||[]).filter(p=>p&&p.p);
+  if(!L.length)return w.s!=null&&w.s<80?`<div class="shfix"><p class="shfixh"><b>音ごとの点数はありません</b></p><p>強く読むところ（アクセント）と、語と語のつながりを、お手本にそろえてみてください。</p></div>`:'';
+  const cxs=L.map((p,i)=>shPhCtx(L,i)),cs=L.map(p=>shPhCanon(p.p));
+  const seg=L.map((p,i)=>`<span class="shseg ${p.s==null?'':pnCls(p.s)}"><b>/${esc(cs[i])}/</b><small>${esc(cxs[i]?cxs[i].k:(SHPHK[cs[i]]||''))}</small>${p.s==null?'':`<i>${Math.round(p.s)}</i>`}${(()=>{const t=p.nb&&p.nb[0];return t&&t.p&&shPhCanon(t.p)!==cs[i]&&p.s!=null&&p.s<60?`<em>→/${esc(shPhCanon(t.p))}/</em>`:'';})()}</span>`).join('<span class="shsegp" aria-hidden="true">＋</span>');
+  const kana=L.map((p,i)=>cxs[i]?cxs[i].k:(SHPHK[cs[i]]||'')).join('');
+  const weak=L.map((p,i)=>({p,i})).filter(o=>o.p.s!=null&&o.p.s<80).sort((a,b)=>a.p.s-b.p.s).slice(0,4).sort((a,b)=>a.i-b.i);
+  const items=weak.map(({p,i})=>{const c=cs[i],T=SHPHT[c]||SHPHT[p.p],cx=cxs[i],top=p.nb&&p.nb[0],hp=top&&top.p&&shPhCanon(top.p)!==c&&p.s<70?shPhCanon(top.p):'',pt=hp?SHPHP[c+'>'+hp]:'',ex=shPhEx(c,w.w,5);
+    return `<div class="shfixi"><p class="shfixh"><span class="pnp ${pnCls(p.s)}"><b>/${esc(c)}/</b>${Math.round(p.s)}</span><span class="kk">${i+1}つめの音${cx&&cx.own?'・この語では'+esc(cx.nm):T?'・'+esc(T.k):''}</span></p>
       ${hp?`<p class="shfixn">今は <b>/${esc(hp)}/</b> に近く聞こえました${pt?`：${esc(pt)}`:'。'}</p>`:''}
-      ${T?`<p><b>こうする：</b>${esc(T.h)}</p>${T.ng&&!pt?`<p class="shfixg">よくある間違い：${esc(T.ng)}</p>`:''}`:''}</div>`;}).join('')}</div>`;
+      ${cx?`<p class="shfixc"><b>この語では：</b>${esc(cx.tip)}</p>`:''}
+      ${T&&!(cx&&cx.own)?`<p><b>こうする：</b>${esc(T.h)}</p>${T.ng&&!pt?`<p class="shfixg">よくある間違い：${esc(T.ng)}</p>`:''}`:''}
+      ${ex.length?`<div class="shfixe"><span>同じ音の語（押すと、その語を言う）</span>${ex.map(e=>`<button class="pnw shexw" data-sh="wtry" data-w="${esc(e)}" lang="en">${esc(e)}</button>`).join('')}</div>`:''}
+      <p class="pnphb">${shPhSetBtn(c)}</p></div>`;}).join('');
+  return `<div class="shfix"><p class="shfixt">音に分けると（左から順に）</p><div class="shsegs" lang="en">${seg}</div>
+    <p class="shfixk">カタカナのめやす：<b>${esc(kana)}</b><small>（まねするときの手がかりです。カタカナどおりの音ではありません）</small></p>
+    ${weak.length?`<p class="shfixt">直すところ（点の低い音）</p>${items}`:'<p>音はだいたい合っています。強く読むところ（アクセント）と、語と語のつながりを、お手本にそろえると点が上がります。</p>'}</div>`;
+}
+/* くり返しても上がらない音：その語での音ごとの点（新しい4回）で、前の最高より8点以上上がらず、75点未満のまま */
+function shStuck(word){const q=store.pn.weak[String(word||'').toLowerCase()];if(!q||!q.pl)return [];const out=[];
+  for(const [c,L] of Object.entries(q.pl)){if(!Array.isArray(L)||L.length<2)continue;const last=L[L.length-1],pre=L.slice(0,-1);if(last<75&&last<Math.max(...pre)+8)out.push({c,L,last});}
+  return out.sort((a,b)=>a.last-b.last);}
+function shStuckLine(w,o){return `<b lang="en">${esc(w)}</b> の <b>/${esc(o.c)}/</b>、${o.L.length}回やっても上がっていません（${o.L.map(Math.round).join('→')}）`;}
+function shWordChronicHTML(w){
+  if(!w||!w.w)return '';const S=shStuck(w.w).slice(0,2);
+  if(S.length)return `<div class="shchr"><p>${S.map(o=>shStuckLine(w.w,o)).join('<br>')}。この音だけを集めた教材にとんで練習すると近道です。</p><p class="pnphb">${S.map(o=>shPhSetBtn(o.c)).join('')}</p></div>`;
+  const x=store.pn.weak[String(w.w).toLowerCase()];if(!x||!(x.n>=3)||x.s/x.n>=60)return '';
+  const L=(w.ph||[]).filter(p=>p&&p.p&&p.s!=null).sort((a,b)=>a.s-b.s),lo=L[0]?shPhCanon(L[0].p):'';
+  return `<div class="shchr"><p><b>この語は何度やっても低めです</b>（平均 ${Math.round(x.s/x.n)}点・${x.n}回）${lo?`。いちばん低い音 <b>/${esc(lo)}/</b> だけを集めた教材で練習すると近道です。`:''}</p>${lo?`<p class="pnphb">${shPhSetBtn(lo)}</p>`:''}</div>`;
+}
+function shPhJumpHTML(r){   // 判定の下：同じ語でくり返しても上がらない音があれば、その音の教材へとぶボタン
+  if(!r||!r.words)return '';let best=null;
+  for(const w of r.words){if(!w.w||w.e==='Omission')continue;const low=new Set((w.ph||[]).filter(p=>p.p&&p.s!=null&&p.s<75).map(p=>shPhCanon(p.p)));if(!low.size)continue;
+    for(const o of shStuck(w.w))if(low.has(o.c)&&(!best||o.last<best.o.last))best={w:w.w,o};}
+  if(!best)return '';const T=SHPHT[best.o.c];return `<div class="shphj"><p>${shStuckLine(best.w,best.o)}${T?`<small>${esc(T.k)}</small>`:''}</p>${shPhSetBtn(best.o.c)}</div>`;
+}
+/* その音をふくむ教材（単語・熟語・文）だけで、すぐにセットを組む */
+function shPhItems(c){SH.phi=SH.phi||{};if(SH.phi[c]&&SH.phi[c].n===shMeN())return SH.phi[c].L;shFind('');const L=[];
+  for(const x of SH.gx.values()){if(!x.ps||!x.ps[0]||!x.ps[0].key)continue;let n=0;for(const q of x.ps){if(!q.ipa)continue;for(const y of shIpaToks(q.ipa))if(y===c)n++;}if(n)L.push({x,n});}
+  SH.phi[c]={n:shMeN(),L};return L;}
+function shPhSet(p){
+  const c=shPhCanon(p),H=shPhItems(c),pick=(arr,k)=>{const a=arr.slice(0,Math.max(k*4,20));for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,k).map(o=>o.x);};
+  const W=H.filter(o=>o.x.ty==='w').sort((a,b)=>(a.x.lv||3)-(b.x.lv||3)||a.x.en.length-b.x.en.length),I=H.filter(o=>o.x.ty==='i').sort((a,b)=>b.n-a.n||(a.x.lv||3)-(b.x.lv||3)),
+    S=H.filter(o=>(o.x.ty==='s'||o.x.ty==='b')&&shNW(o.x)>=3&&shNW(o.x)<=12).sort((a,b)=>b.n-a.n||(a.x.lv||3)-(b.x.lv||3));
+  const items=shUniq([...pick(W,6),...pick(I,5),...pick(S,9)]);
+  if(!items.length){toast(`/${c}/ をふくむ教材が見つかりません`);return false;}
+  if(SH.running||SH.on)shStop();SH.paused=false;SH.tmp=null;
+  if(!(SH.list&&SH.list.ph))SH.back={list:SH.list?Object.assign({},SH.list):null};   // もとのセットにもどれるように
+  SH.list={name:`音 /${c}/ の教材`,items:items.map(x=>Object.assign({},x,{why:`/${c}/ の練習`})),i:0,day:dayKey(),ph:c};shReset();shLstSync();save();
+  const nn=t=>items.filter(x=>t.includes(x.ty)).length;toast(`/${c}/ をふくむ教材：単語${nn(['w'])}・熟語${nn(['i'])}・文${nn(['s','b'])}`);
+  store.mesub='sh';render();setTimeout(()=>shResume(),120);return true;
 }
 
 function pnPhHTML(w,wi){
@@ -13010,7 +13082,7 @@ function pnPhHTML(w,wi){
   const ph=w.ph&&w.ph.length?w.ph.map(p=>{const top=p.nb&&p.nb[0],alt=top&&top.p&&top.p!==p.p&&p.s!=null&&p.s<60?`<small>→ /${esc(top.p)}/ に近い</small>`:'';
     return `<span class="pnp ${pnCls(p.s)}"><b>/${esc(p.p)}/</b>${p.s==null?'':Math.round(p.s)}${alt}</span>`;}).join(''):`<span class="hint">${w.e==='Omission'?'この語は聞き取られませんでした（ぬけ）。':'この語の音ごとの点数はありません。'}</span>`;
   const lo=(w.ph||[]).filter(p=>p.s!=null&&p.s<60).sort((a,b)=>a.s-b.s)[0];
-  return `<div class="shphtop"><p class="pnphh"><b lang="en">${esc(w.w)}</b> ${p0.ipa?pnIpaH(p0.ipa):''} ${p0.ja?esc(p0.ja):''}</p><button class="chip shphx" data-sh="phclose" aria-label="この説明を閉じる">✕ 閉じる</button></div>${shWordStatLine(w.w,wi!=null)}<div class="pnps">${ph}</div>${shPhFixHTML(w)}${wi!=null?shAbHTML(wi):''}${lo?`<p class="pnphb">${shDrillBtn(lo.p)}</p>`:''}
+  return `<div class="shphtop"><p class="pnphh"><b lang="en">${esc(w.w)}</b> ${p0.ipa?pnIpaH(p0.ipa):''} ${p0.ja?esc(p0.ja):''}</p><button class="chip shphx" data-sh="phclose" aria-label="この説明を閉じる">✕ 閉じる</button></div>${shWordStatLine(w.w,wi!=null)}${w.ph&&w.ph.some(p=>p&&p.p)?'':`<div class="pnps">${ph}</div>`}${shWordChronicHTML(w)}${shPhFixHTML(w)}${wi!=null?shAbHTML(wi):''}${lo?`<p class="pnphb">${shDrillBtn(lo.p)}</p>`:''}
     <p class="pnphb">${shFileBtnHTML('w:'+w.w.toLowerCase(),w.e==='Omission'?null:w.s)}${p0.key?`<button class="chip" data-sh="wmodel" data-w="${esc(w.w)}">${ICON.play(14)}この語のお手本</button><button class="chip shwtry" data-sh="wtry" data-w="${esc(w.w)}">${MICSVG(14)}この語をもう一度言う</button>`:''}</p>${shMemoHTML('w:'+w.w.toLowerCase(),w.e==='Omission'?null:w.s)}`;
 }
 function shTextHTML(it){
@@ -13029,9 +13101,10 @@ function shCardHTML(){
     ${shStatHTML(it)}
     ${SH.tmp?`<p class="shtmpb"><button class="chip" data-sh="tmpback">‹ もとの文にもどる</button><small>この語だけ練習しています。判定のあと、もとの文にもどります</small></p>`:''}
     <div class="pnres" id="shRes">${SH.res&&SH.item===it?shResHTML(SH.res):''}</div>
+    ${SH.list&&SH.list.ph&&!SH.tmp?`<p class="shtmpb"><button class="chip" data-sh="phback">‹ もとのセットにもどる</button><small>音 /${esc(SH.list.ph)}/ をふくむ教材を練習しています</small></p>`:''}
     <div class="shtext">${shTextHTML(it)}</div>
     <div class="pnph" id="shPh" hidden></div>
-    ${SH.res&&SH.item===it?shPitWrapHTML(SH.res)+'<p class="pnkey"><span class="nb">緑 80点から・黄 60〜79・赤 60未満・灰 ぬけ</span> <span class="nb">語を押すと、音ごとの点数</span></p>':''}
+    ${SH.res&&SH.item===it?shPitWrapHTML(SH.res)+'<p class="pnkey"><span class="nb">緑 80点から・黄 60〜79・赤 60未満・灰 ぬけ</span> <span class="nb">語を押すと、音ごとの点数</span></p>'+shPhJumpHTML(SH.res):''}
     <p class="shphase" id="shPhase" aria-live="polite">${esc(SH.phase||'')}</p>
     <button class="shgo${SH.running?' on':''}" data-sh="go"${SH.running?' hidden':''}>${SH.running?'■ 止める':'▶ 始める'}</button>
     <div class="shsub">
@@ -13422,6 +13495,8 @@ document.addEventListener('click',e=>{
     const run=!!SH.running;if(SH.running||SH.on)shStop();SH.paused=false;SH.tmp=x;SH.res=null;SH.shown=false;SH.tries=0;SH.phase='';shSay('');   // 2027-01-02b：メニューは消さない
     if(store.mesub!=='sh'){store.mesub='sh';save();render();window.scrollTo(0,0);return;}
     shUpd();const c=document.getElementById('shCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});if(run)setTimeout(()=>shGo(),60);return;}
+  if(a==='phset'){shPhSet(t.dataset.p);return;}   // 2027-01-02c
+  if(a==='phback'){const B=SH.back;if(SH.running||SH.on)shStop();SH.paused=false;SH.tmp=null;SH.list=B&&B.list?B.list:null;SH.back=null;shReset();SH.phase='';shSay('');shLstSync();save();render();return;}
   if(a==='phclose'){const b=document.getElementById('shPh');if(b){b.hidden=true;b.innerHTML='';}document.querySelectorAll('#shCard .pnw.sel').forEach(x=>x.classList.remove('sel'));return;}
   if(a==='tmpback'){const run=!!SH.running;if(SH.running||SH.on)shStop();SH.tmp=null;shReset();SH.phase='';shSay('');shUpd();if(run)shGo();return;}
 });
