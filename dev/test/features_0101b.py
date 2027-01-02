@@ -99,9 +99,9 @@ async def features(index):
                 and r8['reps2'] == 2 and r8['au2'] == 0 and 'どんどん始める' in r8['btn'] and r8['row'], f"8 どんどん新しく {r8['len']}こ {n8}・今日やった5こは入らない（{r8['hit']}）・言う {r8['reps']}回・聞く {r8['listen']}回・次へ {r8['au']}秒（じっくり：{r8['reps2']}回・{r8['au2']}）・「{r8['btn']}」")
             # 9 次の組
             r9 = await ev("""(()=>{__toasts=[];store.sh.dn=null;const p=shTodayPlan(),a=p.items.slice(0,3);SH.list={name:'今日のシャドーイング',items:a.map(x=>Object.assign({},x)),i:0,today:true,day:dayKey(),go:true,batch:1};
-              let r;for(let k=0;k<3;k++)r=shMove(1);const L=SH.list,T0=new Set(a.map(shTxt)),ov=L?L.items.filter(x=>T0.has(shTxt(x))).length:-1;const o={r:r||'',batch:L&&L.batch,len:L?L.items.length:0,ov,toast:__toasts.slice(-1)[0]||''};
+              let r;for(let k=0;k<3;k++)r=shMove(1);const L=SH.list,T0=new Set(a.map(shTxt)),ov=L?L.items.slice(3).filter(x=>T0.has(shTxt(x))).length:-1;const o={r:r||'',batch:L&&L.batch,len:L?L.items.length-3:0,at:L?L.i:-1,ov,toast:__toasts.slice(-1)[0]||''};
               SH.list={name:'今日のシャドーイング',items:a.slice(0,1).map(x=>Object.assign({},x)),i:0,today:true,day:dayKey(),go:false,batch:1};o.calm=shMove(1);o.left=!!SH.list;return o;})()""")
-            chk(r9['r'] != 'end' and r9['batch'] == 2 and r9['len'] >= 3 and r9['ov'] == 0 and '2組目' in r9['toast'] and r9['calm'] == 'end' and not r9['left'], f"9 次の組 {r9}")
+            chk(r9['r'] != 'end' and r9['batch'] == 2 and r9['len'] >= 3 and r9['at'] == 3 and r9['ov'] == 0 and '2組目' in r9['toast'] and r9['calm'] == 'end' and not r9['left'], f"9 次の組 {r9}")
             # 10 自分で選んで練習
             r10 = await ev("""(()=>{SH.list=null;store.sh.grp='';store.sh.unit='s';SH.pool=null;store.mesub='sh';go('me');render();const w=document.getElementById('shWhat'),sb=document.querySelector('#view details.setp');
               const o={w:!!w,rows:w?['unit','lev','ord','slen'].filter(k=>w.querySelector(`[data-key="${k}"]`)).length:0,ub:w?(w.querySelector('.shwub')||{}).textContent||'':'',n:w?(w.querySelector('.shwh small')||{}).textContent:'',

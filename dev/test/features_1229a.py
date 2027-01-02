@@ -138,7 +138,7 @@ async def features(index):
                 cfg:(__pnlog.find(x=>x[0]==='cfg')||[]).slice(1),lang:(__pnlog.find(x=>x[0]==='lang')||[])[1],en:it.en,
                 pron:res&&res.pron,bars:card.querySelectorAll('.shscore .shsc').length*4,words:card.querySelectorAll('.pnw').length,red:card.querySelectorAll('.pnw.pn-r').length,
                 pace:(card.querySelector('.shpace')||{}).textContent||'',hist:store.pn.hist[it.k],n:store.pn.n,day:store.sh.day.n,run:SH.running,mic:!!window.__micC,ec:window.__micC&&window.__micC.audio.echoCancellation};
-              const w=card.querySelector('.pnw.pn-r');if(w){w.click();o.phx=(document.getElementById('shPh')||{}).textContent||'';}
+              const w=card.querySelector('.pnw.pn-r');if(w){w.click();o.phx=(document.getElementById('shPh')||{}).textContent||'';const x=document.querySelector('#shPh [data-sh="phclose"]');if(x)x.click();}
               for(let k=0;k<80&&shIdx()===i0;k++)await W(100);o.moved=shIdx()===i0+1;
               shStop();o.on=SH.on;if(typeof shMicRelease==='function')shMicRelease();o.tracks=window.__micStream.getTracks().map(t=>t.readyState);return o;})()""")   # 12/31b から、止めてもしばらくつないだまま。切ったら ended
             chk(r5['ref'] == await ev("pnRef(" + repr(r5['en']) + ")") and r5['mis'] is False and r5['ap'] == ['apply', 'IPA', 3] and r5['cont'] and not r5['once'] and r5['write'] and r5['cfg'] == ['abcd-test-key-1234', 'japaneast'] and r5['lang'] == 'en-US',
